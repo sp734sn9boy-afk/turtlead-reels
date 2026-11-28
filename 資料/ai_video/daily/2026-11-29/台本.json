@@ -1,0 +1,179 @@
+{
+  "date": "2026-11-29",
+  "type": "sunday",
+  "speed": 1.15,
+  "title": "今週のAIニュース3本まとめ（ChatGPT・Claude・Google）｜今週のまとめ 11/29",
+  "readings": {
+    "ChatGPT": "チャットジーピーティー",
+    "GPT-6.2": "ジーピーティー、ろくてんに",
+    "Google": "グーグル",
+    "DeepMind": "ディープマインド"
+  },
+  "hook": {
+    "headline": "今週のAIニュース 3本",
+    "say": [
+      {
+        "sub": "タートルアドのタートルです。",
+        "read": "タートルアドの、タートルです。"
+      },
+      {
+        "sub": "今週のAIニュースを、/3つにまとめました。",
+        "read": "今週のエーアイニュースを、みっつにまとめました。"
+      }
+    ]
+  },
+  "items": [
+    {
+      "headline": "ChatGPTのチャットが「GPT-6.2」に",
+      "date_label": "発表 11月23日",
+      "source_label": "出典：OpenAI公式",
+      "source_url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+      "beats": [
+        {
+          "card": {
+            "type": "title",
+            "text": "ChatGPTのチャットが/**GPT-6.2**に",
+            "chip": "有料プラン"
+          },
+          "say": [
+            {
+              "sub": "ひとつめ。ChatGPTのチャットが、/新しいGPT-6.2に切りかわり中です。",
+              "read": "ひとつめ。チャットジーピーティーのチャットが、新しいジーピーティー、ろくてんにに切りかわり中です。"
+            }
+          ]
+        },
+        {
+          "card": {
+            "type": "tip",
+            "items": [
+              "指示どおりに書く力 → **アップ**",
+              "対象は **有料プラン**・順番に"
+            ]
+          },
+          "say": [
+            {
+              "sub": "細かい指示どおりに書く力が/上がりました。"
+            },
+            {
+              "sub": "対象は有料プランで、/順番に届きます。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "headline": "Claudeが作った道具を アプリに",
+      "date_label": "発表 11月24日",
+      "source_label": "出典：Anthropic公式",
+      "source_url": "https://support.claude.com/en/articles/12138966-release-notes",
+      "source_urls_extra": [
+        "https://claude.com/resources/articles/install-as-app"
+      ],
+      "beats": [
+        {
+          "card": {
+            "type": "title",
+            "text": "Claudeが作った道具を/**パソコンのアプリ**に",
+            "chip": "ベータ"
+          },
+          "say": [
+            {
+              "sub": "ふたつめ。Claudeが作った小さな道具を、/パソコンにアプリとして入れられます。",
+              "read": "ふたつめ。クロードが作った小さな道具を、パソコンにアプリとして入れられます。"
+            }
+          ]
+        },
+        {
+          "card": {
+            "type": "tip",
+            "items": [
+              "見積もり計算・在庫メモ → **アイコンからすぐ**",
+              "MacとWindows・**ベータ版**"
+            ]
+          },
+          "say": [
+            {
+              "sub": "見積もり計算などの道具を、/アイコンからすぐ開けます。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "headline": "GoogleのAIテスト「HFE」",
+      "date_label": "発表 11月24日（米国）",
+      "source_label": "出典：Google公式ブログ",
+      "source_url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/humanitys-first-exam/",
+      "beats": [
+        {
+          "card": {
+            "type": "title",
+            "text": "AIの「基本問題」テストを/**Googleが公開**",
+            "chip": "DeepMind"
+          },
+          "say": [
+            {
+              "sub": "みっつめ。GoogleのDeepMindが、/AIの新しいテストを公開しました。",
+              "read": "みっつめ。グーグルのディープマインドが、エーアイの新しいテストを公開しました。"
+            },
+            {
+              "sub": "かんたんな質問に、毎回正しく/答えられるかを確かめるテストです。"
+            }
+          ]
+        },
+        {
+          "card": {
+            "type": "tip",
+            "items": [
+              "金額・日付 → **人が最後に確認**",
+              "下書きはAI、仕上げは人"
+            ]
+          },
+          "say": [
+            {
+              "sub": "中小企業なら、金額や日付など/大事なところは、"
+            },
+            {
+              "sub": "人が最後に確かめましょう。"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "highlight": [
+    "GPT-6.2",
+    "有料プラン",
+    "パソコンにアプリ",
+    "人が最後に確かめ"
+  ],
+  "description_extra": "今週（11/23〜24）のAIニュースを3つ、1分でまとめました。\n①ChatGPTのチャットが新しいモデル「GPT-6.2」に（Plus／Pro／Business／Enterprise・順番に提供、無料プランは対象外）\n②Claudeが作った道具をMac・Windowsのパソコンにアプリとして入れられる「Install as app」（ベータ・順番に提供）\n③Google DeepMindが、AIが日常のかんたんな質問に毎回正しく答えられるかを測るテスト「HFE」を公開",
+  "sns": {
+    "headline": "今週のAIニュース3本まとめ",
+    "body": "今週のAIニュースを3つにまとめました。\n①ChatGPTのチャットがGPT-6.2に（有料プラン・順番に）\n②Claudeが作った道具をパソコンのアプリに（ベータ）\n③Googleが、AIがかんたんな質問に毎回正解できるかを測るテストを公開\n中小企業なら、金額や日付など大事なところは人が最後に確かめるのが安心です。",
+    "short": "今週のAIニュース3本：ChatGPTがGPT-6.2に／Claudeの道具がアプリに／GoogleのAIテスト。",
+    "insta_hashtags": [
+      "AI",
+      "生成AI",
+      "AIニュース",
+      "ChatGPT",
+      "Claude",
+      "Google",
+      "中小企業",
+      "AI活用",
+      "タートルアド",
+      "AI動画編集部"
+    ],
+    "tiktok_hashtags": [
+      "AI",
+      "AIニュース",
+      "ChatGPT",
+      "Claude",
+      "中小企業"
+    ],
+    "x_hashtags": [
+      "AIニュース",
+      "生成AI"
+    ]
+  }
+}
