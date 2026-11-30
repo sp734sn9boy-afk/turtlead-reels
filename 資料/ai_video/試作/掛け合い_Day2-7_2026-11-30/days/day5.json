@@ -4,11 +4,10 @@
   "small": "このチラシ、",
   "big": "誰も読まない",
   "reactor": "mina",
-  "expr": "jito",
+  "expr": "surprise",
   "prop": {
    "type": "flyer",
-   "style": "bad",
-   "crumple": 0.9
+   "style": "bad"
   }
  },
  "lines": [
@@ -63,7 +62,7 @@
   },
   {
    "who": "kai",
-   "sub": "「子育て中のご家族に、/いちごパフェを、/今月末まで半額」！",
+   "sub": "「子育て中のご家族に、/いちごパフェを、/今月末まで半額！」",
    "read": "子育て中のご家族に、いちごパフェを、今月末まで半額！",
    "expr": "happy",
    "speed": 1.3,

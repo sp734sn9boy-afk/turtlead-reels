@@ -185,20 +185,22 @@ def draw_prop(im, pr, t, cx=540, cy=640, big=False):
         framed(im, ph, cx, cy, 14, rot=rot or pr.get("rot", -2))
         if pr.get("ai_note", True):
             d = ImageDraw.Draw(im)
-            text(d, (cx - ph.width / 2 + 10, cy - ph.height / 2 - 30), "※画像はAIで作成", 26, (90, 80, 80), (255, 255, 255), 4, "lm")
+            text(d, (cx + ph.width / 2 - 10, cy + ph.height / 2 + 34), "※画像はAIで作成", 26, (90, 80, 80), (255, 255, 255), 4, "rm")
     elif k == "phone":
         reveal = pr.get("reveal_from", 99)
         if "reveal_every" in pr:
             reveal = 1 + int(t / pr["reveal_every"])
         p = phone(pr["chat"], dark=pr.get("dark", False), title=pr.get("title", "AIチャット"), reveal=reveal)
         if big:
-            p = p.resize((int(p.width * 1.1), int(p.height * 1.1)), Image.LANCZOS)
-        p = p.resize((int(p.width * 0.95), int(p.height * 0.95)), Image.LANCZOS)
+            p = p.resize((int(p.width * 0.78), int(p.height * 0.78)), Image.LANCZOS)
+            cy -= 100
+        else:
+            p = p.resize((int(p.width * 0.95), int(p.height * 0.95)), Image.LANCZOS)
         im.paste(p, (int(cx - p.width / 2), int(cy - p.height / 2)), p)
         if pr.get("heartbreak") and t > pr["heartbreak"]:
             d = ImageDraw.Draw(im)
             u = min(1, (t - pr["heartbreak"]) / 0.25)
-            hx, hy, r = cx + 150, cy - 220, 110
+            hx, hy, r = cx + p.width / 2 + 40, cy - p.height / 2 + 60, 90
             for side in (-1, 1):
                 off = side * 30 * u
                 pts = [(hx + off, hy + r * 0.9), (hx - side * r * 1.05 + off, hy - r * 0.1), (hx - side * r * 0.55 + off, hy - r * 0.75), (hx + off, hy - r * 0.35)]
@@ -218,6 +220,8 @@ def draw_prop(im, pr, t, cx=540, cy=640, big=False):
         else:
             f = f.resize((int(f.width * 0.8 * sc), int(f.height * 0.8 * sc)), Image.LANCZOS)
             framed(im, f, cx, cy, 10, rot=-2)
+            if pr["style"] == "good":
+                text(ImageDraw.Draw(im), (cx + f.width / 2 - 10, cy + f.height / 2 + 34), "※写真はAIで作成", 26, (90, 80, 80), (255, 255, 255), 4, "rm")
     elif k == "frame":  # Day7：動画の画面がスマホの中に小さくなる
         src = img(pr["file"])
         u = min(1, t / 0.6)
@@ -392,6 +396,13 @@ class Day:
             im.paste(lyr, (int(W / 2 - lw / 2 + ox), int(1020 - lh / 2 + oy)), lyr)
         if SLAM <= t < SLAM + 0.08:
             d.rectangle((0, 0, W, H), fill=(255, 255, 255, 140))
+        if h.get("hook_sub") and t >= self.T[0]:
+            l0 = self.L[0]
+            st = l0["sub"].replace("/", "")
+            f = font(F_BOLD, 50)
+            bb = d.textbbox((W / 2, 262), st, font=f, anchor="mm")
+            d.rounded_rectangle((bb[0] - 26, bb[1] - 18, bb[2] + 26, bb[3] + 18), 26, fill=(255, 255, 255, 240), outline=COL[l0["who"]] + (255,), width=7)
+            text(d, (W / 2, 262), st, 50, (35, 30, 40), anchor="mm")
         self.overlays(im, t, 0, show_sub=False)
         return im
 
