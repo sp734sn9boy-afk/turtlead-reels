@@ -46,6 +46,14 @@ SUBS = [
 if VARIANT == "C":  # 0秒目の「…止まらん。」（4番の声を使い回す）
     L.append(L[4]); VOICE.append(VOICE[4]); SUBS.append([("…止まらん。", 0)]); T0.append(0.3)
 DUR = [len(a) / sr for a, sr in VOICE]
+# 前の人が話し終わってから次の人が話す（声を作り直して長さが変わっても重ならないように）
+for i in range(1, 10):
+    gap = 0.35 if i == 7 else 0.25  # ツッコミの前は少し間をあける
+    need = T0[i - 1] + DUR[i - 1] + gap
+    if T0[i] < need:
+        sh = need - T0[i]
+        for j in range(i, 10):
+            T0[j] += sh
 END = T0[9] + DUR[9] + 0.3
 NF = int(END * FPS)
 
@@ -304,13 +312,13 @@ def frame(n):
         if t >= 0.12:
             u = t - 0.12
             k = min(1, u / (SLAM - 0.12))
-            sc = 3.2 - 2.2 * k * k if k < 1 else 1 + 0.12 * math.exp(-(t - SLAM) * 12) * math.cos((t - SLAM) * 40)
+            sc = 3.6 - 2.6 * k * k if k < 1 else 1 + 0.15 * math.exp(-(t - SLAM) * 12) * math.cos((t - SLAM) * 40)
             ox, oy = shake(t, SLAM, 0.4, 20)
             layer = Image.new("RGBA", (W, 760), (0, 0, 0, 0))
             dl = ImageDraw.Draw(layer)
-            dl.text((W / 2, 170), "しろくまの写真が", font=font(F_ROUND, 96), fill=(255, 255, 255), stroke_width=14, stroke_fill=(30, 20, 30), anchor="mm")
-            dl.text((W / 2, 440), "動いた!?", font=font(F_ROUND, 205), fill=(230, 30, 30), stroke_width=30, stroke_fill=(30, 20, 30), anchor="mm")
-            dl.text((W / 2, 440), "動いた!?", font=font(F_ROUND, 205), fill=(255, 235, 60), stroke_width=12, stroke_fill=(230, 30, 30), anchor="mm")
+            dl.text((W / 2, 150), "しろくまの写真が", font=font(F_ROUND, 112), fill=(255, 255, 255), stroke_width=16, stroke_fill=(30, 20, 30), anchor="mm")
+            dl.text((W / 2, 440), "動いた!?", font=font(F_ROUND, 262), fill=(230, 30, 30), stroke_width=36, stroke_fill=(30, 20, 30), anchor="mm")
+            dl.text((W / 2, 440), "動いた!?", font=font(F_ROUND, 262), fill=(255, 235, 60), stroke_width=14, stroke_fill=(230, 30, 30), anchor="mm")
             lw, lh = int(W * sc), int(760 * sc)
             ly = layer.resize((lw, lh), Image.BICUBIC)
             if k < 1:
