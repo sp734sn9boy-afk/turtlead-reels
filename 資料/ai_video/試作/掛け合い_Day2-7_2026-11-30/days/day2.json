@@ -26,7 +26,16 @@
    "title": "夜中のAIチャット 2:14",
    "heartbreak": 0.5
   },
-  "hook_sub": true
+  "hook_sub": true,
+  "lines": [
+   "AIの",
+   "せいで",
+   "フラれた!?"
+  ],
+  "actions": {
+   "kai": "laugh",
+   "mina": "jump"
+  }
  },
  "lines": [
   {

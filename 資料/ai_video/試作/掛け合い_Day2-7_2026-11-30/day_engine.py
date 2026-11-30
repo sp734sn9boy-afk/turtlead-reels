@@ -273,6 +273,81 @@ def burst(d, cx, cy, r, word, n=14, col=(255, 230, 60, 255)):
     text(d, (cx, cy), word, int(r * 0.5), (220, 40, 40), (255, 255, 255), 6, fp=F_ROUND)
 
 
+# ---------- 冒頭（2026-11-30 代表の決まり：文字を画面いっぱいにドーン。キャラは端でアクション） ----------
+def line_land(i):
+    """i行目の文字が着地する時刻"""
+    return 0.08 + 0.15 * i + 0.16
+
+
+def big_text(im, lines, t, top=330, bottom=1400):
+    n = len(lines)
+    area = (bottom - top) / n
+    for i, ln in enumerate(lines):
+        t0 = 0.08 + 0.15 * i
+        if t < t0:
+            continue
+        lastline = i == n - 1
+        sz = 400
+        while True:
+            bb = ImageDraw.Draw(im).textbbox((0, 0), ln, font=font(F_ROUND, sz), stroke_width=30)
+            if (bb[2] - bb[0]) <= 1020 and (bb[3] - bb[1]) <= area * 0.98:
+                break
+            sz -= 6
+        k = min(1, (t - t0) / 0.16)
+        land = t0 + 0.16
+        sc = 2.6 - 1.6 * k * k if k < 1 else 1 + 0.12 * math.exp(-(t - land) * 12) * math.cos((t - land) * 40)
+        lay = Image.new("RGBA", (W, int(area * 1.25)), (0, 0, 0, 0))
+        dl = ImageDraw.Draw(lay)
+        cy = lay.height / 2
+        if lastline:
+            dl.text((W / 2, cy), ln, font=font(F_ROUND, sz), fill=(230, 30, 30), stroke_width=34, stroke_fill=(30, 20, 30), anchor="mm")
+            dl.text((W / 2, cy), ln, font=font(F_ROUND, sz), fill=(255, 235, 60), stroke_width=13, stroke_fill=(230, 30, 30), anchor="mm")
+        else:
+            dl.text((W / 2, cy), ln, font=font(F_ROUND, sz), fill=(255, 255, 255), stroke_width=24, stroke_fill=(30, 20, 30), anchor="mm")
+        rot = (-3, 2, -2, 3)[i % 4]
+        lay = lay.rotate(rot, resample=Image.BICUBIC, expand=False)
+        lw, lh = int(lay.width * sc), int(lay.height * sc)
+        ly = lay.resize((lw, lh), Image.BICUBIC)
+        if k < 1:
+            ly.putalpha(ly.split()[3].point(lambda v: int(v * min(1, 0.35 + k))))
+        ox, oy = shake(t, land, 0.3, 18)
+        ycen = top + area * (i + 0.5)
+        im.paste(ly, (int(W / 2 - lw / 2 + ox), int(ycen - lh / 2 + oy)), ly)
+    lastland = line_land(n - 1)
+    if lastland <= t < lastland + 0.07:
+        ImageDraw.Draw(im, "RGBA").rectangle((0, 0, W, H), fill=(255, 255, 255, 130))
+
+
+ACT_EXPR = {"jump": "surprise", "nod": "normal", "laugh": "happy", "shake": "jito", "smile": "happy"}
+
+
+def corner_chars(im, t, actions, charfn, speaking_who=None, mouth=0):
+    """2人を画面の下の端に小さく出して、それぞれアクションさせる"""
+    for who in ("kai", "mina"):
+        act = actions.get(who, "nod")
+        x = 190 if who == "kai" else 890
+        y = H + 10
+        rot = 0
+        mo = mouth if speaking_who == who else 0
+        u = max(0.0, t - 0.1)
+        if act == "jump":
+            y -= abs(math.sin(u * 7)) * 90 * math.exp(-u * 0.8)
+            rot = (8 if who == "kai" else -8) * math.sin(u * 14) * math.exp(-u * 1.5)
+        elif act == "nod":
+            y += abs(math.sin(u * 6)) * 26
+        elif act == "laugh":
+            rot = 5 * math.sin(u * 16)
+            y -= abs(math.sin(u * 8)) * 18
+            if speaking_who != who:
+                mo = 2 if math.sin(u * 16) > 0 else 1
+        elif act == "shake":
+            x += 14 * math.sin(u * 30) * math.exp(-u * 2)
+        sp = charfn(who, ACT_EXPR.get(act, "normal"), mo)
+        paste(im, sp, x, y, 0.6, rot=rot)
+        if act == "jump" and t > 0.15:
+            text(ImageDraw.Draw(im), (x + (120 if who == "kai" else -120), H - 520), "!!", 110, (230, 30, 30), (255, 255, 255), 10, fp=F_ROUND)
+
+
 BGS = {"kai": ((255, 240, 220), (255, 200, 150)), "mina": ((226, 242, 255), (180, 215, 245))}
 
 
@@ -363,39 +438,17 @@ class Day:
         h = self.s["hook"]
         im = burst_bg(t)
         d = ImageDraw.Draw(im, "RGBA")
-        SLAM = 0.35
-        dx, dy = shake(t, SLAM, 0.4, 34)
+        lines = h["lines"]
+        last = line_land(len(lines) - 1)
+        dx, dy = shake(t, last, 0.4, 30)
         layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-        draw_prop(layer, h.get("prop"), t, 540 + dx, 640 + dy, big=True)
+        draw_prop(layer, h.get("prop"), t, 540 + dx, 620 + dy, big=True)
         im.paste(layer, (0, 0), layer)
+        d.rectangle((0, 0, W, H), fill=(0, 0, 0, 45))
         i, m = self.speaking(t)
-        who = h.get("reactor", self.L[0]["who"])
-        if t >= 0.12:
-            u = t - 0.12
-            pop = 1 - math.exp(-u * 9) * math.cos(u * 18)
-            paste(im, char(who, h.get("expr", "surprise"), m if (i == 0 and self.L[0]["who"] == who) else 0, n),
-                  790 if who == "kai" else 300, 2330 + (1 - pop) * 700, 1.45, rot=(-10 if who == "kai" else 10) + 4 * math.sin(t * 20) * math.exp(-u * 3))
-            text(d, (1010 if who == "kai" else 80, 1300), "!!", 150, (230, 30, 30), (255, 255, 255), 12, fp=F_ROUND)
-        if t >= 0.12:
-            u = t - 0.12
-            k = min(1, u / (SLAM - 0.12))
-            sc = 3.6 - 2.6 * k * k if k < 1 else 1 + 0.15 * math.exp(-(t - SLAM) * 12) * math.cos((t - SLAM) * 40)
-            ox, oy = shake(t, SLAM, 0.4, 20)
-            ly = Image.new("RGBA", (W, 760), (0, 0, 0, 0))
-            dl = ImageDraw.Draw(ly)
-            dl.text((W / 2, 150), h["small"], font=font(F_ROUND, 112), fill=(255, 255, 255), stroke_width=16, stroke_fill=(30, 20, 30), anchor="mm")
-            bs = h.get("big_size", 262)
-            while dl.textbbox((0, 0), h["big"], font=font(F_ROUND, bs))[2] > 1000:
-                bs -= 6
-            dl.text((W / 2, 440), h["big"], font=font(F_ROUND, bs), fill=(230, 30, 30), stroke_width=36, stroke_fill=(30, 20, 30), anchor="mm")
-            dl.text((W / 2, 440), h["big"], font=font(F_ROUND, bs), fill=(255, 235, 60), stroke_width=14, stroke_fill=(230, 30, 30), anchor="mm")
-            lw, lh = int(W * sc), int(760 * sc)
-            lyr = ly.resize((lw, lh), Image.BICUBIC)
-            if k < 1:
-                lyr.putalpha(lyr.split()[3].point(lambda v: int(v * min(1, 0.3 + k))))
-            im.paste(lyr, (int(W / 2 - lw / 2 + ox), int(1020 - lh / 2 + oy)), lyr)
-        if SLAM <= t < SLAM + 0.08:
-            d.rectangle((0, 0, W, H), fill=(255, 255, 255, 140))
+        sp = self.L[0]["who"] if i == 0 else None
+        corner_chars(im, t, h.get("actions", {"kai": "jump", "mina": "laugh"}), lambda w, e, mo: char(w, e, mo, n), sp, m)
+        big_text(im, lines, t)
         if h.get("hook_sub") and t >= self.T[0]:
             l0 = self.L[0]
             st = l0["sub"].replace("/", "")
@@ -474,10 +527,11 @@ class Day:
         for i, (a, sr) in enumerate(self.V):
             add(np.interp(np.arange(0, len(a), sr / SR), np.arange(len(a)), a), self.T[i])
         tt = lambda dur: np.arange(int(dur * SR)) / SR
-        x = tt(0.25)
-        add(np.random.default_rng(3).standard_normal(len(x)) * np.linspace(0, 1, len(x)) * 0.6, 0.1, 0.5)
-        x = tt(1.2)
-        add((np.sin(2 * np.pi * (55 + 40 * np.exp(-x * 8)) * x) + np.random.default_rng(4).standard_normal(len(x)) * np.exp(-x * 9) * 0.6) * np.exp(-x * 3), 0.35, 0.9)
+        nl = len(self.s["hook"]["lines"])
+        for j in range(nl):  # 文字が1行着くごとに「ドン」、最後の行は大きく
+            x = tt(0.9 if j == nl - 1 else 0.35)
+            g = 0.95 if j == nl - 1 else 0.55
+            add((np.sin(2 * np.pi * (55 + 40 * np.exp(-x * 8)) * x) + np.random.default_rng(4 + j).standard_normal(len(x)) * np.exp(-x * 12) * 0.6) * np.exp(-x * (3 if j == nl - 1 else 9)), line_land(j), g)
         x = tt(0.09)
         pop = np.sin(2 * np.pi * (900 - 4000 * x) * x) * np.exp(-x * 40)
         for i in range(1, len(self.T)):

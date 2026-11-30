@@ -10,6 +10,15 @@
   "prop": {
    "type": "frame",
    "file": "day1_frame.png"
+  },
+  "lines": [
+   "この動画",
+   "全部AIで",
+   "作った"
+  ],
+  "actions": {
+   "kai": "laugh",
+   "mina": "nod"
   }
  },
  "lines": [

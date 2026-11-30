@@ -8,6 +8,15 @@
   "prop": {
    "type": "flyer",
    "style": "bad"
+  },
+  "lines": [
+   "このチラシ",
+   "誰も",
+   "読まない"
+  ],
+  "actions": {
+   "kai": "nod",
+   "mina": "shake"
   }
  },
  "lines": [

@@ -304,49 +304,22 @@ def frame(n):
             text(d, (W / 2, 960), "◀◀ 3分前", 96, (255, 255, 255), (0, 0, 0), 0, "mm", F_ROUND)
         draw_overlays(im, t)
         return im
-    if VARIANT == "D" and t < S[1] - 0.1:  # D: サムネ風。集中線＋動く写真＋大文字ドーン＋驚き顔のアップ
+    if VARIANT == "D" and t < S[1] - 0.1:  # D: 冒頭は文字を画面いっぱいにドーン（2026-11-30 代表の決まり）＋動く写真＋端でキャラがアクション
+        import day_engine as de
         im = Image.new("RGB", (W, H), (255, 214, 40))
         d = ImageDraw.Draw(im, "RGBA")
-        cx0, cy0 = 540, 640
-        for k in range(48):  # 集中線（ゆっくり回る）
+        cx0, cy0 = 540, 620
+        for k in range(48):
             a = k * math.pi / 24 + t * 0.4
             d.polygon([(cx0 + 380 * math.cos(a), cy0 + 380 * math.sin(a)), (cx0 + 2400 * math.cos(a - 0.035), cy0 + 2400 * math.sin(a - 0.035)),
                        (cx0 + 2400 * math.cos(a + 0.035), cy0 + 2400 * math.sin(a + 0.035))], fill=(255, 255, 255, 150) if k % 2 else (255, 150, 0, 120))
-        # 動く写真（大きく）
-        dx, dy = shake(t, SLAM, 0.4, 34)
+        dx, dy = shake(t, de.line_land(2), 0.4, 30)
         ph = bear_frame(t, 0.0, (640, 845))
         framed(im, ph, cx0 + dx, cy0 + dy, 18, rot=-3)
-        text(d, (cx0 - 190 + dx, cy0 - 400 + dy), "※写真はAIで作成", 28, (90, 80, 80), (255, 255, 255), 4, "lm")
-        # 赤い矢印（しろくまの顔をさす）
-        if t >= 0.5:
-            u = min(1, (t - 0.5) / 0.15)
-            ax, ay = 900, 330 - 60 * (1 - u)
-            d.line([(ax + 40, ay - 70), (ax - 150, ay + 110)], fill=(230, 30, 30), width=34)
-            d.polygon([(ax - 210, ay + 170), (ax - 95, ay + 150), (ax - 190, ay + 55)], fill=(230, 30, 30))
-        # カイの驚き顔（大きく下から飛び込む）
-        if t >= 0.12:
-            u = t - 0.12
-            pop = 1 - math.exp(-u * 9) * math.cos(u * 18)
-            paste(im, char("kai", "surprise", mk), 790, 2330 + (1 - pop) * 700, 1.45, rot=-10 + 4 * math.sin(t * 20) * math.exp(-u * 3))
-            text(d, (1010, 1300), "!!", 150, (230, 30, 30), (255, 255, 255), 12, "mm", F_ROUND)
-        # 大きな文字がドーン
-        if t >= 0.12:
-            u = t - 0.12
-            k = min(1, u / (SLAM - 0.12))
-            sc = 3.6 - 2.6 * k * k if k < 1 else 1 + 0.15 * math.exp(-(t - SLAM) * 12) * math.cos((t - SLAM) * 40)
-            ox, oy = shake(t, SLAM, 0.4, 20)
-            layer = Image.new("RGBA", (W, 760), (0, 0, 0, 0))
-            dl = ImageDraw.Draw(layer)
-            dl.text((W / 2, 150), "しろくまの写真が", font=font(F_ROUND, 112), fill=(255, 255, 255), stroke_width=16, stroke_fill=(30, 20, 30), anchor="mm")
-            dl.text((W / 2, 440), "動いた!?", font=font(F_ROUND, 262), fill=(230, 30, 30), stroke_width=36, stroke_fill=(30, 20, 30), anchor="mm")
-            dl.text((W / 2, 440), "動いた!?", font=font(F_ROUND, 262), fill=(255, 235, 60), stroke_width=14, stroke_fill=(230, 30, 30), anchor="mm")
-            lw, lh = int(W * sc), int(760 * sc)
-            ly = layer.resize((lw, lh), Image.BICUBIC)
-            if k < 1:
-                ly.putalpha(ly.split()[3].point(lambda v: int(v * min(1, 0.3 + k))))
-            im.paste(ly, (int(W / 2 - lw / 2 + ox), int(1020 - lh / 2 + oy)), ly)
-        if SLAM <= t < SLAM + 0.08:  # 着地の白フラッシュ
-            d.rectangle((0, 0, W, H), fill=(255, 255, 255, 140))
+        text(d, (cx0 + 300 + dx, cy0 + 455 + dy), "※写真はAIで作成", 28, (90, 80, 80), (255, 255, 255), 4, "rm")
+        d.rectangle((0, 0, W, H), fill=(0, 0, 0, 45))
+        de.corner_chars(im, t, {"kai": "jump", "mina": "laugh"}, lambda w, e, mo: de.char(w, e, mo, n), "kai" if si == 0 else None, m)
+        de.big_text(im, ["しろくまの", "写真が", "動いた!?"], t)
         draw_overlays(im, t)
         return im
     if t < S[1] - 0.1:  # A: 動く写真＋カイが飛びのく

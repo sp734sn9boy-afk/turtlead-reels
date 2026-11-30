@@ -21,6 +21,15 @@
     }
    ],
    "title": "AIアシスタント"
+  },
+  "lines": [
+   "AIが",
+   "鹿児島弁で",
+   "大事件!?"
+  ],
+  "actions": {
+   "kai": "jump",
+   "mina": "nod"
   }
  },
  "lines": [

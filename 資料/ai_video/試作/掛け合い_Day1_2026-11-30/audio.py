@@ -43,9 +43,11 @@ while t < tm["END"]:
     n += 1; t += beat / (1 if n % 2 else 1)
 dance = (T[2] + D[2] + 0.05, T[4] + D[4])
 env = np.full(N, 0.045); a, b = int(dance[0] * SR), int(T[3] * SR); env[a:b] = 0.12
-if V == "D":  # シュッ→ドーン（低い音＋ガシャン）
-    x = tt(0.25); add(np.random.default_rng(3).standard_normal(len(x)) * np.linspace(0, 1, len(x)) * 0.6, 0.1, 0.5)
-    x = tt(1.2); add((np.sin(2 * np.pi * (55 + 40 * np.exp(-x * 8)) * x) * 1.0 + np.random.default_rng(4).standard_normal(len(x)) * np.exp(-x * 9) * 0.6) * np.exp(-x * 3), 0.35, 0.9)
+if V == "D":  # 文字が1行着くごとにドン（最後の行は大きく）
+    for j in range(3):
+        land = 0.08 + 0.15 * j + 0.16
+        x = tt(0.9 if j == 2 else 0.35)
+        add((np.sin(2 * np.pi * (55 + 40 * np.exp(-x * 8)) * x) + np.random.default_rng(4 + j).standard_normal(len(x)) * np.exp(-x * 12) * 0.6) * np.exp(-x * (3 if j == 2 else 9)), land, 0.95 if j == 2 else 0.55)
     env[: int(0.6 * SR)] = 0.0
 if V == "C":  # 0秒目から音楽を大きく。1.2秒から早戻しの音
     env[: int(1.2 * SR)] = 0.16; env[int(1.2 * SR): int(1.6 * SR)] = 0.0

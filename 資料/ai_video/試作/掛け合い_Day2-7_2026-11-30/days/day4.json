@@ -11,7 +11,16 @@
    "size": 560,
    "anim": "wobble"
   },
-  "hook_sub": true
+  "hook_sub": true,
+  "lines": [
+   "当てはまったら",
+   "AI",
+   "中毒!?"
+  ],
+  "actions": {
+   "kai": "laugh",
+   "mina": "jump"
+  }
  },
  "lines": [
   {
