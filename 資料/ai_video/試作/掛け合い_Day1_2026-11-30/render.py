@@ -2,7 +2,6 @@
 import json, math, os, subprocess, sys, wave
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
-from chars import kai, mina
 
 W, H, FPS = 1080, 1920, 30
 BASE = os.path.dirname(os.path.abspath(__file__))
@@ -105,10 +104,20 @@ ONI_CUT = ONI_CUT.crop((280, 230, 800, 770))
 _char = {}
 
 
+# キャラ：案1「ズレ顔らくがき」（2026-11-30 代表決定）。線は4コマごとに少しゆらす（手描きのプルプル感）
+from a_zure import kai as zkai, mina as zmina
+EXMAP = {"kai": {"normal": "normal", "surprise": "surprise", "happy": "happy", "grin": "happy", "sweat": "flat"},
+         "mina": {"normal": "normal", "point": "happy", "happy": "happy", "flat": "flat", "tsukkomi": "flat"}}
+_FRAME = [0]
+
+
 def char(who, expr, mouth):
-    k = (who, expr, mouth)
+    seed = (_FRAME[0] // 4) % 3
+    k = (who, expr, mouth, seed)
     if k not in _char:
-        _char[k] = (kai if who == "kai" else mina)(expr, mouth)
+        im = (zkai if who == "kai" else zmina)(EXMAP[who][expr], mouth, seed)
+        sc = 760 / im.height  # 前のキャラと同じ高さにそろえる
+        _char[k] = im.resize((int(im.width * sc), 760), Image.LANCZOS)
     return _char[k]
 
 
@@ -260,6 +269,7 @@ def shake(t, t0, dur=0.3, amp=26):
 
 # ---------- 場面 ----------
 def frame(n):
+    _FRAME[0] = n
     t = n / FPS
     si, who, m = speaking(t)
     mk = m if who == "kai" else 0
@@ -306,8 +316,8 @@ def frame(n):
         if t >= 0.12:
             u = t - 0.12
             pop = 1 - math.exp(-u * 9) * math.cos(u * 18)
-            paste(im, char("kai", "surprise", mk), 800, 2070 + (1 - pop) * 600, 1.0, rot=-10 + 4 * math.sin(t * 20) * math.exp(-u * 3))
-            text(d, (1000, 1380), "!!", 140, (230, 30, 30), (255, 255, 255), 12, "mm", F_ROUND)
+            paste(im, char("kai", "surprise", mk), 790, 2330 + (1 - pop) * 700, 1.45, rot=-10 + 4 * math.sin(t * 20) * math.exp(-u * 3))
+            text(d, (1010, 1300), "!!", 150, (230, 30, 30), (255, 255, 255), 12, "mm", F_ROUND)
         # 大きな文字がドーン
         if t >= 0.12:
             u = t - 0.12
