@@ -22,12 +22,15 @@ for i in range(len(L)):
 # セリフの開始時刻（秒）と字幕の分け方
 if VARIANT == "A":
     T0 = [0.5, 2.6, 5.15, 7.65, 11.4, 12.65, 14.3, 15.65, 17.6, 18.62]
-elif VARIANT == "B":  # B: 0.12秒だけ止めて、すぐ動いて叫ぶ
+elif VARIANT in ("B", "D"):  # B: 0.12秒だけ止めて、すぐ動いて叫ぶ／D: サムネ風のドーン
     T0 = [0.12, 2.22, 4.77, 7.27, 11.02, 12.27, 13.92, 15.27, 17.22, 18.24]
 else:  # C: おにぎり先出し（オチを0秒目に見せて「3分前」で本編へ）
     PRE = 1.6
     T0 = [x + PRE - 0.12 for x in [0.12, 2.22, 4.77, 7.27, 11.02, 12.27, 13.92, 15.27, 17.22, 18.24]]
 START = T0[0] - (0.15 if VARIANT == "C" else 0)
+if VARIANT == "D":
+    START = 0.0
+SLAM = 0.35  # D: 大きな文字が画面に「ドーン」と着く時刻
 SUBS = [
     [("うわっ！しろくまが/動いた！！", 0)],
     [("AIで写真1枚から", 0), ("動画にしたの。", 0.55)],
@@ -199,11 +202,11 @@ def draw_overlays(im, t):
     text(d, (64, 158), "カイとミナの鹿児島AIてげてげ日記", 34, (255, 255, 255), (0, 0, 0), 0, "lm", F_ROUND)
     pill(d, (630, 132, 744, 184), (255, 205, 40, 255), 26)
     text(d, (687, 158), "Day1", 34, (40, 30, 40), (0, 0, 0), 0, "mm", F_ROUND)
-    if not (VARIANT == "C" and t < PRE):  # 冒頭の1秒は文字を1つにしぼる
+    if not (VARIANT == "C" and t < PRE) and not (VARIANT == "D" and t < T0[1] - 0.1):  # 冒頭の1秒は文字を1つにしぼる
         text(d, (48, 222), "※フィクションです", 30, (70, 60, 60), (255, 255, 255), 5, "lm", F_BOLD)
     # 字幕（白い箱・話す人の色のふち）。顔にかからない高さに固定
     i, who, s = sub_at(t)
-    if s and i not in (6, 7, 8, 9):
+    if s and i not in (6, 7, 8, 9) and not (VARIANT == "D" and i == 0):
         st = s.replace("/", "\n")
         sz = 84
         while d.multiline_textbbox((0, 0), st, font=font(F_BOLD, sz), spacing=12)[2] > 760:
@@ -270,6 +273,51 @@ def frame(n):
                 d.rectangle((0, y, W, y + 8), fill=(0, 0, 0, 60))
             pill(d, (250, 860, 830, 1060), (20, 20, 30, 220), 60)
             text(d, (W / 2, 960), "◀◀ 3分前", 96, (255, 255, 255), (0, 0, 0), 0, "mm", F_ROUND)
+        draw_overlays(im, t)
+        return im
+    if VARIANT == "D" and t < S[1] - 0.1:  # D: サムネ風。集中線＋動く写真＋大文字ドーン＋驚き顔のアップ
+        im = Image.new("RGB", (W, H), (255, 214, 40))
+        d = ImageDraw.Draw(im, "RGBA")
+        cx0, cy0 = 540, 640
+        for k in range(48):  # 集中線（ゆっくり回る）
+            a = k * math.pi / 24 + t * 0.4
+            d.polygon([(cx0 + 380 * math.cos(a), cy0 + 380 * math.sin(a)), (cx0 + 2400 * math.cos(a - 0.035), cy0 + 2400 * math.sin(a - 0.035)),
+                       (cx0 + 2400 * math.cos(a + 0.035), cy0 + 2400 * math.sin(a + 0.035))], fill=(255, 255, 255, 150) if k % 2 else (255, 150, 0, 120))
+        # 動く写真（大きく）
+        dx, dy = shake(t, SLAM, 0.4, 34)
+        ph = bear_frame(t, 0.0, (640, 845))
+        framed(im, ph, cx0 + dx, cy0 + dy, 18, rot=-3)
+        text(d, (cx0 - 190 + dx, cy0 - 400 + dy), "※写真はAIで作成", 28, (90, 80, 80), (255, 255, 255), 4, "lm")
+        # 赤い矢印（しろくまの顔をさす）
+        if t >= 0.5:
+            u = min(1, (t - 0.5) / 0.15)
+            ax, ay = 900, 330 - 60 * (1 - u)
+            d.line([(ax + 40, ay - 70), (ax - 150, ay + 110)], fill=(230, 30, 30), width=34)
+            d.polygon([(ax - 210, ay + 170), (ax - 95, ay + 150), (ax - 190, ay + 55)], fill=(230, 30, 30))
+        # カイの驚き顔（大きく下から飛び込む）
+        if t >= 0.12:
+            u = t - 0.12
+            pop = 1 - math.exp(-u * 9) * math.cos(u * 18)
+            paste(im, char("kai", "surprise", mk), 800, 2070 + (1 - pop) * 600, 1.0, rot=-10 + 4 * math.sin(t * 20) * math.exp(-u * 3))
+            text(d, (1000, 1380), "!!", 140, (230, 30, 30), (255, 255, 255), 12, "mm", F_ROUND)
+        # 大きな文字がドーン
+        if t >= 0.12:
+            u = t - 0.12
+            k = min(1, u / (SLAM - 0.12))
+            sc = 3.2 - 2.2 * k * k if k < 1 else 1 + 0.12 * math.exp(-(t - SLAM) * 12) * math.cos((t - SLAM) * 40)
+            ox, oy = shake(t, SLAM, 0.4, 20)
+            layer = Image.new("RGBA", (W, 760), (0, 0, 0, 0))
+            dl = ImageDraw.Draw(layer)
+            dl.text((W / 2, 170), "しろくまの写真が", font=font(F_ROUND, 96), fill=(255, 255, 255), stroke_width=14, stroke_fill=(30, 20, 30), anchor="mm")
+            dl.text((W / 2, 440), "動いた!?", font=font(F_ROUND, 205), fill=(230, 30, 30), stroke_width=30, stroke_fill=(30, 20, 30), anchor="mm")
+            dl.text((W / 2, 440), "動いた!?", font=font(F_ROUND, 205), fill=(255, 235, 60), stroke_width=12, stroke_fill=(230, 30, 30), anchor="mm")
+            lw, lh = int(W * sc), int(760 * sc)
+            ly = layer.resize((lw, lh), Image.BICUBIC)
+            if k < 1:
+                ly.putalpha(ly.split()[3].point(lambda v: int(v * min(1, 0.3 + k))))
+            im.paste(ly, (int(W / 2 - lw / 2 + ox), int(1020 - lh / 2 + oy)), ly)
+        if SLAM <= t < SLAM + 0.08:  # 着地の白フラッシュ
+            d.rectangle((0, 0, W, H), fill=(255, 255, 255, 140))
         draw_overlays(im, t)
         return im
     if t < S[1] - 0.1:  # A: 動く写真＋カイが飛びのく

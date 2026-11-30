@@ -24,7 +24,8 @@ def chime():
     return out
 T = tm["T0"]; D = tm["DUR"]
 start = T[0]
-add(boing(), start - (0.15 if V == "C" else 0), 0.35)
+if V != "D":
+    add(boing(), start - (0.15 if V == "C" else 0), 0.35)
 cuts = ([1.6] if V == "C" else []) + [T[1] - 0.1, T[2] - 0.1, T[2] + D[2] + 0.05, T[3] + 0.32 * D[3] - 0.05, T[4] - 0.4, T[5] - 0.15, T[6] - 0.1, T[7] - 0.05, T[8] - 0.1]
 for c in cuts: add(pop(), c, 0.25)
 add(hit(), T[7] + 0.1, 0.4)
@@ -42,6 +43,10 @@ while t < tm["END"]:
     n += 1; t += beat / (1 if n % 2 else 1)
 dance = (T[2] + D[2] + 0.05, T[4] + D[4])
 env = np.full(N, 0.045); a, b = int(dance[0] * SR), int(T[3] * SR); env[a:b] = 0.12
+if V == "D":  # シュッ→ドーン（低い音＋ガシャン）
+    x = tt(0.25); add(np.random.default_rng(3).standard_normal(len(x)) * np.linspace(0, 1, len(x)) * 0.6, 0.1, 0.5)
+    x = tt(1.2); add((np.sin(2 * np.pi * (55 + 40 * np.exp(-x * 8)) * x) * 1.0 + np.random.default_rng(4).standard_normal(len(x)) * np.exp(-x * 9) * 0.6) * np.exp(-x * 3), 0.35, 0.9)
+    env[: int(0.6 * SR)] = 0.0
 if V == "C":  # 0秒目から音楽を大きく。1.2秒から早戻しの音
     env[: int(1.2 * SR)] = 0.16; env[int(1.2 * SR): int(1.6 * SR)] = 0.0
     x = tt(0.4); add(np.sin(2 * np.pi * np.cumsum(1800 - 3500 * x) / SR) * 0.5 + np.random.default_rng(2).standard_normal(len(x)) * 0.15, 1.2, 0.35)
