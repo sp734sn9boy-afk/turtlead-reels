@@ -104,20 +104,29 @@ ONI_CUT = ONI_CUT.crop((280, 230, 800, 770))
 _char = {}
 
 
-# キャラ：案1「ズレ顔らくがき」（2026-11-30 代表決定）。線は4コマごとに少しゆらす（手描きのプルプル感）
-from a_zure import kai as zkai, mina as zmina
-EXMAP = {"kai": {"normal": "normal", "surprise": "surprise", "happy": "happy", "grin": "happy", "sweat": "flat"},
-         "mina": {"normal": "normal", "point": "happy", "happy": "happy", "flat": "flat", "tsukkomi": "flat"}}
+# キャラ：案B改（AI立ち絵1枚を固定＋目と口だけ差し替え。2026-11-30 代表決定）
+import b2_anime
+EXMAP = {"kai": {"normal": "normal", "surprise": "surprise", "happy": "happy", "grin": "happy", "sweat": "jito"},
+         "mina": {"normal": "normal", "point": "normal", "happy": "happy", "flat": "jito", "tsukkomi": "jito"}}
 _FRAME = [0]
+CH_H = 900  # 立ち絵（胸から上）の高さ
 
 
 def char(who, expr, mouth):
-    seed = (_FRAME[0] // 4) % 3
-    k = (who, expr, mouth, seed)
+    n = _FRAME[0]
+    blink = (n + (0 if who == "kai" else 47)) % 95 < 4  # 約3秒に1回まばたき
+    kind = EXMAP[who][expr]
+    k = (who, kind, mouth, blink)
     if k not in _char:
-        im = (zkai if who == "kai" else zmina)(EXMAP[who][expr], mouth, seed)
-        sc = 760 / im.height  # 前のキャラと同じ高さにそろえる
-        _char[k] = im.resize((int(im.width * sc), 760), Image.LANCZOS)
+        kw = {"kai": ("normal", 0, False), "mina": ("normal", 0, False)}
+        kw[who] = (kind, mouth, blink)
+        im = b2_anime.one(who, **kw)
+        bb = im.getbbox()
+        im = im.crop((bb[0], bb[1], bb[2], im.height))
+        sc = CH_H / im.height
+        im = im.resize((int(im.width * sc), CH_H), Image.LANCZOS)
+        im.info["bust"] = True
+        _char[k] = im
     return _char[k]
 
 
@@ -178,6 +187,8 @@ def bg(color1, color2, t, dots=(255, 255, 255, 60)):
 
 
 def paste(im, sprite, cx, by, scale=1.0, rot=0):
+    if sprite.info.get("bust"):  # 胸から上の立ち絵は、下の切れ目が見えないよう画面の下まで
+        by = max(by, H + 10)
     sp = sprite
     if scale != 1.0:
         sp = sp.resize((int(sp.width * scale), int(sp.height * scale)), Image.LANCZOS)
