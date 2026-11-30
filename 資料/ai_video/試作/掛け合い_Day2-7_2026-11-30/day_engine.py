@@ -13,7 +13,7 @@ F_ROUND = FONTD + "RoundedMplus1c-ExtraBold.ttf"
 COL = {"kai": (255, 120, 20), "mina": (40, 140, 210)}
 SPK = {("kai", "normal"): 12, ("kai", "wai"): 32, ("mina", "normal"): 8}
 CTA = [{"who": "kai", "sub": "作りたい人は", "read": "つくりたい人は", "speed": 1.15},
-       {"who": "mina", "sub": "turtle adまで。", "read": "タートルアドまで。", "speed": 1.1}]
+       {"who": "mina", "sub": "turtle adまで。", "read": "タートル、アドまで。", "speed": 1.1}]
 
 _font = {}
 
@@ -49,6 +49,9 @@ def make_voice(line, out):
             hi = max(m["pitch"] for m in ms)
             for j, m in enumerate(ms):
                 m["pitch"] = hi - 0.38 if j == 0 else hi
+    for ap in q["accent_phrases"]:  # 「タートルアド」は「タートル」で少し区切る（2026-11-30 代表）
+        if "".join(m["text"] for m in ap["moras"]) in ("タートル", "タアトル") and ap.get("pause_mora"):
+            ap["pause_mora"]["vowel_length"] = 0.09
     q["speedScale"] = line.get("speed", 1.2 if line["who"] == "mina" else 1.25)
     q["intonationScale"] = 1.4 if line["who"] == "kai" else 1.2
     q["prePhonemeLength"] = 0.03
