@@ -1,7 +1,7 @@
 {
  "day": 7,
  "cta": false,
- "loop_end": 0.8,
+ "loop_end": 3.0,
  "hook": {
   "small": "この動画、",
   "big": "全部AIで作った",
@@ -99,5 +99,5 @@
    "expr": "happy"
   }
  ],
- "tail": 5.3
+ "tail": 3.3
 }

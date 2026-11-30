@@ -380,6 +380,10 @@ class Day:
             gap = l.get("pause_after", 0.3 if i + 1 < len(L) and L[i + 1].get("hit") else 0.22)
             t += self.D[i] + gap
         self.END = self.T[-1] + self.D[-1] + spec.get("tail", 0.4)
+        if spec.get("loop_end"):  # くり返す冒頭は、最初のセリフが言い終わるまで
+            le = max(spec["loop_end"], self.T[0] + self.D[0] + 0.35)
+            self.s = dict(spec, loop_end=le)
+            self.END = self.T[-1] + self.D[-1] + 0.3 + le
         self.NF = int(self.END * FPS)
         self.HOOK_END = max(2.0, self.T[0] + self.D[0] + 0.15) if len(L) > 1 else self.END
         if len(L) > 1:
@@ -512,8 +516,8 @@ class Day:
         t = n / FPS
         if t < self.HOOK_END:
             return self.hook(n, t)
-        if self.s.get("loop_end") and t >= self.END - self.s["loop_end"]:
-            return self.hook(n, 0.9 + (t - (self.END - self.s["loop_end"])))
+        if self.s.get("loop_end") and t >= self.END - self.s["loop_end"]:  # 最後に冒頭をもう一度（動き・音つき）
+            return self.hook(n, t - (self.END - self.s["loop_end"]))
         return self.shot(n, t, max(1, self.shot_index(t)))
 
     def audio(self, out):
@@ -545,6 +549,13 @@ class Day:
             if self.L[i].get("stamp"):
                 x2 = tt(0.4)
                 add(np.sin(2 * np.pi * (70 + 30 * np.exp(-x2 * 10)) * x2) * np.exp(-x2 * 6), self.T[i] + self.D[i] * 0.6, 0.6)
+        if self.s.get("loop_end"):  # 最後の冒頭くり返しにも「ドン」と最初のセリフを入れる
+            ls = self.END - self.s["loop_end"]
+            a0, sr0 = self.V[0]
+            add(np.interp(np.arange(0, len(a0), sr0 / SR), np.arange(len(a0)), a0), ls + self.T[0])
+            for j in range(nl):
+                x = tt(0.9 if j == nl - 1 else 0.35)
+                add((np.sin(2 * np.pi * (55 + 40 * np.exp(-x * 8)) * x) + np.random.default_rng(4 + j).standard_normal(len(x)) * np.exp(-x * 12) * 0.6) * np.exp(-x * (3 if j == nl - 1 else 9)), ls + line_land(j), 0.95 if j == nl - 1 else 0.55)
         out_ch = np.zeros(int(0.9 * SR))
         for j, f in enumerate([1046, 1318, 1568]):
             x = tt(0.6)
