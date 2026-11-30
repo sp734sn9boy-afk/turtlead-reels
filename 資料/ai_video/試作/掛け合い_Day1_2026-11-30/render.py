@@ -22,9 +22,12 @@ for i in range(len(L)):
 # セリフの開始時刻（秒）と字幕の分け方
 if VARIANT == "A":
     T0 = [0.5, 2.6, 5.15, 7.65, 11.4, 12.65, 14.3, 15.65, 17.6, 18.62]
-else:  # B: 0.12秒だけ止めて、すぐ動いて叫ぶ
+elif VARIANT == "B":  # B: 0.12秒だけ止めて、すぐ動いて叫ぶ
     T0 = [0.12, 2.22, 4.77, 7.27, 11.02, 12.27, 13.92, 15.27, 17.22, 18.24]
-START = T0[0]
+else:  # C: おにぎり先出し（オチを0秒目に見せて「3分前」で本編へ）
+    PRE = 1.6
+    T0 = [x + PRE - 0.12 for x in [0.12, 2.22, 4.77, 7.27, 11.02, 12.27, 13.92, 15.27, 17.22, 18.24]]
+START = T0[0] - (0.15 if VARIANT == "C" else 0)
 SUBS = [
     [("うわっ！しろくまが/動いた！！", 0)],
     [("AIで写真1枚から", 0), ("動画にしたの。", 0.55)],
@@ -37,8 +40,10 @@ SUBS = [
     [("作りたい人は", 0)],
     [("turtle adまで。", 0)],
 ]
+if VARIANT == "C":  # 0秒目の「…止まらん。」（4番の声を使い回す）
+    L.append(L[4]); VOICE.append(VOICE[4]); SUBS.append([("…止まらん。", 0)]); T0.append(0.3)
 DUR = [len(a) / sr for a, sr in VOICE]
-END = T0[-1] + DUR[-1] + 0.3
+END = T0[9] + DUR[9] + 0.3
 NF = int(END * FPS)
 
 
@@ -194,7 +199,8 @@ def draw_overlays(im, t):
     text(d, (64, 158), "カイとミナの鹿児島AIてげてげ日記", 34, (255, 255, 255), (0, 0, 0), 0, "lm", F_ROUND)
     pill(d, (630, 132, 744, 184), (255, 205, 40, 255), 26)
     text(d, (687, 158), "Day1", 34, (40, 30, 40), (0, 0, 0), 0, "mm", F_ROUND)
-    text(d, (48, 222), "※フィクションです", 30, (70, 60, 60), (255, 255, 255), 5, "lm", F_BOLD)
+    if not (VARIANT == "C" and t < PRE):  # 冒頭の1秒は文字を1つにしぼる
+        text(d, (48, 222), "※フィクションです", 30, (70, 60, 60), (255, 255, 255), 5, "lm", F_BOLD)
     # 字幕（白い箱・話す人の色のふち）。顔にかからない高さに固定
     i, who, s = sub_at(t)
     if s and i not in (6, 7, 8, 9):
@@ -202,7 +208,7 @@ def draw_overlays(im, t):
         sz = 84
         while d.multiline_textbbox((0, 0), st, font=font(F_BOLD, sz), spacing=12)[2] > 760:
             sz -= 2
-        y = 1265 if i == 0 else 1075
+        y = (1480 if VARIANT == "C" else 1265) if i == 0 else (1500 if i == 10 else 1075)
         CXS = 480
         f = font(F_BOLD, sz)
         bb = d.multiline_textbbox((CXS, y), st, font=f, anchor="mm", align="center", spacing=12)
@@ -248,29 +254,54 @@ def frame(n):
     mk = m if who == "kai" else 0
     mm = m if who == "mina" else 0
     S = T0
+    if VARIANT == "C" and t < PRE:  # 0: 踊るおにぎり→ぼうぜんのカイ→「3分前」
+        tt = t if t < 1.2 else 1.2 - (t - 1.2) * 3  # 1.2秒からは早戻し
+        im = bg((255, 228, 240), (250, 190, 215), tt, (255, 255, 255, 90))
+        d = ImageDraw.Draw(im, "RGBA")
+        zoom = 1.0 if tt < 0.2 else max(0.72, 1 - (tt - 0.2) * 0.5)
+        o, hop = onigiri(tt + 3, 0, int(820 * zoom))
+        paste(im, o, 540, 1330 - (1 - zoom) * 300 + hop, 1.0)
+        notes(d, tt, 540, 800, 380)
+        if tt >= 0.2:
+            paste(im, char("kai", "sweat", mk), 180, 2000, 0.6)
+        text(d, (W / 2, 370), "写真のおにぎりが\n止まらん", 100, (220, 40, 40), (255, 255, 255), 16, "mm", F_ROUND, 4)
+        if t >= 1.2:  # 早戻し：横じま＋「3分前」
+            for y in range(0, H, 24):
+                d.rectangle((0, y, W, y + 8), fill=(0, 0, 0, 60))
+            pill(d, (250, 860, 830, 1060), (20, 20, 30, 220), 60)
+            text(d, (W / 2, 960), "◀◀ 3分前", 96, (255, 255, 255), (0, 0, 0), 0, "mm", F_ROUND)
+        draw_overlays(im, t)
+        return im
     if t < S[1] - 0.1:  # A: 動く写真＋カイが飛びのく
         start = START
         im = bg((255, 246, 228), (255, 222, 170), t)
         d = ImageDraw.Draw(im, "RGBA")
-        bx, by = 540, 780
+        bx, by = (540, 840) if VARIANT == "C" else (540, 780)
         zoom = 1.0
         if t >= start:
             zoom = 1 + 0.06 * min(1, (t - start) / 0.15)
-        ph = bear_frame(t, start, (int(530 * zoom), int(700 * zoom)))
+        pw, phh = (760, 1004) if VARIANT == "C" else (530, 700)
+        ph = bear_frame(t, start, (int(pw * zoom), int(phh * zoom)))
         dx, dy = shake(t, start, 0.35, 22)
         framed(im, ph, bx + dx, by + dy, rot=-2 if t < start else 0)
-        text(d, (bx - 150, by - 320), "※写真はAIで作成", 30, (90, 80, 80), (255, 255, 255), 4)
+        text(d, (bx - pw * 0.28, by - phh * 0.46), "※写真はAIで作成", 30, (90, 80, 80), (255, 255, 255), 4)
         if t >= start:
             burst(d, 905, 470, 105)
             text(d, (905, 470), "ﾋﾞｸｯ", 54, (220, 40, 40), (255, 255, 255), 6, "mm", F_ROUND)
         # 冒頭の文字（10〜15字）
-        if VARIANT == "A":
+        if VARIANT == "C":
+            pass  # 冒頭の文字は0秒目のおにぎりの場面で出した
+        elif VARIANT == "A":
             text(d, (W / 2, 290), "この写真、動きます", 96, (40, 30, 40), (255, 255, 255), 14, "mm", F_ROUND)
         else:
             text(d, (W / 2, 290), "写真が勝手に動いた!?", 92, (220, 40, 40), (255, 255, 255), 14, "mm", F_ROUND)
         # カイ
         if t < start:
             paste(im, char("kai", "normal", 0), 210, 1960, 0.8)
+        elif VARIANT == "C":
+            u = t - start
+            jump = max(0, math.sin(min(u, 0.5) / 0.5 * math.pi)) * 160
+            paste(im, char("kai", "surprise", mk), 170, 2010 - jump, 0.55, rot=12 if u < 0.6 else 0)
         else:
             u = t - start
             jump = max(0, math.sin(min(u, 0.5) / 0.5 * math.pi)) * 230
