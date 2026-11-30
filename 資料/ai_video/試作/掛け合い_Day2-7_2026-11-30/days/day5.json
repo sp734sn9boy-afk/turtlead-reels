@@ -1,0 +1,96 @@
+{
+ "day": 5,
+ "hook": {
+  "small": "このチラシ、",
+  "big": "誰も読まない",
+  "reactor": "mina",
+  "expr": "jito",
+  "prop": {
+   "type": "flyer",
+   "style": "bad",
+   "crumple": 0.9
+  }
+ },
+ "lines": [
+  {
+   "who": "mina",
+   "sub": "それ、AIに/丸投げしたでしょ。",
+   "read": "それ、エーアイに、まるなげしたでしょ。",
+   "expr": "jito"
+  },
+  {
+   "who": "kai",
+   "sub": "「いい感じに書いて」って/頼んだだけ。",
+   "read": "いい感じに書いてって、たのんだだけ。",
+   "expr": "happy",
+   "prop": {
+    "type": "phone",
+    "chat": [
+     {
+      "from": "me",
+      "text": "チラシの文、\nいい感じに書いて"
+     }
+    ]
+   }
+  },
+  {
+   "who": "mina",
+   "sub": "大げさすぎ！",
+   "read": "おおげさすぎ！",
+   "expr": "surprise",
+   "hit": true,
+   "prop": {
+    "type": "flyer",
+    "style": "bad"
+   }
+  },
+  {
+   "who": "mina",
+   "sub": "コツは3つ。/「誰に」「何を」「いつまで」。",
+   "read": "コツはみっつ。だれに、なにを、いつまで。",
+   "expr": "normal",
+   "speed": 1.15,
+   "deco": {
+    "text": "①誰に\n②何を\n③いつまで",
+    "size": 110,
+    "y": 520,
+    "color": [
+     40,
+     140,
+     210
+    ]
+   }
+  },
+  {
+   "who": "kai",
+   "sub": "「子育て中のご家族に、/いちごパフェを、/今月末まで半額」！",
+   "read": "子育て中のご家族に、いちごパフェを、今月末まで半額！",
+   "expr": "happy",
+   "speed": 1.3,
+   "prop": {
+    "type": "flyer",
+    "style": "good"
+   }
+  },
+  {
+   "who": "mina",
+   "sub": "それだけで全然違う文に/なるよ。保存しておいてね。",
+   "read": "それだけで、全然ちがう文になるよ。保存しておいてね。",
+   "expr": "happy",
+   "split": [
+    [
+     "それだけで/全然違う文になるよ。",
+     0
+    ],
+    [
+     "保存しておいてね。",
+     0.62
+    ]
+   ],
+   "prop": {
+    "type": "flyer",
+    "style": "good"
+   }
+  }
+ ]
+}

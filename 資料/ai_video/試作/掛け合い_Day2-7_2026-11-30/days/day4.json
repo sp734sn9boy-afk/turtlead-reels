@@ -1,0 +1,136 @@
+{
+ "day": 4,
+ "hook": {
+  "small": "当てはまったら",
+  "big": "AI中毒!?",
+  "reactor": "mina",
+  "expr": "surprise",
+  "prop": {
+   "type": "image",
+   "file": "hand6.png",
+   "size": 560,
+   "anim": "wobble"
+  }
+ },
+ "lines": [
+  {
+   "who": "mina",
+   "sub": "その手、指が/1本多くない？",
+   "read": "その手、ゆびが、いっぽん多くない？",
+   "expr": "surprise"
+  },
+  {
+   "who": "kai",
+   "sub": "AIで描いたから。/AIあるある！",
+   "read": "エーアイで描いたから。エーアイあるある！",
+   "expr": "happy",
+   "style": "wai",
+   "prop": {
+    "type": "image",
+    "file": "hand6.png",
+    "size": 480
+   }
+  },
+  {
+   "who": "kai",
+   "sub": "AIについ/「ありがとう」って言う。",
+   "read": "エーアイに、つい、ありがとうって言う。",
+   "expr": "happy",
+   "prop": {
+    "type": "phone",
+    "chat": [
+     {
+      "from": "me",
+      "text": "ありがとう!!"
+     },
+     {
+      "from": "me",
+      "text": "ほんとにありがとう"
+     }
+    ]
+   }
+  },
+  {
+   "who": "mina",
+   "sub": "重症ね。",
+   "read": "じゅうしょうね。",
+   "expr": "jito",
+   "stamp": {
+    "text": "重症"
+   }
+  },
+  {
+   "who": "kai",
+   "sub": "長い返事が来て、/最後まで読まん。",
+   "read": "長い返事が来て、最後まで読まん。",
+   "expr": "jito",
+   "prop": {
+    "type": "phone",
+    "chat": [
+     {
+      "from": "ai",
+      "text": "ご質問ありがとうございます。\nまず前提として、\nこの件にはいくつかの\n考え方があり、\n第一に…第二に…\n第三に…（以下略）",
+      "size": 32
+     }
+    ]
+   }
+  },
+  {
+   "who": "mina",
+   "sub": "重症ね。",
+   "read": "じゅうしょうね。",
+   "expr": "jito",
+   "stamp": {
+    "text": "重症"
+   }
+  },
+  {
+   "who": "kai",
+   "sub": "AIが書いた文、「〜しましょう！」/だらけでバレる。",
+   "read": "エーアイが書いた文、しましょう、だらけでバレる。",
+   "expr": "happy",
+   "speed": 1.3,
+   "deco": {
+    "text": "〜しましょう!\n〜しましょう!\n〜しましょう!",
+    "size": 90,
+    "y": 480
+   }
+  },
+  {
+   "who": "mina",
+   "sub": "重症ね。",
+   "read": "じゅうしょうね。",
+   "expr": "jito",
+   "stamp": {
+    "text": "重症"
+   }
+  },
+  {
+   "who": "kai",
+   "sub": "…ちなみに今の、/全部AIに考えてもらった。",
+   "read": "…ちなみに今の、全部エーアイに考えてもらった。",
+   "expr": "happy"
+  },
+  {
+   "who": "mina",
+   "sub": "いちばん重症！/いくつ当てはまったかコメントで。",
+   "read": "いちばん重症！いくつ当てはまったか、コメントで。",
+   "expr": "surprise",
+   "hit": true,
+   "split": [
+    [
+     "いちばん重症！",
+     0
+    ],
+    [
+     "いくつ当てはまったか/コメントで。",
+     0.35
+    ]
+   ],
+   "deco": {
+    "text": "いちばん重症!",
+    "size": 130
+   }
+  }
+ ]
+}

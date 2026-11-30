@@ -1,0 +1,177 @@
+{
+ "day": 3,
+ "fiction": true,
+ "hook": {
+  "small": "AIが鹿児島弁で",
+  "big": "大事件!?",
+  "reactor": "kai",
+  "expr": "surprise",
+  "prop": {
+   "type": "phone",
+   "chat": [
+    {
+     "from": "me",
+     "text": "だれやめしよか"
+    },
+    {
+     "from": "ai",
+     "text": "誰を辞めさせますか?",
+     "red": true,
+     "size": 40
+    }
+   ],
+   "title": "AIアシスタント"
+  }
+ },
+ "lines": [
+  {
+   "who": "kai",
+   "sub": "AIに「だれやめしよか」/って言ったら…",
+   "read": "エーアイに、だれやめしよかって言ったら…",
+   "expr": "happy"
+  },
+  {
+   "who": "mina",
+   "sub": "鹿児島弁で「晩酌」ね。",
+   "read": "かごしまべんで、ばんしゃくね。",
+   "expr": "normal",
+   "deco": {
+    "text": "だれやめ＝晩酌",
+    "size": 110,
+    "color": [
+     40,
+     140,
+     210
+    ]
+   }
+  },
+  {
+   "who": "kai",
+   "sub": "「誰を辞めさせますか？」/って！",
+   "read": "だれを、やめさせますかって！",
+   "expr": "surprise",
+   "hit": true,
+   "prop": {
+    "type": "phone",
+    "chat": [
+     {
+      "from": "me",
+      "text": "だれやめしよか"
+     },
+     {
+      "from": "ai",
+      "text": "誰を辞めさせますか?",
+      "red": true,
+      "size": 40
+     }
+    ],
+    "title": "AIアシスタント"
+   }
+  },
+  {
+   "who": "mina",
+   "sub": "会社がざわつくでしょ。",
+   "read": "会社が、ざわつくでしょ。",
+   "expr": "jito"
+  },
+  {
+   "who": "kai",
+   "sub": "じゃあ「わっぜ」は？",
+   "read": "じゃあ、わっぜは？",
+   "expr": "happy",
+   "style": "wai",
+   "prop": {
+    "type": "phone",
+    "chat": [
+     {
+      "from": "me",
+      "text": "わっぜ"
+     }
+    ],
+    "title": "AIアシスタント"
+   }
+  },
+  {
+   "who": "mina",
+   "sub": "「ワッゼ社の/製品ですか？」",
+   "read": "ワッゼしゃの、せいひんですか？",
+   "expr": "normal",
+   "prop": {
+    "type": "phone",
+    "chat": [
+     {
+      "from": "me",
+      "text": "わっぜ"
+     },
+     {
+      "from": "ai",
+      "text": "ワッゼ社の製品ですか?"
+     }
+    ],
+    "title": "AIアシスタント"
+   }
+  },
+  {
+   "who": "kai",
+   "sub": "「てげてげ」は？",
+   "read": "テゲテゲは？",
+   "expr": "happy",
+   "prop": {
+    "type": "phone",
+    "chat": [
+     {
+      "from": "me",
+      "text": "てげてげ"
+     }
+    ],
+    "title": "AIアシスタント"
+   }
+  },
+  {
+   "who": "mina",
+   "sub": "「ほどほど、/という意味です」",
+   "read": "ほどほど、という意味です。",
+   "expr": "normal",
+   "prop": {
+    "type": "phone",
+    "chat": [
+     {
+      "from": "me",
+      "text": "てげてげ"
+     },
+     {
+      "from": "ai",
+      "text": "「ほどほど」という\n意味です。"
+     }
+    ],
+    "title": "AIアシスタント"
+   }
+  },
+  {
+   "who": "kai",
+   "sub": "三つ目だけ真面目か！",
+   "read": "みっつめだけ、まじめか！",
+   "expr": "surprise",
+   "hit": true,
+   "deco": {
+    "text": "3つ目だけ真面目か!",
+    "size": 104
+   }
+  },
+  {
+   "who": "mina",
+   "sub": "鹿児島弁、/コメントで教えてね。",
+   "read": "かごしまべん、コメントで教えてね。",
+   "expr": "happy",
+   "deco": {
+    "text": "コメントで教えて!",
+    "size": 104,
+    "color": [
+     40,
+     140,
+     210
+    ]
+   }
+  }
+ ]
+}

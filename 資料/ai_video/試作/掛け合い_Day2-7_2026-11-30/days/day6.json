@@ -1,0 +1,121 @@
+{
+ "day": 6,
+ "fiction": true,
+ "hook": {
+  "small": "黒豚しろくま",
+  "big": "ラーメン!?",
+  "reactor": "kai",
+  "expr": "surprise",
+  "prop": {
+   "type": "image",
+   "file": "ramen.png",
+   "size": 640,
+   "anim": "zoom"
+  }
+ },
+ "lines": [
+  {
+   "who": "kai",
+   "sub": "温かいのに冷たい！/新体験！",
+   "read": "あたたかいのに、つめたい！しんたいけん！",
+   "expr": "happy",
+   "style": "wai"
+  },
+  {
+   "who": "mina",
+   "sub": "ただの事故よ。",
+   "read": "ただの、じこよ。",
+   "expr": "jito",
+   "prop": {
+    "type": "image",
+    "file": "ramen.png",
+    "size": 520
+   }
+  },
+  {
+   "who": "kai",
+   "sub": "AIに鹿児島の新グルメを考えさせたんだ。/2品目、桜島大根パフェ！",
+   "read": "エーアイに、かごしまの新グルメを考えさせたんだ。にひんめ、さくらじまだいこんパフェ！",
+   "expr": "happy",
+   "speed": 1.35,
+   "split": [
+    [
+     "AIに鹿児島の/新グルメを考えさせたんだ。",
+     0
+    ],
+    [
+     "2品目、/桜島大根パフェ！",
+     0.55
+    ]
+   ],
+   "prop": {
+    "type": "image",
+    "file": "daikon.png",
+    "size": 560,
+    "anim": "bounce"
+   }
+  },
+  {
+   "who": "mina",
+   "sub": "大根でパフェは/無理がある。",
+   "read": "だいこんでパフェは、むりがある。",
+   "expr": "jito",
+   "prop": {
+    "type": "image",
+    "file": "daikon.png",
+    "size": 520
+   }
+  },
+  {
+   "who": "kai",
+   "sub": "3品目、/さつま揚げマカロン！",
+   "read": "さんぴんめ、さつまあげマカロン！",
+   "expr": "happy",
+   "style": "wai",
+   "prop": {
+    "type": "image",
+    "file": "macaron.png",
+    "size": 560,
+    "anim": "bounce"
+   }
+  },
+  {
+   "who": "mina",
+   "sub": "…それはちょっと/食べたい。",
+   "read": "…それは、ちょっと、たべたい。",
+   "expr": "happy",
+   "prop": {
+    "type": "image",
+    "file": "macaron.png",
+    "size": 520
+   }
+  },
+  {
+   "who": "kai",
+   "sub": "寝返った！",
+   "read": "ねがえった！",
+   "expr": "surprise",
+   "hit": true,
+   "deco": {
+    "text": "寝返った!",
+    "size": 150
+   }
+  },
+  {
+   "who": "mina",
+   "sub": "アイデア出しはAI、/決めるのは人ね。",
+   "read": "アイデア出しはエーアイ、決めるのは人ね。",
+   "expr": "normal",
+   "deco": {
+    "text": "出すのはAI\n決めるのは人",
+    "size": 110,
+    "y": 500,
+    "color": [
+     40,
+     140,
+     210
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,533 @@
+# 掛け合いショート Day2〜7 を台本ファイル（days/dayN.json）から作る
+# 型は Day1（D版）と同じ：サムネ風の冒頭ドーン／セリフ1つ＝1場面／話し終わってから次の人／最後に案内2秒
+import json, math, os, subprocess, sys, wave, urllib.request, urllib.parse
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont, ImageFilter
+import b2_anime
+
+W, H, FPS = 1080, 1920, 30
+B = os.path.dirname(os.path.abspath(__file__))
+FONTD = "/home/user/fermat/資料/ai_video/fonts/"
+F_BOLD = FONTD + "NotoSansJP-Bold.ttf"
+F_ROUND = FONTD + "RoundedMplus1c-ExtraBold.ttf"
+COL = {"kai": (255, 120, 20), "mina": (40, 140, 210)}
+SPK = {("kai", "normal"): 12, ("kai", "wai"): 32, ("mina", "normal"): 8}
+CTA = [{"who": "kai", "sub": "作りたい人は", "read": "つくりたい人は", "speed": 1.15},
+       {"who": "mina", "sub": "turtle adまで。", "read": "タートルアドまで。", "speed": 1.1}]
+
+_font = {}
+
+
+def font(p, s):
+    if (p, s) not in _font:
+        _font[(p, s)] = ImageFont.truetype(p, s)
+    return _font[(p, s)]
+
+
+def text(d, xy, s, size, fill, stroke=(255, 255, 255), sw=0, anchor="mm", fp=F_BOLD, spacing=10):
+    d.multiline_text(xy, s, font=font(fp, size), fill=fill, stroke_width=sw, stroke_fill=stroke, anchor=anchor,
+                     align="center", spacing=spacing)
+
+
+# ---------- 声 ----------
+_op = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+
+
+def vv(path, data=None):
+    r = urllib.request.Request("http://localhost:50021" + path, data=json.dumps(data).encode() if data is not None else None,
+                               method="POST", headers={"Content-Type": "application/json"})
+    return _op.open(r).read()
+
+
+def make_voice(line, out):
+    sid = SPK[(line["who"], line.get("style", "normal"))]
+    read = line.get("read", line["sub"].replace("/", ""))
+    q = json.loads(vv(f"/audio_query?speaker={sid}&text=" + urllib.parse.quote(read)))
+    for ap in q["accent_phrases"]:  # 「てげてげ」は平板（2026-11-30 代表決定：聞き比べ1番）
+        ms = ap["moras"]
+        if "".join(m["text"] for m in ms[:4]) == "テゲテゲ":
+            hi = max(m["pitch"] for m in ms)
+            for j, m in enumerate(ms):
+                m["pitch"] = hi - 0.38 if j == 0 else hi
+    q["speedScale"] = line.get("speed", 1.2 if line["who"] == "mina" else 1.25)
+    q["intonationScale"] = 1.4 if line["who"] == "kai" else 1.2
+    q["prePhonemeLength"] = 0.03
+    q["postPhonemeLength"] = 0.06
+    open(out, "wb").write(vv(f"/synthesis?speaker={sid}", q))
+
+
+def load_wav(p):
+    with wave.open(p) as w:
+        sr = w.getframerate()
+        a = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float32) / 32768
+    return a, sr
+
+
+# ---------- キャラ（案B改：立ち絵1枚＋目と口だけ差し替え） ----------
+_char = {}
+
+
+def char(who, kind, mouth, n):
+    blink = (n + (0 if who == "kai" else 47)) % 95 < 4
+    k = (who, kind, mouth, blink)
+    if k not in _char:
+        kw = {"kai": ("normal", 0, False), "mina": ("normal", 0, False)}
+        kw[who] = (kind, mouth, blink)
+        im = b2_anime.one(who, **kw)
+        bb = im.getbbox()
+        im = im.crop((bb[0], bb[1], bb[2], im.height))
+        sc = 900 / im.height
+        _char[k] = im.resize((int(im.width * sc), 900), Image.LANCZOS)
+    return _char[k]
+
+
+def paste(im, sp, cx, by, scale=1.0, rot=0):
+    if scale != 1.0:
+        sp = sp.resize((int(sp.width * scale), int(sp.height * scale)), Image.LANCZOS)
+    if rot:
+        sp = sp.rotate(rot, resample=Image.BICUBIC, expand=True)
+    im.paste(sp, (int(cx - sp.width / 2), int(by - sp.height)), sp)
+
+
+# ---------- 小道具 ----------
+_img = {}
+
+
+def img(name):
+    if name not in _img:
+        _img[name] = Image.open(os.path.join(B, "props", name)).convert("RGB")
+    return _img[name]
+
+
+def framed(im, photo, cx, cy, border=16, rot=0):
+    w, h = photo.size
+    card = Image.new("RGBA", (w + border * 2, h + border * 2), (255, 255, 255, 255))
+    card.paste(photo, (border, border))
+    if rot:
+        card = card.rotate(rot, resample=Image.BICUBIC, expand=True)
+    sh = Image.new("RGBA", card.size, (0, 0, 0, 0))
+    sh.putalpha(card.split()[3].point(lambda v: v * 0.35))
+    sh = sh.filter(ImageFilter.GaussianBlur(14))
+    im.paste((0, 0, 0), (int(cx - card.width / 2 + 10), int(cy - card.height / 2 + 18)), sh)
+    im.paste(card, (int(cx - card.width / 2), int(cy - card.height / 2)), card)
+
+
+def phone(chat, size=(620, 860), dark=False, title="AIチャット", reveal=99):
+    """スマホのチャット画面をコードで描く。chat=[{"from":"me"/"ai","text":...,"red":bool}]"""
+    w, h = size
+    p = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(p)
+    d.rounded_rectangle((0, 0, w, h), 56, fill=(25, 25, 32))
+    bgc = (24, 28, 44) if dark else (246, 247, 250)
+    d.rounded_rectangle((18, 18, w - 18, h - 18), 42, fill=bgc)
+    d.rectangle((18, 60, w - 18, 130), fill=(40, 46, 70) if dark else (255, 255, 255))
+    text(d, (w / 2, 96), title, 32, (230, 230, 240) if dark else (40, 40, 50), anchor="mm")
+    y = 160
+    for i, m in enumerate(chat[:reveal]):
+        me = m["from"] == "me"
+        f = font(F_BOLD, m.get("size", 40))
+        s = m["text"]
+        bb = d.multiline_textbbox((0, 0), s, font=f, spacing=8)
+        bw, bh = bb[2] + 44, bb[3] + 34
+        x0 = w - 40 - bw if me else 40
+        col = (90, 200, 120) if me else ((60, 66, 96) if dark else (255, 255, 255))
+        if m.get("red"):
+            col = (230, 40, 40)
+        d.rounded_rectangle((x0, y, x0 + bw, y + bh), 26, fill=col, outline=None if me else (210, 210, 220), width=0 if me else 2)
+        tc = (255, 255, 255) if (me or dark or m.get("red")) else (30, 30, 40)
+        d.multiline_text((x0 + 22, y + 14), s, font=f, fill=tc, spacing=8)
+        if not me:
+            text(d, (x0 + 4, y - 6), "AI", 22, (140, 140, 160), anchor="lb")
+        y += bh + 34
+    return p
+
+
+def flyer(style, t, size=(600, 820)):
+    w, h = size
+    p = Image.new("RGB", (w, h), (255, 255, 250))
+    d = ImageDraw.Draw(p)
+    if style == "bad":  # 文字だらけで大げさ
+        d.rectangle((0, 0, w, h), fill=(255, 245, 120))
+        for k in range(14):
+            a = k * math.pi / 7
+            d.polygon([(w / 2, 300), (w / 2 + 900 * math.cos(a), 300 + 900 * math.sin(a)), (w / 2 + 900 * math.cos(a + 0.2), 300 + 900 * math.sin(a + 0.2))], fill=(255, 200, 60))
+        text(d, (w / 2, 150), "宇宙一の\nパフェ!!", 92, (230, 20, 20), (255, 255, 255), 10, fp=F_ROUND)
+        text(d, (w / 2, 400), "地球最後の日まで\n半額!!!", 66, (20, 20, 160), (255, 255, 255), 8, fp=F_ROUND)
+        for k, s in enumerate(["★超絶★神★伝説★", "今だけ!今だけ!今だけ!", "限定!最強!奇跡の味!", "※宇宙は含みません"]):
+            text(d, (w / 2, 560 + k * 60), s, 34, (60, 30, 30))
+    else:  # 「誰に・何を・いつまで」
+        ph = img("parfait.png").resize((w - 80, w - 80), Image.LANCZOS)
+        p.paste(ph, (40, 150))
+        text(d, (w / 2, 70), "子育て中のご家族へ", 46, (40, 120, 60), fp=F_ROUND)
+        text(d, (w / 2, h - 120), "いちごパフェ\n今月末まで 半額", 50, (220, 40, 80), (255, 255, 255), 6, fp=F_ROUND)
+    return p
+
+
+def draw_prop(im, pr, t, cx=540, cy=640, big=False):
+    """場面の小道具を描く。t=その場面の中での秒"""
+    if not pr:
+        return
+    k = pr["type"]
+    sc = 1.15 if big else 1.0
+    if k == "image":
+        base = img(pr["file"])
+        s = int(pr.get("size", 600) * sc)
+        ph = base.resize((s, int(s * base.height / base.width)), Image.LANCZOS)
+        anim = pr.get("anim", "")
+        rot = 0
+        if anim == "zoom":
+            z = 1 + 0.08 * min(1, t / 1.5)
+            ph = ph.resize((int(ph.width * z), int(ph.height * z)), Image.LANCZOS)
+        if anim == "bounce":
+            cy -= abs(math.sin(t * 6)) * 30
+        if anim == "wobble":
+            rot = math.sin(t * 9) * 4
+        framed(im, ph, cx, cy, 14, rot=rot or pr.get("rot", -2))
+        if pr.get("ai_note", True):
+            d = ImageDraw.Draw(im)
+            text(d, (cx - ph.width / 2 + 10, cy - ph.height / 2 - 30), "※画像はAIで作成", 26, (90, 80, 80), (255, 255, 255), 4, "lm")
+    elif k == "phone":
+        reveal = pr.get("reveal_from", 99)
+        if "reveal_every" in pr:
+            reveal = 1 + int(t / pr["reveal_every"])
+        p = phone(pr["chat"], dark=pr.get("dark", False), title=pr.get("title", "AIチャット"), reveal=reveal)
+        if big:
+            p = p.resize((int(p.width * 1.1), int(p.height * 1.1)), Image.LANCZOS)
+        p = p.resize((int(p.width * 0.95), int(p.height * 0.95)), Image.LANCZOS)
+        im.paste(p, (int(cx - p.width / 2), int(cy - p.height / 2)), p)
+        if pr.get("heartbreak") and t > pr["heartbreak"]:
+            d = ImageDraw.Draw(im)
+            u = min(1, (t - pr["heartbreak"]) / 0.25)
+            hx, hy, r = cx + 150, cy - 220, 110
+            for side in (-1, 1):
+                off = side * 30 * u
+                pts = [(hx + off, hy + r * 0.9), (hx - side * r * 1.05 + off, hy - r * 0.1), (hx - side * r * 0.55 + off, hy - r * 0.75), (hx + off, hy - r * 0.35)]
+                d.polygon(pts, fill=(235, 50, 80), outline=(255, 255, 255), width=6)
+            d.line([(hx, hy - r * 0.35), (hx - 20, hy), (hx + 15, hy + 30), (hx, hy + r * 0.9)], fill=(255, 255, 255), width=10)
+    elif k == "flyer":
+        f = flyer(pr["style"], t)
+        if pr.get("crumple") is not None and t > pr["crumple"]:
+            u = min(1, (t - pr["crumple"]) / 0.6)
+            s = 1 - 0.8 * u
+            f = f.resize((max(20, int(f.width * s)), max(20, int(f.height * s * (1 - 0.3 * u)))), Image.LANCZOS)
+            f = f.convert("RGBA").rotate(u * 220, expand=True, resample=Image.BICUBIC)
+            tx, ty = cx + 260 * u, cy + 260 * u * u
+            d = ImageDraw.Draw(im)
+            d.polygon([(cx + 180, cy + 300), (cx + 340, cy + 300), (cx + 320, cy + 470), (cx + 200, cy + 470)], fill=(110, 120, 130), outline=(40, 40, 50), width=6)
+            im.paste(f, (int(tx - f.width / 2), int(ty - f.height / 2)), f)
+        else:
+            f = f.resize((int(f.width * 0.8 * sc), int(f.height * 0.8 * sc)), Image.LANCZOS)
+            framed(im, f, cx, cy, 10, rot=-2)
+    elif k == "frame":  # Day7：動画の画面がスマホの中に小さくなる
+        src = img(pr["file"])
+        u = min(1, t / 0.6)
+        s = 1 - 0.66 * u
+        w0, h0 = int(W * s), int(H * s)
+        fr = src.resize((w0, h0), Image.LANCZOS)
+        d = ImageDraw.Draw(im)
+        pad = int(30 * u)
+        d.rounded_rectangle((W / 2 - w0 / 2 - pad, cy - 80 - h0 / 2 - pad, W / 2 + w0 / 2 + pad, cy - 80 + h0 / 2 + pad), 50, fill=(25, 25, 32))
+        im.paste(fr, (int(W / 2 - w0 / 2), int(cy - 80 - h0 / 2)))
+
+
+def burst_bg(t, c1=(255, 214, 40)):
+    im = Image.new("RGB", (W, H), c1)
+    d = ImageDraw.Draw(im, "RGBA")
+    for k in range(48):
+        a = k * math.pi / 24 + t * 0.4
+        d.polygon([(540 + 380 * math.cos(a), 640 + 380 * math.sin(a)), (540 + 2400 * math.cos(a - 0.035), 640 + 2400 * math.sin(a - 0.035)),
+                   (540 + 2400 * math.cos(a + 0.035), 640 + 2400 * math.sin(a + 0.035))], fill=(255, 255, 255, 150) if k % 2 else (255, 150, 0, 120))
+    return im
+
+
+def soft_bg(c1, c2, t):
+    im = Image.new("RGB", (W, H), c1)
+    d = ImageDraw.Draw(im, "RGBA")
+    off = (t * 40) % 120
+    for y in range(-120, H + 120, 120):
+        for x in range(-120, W + 120, 120):
+            xx = x + off + (60 if (y // 120) % 2 else 0)
+            d.ellipse((xx - 14, y + off - 14, xx + 14, y + off + 14), fill=(255, 255, 255, 60))
+    d.rectangle((0, H - 520, W, H), fill=c2)
+    return im
+
+
+def shake(t, t0, dur=0.3, amp=26):
+    if t0 <= t < t0 + dur:
+        k = 1 - (t - t0) / dur
+        return int(math.sin(t * 90) * amp * k), int(math.cos(t * 77) * amp * k)
+    return 0, 0
+
+
+def burst(d, cx, cy, r, word, n=14, col=(255, 230, 60, 255)):
+    pts = []
+    for k in range(n * 2):
+        a = math.pi * k / n
+        rr = r if k % 2 == 0 else r * 0.62
+        pts.append((cx + rr * math.cos(a), cy + rr * math.sin(a)))
+    d.polygon(pts, fill=col, outline=(40, 30, 40, 255), width=6)
+    text(d, (cx, cy), word, int(r * 0.5), (220, 40, 40), (255, 255, 255), 6, fp=F_ROUND)
+
+
+BGS = {"kai": ((255, 240, 220), (255, 200, 150)), "mina": ((226, 242, 255), (180, 215, 245))}
+
+
+class Day:
+    def __init__(self, spec):
+        self.s = spec
+        self.n = spec["day"]
+        L = [dict(x) for x in spec["lines"]]
+        self.cta_n = 0
+        if spec.get("cta", True):
+            L += [dict(x, expr="happy") for x in CTA]
+            self.cta_n = 2
+        self.L = L
+        vd = os.path.join(B, "voice_days", f"day{self.n}")
+        os.makedirs(vd, exist_ok=True)
+        self.V = []
+        for i, l in enumerate(L):
+            p = os.path.join(vd, f"{i:02d}.wav")
+            if not os.path.exists(p) or os.environ.get("REVOICE"):
+                make_voice(l, p)
+            self.V.append(load_wav(p))
+        self.D = [len(a) / sr for a, sr in self.V]
+        self.T = []
+        t = 0.12
+        for i, l in enumerate(L):
+            self.T.append(t)
+            gap = l.get("pause_after", 0.3 if i + 1 < len(L) and L[i + 1].get("hit") else 0.22)
+            t += self.D[i] + gap
+        self.END = self.T[-1] + self.D[-1] + spec.get("tail", 0.4)
+        self.NF = int(self.END * FPS)
+        self.HOOK_END = max(2.0, self.T[0] + self.D[0] + 0.15) if len(L) > 1 else self.END
+        if len(L) > 1:
+            self.HOOK_END = min(self.HOOK_END, self.T[1] - 0.1)
+
+    def speaking(self, t):
+        for i, s in enumerate(self.T):
+            if s <= t < s + self.D[i]:
+                a, sr = self.V[i]
+                k = int((t - s) * sr)
+                seg = a[max(0, k - 600): k + 600]
+                r = float(np.sqrt((seg ** 2).mean())) if len(seg) else 0
+                return i, (2 if r > 0.09 else (1 if r > 0.03 else 0))
+        return None, 0
+
+    def shot_index(self, t):
+        idx = 0
+        for i, s in enumerate(self.T):
+            if t >= s - 0.1:
+                idx = i
+        return idx
+
+    def overlays(self, im, t, i, show_sub=True):
+        d = ImageDraw.Draw(im, "RGBA")
+        d.rounded_rectangle((40, 120, 760, 196), 38, fill=(30, 30, 40, 215))
+        text(d, (64, 158), "カイとミナの鹿児島AIてげてげ日記", 34, (255, 255, 255), anchor="lm", fp=F_ROUND)
+        d.rounded_rectangle((630, 132, 744, 184), 26, fill=(255, 205, 40, 255))
+        text(d, (687, 158), f"Day{self.n}", 34, (40, 30, 40), fp=F_ROUND)
+        if self.s.get("fiction") and t >= self.HOOK_END:
+            text(d, (48, 222), "※フィクションです", 30, (70, 60, 60), (255, 255, 255), 5, "lm")
+        if not show_sub:
+            return
+        l = self.L[i]
+        if not (self.T[i] - 0.05 <= t < self.T[i] + self.D[i] + 0.25):
+            return
+        subs = l["sub"]
+        parts = l.get("split")  # [("文", 開始の割合)]
+        s = subs
+        if parts:
+            for txt, fr in parts:
+                if t >= self.T[i] + fr * self.D[i] - 0.05:
+                    s = txt
+        st = s.replace("/", "\n")
+        sz = 84
+        while d.multiline_textbbox((0, 0), st, font=font(F_BOLD, sz), spacing=12)[2] > 760:
+            sz -= 2
+        y, cx = l.get("sub_y", 1075), 480
+        bb = d.multiline_textbbox((cx, y), st, font=font(F_BOLD, sz), anchor="mm", align="center", spacing=12)
+        who = l["who"]
+        d.rounded_rectangle((bb[0] - 40, bb[1] - 30, bb[2] + 40, bb[3] + 34), 36, fill=(255, 255, 255, 245), outline=COL[who] + (255,), width=10)
+        text(d, (cx, y), st, sz, (35, 30, 40), anchor="mm", spacing=12)
+        nm = "カイ" if who == "kai" else "ミナ"
+        nx = bb[0] + 40 if who == "kai" else bb[2] - 40
+        ny = bb[1] - 34
+        d.rounded_rectangle((nx - 80, ny - 32, nx + 80, ny + 32), 32, fill=COL[who] + (255,))
+        text(d, (nx, ny), nm, 38, (255, 255, 255), fp=F_ROUND)
+
+    def hook(self, n, t):
+        h = self.s["hook"]
+        im = burst_bg(t)
+        d = ImageDraw.Draw(im, "RGBA")
+        SLAM = 0.35
+        dx, dy = shake(t, SLAM, 0.4, 34)
+        layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        draw_prop(layer, h.get("prop"), t, 540 + dx, 640 + dy, big=True)
+        im.paste(layer, (0, 0), layer)
+        i, m = self.speaking(t)
+        who = h.get("reactor", self.L[0]["who"])
+        if t >= 0.12:
+            u = t - 0.12
+            pop = 1 - math.exp(-u * 9) * math.cos(u * 18)
+            paste(im, char(who, h.get("expr", "surprise"), m if (i == 0 and self.L[0]["who"] == who) else 0, n),
+                  790 if who == "kai" else 300, 2330 + (1 - pop) * 700, 1.45, rot=(-10 if who == "kai" else 10) + 4 * math.sin(t * 20) * math.exp(-u * 3))
+            text(d, (1010 if who == "kai" else 80, 1300), "!!", 150, (230, 30, 30), (255, 255, 255), 12, fp=F_ROUND)
+        if t >= 0.12:
+            u = t - 0.12
+            k = min(1, u / (SLAM - 0.12))
+            sc = 3.6 - 2.6 * k * k if k < 1 else 1 + 0.15 * math.exp(-(t - SLAM) * 12) * math.cos((t - SLAM) * 40)
+            ox, oy = shake(t, SLAM, 0.4, 20)
+            ly = Image.new("RGBA", (W, 760), (0, 0, 0, 0))
+            dl = ImageDraw.Draw(ly)
+            dl.text((W / 2, 150), h["small"], font=font(F_ROUND, 112), fill=(255, 255, 255), stroke_width=16, stroke_fill=(30, 20, 30), anchor="mm")
+            bs = h.get("big_size", 262)
+            while dl.textbbox((0, 0), h["big"], font=font(F_ROUND, bs))[2] > 1000:
+                bs -= 6
+            dl.text((W / 2, 440), h["big"], font=font(F_ROUND, bs), fill=(230, 30, 30), stroke_width=36, stroke_fill=(30, 20, 30), anchor="mm")
+            dl.text((W / 2, 440), h["big"], font=font(F_ROUND, bs), fill=(255, 235, 60), stroke_width=14, stroke_fill=(230, 30, 30), anchor="mm")
+            lw, lh = int(W * sc), int(760 * sc)
+            lyr = ly.resize((lw, lh), Image.BICUBIC)
+            if k < 1:
+                lyr.putalpha(lyr.split()[3].point(lambda v: int(v * min(1, 0.3 + k))))
+            im.paste(lyr, (int(W / 2 - lw / 2 + ox), int(1020 - lh / 2 + oy)), lyr)
+        if SLAM <= t < SLAM + 0.08:
+            d.rectangle((0, 0, W, H), fill=(255, 255, 255, 140))
+        self.overlays(im, t, 0, show_sub=False)
+        return im
+
+    def shot(self, n, t, idx):
+        l = self.L[idx]
+        st = t - (self.T[idx] - 0.1)
+        i, m = self.speaking(t)
+        who = l["who"]
+        other = "mina" if who == "kai" else "kai"
+        if idx >= len(self.L) - self.cta_n:  # 最後の案内
+            im = soft_bg((255, 246, 228), (255, 222, 170), t)
+            d = ImageDraw.Draw(im, "RGBA")
+            paste(im, char("kai", "happy", m if (i is not None and self.L[i]["who"] == "kai") else 0, n), 290, H + 10, 0.95)
+            paste(im, char("mina", "happy", m if (i is not None and self.L[i]["who"] == "mina") else 0, n), 800, H + 10, 0.95)
+            text(d, (W / 2, 560), "作りたい人は", 110, (40, 30, 40), (255, 255, 255), 12, fp=F_ROUND)
+            if idx == len(self.L) - 1:
+                d.rounded_rectangle((170, 680, 910, 840), 80, fill=(30, 30, 40, 240))
+                text(d, (W / 2, 758), "turtle ad", 104, (255, 205, 40), fp=F_ROUND)
+                text(d, (W / 2, 920), "まで", 80, (40, 30, 40), (255, 255, 255), 10, fp=F_ROUND)
+            text(d, (W / 2, 1060), "VOICEVOX:白上虎太郎 / VOICEVOX:春日部つむぎ", 36, (90, 80, 80), (255, 255, 255), 4)
+            self.overlays(im, t, idx, show_sub=False)
+            return im
+        c1, c2 = l.get("bg", BGS[who])
+        im = burst_bg(t, (255, 236, 200)) if l.get("burst") else soft_bg(tuple(c1), tuple(c2), t)
+        d = ImageDraw.Draw(im, "RGBA")
+        dx, dy = shake(t, self.T[idx], 0.35, 26) if l.get("hit") else (0, 0)
+        layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        draw_prop(layer, l.get("prop"), st, 540, l.get("prop_y", 600))
+        im.paste(layer, (dx, dy), layer)
+        # 聞いている人は小さく横に、話している人は大きく
+        ox = 790 if other == "mina" else 290
+        sx = 330 if who == "kai" else 760
+        oexp = l.get("other_expr", "normal")
+        if l.get("solo") is not True:
+            paste(im, char(other, oexp, 0, n), ox + dx, H + 10, 0.72)
+        paste(im, char(who, l.get("expr", "normal"), m if i == idx else 0, n), sx + dx, H + 10, l.get("scale", 0.98))
+        if l.get("deco"):
+            dc = l["deco"]
+            k = min(1, st / 0.18)
+            sz0 = dc.get("size", 120)
+            while max(d.textbbox((0, 0), ln, font=font(F_ROUND, sz0))[2] for ln in dc["text"].split("\n")) > 960:
+                sz0 -= 4
+            sz = int(sz0 * (1.8 - 0.8 * k))
+            text(d, (W / 2 + dx, dc.get("y", 380) + dy), dc["text"], sz, tuple(dc.get("color", (230, 40, 40))), (255, 255, 255), 14, fp=F_ROUND, spacing=4)
+        if l.get("stamp"):
+            burst(d, l["stamp"].get("x", 540), l["stamp"].get("y", 620), 220, l["stamp"]["text"])
+        self.overlays(im, t, idx)
+        return im
+
+    def frame(self, n):
+        t = n / FPS
+        if t < self.HOOK_END:
+            return self.hook(n, t)
+        if self.s.get("loop_end") and t >= self.END - self.s["loop_end"]:
+            return self.hook(n, 0.9 + (t - (self.END - self.s["loop_end"])))
+        return self.shot(n, t, max(1, self.shot_index(t)))
+
+    def audio(self, out):
+        SR = 48000
+        N = int(self.END * SR) + SR
+        mix = np.zeros(N)
+
+        def add(sig, t, g=1.0):
+            k = int(t * SR)
+            if k >= N:
+                return
+            mix[k:k + len(sig)] += sig[:max(0, N - k)] * g
+
+        for i, (a, sr) in enumerate(self.V):
+            add(np.interp(np.arange(0, len(a), sr / SR), np.arange(len(a)), a), self.T[i])
+        tt = lambda dur: np.arange(int(dur * SR)) / SR
+        x = tt(0.25)
+        add(np.random.default_rng(3).standard_normal(len(x)) * np.linspace(0, 1, len(x)) * 0.6, 0.1, 0.5)
+        x = tt(1.2)
+        add((np.sin(2 * np.pi * (55 + 40 * np.exp(-x * 8)) * x) + np.random.default_rng(4).standard_normal(len(x)) * np.exp(-x * 9) * 0.6) * np.exp(-x * 3), 0.35, 0.9)
+        x = tt(0.09)
+        pop = np.sin(2 * np.pi * (900 - 4000 * x) * x) * np.exp(-x * 40)
+        for i in range(1, len(self.T)):
+            add(pop, self.T[i] - 0.1, 0.25)
+            if self.L[i].get("hit"):
+                x2 = tt(0.25)
+                add((np.random.default_rng(1).standard_normal(len(x2)) * 0.8 + np.sin(2 * np.pi * 180 * x2)) * np.exp(-x2 * 22), self.T[i], 0.4)
+            if self.L[i].get("stamp"):
+                x2 = tt(0.4)
+                add(np.sin(2 * np.pi * (70 + 30 * np.exp(-x2 * 10)) * x2) * np.exp(-x2 * 6), self.T[i] + self.D[i] * 0.6, 0.6)
+        out_ch = np.zeros(int(0.9 * SR))
+        for j, f in enumerate([1046, 1318, 1568]):
+            x = tt(0.6)
+            s = np.sin(2 * np.pi * f * x) * np.exp(-x * 6)
+            out_ch[int(j * 0.08 * SR): int(j * 0.08 * SR) + len(s)] += s
+        if self.cta_n:
+            add(out_ch, self.T[-1] - 0.05, 0.25)
+        bpm, beat = 128, 60 / 128
+        chords = [[261.6, 329.6, 392.0], [220.0, 261.6, 329.6], [174.6, 220.0, 261.6], [196.0, 246.9, 293.7]]
+        bgm = np.zeros(N)
+        k, t = 0, 0.0
+        while t < self.END:
+            ch = chords[(k // 4) % 4]
+            for f in ch:
+                x = tt(beat * 0.9)
+                s = np.sin(2 * np.pi * f * x) * np.exp(-x * 7) + 0.3 * np.sin(4 * np.pi * f * x) * np.exp(-x * 12)
+                j = int(t * SR)
+                bgm[j:j + len(s)] += s[:max(0, N - j)] * (0.5 if k % 2 else 0.8)
+            k += 1
+            t += beat
+        env = np.full(N, 0.045)
+        env[: int(0.6 * SR)] = 0
+        mix += bgm * env
+        mix = mix[: int(self.END * SR)]
+        mix = mix / max(1.0, np.abs(mix).max() / 0.95)
+        with wave.open(out, "wb") as w:
+            w.setnchannels(1)
+            w.setsampwidth(2)
+            w.setframerate(SR)
+            w.writeframes((mix * 32767).astype(np.int16).tobytes())
+
+
+def render_seg(day, a, b, out):
+    p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
+                          "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p", out], stdin=subprocess.PIPE)
+    for n in range(a, b):
+        p.stdin.write(day.frame(n).convert("RGB").tobytes())
+    p.stdin.close()
+    p.wait()
+
+
+if __name__ == "__main__":
+    spec = json.load(open(os.path.join(B, "days", f"day{sys.argv[1]}.json")))
+    day = Day(spec)
+    mode = sys.argv[2]
+    if mode == "info":
+        print(day.NF, round(day.END, 2))
+    elif mode == "still":
+        for tt in [float(x) for x in sys.argv[3].split(",")]:
+            day.frame(int(tt * FPS)).convert("RGB").save(os.path.join(B, f"out/day{day.n}_{tt:05.2f}.jpg"), quality=85)
+    elif mode == "seg":
+        render_seg(day, int(sys.argv[3]), int(sys.argv[4]), sys.argv[5])
+    elif mode == "audio":
+        day.audio(sys.argv[3])
