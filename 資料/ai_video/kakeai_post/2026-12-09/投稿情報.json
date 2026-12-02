@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-09",
+  "fact_checked": true,
+  "series": "カイとミナの鹿児島AIてげてげ日記",
+  "day": 3,
+  "instagram": {
+    "video": "kakeai_day3_2026-12-09.mp4",
+    "caption_file": "キャプション_instagram.txt"
+  },
+  "youtube": {
+    "video": "kakeai_day3_2026-12-09.mp4",
+    "description_file": "概要欄_youtube.txt",
+    "enabled": true,
+    "tags": [
+      "鹿児島弁",
+      "生成AI",
+      "AIあるある",
+      "鹿児島"
+    ]
+  }
+}

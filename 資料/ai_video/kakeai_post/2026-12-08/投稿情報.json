@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-08",
+  "fact_checked": true,
+  "series": "カイとミナの鹿児島AIてげてげ日記",
+  "day": 2,
+  "instagram": {
+    "video": "kakeai_day2_2026-12-08.mp4",
+    "caption_file": "キャプション_instagram.txt"
+  },
+  "youtube": {
+    "video": "kakeai_day2_2026-12-08.mp4",
+    "description_file": "概要欄_youtube.txt",
+    "enabled": true,
+    "tags": [
+      "AIあるある",
+      "生成AI",
+      "恋愛相談",
+      "鹿児島"
+    ]
+  }
+}

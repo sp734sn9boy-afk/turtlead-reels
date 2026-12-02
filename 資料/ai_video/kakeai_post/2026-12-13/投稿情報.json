@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-13",
+  "fact_checked": true,
+  "series": "カイとミナの鹿児島AIてげてげ日記",
+  "day": 7,
+  "instagram": {
+    "video": "kakeai_day7_2026-12-13.mp4",
+    "caption_file": "キャプション_instagram.txt"
+  },
+  "youtube": {
+    "video": "kakeai_day7_2026-12-13.mp4",
+    "description_file": "概要欄_youtube.txt",
+    "enabled": true,
+    "tags": [
+      "AI動画",
+      "生成AI",
+      "ホームページ制作",
+      "鹿児島"
+    ]
+  }
+}

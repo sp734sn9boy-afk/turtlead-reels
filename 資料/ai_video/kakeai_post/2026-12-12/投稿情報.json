@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-12",
+  "fact_checked": true,
+  "series": "カイとミナの鹿児島AIてげてげ日記",
+  "day": 6,
+  "instagram": {
+    "video": "kakeai_day6_2026-12-12.mp4",
+    "caption_file": "キャプション_instagram.txt"
+  },
+  "youtube": {
+    "video": "kakeai_day6_2026-12-12.mp4",
+    "description_file": "概要欄_youtube.txt",
+    "enabled": true,
+    "tags": [
+      "鹿児島グルメ",
+      "生成AI",
+      "AIにやらせてみた",
+      "鹿児島"
+    ]
+  }
+}
