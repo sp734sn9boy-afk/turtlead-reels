@@ -114,6 +114,7 @@ section{position:relative}
 /* photo slot */
 .photo-slot{position:relative;overflow:hidden;background:#2a1d13;border:1px solid rgba(201,138,75,.3);display:flex;align-items:flex-end;min-height:260px}
 .photo-slot .grain{position:absolute;inset:0;width:100%;height:100%}
+.photo-slot>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .photo-slot::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(12,17,14,.75))}
 .photo-slot figcaption{position:relative;z-index:1;padding:14px 18px;font-size:12px;letter-spacing:.08em;color:var(--paper-dim);display:flex;align-items:center;gap:8px}
 .photo-slot figcaption::before{content:"";width:14px;height:1px;background:var(--wood)}
@@ -374,8 +375,8 @@ section{position:relative}
         </div>
       </div>
       <figure class="photo-slot rv d1">
-        <svg class="grain" aria-hidden="true"><rect width="100%" height="100%" fill="url(#woodgrain)"/></svg>
-        <figcaption>写真：今のサイトの現場写真を入れます</figcaption>
+        <img src="images/about.jpg" alt="丸太の積み込み作業" width="720" height="900" loading="lazy" decoding="async">
+        <figcaption>丸太の積み込み作業</figcaption>
       </figure>
     </div>
   </div>
@@ -393,25 +394,25 @@ section{position:relative}
     <ol class="steps">
       <li class="step rv">
         <div class="step-num"><b>01</b></div>
-        <figure class="photo-slot"><svg class="grain" aria-hidden="true"><rect width="100%" height="100%" fill="url(#woodgrain)"/></svg><figcaption>写真：今のサイトの現場写真を入れます</figcaption></figure>
+        <figure class="photo-slot"><img src="images/step1.jpg" alt="チェーンソーでの伐採" width="260" height="195" loading="lazy" decoding="async"><figcaption>チェーンソーでの伐採</figcaption></figure>
         <h3>伐採<small>FELLING</small></h3>
         <p>チェーンソーで木を伐ります。周囲の安全に注意を払いながら作業を進めます。</p>
       </li>
       <li class="step rv d1">
         <div class="step-num"><b>02</b></div>
-        <figure class="photo-slot"><svg class="grain" aria-hidden="true"><rect width="100%" height="100%" fill="url(#woodgrain)"/></svg><figcaption>写真：今のサイトの現場写真を入れます</figcaption></figure>
+        <figure class="photo-slot"><img src="images/step2.jpg" alt="重機による集材" width="300" height="225" loading="lazy" decoding="async"><figcaption>重機による集材</figcaption></figure>
         <h3>集材<small>YARDING</small></h3>
         <p>伐った木材を機械で形や長さごとに仕分けし、並べていきます。</p>
       </li>
       <li class="step rv d2">
         <div class="step-num"><b>03</b></div>
-        <figure class="photo-slot"><svg class="grain" aria-hidden="true"><rect width="100%" height="100%" fill="url(#woodgrain)"/></svg><figcaption>写真：今のサイトの現場写真を入れます</figcaption></figure>
+        <figure class="photo-slot"><img src="images/step3.jpg" alt="丸太を積んだトラック" width="260" height="195" loading="lazy" decoding="async"><figcaption>丸太を積んだトラック</figcaption></figure>
         <h3>運搬・販売<small>DELIVERY</small></h3>
         <p>集めた丸太を機械でトラックに積み込み、木材市場や製材所へ運んで出荷・販売します。</p>
       </li>
       <li class="step rv d3">
         <div class="step-num"><b>04</b></div>
-        <figure class="photo-slot"><svg class="grain" aria-hidden="true"><rect width="100%" height="100%" fill="url(#woodgrain)"/></svg><figcaption>写真：今のサイトの現場写真を入れます</figcaption></figure>
+        <figure class="photo-slot"><img src="images/step4.jpg" alt="伐採後の山の片付け" width="300" height="225" loading="lazy" decoding="async"><figcaption>伐採後の山の片付け</figcaption></figure>
         <h3>片付け<small>CLEAN UP</small></h3>
         <p>伐採時に出る枯れ葉や枝葉を処理し、作業後の山を片付けます。</p>
       </li>
@@ -529,8 +530,8 @@ section{position:relative}
         <h2>会社概要</h2>
       </div>
       <figure class="photo-slot rv d1" style="aspect-ratio:3/2;min-height:0">
-        <svg class="grain" aria-hidden="true"><rect width="100%" height="100%" fill="url(#woodgrain)"/></svg>
-        <figcaption>写真：今のサイトの現場写真を入れます</figcaption>
+        <img src="images/company.jpg" alt="嘉和山業の重機" width="900" height="600" loading="lazy" decoding="async">
+        <figcaption>嘉和山業の重機</figcaption>
       </figure>
     </div>
     <table class="co-table rv d1">
