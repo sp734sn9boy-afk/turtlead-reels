@@ -140,7 +140,7 @@ def phone(chat, size=(620, 860), dark=False, title="AIチャット", reveal=99):
         tc = (255, 255, 255) if (me or dark or m.get("red")) else (30, 30, 40)
         d.multiline_text((x0 + 22, y + 14), s, font=f, fill=tc, spacing=8)
         if not me:
-            text(d, (x0 + 4, y - 6), "AI", 22, (140, 140, 160), anchor="lb")
+            text(d, (x0 + 4, y - 6), m.get("name", "AI"), 22, (140, 140, 160), anchor="lb")
         y += bh + 34
     return p
 
@@ -225,6 +225,69 @@ def draw_prop(im, pr, t, cx=540, cy=640, big=False):
             framed(im, f, cx, cy, 10, rot=-2)
             if pr["style"] == "good":
                 text(ImageDraw.Draw(im), (cx + f.width / 2 - 10, cy + f.height / 2 + 34), "※写真はAIで作成", 26, (90, 80, 80), (255, 255, 255), 4, "rm")
+    elif k == "board":  # 教室の黒板（コードで描く）。eraser="fly" で黒板消しが飛んでくる
+        w0, h0 = int(760 * sc), int(520 * sc)
+        bd = Image.new("RGBA", (w0, h0), (0, 0, 0, 0))
+        dd = ImageDraw.Draw(bd)
+        dd.rounded_rectangle((0, 0, w0, h0), 18, fill=(150, 100, 60))
+        dd.rectangle((22, 22, w0 - 22, h0 - 60), fill=(36, 92, 64))
+        dd.rectangle((10, h0 - 52, w0 - 10, h0 - 34), fill=(120, 80, 45))
+        if pr.get("text"):
+            text(dd, (w0 / 2, (h0 - 60) / 2 + 10), pr["text"], 70, (245, 245, 235), anchor="mm", fp=F_ROUND)
+        im.paste(bd, (int(cx - w0 / 2), int(cy - h0 / 2)), bd)
+        d = ImageDraw.Draw(im)
+        if pr.get("eraser"):
+            u = min(1, t / 0.45) if pr["eraser"] == "fly" else 1
+            ex = cx + w0 / 2 - 140 + (1 - u) * 500
+            ey = cy + h0 / 2 - 60 - math.sin(u * math.pi) * 160
+            rot = (1 - u) * 300
+            er = Image.new("RGBA", (190, 80), (0, 0, 0, 0))
+            de_ = ImageDraw.Draw(er)
+            de_.rounded_rectangle((0, 0, 190, 50), 10, fill=(60, 60, 70))
+            de_.rectangle((6, 50, 184, 78), fill=(200, 200, 205))
+            er = er.rotate(rot, expand=True, resample=Image.BICUBIC)
+            im.paste(er, (int(ex - er.width / 2), int(ey - er.height / 2)), er)
+    elif k == "laundry":  # ベランダの洗濯物（コードで描く）。ash=True で灰をかぶる
+        w0, h0 = int(760 * sc), int(620 * sc)
+        p = Image.new("RGB", (w0, h0), (120, 190, 245))
+        dd = ImageDraw.Draw(p)
+        for yy in range(h0):
+            c = int(120 + 80 * yy / h0)
+            dd.line([(0, yy), (w0, yy)], fill=(c, min(255, c + 60), 250))
+        dd.ellipse((w0 - 170, 40, w0 - 70, 140), fill=(255, 240, 150))
+        dd.line([(30, 120), (w0 - 30, 120)], fill=(170, 170, 180), width=10)
+        for i_, x0 in enumerate(range(70, w0 - 140, 190)):
+            sw = 150
+            sh = [(x0, 140), (x0 + 40, 125), (x0 + sw - 40, 125), (x0 + sw, 140), (x0 + sw + 30, 210), (x0 + sw - 10, 230), (x0 + sw - 15, 380), (x0 + 15, 380), (x0 + 10, 230), (x0 - 30, 210)]
+            dd.polygon(sh, fill=(255, 255, 255), outline=(150, 160, 170))
+            dd.line([(x0 + sw / 2 - 10, 120), (x0 + sw / 2 - 10, 150)], fill=(120, 120, 130), width=6)
+        dd.rectangle((0, h0 - 120, w0, h0), fill=(200, 205, 210))
+        for xx in range(0, w0, 40):
+            dd.line([(xx, h0 - 120), (xx, h0)], fill=(160, 165, 170), width=6)
+        if pr.get("ash"):
+            g = p.convert("L").convert("RGB")
+            p = Image.blend(p, g, 0.85)
+            p = Image.blend(p, Image.new("RGB", p.size, (110, 110, 110)), 0.35)
+            dd = ImageDraw.Draw(p)
+            rng = np.random.default_rng(int(t * 10))
+            for _ in range(900):
+                x_, y_ = rng.integers(0, w0), rng.integers(0, h0)
+                dd.ellipse((x_, y_, x_ + 4, y_ + 4), fill=(70, 70, 70))
+        framed(im, p, cx, cy, 14, rot=-2)
+    elif k == "kakigori":  # 白熊（練乳かき氷）のイラスト（コードで描く）
+        d = ImageDraw.Draw(im)
+        r = int(230 * sc)
+        bob = math.sin(t * 5) * 8
+        cy2 = cy + bob
+        d.polygon([(cx - r, cy2 + 40), (cx + r, cy2 + 40), (cx + r * 0.6, cy2 + 260), (cx - r * 0.6, cy2 + 260)], fill=(210, 235, 250), outline=(120, 160, 190), width=8)
+        d.rectangle((cx - 40, cy2 + 260, cx + 40, cy2 + 320), fill=(210, 235, 250), outline=(120, 160, 190), width=8)
+        d.ellipse((cx - 150, cy2 + 310, cx + 150, cy2 + 350), fill=(210, 235, 250), outline=(120, 160, 190), width=8)
+        d.pieslice((cx - r, cy2 - r + 60, cx + r, cy2 + r + 60), 180, 360, fill=(255, 255, 255), outline=(200, 200, 210), width=6)
+        d.rectangle((cx - r + 4, cy2 + 40, cx + r - 4, cy2 + 62), fill=(255, 255, 255))
+        for (fx, fy, fr, col) in [(-120, -40, 34, (255, 160, 40)), (110, -30, 34, (255, 200, 60)), (-40, -140, 30, (230, 40, 70)), (60, -120, 28, (120, 200, 90)),
+                                  (0, -60, 30, (255, 130, 160)), (-150, 20, 20, (120, 70, 60)), (150, 30, 20, (120, 70, 60)), (-60, 20, 18, (120, 70, 60)), (70, 10, 18, (120, 70, 60))]:
+            d.ellipse((cx + fx - fr, cy2 + fy - fr, cx + fx + fr, cy2 + fy + fr), fill=col, outline=(60, 50, 50), width=4)
+        text(d, (cx, cy2 + 400), "白熊＝練乳かき氷", 56, (40, 120, 200), (255, 255, 255), 10, fp=F_ROUND)
     elif k == "frame":  # Day7：動画の画面がスマホの中に小さくなる
         src = img(pr["file"])
         u = min(1, t / 0.6)
@@ -410,8 +473,14 @@ class Day:
         d = ImageDraw.Draw(im, "RGBA")
         d.rounded_rectangle((40, 120, 760, 196), 38, fill=(30, 30, 40, 215))
         text(d, (64, 158), "カイとミナの鹿児島AIてげてげ日記", 34, (255, 255, 255), anchor="lm", fp=F_ROUND)
-        d.rounded_rectangle((630, 132, 744, 184), 26, fill=(255, 205, 40, 255))
-        text(d, (687, 158), f"Day{self.n}", 34, (40, 30, 40), fp=F_ROUND)
+        lab = self.s.get("label", f"Day{self.n}")
+        lw_ = d.textbbox((0, 0), lab, font=font(F_ROUND, 34))[2]
+        if lw_ <= 90:
+            d.rounded_rectangle((630, 132, 744, 184), 26, fill=(255, 205, 40, 255))
+            text(d, (687, 158), lab, 34, (40, 30, 40), fp=F_ROUND)
+        else:  # 長いラベルは帯の外に出す
+            d.rounded_rectangle((770, 126, 790 + lw_, 190), 30, fill=(255, 205, 40, 255))
+            text(d, (780 + lw_ / 2, 158), lab, 34, (40, 30, 40), fp=F_ROUND)
         if self.s.get("fiction") and t >= self.HOOK_END:
             text(d, (48, 222), "※フィクションです", 30, (70, 60, 60), (255, 255, 255), 5, "lm")
         if not show_sub:

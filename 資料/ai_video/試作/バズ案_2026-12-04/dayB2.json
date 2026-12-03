@@ -1,0 +1,101 @@
+{
+ "day": "B2",
+ "label": "あるある",
+ "fiction": true,
+ "cta": false,
+ "tail": 0.05,
+ "hook": {
+  "lines": [
+   "ラーフル",
+   "取ってって",
+   "何!?"
+  ],
+  "actions": {
+   "kai": "laugh",
+   "mina": "jump"
+  },
+  "prop": {
+   "type": "board",
+   "text": "ラーフル?"
+  }
+ },
+ "lines": [
+  {
+   "who": "kai",
+   "sub": "ミナ、ラーフル取って。",
+   "read": "ミナ、ラーフル、取って。",
+   "expr": "normal",
+   "prop": {
+    "type": "board"
+   }
+  },
+  {
+   "who": "mina",
+   "sub": "はい、黒板消し。",
+   "read": "はい、こくばんけし。",
+   "expr": "normal",
+   "prop": {
+    "type": "board",
+    "eraser": "fly"
+   }
+  },
+  {
+   "who": "kai",
+   "sub": "え、言い方ちがう？",
+   "read": "え、言いかた、ちがう？",
+   "expr": "surprise",
+   "prop": {
+    "type": "board",
+    "eraser": "still"
+   }
+  },
+  {
+   "who": "mina",
+   "sub": "県外だと/通じないかもよ。",
+   "read": "県外だと、通じないかもよ。",
+   "expr": "jito",
+   "deco": {
+    "text": "ラーフル＝黒板消し",
+    "size": 110
+   }
+  },
+  {
+   "who": "kai",
+   "sub": "じゃあ東京では/何て言うの？",
+   "read": "じゃあ、東京では、なんて言うの？",
+   "expr": "surprise"
+  },
+  {
+   "who": "mina",
+   "sub": "黒板消し。",
+   "read": "こくばんけし。",
+   "expr": "jito",
+   "hit": true,
+   "deco": {
+    "text": "黒板消し。",
+    "size": 150,
+    "color": [
+     40,
+     140,
+     210
+    ]
+   }
+  },
+  {
+   "who": "kai",
+   "sub": "…覚えた！",
+   "read": "…おぼえた！",
+   "expr": "happy"
+  },
+  {
+   "who": "kai",
+   "sub": "よし、ミナ、黒板け…",
+   "read": "よし、ミナ、こくばんけ",
+   "expr": "happy",
+   "prop": {
+    "type": "board"
+   },
+   "pause_after": 0
+  }
+ ]
+}

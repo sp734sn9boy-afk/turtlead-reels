@@ -1,0 +1,172 @@
+{
+ "day": "B1",
+ "label": "あるある",
+ "fiction": true,
+ "cta": false,
+ "tail": 0.15,
+ "hook": {
+  "lines": [
+   "白熊",
+   "食べたら",
+   "通報!?"
+  ],
+  "actions": {
+   "kai": "jump",
+   "mina": "laugh"
+  },
+  "prop": {
+   "type": "phone",
+   "chat": [
+    {
+     "from": "me",
+     "text": "白熊食べた！"
+    },
+    {
+     "from": "ai",
+     "text": "通報した",
+     "red": true,
+     "name": "東京の友達"
+    }
+   ],
+   "title": "東京の友達"
+  }
+ },
+ "lines": [
+  {
+   "who": "kai",
+   "sub": "東京の友達に送った！",
+   "read": "東京の友達に、送った！",
+   "expr": "happy",
+   "prop": {
+    "type": "phone",
+    "chat": [
+     {
+      "from": "me",
+      "text": "白熊食べた！"
+     }
+    ],
+    "title": "東京の友達"
+   }
+  },
+  {
+   "who": "mina",
+   "sub": "なんて送ったの？",
+   "expr": "normal",
+   "prop": {
+    "type": "phone",
+    "chat": [
+     {
+      "from": "me",
+      "text": "白熊食べた！"
+     }
+    ],
+    "title": "東京の友達"
+   }
+  },
+  {
+   "who": "kai",
+   "sub": "「白熊食べた」って。",
+   "read": "しろくま、食べたって。",
+   "expr": "happy",
+   "prop": {
+    "type": "phone",
+    "chat": [
+     {
+      "from": "me",
+      "text": "白熊食べた！"
+     },
+     {
+      "from": "ai",
+      "text": "既読",
+      "size": 28,
+      "name": "東京の友達"
+     }
+    ],
+    "title": "東京の友達"
+   }
+  },
+  {
+   "who": "mina",
+   "sub": "返事は？",
+   "read": "へんじは？",
+   "expr": "normal"
+  },
+  {
+   "who": "kai",
+   "sub": "「通報した」って…",
+   "read": "通報したって…",
+   "expr": "surprise",
+   "hit": true,
+   "prop": {
+    "type": "phone",
+    "chat": [
+     {
+      "from": "me",
+      "text": "白熊食べた！"
+     },
+     {
+      "from": "ai",
+      "text": "通報した",
+      "red": true,
+      "name": "東京の友達"
+     }
+    ],
+    "title": "東京の友達"
+   }
+  },
+  {
+   "who": "mina",
+   "sub": "かき氷って書いて！",
+   "read": "かきごおりって書いて！",
+   "expr": "jito",
+   "hit": true,
+   "prop": {
+    "type": "kakigori"
+   }
+  },
+  {
+   "who": "kai",
+   "sub": "「白熊（かき氷）食べた」",
+   "read": "しろくま、かっこ、かきごおり、食べた。",
+   "expr": "happy",
+   "prop": {
+    "type": "phone",
+    "chat": [
+     {
+      "from": "me",
+      "text": "白熊（かき氷）食べた"
+     }
+    ],
+    "title": "東京の友達"
+   }
+  },
+  {
+   "who": "mina",
+   "sub": "「かき氷の熊を/食べたの!?」だって。",
+   "read": "かきごおりのくまを、食べたのって、だって。",
+   "expr": "jito",
+   "prop": {
+    "type": "phone",
+    "chat": [
+     {
+      "from": "me",
+      "text": "白熊（かき氷）食べた"
+     },
+     {
+      "from": "ai",
+      "text": "かき氷の熊を\n食べたの!?",
+      "red": true,
+      "name": "東京の友達"
+     }
+    ],
+    "title": "東京の友達"
+   }
+  },
+  {
+   "who": "kai",
+   "sub": "…送り直そ！",
+   "read": "…送りなおそ！",
+   "expr": "happy"
+  }
+ ]
+}

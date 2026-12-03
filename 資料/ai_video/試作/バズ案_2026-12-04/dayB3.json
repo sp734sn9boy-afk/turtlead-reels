@@ -1,0 +1,111 @@
+{
+ "day": "B3",
+ "label": "あるある",
+ "fiction": true,
+ "cta": false,
+ "tail": 0.15,
+ "hook": {
+  "lines": [
+   "洗濯物が",
+   "灰で",
+   "全滅!?"
+  ],
+  "actions": {
+   "kai": "jump",
+   "mina": "shake"
+  },
+  "prop": {
+   "type": "laundry",
+   "ash": true
+  }
+ },
+ "lines": [
+  {
+   "who": "kai",
+   "sub": "よっしゃ快晴！/干すぞ！",
+   "read": "よっしゃ、かいせい！ほすぞ！",
+   "expr": "happy",
+   "style": "wai",
+   "prop": {
+    "type": "laundry"
+   }
+  },
+  {
+   "who": "mina",
+   "sub": "今日、降るよ。",
+   "read": "きょう、ふるよ。",
+   "expr": "normal",
+   "prop": {
+    "type": "laundry"
+   }
+  },
+  {
+   "who": "kai",
+   "sub": "雨!?",
+   "read": "あめ!?",
+   "expr": "surprise"
+  },
+  {
+   "who": "mina",
+   "sub": "灰。",
+   "read": "はい。",
+   "expr": "jito",
+   "hit": true,
+   "deco": {
+    "text": "灰。",
+    "size": 220,
+    "color": [
+     90,
+     90,
+     100
+    ]
+   }
+  },
+  {
+   "who": "kai",
+   "sub": "白シャツが…/グレーに…",
+   "read": "しろシャツが…グレーに…",
+   "expr": "jito",
+   "prop": {
+    "type": "laundry",
+    "ash": true
+   }
+  },
+  {
+   "who": "kai",
+   "sub": "…逆にこれ、/おしゃれグレーじゃない？",
+   "read": "…ぎゃくにこれ、おしゃれグレーじゃない？",
+   "expr": "happy",
+   "prop": {
+    "type": "laundry",
+    "ash": true
+   }
+  },
+  {
+   "who": "mina",
+   "sub": "洗え。",
+   "read": "あらえ。",
+   "expr": "jito",
+   "hit": true,
+   "deco": {
+    "text": "洗え。",
+    "size": 200,
+    "color": [
+     40,
+     140,
+     210
+    ]
+   }
+  },
+  {
+   "who": "kai",
+   "sub": "よっしゃ！干すぞ！",
+   "read": "よっしゃ！ほすぞ！",
+   "expr": "happy",
+   "style": "wai",
+   "prop": {
+    "type": "laundry"
+   }
+  }
+ ]
+}

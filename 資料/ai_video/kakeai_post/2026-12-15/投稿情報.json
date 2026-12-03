@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-15",
+  "fact_checked": true,
+  "series": "カイとミナの鹿児島AIてげてげ日記（あるある）",
+  "day": "B2",
+  "instagram": {
+    "video": "kakeai_b2_2026-12-15.mp4",
+    "caption_file": "キャプション_instagram.txt"
+  },
+  "youtube": {
+    "video": "kakeai_b2_2026-12-15.mp4",
+    "description_file": "概要欄_youtube.txt",
+    "enabled": true,
+    "tags": [
+      "ラーフル",
+      "鹿児島あるある",
+      "方言",
+      "鹿児島",
+      "てげてげ日記"
+    ]
+  }
+}
