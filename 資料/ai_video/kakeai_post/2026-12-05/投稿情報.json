@@ -1,21 +1,21 @@
 {
-  "date": "2026-12-14",
+  "date": "2026-12-05",
   "fact_checked": true,
   "series": "カイとミナの鹿児島AIてげてげ日記（あるある）",
-  "day": "B1",
+  "day": "B2",
   "instagram": {
-    "video": "kakeai_b1_2026-12-14.mp4",
+    "video": "kakeai_b2_2026-12-05.mp4",
     "caption_file": "キャプション_instagram.txt"
   },
   "youtube": {
-    "video": "kakeai_b1_2026-12-14.mp4",
+    "video": "kakeai_b2_2026-12-05.mp4",
     "description_file": "概要欄_youtube.txt",
     "enabled": true,
     "tags": [
-      "白熊",
+      "ラーフル",
       "鹿児島あるある",
+      "方言",
       "鹿児島",
-      "かき氷",
       "てげてげ日記"
     ]
   }

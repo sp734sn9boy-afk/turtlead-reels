@@ -1,14 +1,14 @@
 {
-  "date": "2026-12-16",
+  "date": "2026-12-06",
   "fact_checked": true,
   "series": "カイとミナの鹿児島AIてげてげ日記（あるある）",
   "day": "B3",
   "instagram": {
-    "video": "kakeai_b3_2026-12-16.mp4",
+    "video": "kakeai_b3_2026-12-06.mp4",
     "caption_file": "キャプション_instagram.txt"
   },
   "youtube": {
-    "video": "kakeai_b3_2026-12-16.mp4",
+    "video": "kakeai_b3_2026-12-06.mp4",
     "description_file": "概要欄_youtube.txt",
     "enabled": true,
     "tags": [
