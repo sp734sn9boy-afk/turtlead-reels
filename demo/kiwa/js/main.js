@@ -162,11 +162,20 @@
     // ---- 数字：0から数え上がり、下の線が伸びる ----
     gsap.utils.toArray('.num').forEach(function (it, i) {
       var b = it.querySelector('[data-count]'), bar = it.querySelector('.num__bar');
+      if (!b) { gsap.set(bar, { scaleX: 0 }); gsap.to(bar, { scaleX: 1, duration: 1.2, delay: i * .12 + .3, ease: 'power3.out', scrollTrigger: { trigger: it.parentNode, start: 'top 82%', once: true } }); return; }
       var end = +b.getAttribute('data-count'), o = { v: 0 };
       b.textContent = '0'; gsap.set(bar, { scaleX: 0 });
       var tl = gsap.timeline({ delay: i * .12, scrollTrigger: { trigger: it.parentNode, start: 'top 82%', once: true } });
       tl.to(o, { v: end, duration: end > 100 ? 2.4 : 1.6, ease: 'power2.out', onUpdate: function () { b.textContent = Math.round(o.v); }, onComplete: function () { b.textContent = end; } });
       tl.to(bar, { scaleX: 1, duration: 1.2, ease: 'power3.out' }, '<.2');
+    });
+
+    // ---- 年号・認定番号：数え上げず、正しい数字がまとめて下からせり上がる（途中で別の数字を見せない） ----
+    gsap.utils.toArray('[data-rise]').forEach(function (b) {
+      var t = b.textContent; b.setAttribute('aria-label', t);
+      b.innerHTML = t.split('').map(function (c) { return '<span class="dg" aria-hidden="true"><span>' + c + '</span></span>'; }).join('');
+      var it = b.closest('.num'), i = [].indexOf.call(it.parentNode.children, it);
+      gsap.from(b.querySelectorAll('.dg > span'), { yPercent: 110, duration: 1.1, delay: i * .12, ease: 'power4.out', scrollTrigger: { trigger: it.parentNode, start: 'top 82%', once: true } });
     });
 
     // ---- 流れる大きな文字（スクロールの速さで最大6倍速く） ----
