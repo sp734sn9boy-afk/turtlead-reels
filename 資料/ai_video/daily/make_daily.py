@@ -8,14 +8,16 @@
     --draft       書き出しを下書き画質で（速い・確認用）
     --force       チェックでエラーが出ても書き出す
     --only=youtube（または insta_tiktok / x。カンマ区切り可）  その場所の版だけ作る
+                  ※2026-12-04 オーナー決定で TikTok・X への投稿はやめた。何も付けないと YouTube版と Instagram版の2本だけ作る
+                    （X版と キャプション_tiktok.txt・投稿_x.txt は --only=x などで x を名指ししたときだけ作る）
     --full-each   場所ごとの版を、つながず1本ずつ最初から書き出す（遅い。つなぎ目に問題が出たとき用）
 
 流れ: ①声づくり（VOICEVOX:猫使ビィ）→ ②HyperFramesの場面組み立て（場所ごとの版）→ ③チェック（hyperframes check・字幕のはみ出し・秒数）
       → ④書き出し（本編は1回だけ書き出し、最後の問い合わせ案内〜しめだけ場所ごとに書き出して ffmpeg でつなぐ）
       → ⑤確認（長さの照合・確認コマの画像・コンタクトシート）
 出力（台本.json と同じフォルダ）:
-  turtle_ai_<日付>_youtube.mp4 / _insta_tiktok.mp4 / _x.mp4
-  概要欄_youtube.txt（＝概要欄.txt）/ キャプション_instagram.txt / キャプション_tiktok.txt / 投稿_x.txt / 送るもの一覧.txt
+  turtle_ai_<日付>_youtube.mp4 / _insta_tiktok.mp4（x を名指ししたときだけ _x.mp4）
+  概要欄_youtube.txt（＝概要欄.txt）/ キャプション_instagram.txt / 送るもの一覧.txt（x を名指ししたときだけ キャプション_tiktok.txt / 投稿_x.txt）
   確認コマ/ / 秒数表.md / チェック結果.txt / project/・project_<場所>/（HyperFramesの中身） / voice/（声のキャッシュ） / cache/（つなぐ前の部品）
 前提: VOICEVOX ENGINE が 127.0.0.1:50021 で動いていること（手順は 毎日の手順.md）。
 公開・投稿はしない（作るだけ）。
@@ -118,7 +120,7 @@ LINKS_URL = "https://www.turtle-ad.com/links/"   # プロフィール・Xの投�
 VARIANTS = {
     "youtube":      {"label": "YouTube", "where": "概要欄のリンクから", "dir": "down",
                      "say_last": {"sub": "概要欄のリンクからどうぞ！", "read": "がいようらんのリンクからどうぞ！"}},
-    "insta_tiktok": {"label": "Instagramリール・TikTok", "where": "プロフィールのリンクから", "dir": "up",
+    "insta_tiktok": {"label": "Instagramリール", "where": "プロフィールのリンクから", "dir": "up",
                      "say_last": {"sub": "プロフィールのリンクからどうぞ！", "read": "プロフィールのリンクからどうぞ！"}},
     "x":            {"label": "X", "where": "投稿のリンクから", "dir": "up",   # Xは投稿の文（リンク）が動画の上に出るので上向き
                      "say_last": {"sub": "投稿のリンクからどうぞ！", "read": "とうこうのリンクからどうぞ！"}},
@@ -1016,7 +1018,7 @@ def sentences_upto(text, lo, hi):
         if len(out) >= lo: break
     return out
 
-def write_texts(sc, OUT, info):
+def write_texts(sc, OUT, info, with_tiktok_x=False):
     d, program, hook_head, credit = info["d"], info["program"], info["hook_head"], info["credit"]
     sns = sc.get("sns", {})
     ai_note = "この動画は、タートルアドのAIチームが情報収集から台本・音声・映像まで作っています。"
@@ -1065,6 +1067,9 @@ def write_texts(sc, OUT, info):
     if len(ig) > 2200: warn.append(f"Instagramのキャプションが {len(ig)} 字（上限2200字）")
     if not (8 <= len(ig_tags) <= 15): warn.append(f"Instagramのハッシュタグが {len(ig_tags)} 個（10個前後に）")
     open(os.path.join(OUT, "キャプション_instagram.txt"), "w").write(ig)
+
+    if not with_tiktok_x:  # 2026-12-04 オーナー決定：TikTok・X はやめた
+        return {"ig_len": len(ig.strip()), "ig_tags": len(ig_tags), "tt_len": 0, "x_count": 0, "warn": warn}
 
     # --- TikTok（短め・150字前後）
     tt_tags = sns.get("tiktok_hashtags") or ["#AI", "#生成AI", "#中小企業", "#AI活用", "#タートルアド"]
@@ -1150,7 +1155,9 @@ def main():
     only = [v for f in flags if f.startswith("--only=") for v in f.split("=", 1)[1].split(",") if v]
     for v in only:
         if v not in VARIANTS: sys.exit(f"--only は {' / '.join(VARIANTS)} のどれか: {v}")
-    vlist = [v for v in VARIANTS if not only or v in only]
+    # 2026-12-04 オーナー決定：TikTok・X はやめた → ふだんは YouTube版と Instagram版だけ
+    vlist = [v for v in VARIANTS if (v in only) if only] or [v for v in VARIANTS if v != "x"]
+    with_tx = "x" in vlist
 
     # ①② 声づくり・場面組み立て（場所ごと）
     t0 = time.time(); B = {}
@@ -1161,8 +1168,8 @@ def main():
     times["voice+build"] = time.time() - t0
     first = B[vlist[0]]
     open(os.path.join(OUT, "秒数表.md"), "w").write(f"# 秒数表（{sc['date']} {first['program']}）\n\n" + "\n".join(B[v]["hyou"] for v in vlist))
-    tx = write_texts(sc, OUT, first)
-    log(f"  文章：Instagram {tx['ig_len']}字・タグ{tx['ig_tags']}個 ／ TikTok {tx['tt_len']}字 ／ X {tx['x_count']}カウント（上限280）")
+    tx = write_texts(sc, OUT, first, with_tx)
+    log(f"  文章：Instagram {tx['ig_len']}字・タグ{tx['ig_tags']}個" + (f" ／ TikTok {tx['tt_len']}字 ／ X {tx['x_count']}カウント（上限280）" if with_tx else ""))
 
     # ③ チェック
     t0 = time.time()
@@ -1266,8 +1273,8 @@ def main():
     files = [(os.path.basename(mp4s[v]), f"動画（{VARIANTS[v]['label']}用）") for v in vlist] + [
         ("概要欄_youtube.txt", "YouTube：1行目がタイトル、3行目からが概要欄"),
         ("キャプション_instagram.txt", "Instagramリール：そのまま貼る（リンクは貼らない。プロフィールのリンクへ案内）"),
-        ("キャプション_tiktok.txt", "TikTok：そのまま貼る"),
-        ("投稿_x.txt", f"X：そのまま貼る（{tx['x_count']}/280カウント）"),
+    ] + ([("キャプション_tiktok.txt", "TikTok：そのまま貼る"),
+        ("投稿_x.txt", f"X：そのまま貼る（{tx['x_count']}/280カウント）")] if with_tx else []) + [
         ("確認コマ/contact_sheet.jpg", "場面ごとのコマ（見た目の確認）"),
         ("確認コマ/最後_場所ごと.jpg", "場所ごとの最後の部分の見くらべ")]
     lines = [f"# {sc['date']} 送るもの一覧（AI動画編集部）", ""]
@@ -1275,10 +1282,10 @@ def main():
         p = os.path.join(OUT, f)
         size = f"{os.path.getsize(p) / 1e6:.1f}MB" if os.path.exists(p) and f.endswith(".mp4") else ""
         lines.append(f"- {f} {size} … {what}" + ("" if os.path.exists(p) else " ← まだありません"))
-    lines += ["", f"プロフィール（Instagram・TikTok）とXに入れる共通のリンク：{LINKS_URL}"]
+    lines += ["", f"プロフィール（Instagram）に入れる共通のリンク：{LINKS_URL}"]
     open(os.path.join(OUT, "送るもの一覧.txt"), "w").write("\n".join(lines) + "\n")
     log("⑤ 確認\n  " + "\n  ".join(report[-(len(vlist) + 1):]))
-    log(f"完成: {OUT}\n" + "\n".join(f"  {mp4s[v]}" for v in vlist) + f"\n確認コマ: {fdir}/contact_sheet.jpg ・ 最後_場所ごと.jpg\n文章: 概要欄_youtube.txt / キャプション_instagram.txt / キャプション_tiktok.txt / 投稿_x.txt")
+    log(f"完成: {OUT}\n" + "\n".join(f"  {mp4s[v]}" for v in vlist) + f"\n確認コマ: {fdir}/contact_sheet.jpg ・ 最後_場所ごと.jpg\n文章: 概要欄_youtube.txt / キャプション_instagram.txt" + (" / キャプション_tiktok.txt / 投稿_x.txt" if with_tx else ""))
 
 if __name__ == "__main__":
     main()
