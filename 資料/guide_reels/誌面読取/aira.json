@@ -1,0 +1,612 @@
+[
+  {
+    "area": "aira",
+    "region": "霧島姶良",
+    "areaName": "姶良市",
+    "readAt": "2026-11-05T07:37:03.436Z",
+    "skipped": [],
+    "pageCount": 12,
+    "pages": [
+      {
+        "page": 1,
+        "fileName": "①2026姶良市表紙のコピー.pdf",
+        "pageTitle": "マイタウンガイド 表紙／姶良市版",
+        "ads": [
+          {
+            "name": "マイタウンガイド",
+            "industry": "その他",
+            "industryDetail": "フリーペーパー・地域情報誌",
+            "size": "1ページ",
+            "city": "姶良市",
+            "catch": "地域のお役立ち情報／無料！是非お持ち帰りください",
+            "points": [
+              "地元の求人情報も掲載",
+              "スマホで見られる（QRコードあり）",
+              "地域密着の情報を発信"
+            ],
+            "phone": "",
+            "instagram": "@MY_TOWN_GUIDE"
+          }
+        ],
+        "error": "",
+        "raw": ""
+      },
+      {
+        "page": 2,
+        "fileName": "②2026蒼天産業1ページのコピー.pdf",
+        "pageTitle": "外構・エクステリア",
+        "ads": [
+          {
+            "name": "Ground Art Wall",
+            "industry": "リフォーム/塗装・防水・板金",
+            "industryDetail": "外構・塀・エクステリア（ROLLER STONE / ROLLER WALL）",
+            "size": "1/4ページ",
+            "city": "",
+            "catch": "やっと出会えた、理想の塀。",
+            "points": [
+              "",
+              ""
+            ],
+            "phone": "",
+            "instagram": ""
+          },
+          {
+            "name": "株式会社 蒼天産業",
+            "industry": "その他",
+            "industryDetail": "土木解体事業・外構工事事業・産業廃棄物収集運搬・一般廃棄物処理・不動産事業",
+            "size": "1/4ページ",
+            "city": "霧島市国分広瀬",
+            "catch": "～新時代への架け橋～",
+            "points": [
+              "土木解体事業",
+              "外構工事事業",
+              "産業廃棄物収集運搬"
+            ],
+            "phone": "0995-73-3523",
+            "instagram": ""
+          }
+        ],
+        "error": "",
+        "raw": ""
+      },
+      {
+        "page": 3,
+        "fileName": "③日置住建1ページ2026のコピー.pdf",
+        "pageTitle": "新築・リフォーム・住宅設備・家屋解体・オール電化",
+        "ads": [
+          {
+            "name": "有限会社日置住建 アイホーム設計",
+            "industry": "工務店・建築",
+            "industryDetail": "新築・リフォーム・スーパーウォール工法（高性能住宅）",
+            "size": "1ページ",
+            "city": "南九州市川辺町",
+            "catch": "住宅性能が暮らしを支える。",
+            "points": [
+              "高性能スーパーウォール住宅の施工",
+              "新築・リフォーム対応",
+              "オール電化・住宅設備の提案"
+            ],
+            "phone": "0993-57-3222 / 090-9593-9755",
+            "instagram": ""
+          }
+        ],
+        "error": "",
+        "raw": ""
+      },
+      {
+        "page": 4,
+        "fileName": "④自動車1のコピー.pdf",
+        "pageTitle": "自動車特集",
+        "ads": [
+          {
+            "name": "オートガレージ相良",
+            "industry": "自動車",
+            "industryDetail": "車販売・車検・修理・鈑金",
+            "size": "1/2ページ",
+            "city": "姶良市豊留",
+            "catch": "見積り無料！",
+            "points": [
+              "高価買取・査定無料",
+              "10分100円レンタカー／100円レンタカー併設",
+              "各種自動車保険取扱・損保ジャパン代理店"
+            ],
+            "phone": "0995-73-7015",
+            "instagram": ""
+          },
+          {
+            "name": "車検センター始良(有)",
+            "industry": "自動車",
+            "industryDetail": "車検センター（車検・整備）",
+            "size": "1/4ページ",
+            "city": "姶良市三拾町",
+            "catch": "",
+            "points": [
+              "各種新車・中古車販売",
+              "保険・車検整備・鈑金塗装",
+              "ローン取扱・一般整備"
+            ],
+            "phone": "0995-65-7676",
+            "instagram": ""
+          }
+        ],
+        "error": "",
+        "raw": ""
+      },
+      {
+        "page": 5,
+        "fileName": "⑤お役立ちのコピー.pdf",
+        "pageTitle": "地域のお役立ち情報",
+        "ads": [
+          {
+            "name": "松建興業株式会社",
+            "industry": "工務店・建築/リフォーム",
+            "industryDetail": "土木建設・重機工事",
+            "size": "1/2ページ",
+            "city": "霧島市隼人姫城３丁目１７８",
+            "catch": "",
+            "points": [
+              "各種保険完備",
+              "免許取得支援制度",
+              "昇給・賞与（年2回あり）"
+            ],
+            "phone": "080-5252-4214",
+            "instagram": ""
+          },
+          {
+            "name": "株式会社 MENA（メナ）",
+            "industry": "工務店・建築/リフォーム",
+            "industryDetail": "土木工事一式・建築工事一式・外構工事・塗装工事・解体工事・産業廃棄物収集運搬・運搬",
+            "size": "1/4ページ",
+            "city": "霧島市国分下井3038-1",
+            "catch": "",
+            "points": [
+              "土木建築工事一式対応",
+              "外構・塗装・解体まで対応",
+              "産業廃棄物収集運搬・運搬対応"
+            ],
+            "phone": "0995-55-8852",
+            "instagram": ""
+          }
+        ],
+        "error": "",
+        "raw": ""
+      },
+      {
+        "page": 6,
+        "fileName": "⑥はなぶさ（川内）緑 確定のコピー.pdf",
+        "pageTitle": "求人・建設・林業案内",
+        "ads": [
+          {
+            "name": "株式会社 はなぶさ",
+            "industry": "林業・農業",
+            "industryDetail": "森林整備・素材生産・運送事業",
+            "size": "1/4ページ",
+            "city": "さつま町",
+            "catch": "大切な森林を未来へ繋ぐために",
+            "points": [
+              "森林整備全般",
+              "素材生産業",
+              "運送事業"
+            ],
+            "phone": "0996-53-2188",
+            "instagram": ""
+          },
+          {
+            "name": "株式会社 天隆",
+            "industry": "工務店・建築",
+            "industryDetail": "総合建設業・産業廃棄物収集運搬",
+            "size": "1/2ページ",
+            "city": "さつま町",
+            "catch": "経験者大歓迎 未経験者OK！",
+            "points": [
+              "総合建設業",
+              "建設業許可あり",
+              "産業廃棄物収集運搬業許可あり"
+            ],
+            "phone": "0996-52-3302",
+            "instagram": ""
+          }
+        ],
+        "error": "",
+        "raw": ""
+      },
+      {
+        "page": 7,
+        "fileName": "⑦正徳林業1ページ2024さつま町のコピー.pdf",
+        "pageTitle": "求人情報",
+        "ads": [
+          {
+            "name": "株式会社 正徳林業",
+            "industry": "林業・農業",
+            "industryDetail": "林業（森林伐採・伐採作業）",
+            "size": "1ページ",
+            "city": "さつま町",
+            "catch": "私たちと一緒に働こう！",
+            "points": [
+              "講習中の日当もお支払いします！",
+              "責任ある素材生産事業体認証制度（CRL）「3つ星」認定",
+              "改善計画認定番号 第５６６号"
+            ],
+            "phone": "0996-52-0007",
+            "instagram": ""
+          }
+        ],
+        "error": "",
+        "raw": ""
+      },
+      {
+        "page": 8,
+        "fileName": "⑧姶良市飲食のコピー.pdf",
+        "pageTitle": "おすすめ飲食店",
+        "ads": [
+          {
+            "name": "アントゥラルデ",
+            "industry": "飲食",
+            "industryDetail": "洋食",
+            "size": "1/4ページ",
+            "city": "姶良市",
+            "catch": "",
+            "points": [
+              "ランチあり",
+              "ディナーあり",
+              "落ち着いた店内"
+            ],
+            "phone": "0995-65-9933",
+            "instagram": ""
+          },
+          {
+            "name": "海鮮・七海",
+            "industry": "飲食",
+            "industryDetail": "海鮮料理",
+            "size": "1/4ページ",
+            "city": "姶良市",
+            "catch": "",
+            "points": [
+              "海鮮定食",
+              "新鮮な魚介",
+              "ランチ・ディナー営業"
+            ],
+            "phone": "0995-70-0314",
+            "instagram": ""
+          },
+          {
+            "name": "味のうえはら",
+            "industry": "飲食",
+            "industryDetail": "和食・定食",
+            "size": "1/4ページ",
+            "city": "姶良市",
+            "catch": "おすすめ！",
+            "points": [
+              "定食充実",
+              "職人の味",
+              "落ち着いた和の雰囲気"
+            ],
+            "phone": "0995-65-5678",
+            "instagram": ""
+          },
+          {
+            "name": "海鮮とカレーのお店 木花家",
+            "industry": "飲食",
+            "industryDetail": "海鮮・カレー",
+            "size": "1/4ページ",
+            "city": "姶良市",
+            "catch": "POINT!",
+            "points": [
+              "海鮮とカレーの組合せ",
+              "ランチ営業",
+              "地元食材使用"
+            ],
+            "phone": "0995-63-1724",
+            "instagram": ""
+          },
+          {
+            "name": "ハンバーグ ハングリー",
+            "industry": "飲食",
+            "industryDetail": "ハンバーグ",
+            "size": "1/4ページ",
+            "city": "姶良市",
+            "catch": "POINT!",
+            "points": [
+              "手ごねハンバーグ",
+              "デミグラスソース",
+              "ボリューム満点"
+            ],
+            "phone": "0995-66-5432",
+            "instagram": ""
+          },
+          {
+            "name": "海老原",
+            "industry": "飲食",
+            "industryDetail": "寿司・定食",
+            "size": "1/4ページ",
+            "city": "姶良市",
+            "catch": "おすすめ！",
+            "points": [
+              "寿司や定食",
+              "地元で人気",
+              "ランチあり"
+            ],
+            "phone": "0995-65-3936",
+            "instagram": ""
+          },
+          {
+            "name": "TRATTORIA Simpatico",
+            "industry": "飲食",
+            "industryDetail": "イタリアン",
+            "size": "1/4ページ",
+            "city": "姶良市",
+            "catch": "おすすめ！",
+            "points": [
+              "パスタ・ピザ",
+              "明るい雰囲気",
+              "ランチ営業"
+            ],
+            "phone": "0995-65-7220",
+            "instagram": ""
+          },
+          {
+            "name": "名代かつ屋 万さく",
+            "industry": "飲食",
+            "industryDetail": "とんかつ",
+            "size": "1/4ページ",
+            "city": "姶良市",
+            "catch": "POINT!",
+            "points": [
+              "とんかつ専門",
+              "昼〜夜営業",
+              "地元で老舗"
+            ],
+            "phone": "0995-67-4129",
+            "instagram": ""
+          }
+        ],
+        "error": "",
+        "raw": ""
+      },
+      {
+        "page": 9,
+        "fileName": "⑨姶良市飲食2のコピー.pdf",
+        "pageTitle": "おすすめ飲食店",
+        "ads": [
+          {
+            "name": "蒸生茶廊 zenzai",
+            "industry": "飲食",
+            "industryDetail": "喫茶・甘味処",
+            "size": "1/4ページ",
+            "city": "姶良市",
+            "catch": "",
+            "points": [],
+            "phone": "0995-52-1164",
+            "instagram": ""
+          },
+          {
+            "name": "和創 夕月",
+            "industry": "飲食",
+            "industryDetail": "和創作料理",
+            "size": "1/4ページ",
+            "city": "姶良市",
+            "catch": "おすすめ！",
+            "points": [],
+            "phone": "0995-52-8074",
+            "instagram": ""
+          },
+          {
+            "name": "ゆいまーる",
+            "industry": "飲食",
+            "industryDetail": "居酒屋",
+            "size": "1/4ページ",
+            "city": "姶良市",
+            "catch": "おすすめ！",
+            "points": [],
+            "phone": "0995-65-0906",
+            "instagram": ""
+          },
+          {
+            "name": "Avenir. Cafe",
+            "industry": "飲食",
+            "industryDetail": "カフェ",
+            "size": "1/4ページ",
+            "city": "姶良市",
+            "catch": "POINT!",
+            "points": [],
+            "phone": "0995-73-8838",
+            "instagram": ""
+          },
+          {
+            "name": "大楠亭",
+            "industry": "飲食",
+            "industryDetail": "定食屋",
+            "size": "1/4ページ",
+            "city": "姶良市",
+            "catch": "POINT!",
+            "points": [],
+            "phone": "0995-52-0885",
+            "instagram": ""
+          },
+          {
+            "name": "Salute 食堂",
+            "industry": "飲食",
+            "industryDetail": "食堂",
+            "size": "1/4ページ",
+            "city": "姶良市",
+            "catch": "おすすめ！",
+            "points": [],
+            "phone": "0995-52-1500",
+            "instagram": ""
+          },
+          {
+            "name": "活魚旬彩 馬酔木 加治木本店",
+            "industry": "飲食",
+            "industryDetail": "活魚料理・和食",
+            "size": "1/4ページ",
+            "city": "姶良市",
+            "catch": "おすすめ！",
+            "points": [],
+            "phone": "0995-62-4145",
+            "instagram": ""
+          },
+          {
+            "name": "笹寿司",
+            "industry": "飲食",
+            "industryDetail": "寿司",
+            "size": "1/4ページ",
+            "city": "姶良市",
+            "catch": "POINT!",
+            "points": [],
+            "phone": "0995-65-0117",
+            "instagram": ""
+          }
+        ],
+        "error": "",
+        "raw": ""
+      },
+      {
+        "page": 10,
+        "fileName": "⑩姶良市PR（特産品）のコピー.pdf",
+        "pageTitle": "AIRA CITY 姶良市",
+        "ads": [
+          {
+            "name": "加治木饅頭",
+            "industry": "小売",
+            "industryDetail": "和菓子（まんじゅう）",
+            "size": "小枠",
+            "city": "姶良市",
+            "catch": "鹿児島を代表する和菓子",
+            "points": [
+              "女性や子どもに人気",
+              "甘酒の風味",
+              "ふわふわとした食感"
+            ],
+            "phone": "",
+            "instagram": ""
+          },
+          {
+            "name": "姶良あご肉",
+            "industry": "飲食",
+            "industryDetail": "豚ほほ肉のご当地グルメ（あご肉）",
+            "size": "小枠",
+            "city": "姶良市",
+            "catch": "スタミナ抜群のB級グルメ",
+            "points": [
+              "豚のほほ肉を使用",
+              "パンチのきいた味付け",
+              "ニンニクの香りが特徴"
+            ],
+            "phone": "",
+            "instagram": ""
+          },
+          {
+            "name": "龍門司焼",
+            "industry": "小売",
+            "industryDetail": "陶器・焼物（龍門司焼）",
+            "size": "小枠",
+            "city": "姶良市",
+            "catch": "300年以上の歴史をもつ伝統陶器",
+            "points": [
+              "300年以上の歴史",
+              "手焼きの陶磁器",
+              "姶良を代表する伝統工芸品"
+            ],
+            "phone": "",
+            "instagram": ""
+          },
+          {
+            "name": "帖佐人形",
+            "industry": "小売",
+            "industryDetail": "郷土玩具・人形（帖佐人形）",
+            "size": "小枠",
+            "city": "姶良市",
+            "catch": "開運と厄除けの縁起物",
+            "points": [
+              "古くから親しまれる人形",
+              "『開運』と『厄除け』の力がある",
+              "縁起物として人気"
+            ],
+            "phone": "",
+            "instagram": ""
+          }
+        ],
+        "error": "",
+        "raw": ""
+      },
+      {
+        "page": 11,
+        "fileName": "⑪カネユミ建築2026のコピー.pdf",
+        "pageTitle": "リフォーム・外壁塗装",
+        "ads": [
+          {
+            "name": "合同会社カネユミ建築",
+            "industry": "リフォーム",
+            "industryDetail": "外壁塗装・内装リフォーム・屋根工事",
+            "size": "1ページ",
+            "city": "鹿児島市",
+            "catch": "リフォーム・リノベーション専門業！リフォームのことなら全ておまかせ！",
+            "points": [
+              "外壁塗装",
+              "キッチン・浴室などの内装リフォーム",
+              "屋根・カーポート工事"
+            ],
+            "phone": "0120-698-222",
+            "instagram": ""
+          }
+        ],
+        "error": "",
+        "raw": ""
+      },
+      {
+        "page": 12,
+        "fileName": "⑫姶良市裏表紙1のコピー.pdf",
+        "pageTitle": "リフォーム・広告案内",
+        "ads": [
+          {
+            "name": "合同会社カネユミ建築",
+            "industry": "リフォーム",
+            "industryDetail": "外壁塗装",
+            "size": "1/4ページ",
+            "city": "",
+            "catch": "住宅リフォーム 外壁塗装",
+            "points": [
+              "リフォーム・リノベーション専門",
+              "リフォームのことなら全ておまかせ！",
+              ""
+            ],
+            "phone": "0120-698-222",
+            "instagram": ""
+          },
+          {
+            "name": "turtle ad（学校安心メール代理店）",
+            "industry": "その他",
+            "industryDetail": "学校安心メール運営（CSR）",
+            "size": "1/4ページ",
+            "city": "鹿児島市清和",
+            "catch": "学校安心メール協賛 企業の地域貢献＆事業",
+            "points": [
+              "安心メール正規代理店（鹿児島エリア）",
+              "地域とのつながりを構築",
+              "事業所の協力・協賛で運営しています"
+            ],
+            "phone": "099-210-3511",
+            "instagram": ""
+          },
+          {
+            "name": "合同会社turtle ad（マイホームガイド）",
+            "industry": "その他",
+            "industryDetail": "家づくり専門誌・広告募集",
+            "size": "1/4ページ",
+            "city": "鹿児島市清和",
+            "catch": "広告募集中",
+            "points": [
+              "無料で貰える冊子で多くの人に見てもらえる",
+              "他社と比べて広告掲載料が安い",
+              "発行サイクル：半年に1回"
+            ],
+            "phone": "099-210-3511",
+            "instagram": ""
+          }
+        ],
+        "error": "",
+        "raw": ""
+      }
+    ]
+  }
+]

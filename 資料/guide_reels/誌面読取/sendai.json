@@ -1,0 +1,408 @@
+[
+  {
+    "area": "sendai",
+    "region": "北薩",
+    "areaName": "薩摩川内市",
+    "readAt": "2026-11-05T07:33:19.763Z",
+    "skipped": [],
+    "pageCount": 9,
+    "pages": [
+      {
+        "page": 1,
+        "fileName": "①2026薩摩川内市表紙.pdf",
+        "pageTitle": "マイタウンガイド表紙",
+        "ads": [
+          {
+            "name": "マイタウンガイド",
+            "industry": "その他",
+            "industryDetail": "地域密着型フリーペーパー",
+            "size": "1ページ",
+            "city": "薩摩川内市",
+            "catch": "是非お持ち帰りください　おススメの飲食店案内",
+            "points": [
+              "地域のお役立ち情報を掲載",
+              "スマホで閲覧可能（QRコードあり）",
+              "Instagramで情報発信"
+            ],
+            "phone": "",
+            "instagram": "@MY_TOWN_GUIDE"
+          }
+        ],
+        "error": "",
+        "raw": ""
+      },
+      {
+        "page": 2,
+        "fileName": "②お役立ち1のコピー.pdf",
+        "pageTitle": "地域のお役立ち情報",
+        "ads": [
+          {
+            "name": "ATUCHIグループ",
+            "industry": "介護・福祉",
+            "industryDetail": "保育園・児童クラブ（パーム保育園、パームコスモス保育園、パームキッズ、児童クラブ等）",
+            "size": "1/2ページ",
+            "city": "",
+            "catch": "地域に根ざして、未来を育む",
+            "points": [
+              "複数の保育園・児童クラブを運営",
+              "多様な地域から通園者あり",
+              "施設見学や問い合わせは電話・Instagramで可能"
+            ],
+            "phone": "099-292-7007",
+            "instagram": ""
+          },
+          {
+            "name": "医療法人 杏政会 あじさい苑グループ",
+            "industry": "介護・福祉",
+            "industryDetail": "介護老人保健施設・デイサービス・訪問リハビリ等",
+            "size": "1/4ページ",
+            "city": "薩摩川内市",
+            "catch": "あじさい苑グループ",
+            "points": [
+              "施設入所や短期入所に対応",
+              "訪問リハビリ・通所リハビリを実施",
+              "在宅相談・ヘルパー・介護相談の窓口あり"
+            ],
+            "phone": "(0996)23-6000",
+            "instagram": ""
+          },
+          {
+            "name": "発達支援センター こじか",
+            "industry": "介護・福祉",
+            "industryDetail": "発達支援センター（児童発達支援）",
+            "size": "1/4ページ",
+            "city": "阿久根市",
+            "catch": "発達支援センター こじか",
+            "points": [
+              "児童発達支援を提供",
+              "従業員募集あり（保育士・保育補助）",
+              "明るい雰囲気の施設"
+            ],
+            "phone": "0996-79-3589",
+            "instagram": ""
+          }
+        ],
+        "error": "",
+        "raw": ""
+      },
+      {
+        "page": 2,
+        "fileName": "②日置住建のコピー.pdf",
+        "pageTitle": "新築・リフォーム・住宅設備案内",
+        "ads": [
+          {
+            "name": "SUPER WALL",
+            "industry": "工務店・建築/リフォーム",
+            "industryDetail": "スーパーウォール工法（高性能住宅）",
+            "size": "1/2ページ",
+            "city": "",
+            "catch": "住宅性能が暮らしを支える。",
+            "points": [
+              "高性能スーパーウォール住宅",
+              "冬暖かく、夏涼しい",
+              "リフォームでも実現可能"
+            ],
+            "phone": "",
+            "instagram": ""
+          },
+          {
+            "name": "有限会社 日置住建 / アイホーム設計",
+            "industry": "工務店・建築",
+            "industryDetail": "建築設計・施工・リフォーム",
+            "size": "1/2ページ",
+            "city": "南九州市川辺町",
+            "catch": "求人募集／家づくりに関するご依頼・ご質問などお気軽にお問い合わせください。",
+            "points": [
+              "地域密着の住宅施工",
+              "SDGsへの取り組み",
+              "新築・リフォーム対応可"
+            ],
+            "phone": "0993-57-3222 / 090-9593-9755",
+            "instagram": ""
+          }
+        ],
+        "error": "",
+        "raw": ""
+      },
+      {
+        "page": 3,
+        "fileName": "③お役立ち1のコピー.pdf",
+        "pageTitle": "地域のお役立ち情報",
+        "ads": [
+          {
+            "name": "株式会社かみぞの自動車",
+            "industry": "自動車",
+            "industryDetail": "自動車販売・車検整備・鈑金塗装・ロードサービス・保険",
+            "size": "1/2ページ",
+            "city": "いちき串木野市",
+            "catch": "あなたの愛車をトータルサポート",
+            "points": [
+              "立会診断＋事前見積で安心・納得",
+              "車選びからメンテナンスまでトータルサポート",
+              "鈑金塗装・ロードサービス対応"
+            ],
+            "phone": "(0996)33-1150",
+            "instagram": ""
+          },
+          {
+            "name": "株式会社松本シロアリ",
+            "industry": "林業・農業",
+            "industryDetail": "シロアリ駆除・予防工事",
+            "size": "1/4ページ",
+            "city": "薩摩川内市",
+            "catch": "住宅のシロアリ駆除　新築のシロアリ予防工事お任せください！",
+            "points": [
+              "住宅シロアリ駆除",
+              "新築の予防工事対応",
+              "お気軽にご連絡ください"
+            ],
+            "phone": "(0996)29-5666",
+            "instagram": ""
+          }
+        ],
+        "error": "",
+        "raw": ""
+      },
+      {
+        "page": 4,
+        "fileName": "④2024ルミエールさつま孔明閣1ページ　原稿のコピー.pdf",
+        "pageTitle": "葬祭・葬儀案内",
+        "ads": [
+          {
+            "name": "JA葬祭",
+            "industry": "葬祭",
+            "industryDetail": "葬儀サービス",
+            "size": "1/2ページ",
+            "city": "",
+            "catch": "JA葬祭では小さな家族葬から一般葬まで心のこもった葬儀を執り行います",
+            "points": [
+              "無料相談",
+              "鹿児島県下58斎場",
+              "葬儀実績5,000件以上"
+            ],
+            "phone": "",
+            "instagram": ""
+          },
+          {
+            "name": "ルミエール孔明閣",
+            "industry": "葬祭",
+            "industryDetail": "葬儀場・式場運営",
+            "size": "1/4ページ",
+            "city": "薩摩川内市",
+            "catch": "年中無休 24時間受付",
+            "points": [
+              "一般葬・家族葬・社葬対応",
+              "スタッフ募集中"
+            ],
+            "phone": "0996-22-5361",
+            "instagram": ""
+          },
+          {
+            "name": "ルミエールさつま紫泉閣",
+            "industry": "葬祭",
+            "industryDetail": "葬儀場",
+            "size": "小枠",
+            "city": "薩摩郡さつま町",
+            "catch": "",
+            "points": [],
+            "phone": "0996-53-0244",
+            "instagram": ""
+          },
+          {
+            "name": "ルミエール伊佐 忠元斎場",
+            "industry": "葬祭",
+            "industryDetail": "葬儀場",
+            "size": "小枠",
+            "city": "伊佐市",
+            "catch": "",
+            "points": [],
+            "phone": "0995-22-3978",
+            "instagram": ""
+          },
+          {
+            "name": "ルミエール伊佐 まごし斎場",
+            "industry": "葬祭",
+            "industryDetail": "葬儀場",
+            "size": "小枠",
+            "city": "伊佐市",
+            "catch": "",
+            "points": [],
+            "phone": "0995-24-1544",
+            "instagram": ""
+          }
+        ],
+        "error": "",
+        "raw": ""
+      },
+      {
+        "page": 5,
+        "fileName": "⑤薩摩川内市飲食のコピー.pdf",
+        "pageTitle": "おすすめ飲食店",
+        "ads": [
+          {
+            "name": "味処まるしょう",
+            "industry": "飲食",
+            "industryDetail": "",
+            "size": "小枠",
+            "city": "薩摩川内市",
+            "catch": "",
+            "points": [],
+            "phone": "0996-20-5670",
+            "instagram": ""
+          },
+          {
+            "name": "藤のそば屋",
+            "industry": "飲食",
+            "industryDetail": "そば屋",
+            "size": "小枠",
+            "city": "薩摩川内市",
+            "catch": "",
+            "points": [],
+            "phone": "0996-22-8028",
+            "instagram": ""
+          },
+          {
+            "name": "味・豚・美・食粉穀",
+            "industry": "飲食",
+            "industryDetail": "",
+            "size": "小枠",
+            "city": "薩摩川内市",
+            "catch": "",
+            "points": [],
+            "phone": "0996-29-3737",
+            "instagram": ""
+          },
+          {
+            "name": "鹿 tariyan カタリヤン",
+            "industry": "飲食",
+            "industryDetail": "",
+            "size": "小枠",
+            "city": "薩摩川内市",
+            "catch": "",
+            "points": [],
+            "phone": "0996-22-7206",
+            "instagram": ""
+          },
+          {
+            "name": "十本松ドライブイン",
+            "industry": "飲食",
+            "industryDetail": "ドライブイン",
+            "size": "小枠",
+            "city": "薩摩川内市",
+            "catch": "",
+            "points": [],
+            "phone": "0996-26-2357",
+            "instagram": ""
+          },
+          {
+            "name": "炭火焼肉 さつま",
+            "industry": "飲食",
+            "industryDetail": "焼肉店",
+            "size": "小枠",
+            "city": "薩摩川内市",
+            "catch": "",
+            "points": [],
+            "phone": "0996-26-1093",
+            "instagram": ""
+          },
+          {
+            "name": "うなぎのたけひさ",
+            "industry": "飲食",
+            "industryDetail": "うなぎ料理",
+            "size": "小枠",
+            "city": "薩摩川内市",
+            "catch": "",
+            "points": [],
+            "phone": "0996-38-2088",
+            "instagram": ""
+          },
+          {
+            "name": "ToRoRi",
+            "industry": "飲食",
+            "industryDetail": "",
+            "size": "小枠",
+            "city": "薩摩川内市",
+            "catch": "",
+            "points": [],
+            "phone": "0996-29-3978",
+            "instagram": ""
+          }
+        ],
+        "error": "",
+        "raw": ""
+      },
+      {
+        "page": 6,
+        "fileName": "⑥求人のコピー.pdf",
+        "pageTitle": "求人（マイタウンジョブ）",
+        "ads": [
+          {
+            "name": "マイタウンジョブ",
+            "industry": "求人",
+            "industryDetail": "求人情報サイト・フリーペーパー",
+            "size": "1ページ",
+            "city": "鹿児島市",
+            "catch": "フリーペーパーもWebもSNSも対応!",
+            "points": [
+              "フリーペーパー・Web・SNSで幅広くPR",
+              "地域の人にしっかり届く",
+              "掲載から応募までサポート"
+            ],
+            "phone": "099-210-3511",
+            "instagram": ""
+          }
+        ],
+        "error": "",
+        "raw": ""
+      },
+      {
+        "page": 7,
+        "fileName": "⑦正徳林業1ページ2024さつま町のコピー.pdf",
+        "pageTitle": "求人情報",
+        "ads": [
+          {
+            "name": "株式会社正徳林業",
+            "industry": "林業・農業",
+            "industryDetail": "林業（林業作業・伐採・造林）",
+            "size": "1ページ",
+            "city": "さつま町",
+            "catch": "私たちと一緒に働こう！",
+            "points": [
+              "講習中の日当もお支払いします！",
+              "責任ある素材生産事業体認証制度（CRL）「3つ星」認定",
+              "まずはお気軽にお問い合わせください"
+            ],
+            "phone": "0996-52-0007",
+            "instagram": ""
+          }
+        ],
+        "error": "",
+        "raw": ""
+      },
+      {
+        "page": 8,
+        "fileName": "⑧2026川内裏表紙のコピー.pdf",
+        "pageTitle": "ホームページ制作案内",
+        "ads": [
+          {
+            "name": "合同会社タートルアド",
+            "industry": "その他",
+            "industryDetail": "ホームページ制作・Web制作",
+            "size": "1ページ",
+            "city": "鹿児島市",
+            "catch": "ホームページでビジネスをもっと前へ。",
+            "points": [
+              "地域に根ざしたホームページ制作",
+              "スマホ対応（レスポンシブ）",
+              "更新・運用・サポート／SEO対応可能"
+            ],
+            "phone": "099-210-3511",
+            "instagram": ""
+          }
+        ],
+        "error": "",
+        "raw": ""
+      }
+    ]
+  }
+]

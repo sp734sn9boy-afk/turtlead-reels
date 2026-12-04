@@ -1,0 +1,1482 @@
+[
+  {
+    "area": "amami",
+    "region": "離島",
+    "areaName": "奄美大島",
+    "readAt": "2026-11-05T07:34:30.629Z",
+    "skipped": [],
+    "pageCount": 20,
+    "pages": [
+      {
+        "page": 1,
+        "fileName": "①2026奄美大島市表紙のコピー.pdf",
+        "pageTitle": "奄美大島 マイタウンガイド",
+        "ads": [],
+        "error": "",
+        "raw": ""
+      },
+      {
+        "page": 2,
+        "fileName": "②自動車のコピー.pdf",
+        "pageTitle": "自動車特集",
+        "ads": [
+          {
+            "name": "Honda Cars 大島",
+            "industry": "自動車",
+            "industryDetail": "新車・中古車販売、整備・車検、鈑金塗装、リース、レンタカー",
+            "size": "1/2ページ",
+            "city": "龍郷町",
+            "catch": "正社員・アルバイトOK！整備士・営業・レンタカー お気軽にお問合せ下さい！",
+            "points": [
+              "新車・中古車の販売",
+              "車検・整備・鈑金塗装対応",
+              "レンタカー・リースサービス／求人募集あり"
+            ],
+            "phone": "0997-55-4071",
+            "instagram": ""
+          }
+        ],
+        "error": "",
+        "raw": ""
+      },
+      {
+        "page": 3,
+        "fileName": "③自動車のコピー.pdf",
+        "pageTitle": "自動車",
+        "ads": [
+          {
+            "name": "株式会社山畑自動車",
+            "industry": "自動車",
+            "industryDetail": "新車・中古車販売・整備・車検",
+            "size": "1/2ページ",
+            "city": "奄美市",
+            "catch": "新車・中古車・車検・整備・損害保険",
+            "points": [
+              "新車・中古車販売",
+              "車検・整備",
+              "損害保険取扱い"
+            ],
+            "phone": "0997-52-2610",
+            "instagram": ""
+          },
+          {
+            "name": "セブンマックス（7MAX）",
+            "industry": "自動車",
+            "industryDetail": "カーリース（自由解約型プラン）",
+            "size": "小枠",
+            "city": "",
+            "catch": "新登場 自由解約型プラン",
+            "points": [
+              "途中解約無料",
+              "月々定額プラン",
+              "---"
+            ],
+            "phone": "",
+            "instagram": ""
+          },
+          {
+            "name": "KeePer",
+            "industry": "自動車",
+            "industryDetail": "カーコーティング・洗車のプロショップ",
+            "size": "小枠",
+            "city": "",
+            "catch": "美しいお車を、お約束します。",
+            "points": [
+              "カーコーティング専門",
+              "洗車サービス",
+              "汚れ除去・抗菌等のメニュー"
+            ],
+            "phone": "",
+            "instagram": ""
+          },
+          {
+            "name": "株式会社ババオートセンター",
+            "industry": "自動車",
+            "industryDetail": "自動車販売・整備",
+            "size": "小枠",
+            "city": "奄美市（名瀬塩浜町）",
+            "catch": "",
+            "points": [
+              "新車・中古車販売",
+              "整備・車検",
+              "---"
+            ],
+            "phone": "0997-52-2331",
+            "instagram": ""
+          },
+          {
+            "name": "有限会社大成オートサービス",
+            "industry": "自動車",
+            "industryDetail": "車検・鈑金・一般整備・中古車販売",
+            "size": "小枠",
+            "city": "奄美市（名瀬朝仁町）",
+            "catch": "",
+            "points": [
+              "車検・鈑金・一般整備",
+              "新車・中古車販売",
+              "安くて良質な中古車の展示"
+            ],
+            "phone": "0997-53-6028",
+            "instagram": ""
+          }
+        ],
+        "error": "",
+        "raw": ""
+      },
+      {
+        "page": 4,
+        "fileName": "④自動車のコピー.pdf",
+        "pageTitle": "自動車",
+        "ads": [
+          {
+            "name": "(株)奄美車検センター",
+            "industry": "自動車",
+            "industryDetail": "車検・整備・新車販売・中古車販売・鈑金塗装",
+            "size": "1/4ページ",
+            "city": "奄美市",
+            "catch": "毎月定額でクルマに乗れる！",
+            "points": [
+              "1日車検対応",
+              "メーカー保証終了後も2年間保証が続く",
+              "九州運輸局指定民間車検工場"
+            ],
+            "phone": "0997-69-3153",
+            "instagram": ""
+          },
+          {
+            "name": "SNS（スーパー乗るだけセット）",
+            "industry": "自動車",
+            "industryDetail": "新車リース",
+            "size": "1/4ページ",
+            "city": "",
+            "catch": "新車がお得に乗れる！",
+            "points": [
+              "月々定額8,800円〜",
+              "お客様はガソリンを入れて乗るだけ",
+              "簡単・手軽なリースプラン"
+            ],
+            "phone": "",
+            "instagram": ""
+          },
+          {
+            "name": "(有)坂元モータース",
+            "industry": "自動車",
+            "industryDetail": "自動車販売・整備",
+            "size": "小枠",
+            "city": "大島郡龍郷町",
+            "catch": "",
+            "points": [
+              "営業時間 9:00〜17:30",
+              "FAXあり",
+              "電話でのお問い合わせ可"
+            ],
+            "phone": "0997-62-5708",
+            "instagram": ""
+          },
+          {
+            "name": "(株)奄美マイカーセンター",
+            "industry": "自動車",
+            "industryDetail": "自動車販売・整備",
+            "size": "小枠",
+            "city": "名瀬浦上町",
+            "catch": "",
+            "points": [
+              "営業時間 9:00〜17:00",
+              "FAXあり",
+              "各種車両取り扱い"
+            ],
+            "phone": "0997-53-1155",
+            "instagram": ""
+          }
+        ],
+        "error": "",
+        "raw": ""
+      },
+      {
+        "page": 5,
+        "fileName": "⑤自動車のコピー.pdf",
+        "pageTitle": "自動車案内",
+        "ads": [
+          {
+            "name": "株式会社ハトハマオート",
+            "industry": "自動車",
+            "industryDetail": "車検・新車中古車販売・整備",
+            "size": "1/4ページ",
+            "city": "奄美市名瀬大字浦上1133-5",
+            "catch": "激安車検 安さに挑戦！自信があります！",
+            "points": [
+              "大島車検実績No1 年間1,500台",
+              "新車・中古車販売あり",
+              "LINEでお問い合わせ可／HPあり"
+            ],
+            "phone": "53-5780",
+            "instagram": ""
+          },
+          {
+            "name": "カーボデー・なかはま",
+            "industry": "自動車",
+            "industryDetail": "車検整備・鈑金塗装（カーボディ）",
+            "size": "1/4ページ",
+            "city": "奄美市名瀬浦上1115-3",
+            "catch": "各種新車中古車販売 教職員共済指定整備工場",
+            "points": [
+              "JAF（日本自動車連盟）指定工場",
+              "教職員共済指定整備工場",
+              "各種車体整備・鈑金塗装対応"
+            ],
+            "phone": "0997-53-3450",
+            "instagram": ""
+          },
+          {
+            "name": "株式会社カワバタ",
+            "industry": "自動車",
+            "industryDetail": "新車中古車販売・整備・鈑金塗装",
+            "size": "小枠",
+            "city": "大島郡龍郷町浦268",
+            "catch": "",
+            "points": [
+              "新車販売・中古車販売",
+              "整備・鈑金塗装対応",
+              "整備士・鈑金塗装スタッフ募集"
+            ],
+            "phone": "0997-62-2054",
+            "instagram": ""
+          },
+          {
+            "name": "ダイヤオートサービス",
+            "industry": "自動車",
+            "industryDetail": "自動車整備・新車中古車販売",
+            "size": "小枠",
+            "city": "奄美市名瀬仲勝町5-8",
+            "catch": "九州運輸局認証工場",
+            "points": [
+              "新車・中古車取扱い可",
+              "九州運輸局認証工場(認証番号あり)",
+              "ロードサービス対応可能"
+            ],
+            "phone": "0997-69-4822",
+            "instagram": ""
+          },
+          {
+            "name": "大野組",
+            "industry": "自動車",
+            "industryDetail": "一般貨物自動車運送業",
+            "size": "小枠",
+            "city": "奄美市名瀬仲勝町5-8",
+            "catch": "一般貨物自動車運送事業 ロードサービス対応可能です",
+            "points": [
+              "一般貨物自動車運送事業",
+              "ロードサービス対応可",
+              "九運貨物第102号表記あり"
+            ],
+            "phone": "0997-69-4822",
+            "instagram": ""
+          }
+        ],
+        "error": "",
+        "raw": ""
+      },
+      {
+        "page": 6,
+        "fileName": "⑥お役立ちのコピー.pdf",
+        "pageTitle": "地域のお役立ち情報",
+        "ads": [
+          {
+            "name": "有限会社奄美通商",
+            "industry": "その他",
+            "industryDetail": "シロアリ対策・害虫獣駆除",
+            "size": "1/2ページ",
+            "city": "奄美市",
+            "catch": "シロアリ・害虫獣対策ならお任せください",
+            "points": [
+              "公共施設・宿泊施設・新築既存住宅等で実績多数",
+              "バリア工法、ベイト工法で徹底的に駆除予防",
+              "施工後は5年保証＋毎年無料シロアリ点検"
+            ],
+            "phone": "0997-53-0067",
+            "instagram": ""
+          },
+          {
+            "name": "株式会社池上工務店",
+            "industry": "工務店・建築/リフォーム/塗装・防水・板金",
+            "industryDetail": "新築・リフォーム・リノベーション・屋根工事",
+            "size": "1/4ページ",
+            "city": "瀬戸内町",
+            "catch": "安心して快適にいつまでも暮らせる。それが私たちのご提案する住まいです。",
+            "points": [
+              "新築・リフォーム・リノベーション対応",
+              "かごしま緑の工務店登録（R4-361号）",
+              "住宅あんしん事業者 登録あり"
+            ],
+            "phone": "0997-76-3885",
+            "instagram": ""
+          }
+        ],
+        "error": "",
+        "raw": ""
+      },
+      {
+        "page": 7,
+        "fileName": "⑦お役立ち1のコピー.pdf",
+        "pageTitle": "地域のお役立ち情報",
+        "ads": [
+          {
+            "name": "有限会社 佐藤防水",
+            "industry": "リフォーム/塗装・防水・板金",
+            "industryDetail": "防水・外壁改修・塗装",
+            "size": "1/4ページ",
+            "city": "奄美市",
+            "catch": "雨漏り調査・防水・塗装　外壁改修・外壁調査診断の専門店",
+            "points": [
+              "雨漏り調査",
+              "防水工事",
+              "外壁改修・調査診断"
+            ],
+            "phone": "0997-54-1048",
+            "instagram": ""
+          },
+          {
+            "name": "便利屋 松竹 (Shochiku)",
+            "industry": "その他",
+            "industryDetail": "便利屋（代行サービス・草刈り・運搬等）",
+            "size": "1/4ページ",
+            "city": "奄美市",
+            "catch": "町の便利屋さん",
+            "points": [
+              "墓参り代行",
+              "買い物代行",
+              "草刈り・剪定・家財・家電処分・ミニ運搬（引っ越し）"
+            ],
+            "phone": "070-6681-3462",
+            "instagram": ""
+          },
+          {
+            "name": "青葉社互助センター",
+            "industry": "葬祭",
+            "industryDetail": "葬祭・斎場運営",
+            "size": "1/4ページ",
+            "city": "奄美市",
+            "catch": "私たちが何よりも大切にしているもの…それは「心の絆」です。",
+            "points": [
+              "中央斎場・第二斎場あり",
+              "各種会館（青葉会館・メモリー会館）",
+              "24時間365日受付"
+            ],
+            "phone": "0997-52-3492",
+            "instagram": ""
+          },
+          {
+            "name": "有限会社 福塗装店",
+            "industry": "リフォーム/塗装・防水・板金",
+            "industryDetail": "建築塗装全般・防水請負",
+            "size": "小枠",
+            "city": "大島郡瀬戸内町",
+            "catch": "",
+            "points": [
+              "建築塗装全般",
+              "防水請負業",
+              "県知事許可（番号記載）"
+            ],
+            "phone": "0997-72-0526",
+            "instagram": ""
+          },
+          {
+            "name": "米田クリーニング店",
+            "industry": "小売",
+            "industryDetail": "クリーニング店",
+            "size": "小枠",
+            "city": "大島郡龍郷町",
+            "catch": "",
+            "points": [
+              "1点1点丁寧にしみ抜き",
+              "営業時間 08:40〜20:00",
+              "定休日 日曜日・学生服の割引あり"
+            ],
+            "phone": "0997-62-3819",
+            "instagram": ""
+          }
+        ],
+        "error": "",
+        "raw": ""
+      },
+      {
+        "page": 8,
+        "fileName": "⑧介護福祉特集のコピー.pdf",
+        "pageTitle": "病院・介護・歯科 特集",
+        "ads": [
+          {
+            "name": "あさに歯科医院",
+            "industry": "医療・歯科",
+            "industryDetail": "歯科医院",
+            "size": "1/4ページ",
+            "city": "奄美市",
+            "catch": "スタッフ募集中！お気軽にお問合せください。",
+            "points": [
+              "訪問診療あり",
+              "診療時間 9:00～12:00 / 14:00～19:00（※土曜は18:00まで）",
+              "休診：水・日曜・祝日"
+            ],
+            "phone": "0997-52-4540",
+            "instagram": ""
+          },
+          {
+            "name": "あかおぎ歯科医院",
+            "industry": "医療・歯科",
+            "industryDetail": "歯科医院",
+            "size": "1/4ページ",
+            "city": "龍郷町",
+            "catch": "",
+            "points": [
+              "診療時間 9:00～12:00 / 13:00～18:00（※木曜は17:00まで）",
+              "訪問診療あり",
+              "休診：土日祝日"
+            ],
+            "phone": "0997-55-4450",
+            "instagram": ""
+          },
+          {
+            "name": "株式会社 健光・調剤薬局グループ",
+            "industry": "小売",
+            "industryDetail": "調剤薬局（薬局チェーン）",
+            "size": "1/4ページ",
+            "city": "",
+            "catch": "どちらの医療機関からの処方せんも受け付けます。",
+            "points": [
+              "複数店舗で調剤対応",
+              "訪問服薬指導あり",
+              "各店舗の連絡先を掲載"
+            ],
+            "phone": "0997-58-7088",
+            "instagram": ""
+          }
+        ],
+        "error": "",
+        "raw": ""
+      },
+      {
+        "page": 9,
+        "fileName": "⑨安心メール　A4原稿のコピー.pdf",
+        "pageTitle": "学校安心メール協賛　企業の地域貢献＆事業",
+        "ads": [
+          {
+            "name": "turtle ad",
+            "industry": "その他",
+            "industryDetail": "安心メール正規代理店／広告・申込窓口",
+            "size": "1/4ページ",
+            "city": "鹿児島市",
+            "catch": "安心メールに関するお申込みや、お問い合わせはコチラ",
+            "points": [
+              "安心メール正規代理店（鹿児島エリア）",
+              "申込・問い合わせ窓口を担当",
+              "電話・FAXでの対応可能"
+            ],
+            "phone": "099-210-3511",
+            "instagram": ""
+          },
+          {
+            "name": "TECHNOMIX",
+            "industry": "その他",
+            "industryDetail": "安心メール運営会社（システム提供）",
+            "size": "小枠",
+            "city": "",
+            "catch": "安心メール運営会社",
+            "points": [
+              "システム提供・運営",
+              "学校向けメール配信サービス",
+              "CSRに関する紹介実績"
+            ],
+            "phone": "",
+            "instagram": ""
+          }
+        ],
+        "error": "",
+        "raw": ""
+      },
+      {
+        "page": 10,
+        "fileName": "⑩飲食タイトルのコピー.pdf",
+        "pageTitle": "奄美大島エリア（おすすめグルメ情報）",
+        "ads": [],
+        "error": "",
+        "raw": ""
+      },
+      {
+        "page": 11,
+        "fileName": "⑪屋仁川マップのコピー.pdf",
+        "pageTitle": "飲食店案内",
+        "ads": [
+          {
+            "name": "123MART",
+            "industry": "コンビニ・お買い物",
+            "industryDetail": "コンビニエンスストア",
+            "size": "小枠",
+            "city": "奄美市",
+            "catch": "",
+            "points": [],
+            "phone": "",
+            "instagram": ""
+          },
+          {
+            "name": "ファミリーマート 名瀬港町店",
+            "industry": "コンビニ・お買い物",
+            "industryDetail": "コンビニエンスストア",
+            "size": "小枠",
+            "city": "奄美市",
+            "catch": "",
+            "points": [],
+            "phone": "",
+            "instagram": ""
+          },
+          {
+            "name": "AMAMI BEER HALL 奄美ビアホール",
+            "industry": "飲食",
+            "industryDetail": "ビアホール・クラフトビール",
+            "size": "小枠",
+            "city": "奄美市",
+            "catch": "AMAMI BEER HALL",
+            "points": [
+              "クラフトビール豊富",
+              "地元の味と合わせて楽しめる",
+              "店内の雰囲気良好"
+            ],
+            "phone": "",
+            "instagram": ""
+          },
+          {
+            "name": "満月",
+            "industry": "飲食",
+            "industryDetail": "お好み焼き",
+            "size": "小枠",
+            "city": "奄美市",
+            "catch": "満月のお好み焼き",
+            "points": [],
+            "phone": "",
+            "instagram": ""
+          },
+          {
+            "name": "小料理 ホの花",
+            "industry": "飲食",
+            "industryDetail": "小料理屋",
+            "size": "小枠",
+            "city": "奄美市",
+            "catch": "",
+            "points": [],
+            "phone": "",
+            "instagram": ""
+          },
+          {
+            "name": "にくまる亭",
+            "industry": "飲食",
+            "industryDetail": "溶岩焼ステーキ",
+            "size": "小枠",
+            "city": "奄美市",
+            "catch": "溶岩焼ステーキ",
+            "points": [],
+            "phone": "",
+            "instagram": ""
+          },
+          {
+            "name": "島の伊酒屋 いっさごれ",
+            "industry": "飲食",
+            "industryDetail": "居酒屋",
+            "size": "小枠",
+            "city": "奄美市",
+            "catch": "",
+            "points": [],
+            "phone": "",
+            "instagram": ""
+          },
+          {
+            "name": "グリーンストア 入舟店",
+            "industry": "小売",
+            "industryDetail": "食料品・スーパー",
+            "size": "小枠",
+            "city": "奄美市",
+            "catch": "",
+            "points": [],
+            "phone": "",
+            "instagram": ""
+          },
+          {
+            "name": "Lounge Bloom",
+            "industry": "飲食",
+            "industryDetail": "ラウンジ・BAR",
+            "size": "小枠",
+            "city": "奄美市",
+            "catch": "",
+            "points": [],
+            "phone": "",
+            "instagram": ""
+          },
+          {
+            "name": "Lounge JEWEL",
+            "industry": "飲食",
+            "industryDetail": "ラウンジ・BAR",
+            "size": "小枠",
+            "city": "奄美市",
+            "catch": "",
+            "points": [],
+            "phone": "",
+            "instagram": ""
+          },
+          {
+            "name": "ラウンジ マリン",
+            "industry": "飲食",
+            "industryDetail": "ラウンジ・BAR",
+            "size": "小枠",
+            "city": "奄美市",
+            "catch": "",
+            "points": [],
+            "phone": "",
+            "instagram": ""
+          },
+          {
+            "name": "パンダのねぐら",
+            "industry": "観光・宿泊",
+            "industryDetail": "宿泊施設",
+            "size": "小枠",
+            "city": "奄美市",
+            "catch": "",
+            "points": [],
+            "phone": "",
+            "instagram": ""
+          },
+          {
+            "name": "NOANOA",
+            "industry": "飲食",
+            "industryDetail": "カレー専門店",
+            "size": "小枠",
+            "city": "奄美市",
+            "catch": "和光町にあるカレー専門店 NOANOA",
+            "points": [],
+            "phone": "",
+            "instagram": ""
+          }
+        ],
+        "error": "",
+        "raw": ""
+      },
+      {
+        "page": 12,
+        "fileName": "⑫2026にくまる亭1ページのコピー.pdf",
+        "pageTitle": "飲食店案内",
+        "ads": [
+          {
+            "name": "にくまる亭",
+            "industry": "飲食",
+            "industryDetail": "溶岩焼ステーキ",
+            "size": "1ページ",
+            "city": "奄美市",
+            "catch": "こだわりの溶岩石／贅沢をリーズナブルに。",
+            "points": [
+              "遠赤外線効果で素材のうまみを閉じ込めジューシーに焼きあがる",
+              "カロリーカット（余分な脂を吸い取りヘルシーに）",
+              "耐熱性で冷めにくく最後まで熱々で美味しく召し上がれる"
+            ],
+            "phone": "0997-58-5288",
+            "instagram": ""
+          }
+        ],
+        "error": "",
+        "raw": ""
+      },
+      {
+        "page": 13,
+        "fileName": "⑬奄美飲食のコピー.pdf",
+        "pageTitle": "飲食店案内（奄美大島）",
+        "ads": [
+          {
+            "name": "AMAMI BEER HALL",
+            "industry": "飲食",
+            "industryDetail": "ビアホール／レストラン",
+            "size": "1/2ページ",
+            "city": "奄美市",
+            "catch": "奄美ならでは　料理に島ビール「樽生」飲めるのはここだけ",
+            "points": [
+              "豊富なオリジナルトロピカルドリンクと黒糖焼酎",
+              "島の郷土料理と島素材の島ビールレストラン",
+              "和洋中宴会コース受付（25名様以上貸切60名まで）"
+            ],
+            "phone": "0997-58-8100",
+            "instagram": ""
+          },
+          {
+            "name": "いっさごれ",
+            "industry": "飲食",
+            "industryDetail": "居酒屋／和洋創作料理",
+            "size": "1/4ページ",
+            "city": "奄美市",
+            "catch": "島の食材を使った和洋創作料理",
+            "points": [
+              "人気！飲み放題付きコース料理あり",
+              "ランチあり",
+              "ディナー営業あり"
+            ],
+            "phone": "0997-54-2575",
+            "instagram": ""
+          },
+          {
+            "name": "NUA NUA（ヌアヌア）",
+            "industry": "飲食",
+            "industryDetail": "カレー専門店",
+            "size": "小枠",
+            "city": "奄美市名瀬和光町",
+            "catch": "テイクアウトも出来ます!!　従業員募集中！",
+            "points": [
+              "カレー専門店",
+              "テイクアウト対応",
+              "未経験者OKでスタッフ募集中"
+            ],
+            "phone": "0997-54-1254",
+            "instagram": ""
+          }
+        ],
+        "error": "",
+        "raw": ""
+      },
+      {
+        "page": 14,
+        "fileName": "⑭飲食店案内のコピー.pdf",
+        "pageTitle": "おすすめ飲食店",
+        "ads": [
+          {
+            "name": "AMAMI BEER HALL 奄美ビアホール",
+            "industry": "飲食",
+            "industryDetail": "ビアホール／クラフトビール",
+            "size": "1/4ページ",
+            "city": "奄美市",
+            "catch": "",
+            "points": [
+              "クラフトビール各種",
+              "ハンバーガーなど多彩なフード",
+              "雰囲気の良い店内"
+            ],
+            "phone": "0997-58-8100",
+            "instagram": ""
+          },
+          {
+            "name": "奄美大島料理 かめ",
+            "industry": "飲食",
+            "industryDetail": "郷土料理（奄美大島料理）",
+            "size": "1/4ページ",
+            "city": "奄美市",
+            "catch": "",
+            "points": [
+              "奄美大島の郷土料理",
+              "豊富なメニュー",
+              "ランチ・ディナー営業"
+            ],
+            "phone": "0997-57-1222",
+            "instagram": ""
+          },
+          {
+            "name": "満月のお好み焼 名瀬店",
+            "industry": "飲食",
+            "industryDetail": "お好み焼き・鉄板焼き",
+            "size": "1/4ページ",
+            "city": "奄美市",
+            "catch": "",
+            "points": [
+              "お好み焼き専門店",
+              "鉄板で仕上げる調理",
+              "地元で人気"
+            ],
+            "phone": "0997-53-2052",
+            "instagram": ""
+          },
+          {
+            "name": "カレー専門店 NOANOA",
+            "industry": "飲食",
+            "industryDetail": "カレー専門店",
+            "size": "1/4ページ",
+            "city": "奄美市",
+            "catch": "",
+            "points": [
+              "カレー専門",
+              "売切れ次第終了の人気店",
+              "多彩なトッピング"
+            ],
+            "phone": "0997-54-1254",
+            "instagram": ""
+          },
+          {
+            "name": "溶岩焼ステーキ にくまる亭",
+            "industry": "飲食",
+            "industryDetail": "ステーキ・溶岩焼き",
+            "size": "1/4ページ",
+            "city": "奄美市",
+            "catch": "",
+            "points": [
+              "溶岩焼きステーキ",
+              "ボリュームある肉料理",
+              "目を引く盛り付け"
+            ],
+            "phone": "0997-58-5288",
+            "instagram": ""
+          },
+          {
+            "name": "黒酢ダイニング 縁",
+            "industry": "飲食",
+            "industryDetail": "奄美料理・居酒屋",
+            "size": "1/4ページ",
+            "city": "奄美市",
+            "catch": "",
+            "points": [
+              "奄美料理を提供",
+              "黒酢を使った料理",
+              "刺身など海鮮メニューあり"
+            ],
+            "phone": "0997-58-8809",
+            "instagram": ""
+          }
+        ],
+        "error": "",
+        "raw": ""
+      },
+      {
+        "page": 15,
+        "fileName": "⑮飲食店案内のコピー.pdf",
+        "pageTitle": "飲食店案内",
+        "ads": [
+          {
+            "name": "島料理 木の花",
+            "industry": "飲食",
+            "industryDetail": "島料理",
+            "size": "1/4ページ",
+            "city": "奄美市",
+            "catch": "",
+            "points": [],
+            "phone": "0997-53-6657",
+            "instagram": ""
+          },
+          {
+            "name": "島の伊酒屋 いっさごれ",
+            "industry": "飲食",
+            "industryDetail": "居酒屋",
+            "size": "1/4ページ",
+            "city": "奄美市",
+            "catch": "おすすめ！",
+            "points": [],
+            "phone": "0997-54-2575",
+            "instagram": ""
+          },
+          {
+            "name": "居酒屋 若大将",
+            "industry": "飲食",
+            "industryDetail": "居酒屋",
+            "size": "1/4ページ",
+            "city": "奄美市",
+            "catch": "おすすめ！",
+            "points": [],
+            "phone": "0997-53-6167",
+            "instagram": ""
+          },
+          {
+            "name": "Lounge Bloom",
+            "industry": "飲食",
+            "industryDetail": "ラウンジ",
+            "size": "1/4ページ",
+            "city": "奄美市",
+            "catch": "ゆったりとくつろげる時間と空間を。心からやすらげるお店です。ぜひ一度お立ち寄り下さい。",
+            "points": [],
+            "phone": "0997-52-8595",
+            "instagram": ""
+          },
+          {
+            "name": "Amusement Bar Area13",
+            "industry": "ゴルフ・レジャー",
+            "industryDetail": "アミューズメントバー",
+            "size": "1/4ページ",
+            "city": "奄美市",
+            "catch": "POINT!",
+            "points": [
+              "最大120人",
+              "カウンター席あり",
+              "各種パーティ対応可"
+            ],
+            "phone": "0997-54-5105",
+            "instagram": ""
+          },
+          {
+            "name": "満月のお好み焼",
+            "industry": "飲食",
+            "industryDetail": "お好み焼き/テイクアウト",
+            "size": "1/2ページ",
+            "city": "奄美市",
+            "catch": "お持ち帰り注文はお電話でどうぞ！",
+            "points": [
+              "テイクアウト専門",
+              "豊富なトッピングメニュー",
+              "営業時間11:00〜22:00（ラストオーダー）"
+            ],
+            "phone": "0997-53-2052",
+            "instagram": ""
+          }
+        ],
+        "error": "",
+        "raw": ""
+      },
+      {
+        "page": 16,
+        "fileName": "⑯マップ右のコピー.pdf",
+        "pageTitle": "奄美大島マップ",
+        "ads": [
+          {
+            "name": "すえひろ薬局 朝日店",
+            "industry": "医療・歯科",
+            "industryDetail": "薬局",
+            "size": "小枠",
+            "city": "",
+            "catch": "",
+            "points": [],
+            "phone": "",
+            "instagram": ""
+          },
+          {
+            "name": "カーポテーなかはま",
+            "industry": "自動車",
+            "industryDetail": "",
+            "size": "小枠",
+            "city": "",
+            "catch": "",
+            "points": [],
+            "phone": "",
+            "instagram": ""
+          },
+          {
+            "name": "ダイヤオートサービス",
+            "industry": "自動車",
+            "industryDetail": "",
+            "size": "小枠",
+            "city": "",
+            "catch": "",
+            "points": [],
+            "phone": "",
+            "instagram": ""
+          },
+          {
+            "name": "ノアノア 大野組",
+            "industry": "その他",
+            "industryDetail": "",
+            "size": "小枠",
+            "city": "",
+            "catch": "",
+            "points": [],
+            "phone": "",
+            "instagram": ""
+          },
+          {
+            "name": "(株)ハトハマオート本店",
+            "industry": "自動車",
+            "industryDetail": "自動車販売・整備",
+            "size": "小枠",
+            "city": "",
+            "catch": "",
+            "points": [],
+            "phone": "",
+            "instagram": ""
+          },
+          {
+            "name": "有)奄美通商",
+            "industry": "小売",
+            "industryDetail": "",
+            "size": "小枠",
+            "city": "",
+            "catch": "",
+            "points": [],
+            "phone": "",
+            "instagram": ""
+          },
+          {
+            "name": "(株)山畑自動車",
+            "industry": "自動車",
+            "industryDetail": "",
+            "size": "小枠",
+            "city": "",
+            "catch": "",
+            "points": [],
+            "phone": "",
+            "instagram": ""
+          },
+          {
+            "name": "(株)奄美車検センター",
+            "industry": "自動車",
+            "industryDetail": "車検整備",
+            "size": "小枠",
+            "city": "",
+            "catch": "",
+            "points": [],
+            "phone": "",
+            "instagram": ""
+          },
+          {
+            "name": "(株)奄美マイカーセンター",
+            "industry": "自動車",
+            "industryDetail": "中古車販売",
+            "size": "小枠",
+            "city": "",
+            "catch": "",
+            "points": [],
+            "phone": "",
+            "instagram": ""
+          },
+          {
+            "name": "びおら薬局",
+            "industry": "医療・歯科",
+            "industryDetail": "薬局",
+            "size": "小枠",
+            "city": "",
+            "catch": "",
+            "points": [],
+            "phone": "",
+            "instagram": ""
+          },
+          {
+            "name": "林養社互助センター",
+            "industry": "葬祭",
+            "industryDetail": "互助会・葬祭",
+            "size": "小枠",
+            "city": "",
+            "catch": "",
+            "points": [],
+            "phone": "",
+            "instagram": ""
+          },
+          {
+            "name": "佐藤防水(有)",
+            "industry": "工務店・建築/リフォーム/塗装・防水・板金",
+            "industryDetail": "防水工事",
+            "size": "小枠",
+            "city": "",
+            "catch": "",
+            "points": [],
+            "phone": "",
+            "instagram": ""
+          },
+          {
+            "name": "大成オートサービス",
+            "industry": "自動車",
+            "industryDetail": "",
+            "size": "小枠",
+            "city": "",
+            "catch": "",
+            "points": [],
+            "phone": "",
+            "instagram": ""
+          },
+          {
+            "name": "あさこ歯科医院",
+            "industry": "医療・歯科",
+            "industryDetail": "歯科医院",
+            "size": "小枠",
+            "city": "",
+            "catch": "",
+            "points": [],
+            "phone": "",
+            "instagram": ""
+          },
+          {
+            "name": "(株)タバタオートセンター",
+            "industry": "自動車",
+            "industryDetail": "",
+            "size": "小枠",
+            "city": "",
+            "catch": "",
+            "points": [],
+            "phone": "",
+            "instagram": ""
+          },
+          {
+            "name": "米田クリーニング店",
+            "industry": "小売",
+            "industryDetail": "クリーニング店",
+            "size": "小枠",
+            "city": "",
+            "catch": "",
+            "points": [],
+            "phone": "",
+            "instagram": ""
+          },
+          {
+            "name": "(株)ハトハマオート 龍郷店",
+            "industry": "自動車",
+            "industryDetail": "自動車販売・整備",
+            "size": "小枠",
+            "city": "龍郷町",
+            "catch": "",
+            "points": [],
+            "phone": "",
+            "instagram": ""
+          },
+          {
+            "name": "(有)坂元モータース",
+            "industry": "自動車",
+            "industryDetail": "",
+            "size": "小枠",
+            "city": "",
+            "catch": "",
+            "points": [],
+            "phone": "",
+            "instagram": ""
+          },
+          {
+            "name": "ホンダカーズ大島奄美店",
+            "industry": "自動車",
+            "industryDetail": "自動車販売",
+            "size": "小枠",
+            "city": "",
+            "catch": "",
+            "points": [],
+            "phone": "",
+            "instagram": ""
+          },
+          {
+            "name": "古仁屋調剤薬局",
+            "industry": "医療・歯科",
+            "industryDetail": "調剤薬局",
+            "size": "小枠",
+            "city": "",
+            "catch": "",
+            "points": [],
+            "phone": "",
+            "instagram": ""
+          },
+          {
+            "name": "マリン薬局",
+            "industry": "医療・歯科",
+            "industryDetail": "薬局",
+            "size": "小枠",
+            "city": "",
+            "catch": "",
+            "points": [],
+            "phone": "",
+            "instagram": ""
+          },
+          {
+            "name": "(有)福盛塗装店",
+            "industry": "工務店・建築/リフォーム/塗装・防水・板金",
+            "industryDetail": "塗装",
+            "size": "小枠",
+            "city": "",
+            "catch": "",
+            "points": [],
+            "phone": "",
+            "instagram": ""
+          },
+          {
+            "name": "(株)池上工務店",
+            "industry": "工務店・建築/リフォーム/塗装・防水・板金",
+            "industryDetail": "工務店",
+            "size": "小枠",
+            "city": "",
+            "catch": "",
+            "points": [],
+            "phone": "",
+            "instagram": ""
+          },
+          {
+            "name": "南部調剤薬局",
+            "industry": "医療・歯科",
+            "industryDetail": "調剤薬局",
+            "size": "小枠",
+            "city": "",
+            "catch": "",
+            "points": [],
+            "phone": "",
+            "instagram": ""
+          },
+          {
+            "name": "釣りイカダ宇検",
+            "industry": "ゴルフ・レジャー",
+            "industryDetail": "釣り・レジャー",
+            "size": "小枠",
+            "city": "宇検村",
+            "catch": "",
+            "points": [],
+            "phone": "",
+            "instagram": ""
+          },
+          {
+            "name": "宇検薬局",
+            "industry": "医療・歯科",
+            "industryDetail": "薬局",
+            "size": "小枠",
+            "city": "宇検村",
+            "catch": "",
+            "points": [],
+            "phone": "",
+            "instagram": ""
+          },
+          {
+            "name": "すみよう薬局",
+            "industry": "医療・歯科",
+            "industryDetail": "薬局",
+            "size": "小枠",
+            "city": "",
+            "catch": "",
+            "points": [],
+            "phone": "",
+            "instagram": ""
+          }
+        ],
+        "error": "",
+        "raw": ""
+      },
+      {
+        "page": 17,
+        "fileName": "⑰マップ右のコピー.pdf",
+        "pageTitle": "奄美大島 世界自然遺産",
+        "ads": [],
+        "error": "",
+        "raw": ""
+      },
+      {
+        "page": 18,
+        "fileName": "⑱奄美観光のコピー.pdf",
+        "pageTitle": "飲食店・宿泊・レンタカー案内",
+        "ads": [
+          {
+            "name": "奄美鶏飯 大野家",
+            "industry": "飲食",
+            "industryDetail": "鶏飯・お土産用鶏飯セット",
+            "size": "1/4ページ",
+            "city": "奄美市",
+            "catch": "おみやげやギフトに最適！本格奄美鶏飯",
+            "points": [
+              "鶏飯のお土産セット販売",
+              "テイクアウト・通信販売対応（Instagram・LINE・メール）",
+              "公式LINEあり・注文可"
+            ],
+            "phone": "090-9700-6232",
+            "instagram": ""
+          },
+          {
+            "name": "奄美大野家レンタカー",
+            "industry": "自動車",
+            "industryDetail": "レンタカー",
+            "size": "小枠",
+            "city": "奄美市",
+            "catch": "島民割り 詳しくはお問い合わせ下さい！",
+            "points": [
+              "車種別料金設定（軽・コンパクト・ライトバン・ミニバン）",
+              "スカイパーキング提携",
+              "島民割あり"
+            ],
+            "phone": "0997-58-8065 / 070-4718-4433",
+            "instagram": ""
+          },
+          {
+            "name": "シティーホテル奄美",
+            "industry": "観光・宿泊",
+            "industryDetail": "ホテル",
+            "size": "1/2ページ",
+            "city": "奄美市",
+            "catch": "海が見えるホテル",
+            "points": [
+              "客室34室（全53名収容）",
+              "会員割引あり・各種客室あり（シングル/ツイン/ダブル等）",
+              "ロビー・インターネット・コインランドリー等施設完備"
+            ],
+            "phone": "0997-52-7222",
+            "instagram": ""
+          },
+          {
+            "name": "くろうさぎレンタカー",
+            "industry": "自動車",
+            "industryDetail": "レンタカー",
+            "size": "小枠",
+            "city": "笠利町",
+            "catch": "",
+            "points": [
+              "営業時間 8:00〜18:30"
+            ],
+            "phone": "0997-63-0600",
+            "instagram": ""
+          },
+          {
+            "name": "ホンダレンタカー奄美空港店",
+            "industry": "自動車",
+            "industryDetail": "レンタカー",
+            "size": "小枠",
+            "city": "笠利町",
+            "catch": "",
+            "points": [
+              "営業時間 8:00〜19:00"
+            ],
+            "phone": "0997-57-1450",
+            "instagram": ""
+          },
+          {
+            "name": "釣りイカダ宇検",
+            "industry": "ゴルフ・レジャー",
+            "industryDetail": "釣りイカダ（レジャー・釣り体験）",
+            "size": "小枠",
+            "city": "宇検村",
+            "catch": "",
+            "points": [
+              "営業時間 8:00〜17:00（季節変動あり）",
+              "要予約（前日までの予約推奨）"
+            ],
+            "phone": "0997-67-6633",
+            "instagram": ""
+          }
+        ],
+        "error": "",
+        "raw": ""
+      },
+      {
+        "page": 19,
+        "fileName": "⑲求人特集1のコピー.pdf",
+        "pageTitle": "求人情報",
+        "ads": [
+          {
+            "name": "Honda Cars 大島",
+            "industry": "自動車",
+            "industryDetail": "新車中古車販売・レンタカー・整備・鈑金塗装・保険",
+            "size": "1/4ページ",
+            "city": "奄美市",
+            "catch": "正社員・アルバイトOK！整備士 営業 レンタカー",
+            "points": [
+              "全メーカー新車中古車販売",
+              "車検・整備・鈑金塗装・保険",
+              "安くて・早くて・キレイ"
+            ],
+            "phone": "0997-55-4071",
+            "instagram": ""
+          },
+          {
+            "name": "ビッグツー 竜郷店（ビッグツー奄美店）",
+            "industry": "小売",
+            "industryDetail": "スーパーマーケット（スタッフ募集）",
+            "size": "1/4ページ",
+            "city": "龍郷町",
+            "catch": "スタッフ募集！",
+            "points": [
+              "地域密着の総合スーパー",
+              "お気軽にお問い合わせください",
+              "幅広い商品を取り扱い"
+            ],
+            "phone": "0997-55-4100",
+            "instagram": ""
+          },
+          {
+            "name": "シティーホテル奄美",
+            "industry": "観光・宿泊",
+            "industryDetail": "ホテル（フロント従業員募集）",
+            "size": "小枠",
+            "city": "奄美市名瀬",
+            "catch": "ホテルフロント　従業員募集",
+            "points": [
+              "日給8,000円〜（試用期間あり）",
+              "シフト制・社会保険等あり",
+              "未経験者OK"
+            ],
+            "phone": "0997-52-7222",
+            "instagram": ""
+          },
+          {
+            "name": "有限会社カワバタ",
+            "industry": "自動車",
+            "industryDetail": "自動車整備・自動車鈑金塗装",
+            "size": "小枠",
+            "city": "大島郡龍郷町",
+            "catch": "自動車整備士・自動車鈑金塗装募集",
+            "points": [
+              "資格・未経験OK",
+              "各種手当あり",
+              "日曜・祝日休みあり"
+            ],
+            "phone": "0997-62-2054",
+            "instagram": ""
+          },
+          {
+            "name": "株式会社フレスコ",
+            "industry": "小売",
+            "industryDetail": "家電配送スタッフ募集",
+            "size": "小枠",
+            "city": "名瀬大字小宿？（一部判読不可）",
+            "catch": "家電配送スタッフ募集",
+            "points": [
+              "給与:250,000円〜400,000円（試用期間あり）",
+              "社会保険完備・未経験者OK",
+              "配送・設置業務"
+            ],
+            "phone": "080-9194-6006",
+            "instagram": ""
+          }
+        ],
+        "error": "",
+        "raw": ""
+      },
+      {
+        "page": 20,
+        "fileName": "⑳奄美大島表紙1のコピー.pdf",
+        "pageTitle": "自動車",
+        "ads": [
+          {
+            "name": "Honda Cars 大島",
+            "industry": "自動車",
+            "industryDetail": "ホンダディーラー・ショールーム・レンタカー",
+            "size": "1/4ページ",
+            "city": "",
+            "catch": "車検整備・キズ・ヘコミの110番 安くて・早くて・キレイ",
+            "points": [
+              "ホンダ正規ディーラー",
+              "ショールーム・レンタカー複数拠点",
+              "各種ローン・リース取扱い"
+            ],
+            "phone": "",
+            "instagram": ""
+          },
+          {
+            "name": "(株)奄美車検センター",
+            "industry": "自動車",
+            "industryDetail": "車検整備・新車・中古車販売",
+            "size": "1/4ページ",
+            "city": "奄美市",
+            "catch": "毎月定額でクルマに乗れる！ 1日車検も対応中!!",
+            "points": [
+              "九州運輸局指定民間車検工場",
+              "メーカー保証終了後も2年間保証が続く",
+              "新車・中古車販売・車検・一般整備・鈑金塗装"
+            ],
+            "phone": "0997-69-3153",
+            "instagram": ""
+          },
+          {
+            "name": "ハトハマオート",
+            "industry": "自動車",
+            "industryDetail": "車検・中古車販売",
+            "size": "1/4ページ",
+            "city": "奄美市",
+            "catch": "激安車検",
+            "points": [
+              "大島車検実績No.1 年間1,500台",
+              "安さに挑戦・自信があります",
+              "満足させます"
+            ],
+            "phone": "53-5780",
+            "instagram": ""
+          },
+          {
+            "name": "turtle ad",
+            "industry": "行政・団体",
+            "industryDetail": "広告企画・発行",
+            "size": "小枠",
+            "city": "鹿児島市",
+            "catch": "企画・発行",
+            "points": [
+              "広告企画・発行を担当",
+              "TEL・FAXでの問い合わせ窓口",
+              "URL・メール記載あり"
+            ],
+            "phone": "099-210-3511",
+            "instagram": ""
+          }
+        ],
+        "error": "",
+        "raw": ""
+      }
+    ]
+  }
+]

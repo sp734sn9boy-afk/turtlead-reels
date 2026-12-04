@@ -1,0 +1,473 @@
+[
+  {
+    "area": "minamikyushu",
+    "region": "南薩",
+    "areaName": "南九州市",
+    "readAt": "2026-11-05T07:48:53.065Z",
+    "skipped": [],
+    "pageCount": 12,
+    "pages": [
+      {
+        "page": 1,
+        "fileName": "①2026南九州市表紙のコピー.pdf",
+        "pageTitle": "南九州市マイタウンガイド（表紙）",
+        "ads": [
+          {
+            "name": "マイタウンガイド",
+            "industry": "その他",
+            "industryDetail": "地域情報誌・フリーペーパー",
+            "size": "1ページ",
+            "city": "",
+            "catch": "地域のお役立ち情報　是非お持ち帰りください",
+            "points": [
+              "地域のお得な情報が盛り沢山",
+              "スマホで見れる",
+              "Instagramあり (@MY_TOWN_GUIDE)"
+            ],
+            "phone": "",
+            "instagram": "@MY_TOWN_GUIDE"
+          }
+        ],
+        "error": "",
+        "raw": ""
+      },
+      {
+        "page": 2,
+        "fileName": "②塗木板金塗装1ページ2025マイホームガイドvol3のコピー.pdf",
+        "pageTitle": "屋根・外壁・板金工事",
+        "ads": [
+          {
+            "name": "株式会社塗木板金塗装",
+            "industry": "リフォーム/塗装・防水・板金",
+            "industryDetail": "屋根工事・外壁塗装・板金工事",
+            "size": "1ページ",
+            "city": "南九州市",
+            "catch": "一級塗装技能士がいるので安心・安全／塗装・板金工事でお悩みの方は是非相談下さい！",
+            "points": [
+              "一級塗装技能士在籍",
+              "高品質",
+              "低価格・無料見積り"
+            ],
+            "phone": "0993-84-0408",
+            "instagram": ""
+          }
+        ],
+        "error": "",
+        "raw": ""
+      },
+      {
+        "page": 3,
+        "fileName": "③日置住建1ページ2026のコピー.pdf",
+        "pageTitle": "新築・リフォーム・住宅設備・家屋解体・オール電化",
+        "ads": [
+          {
+            "name": "有限会社日置住建 / アイホーム設計",
+            "industry": "工務店・建築",
+            "industryDetail": "新築・リフォーム・スーパーウォール工法（高性能住宅）",
+            "size": "1/2ページ",
+            "city": "南九州市川辺町",
+            "catch": "住宅性能が暮らしを支える。",
+            "points": [
+              "スーパーウォール工法による高断熱・高気密住宅",
+              "新築・リフォーム対応で冬暖かく夏涼しい住まい実現",
+              "建替えやリフォームの相談に対応・求人募集あり"
+            ],
+            "phone": "0993-57-3222 / 090-9593-9755",
+            "instagram": ""
+          }
+        ],
+        "error": "",
+        "raw": ""
+      },
+      {
+        "page": 4,
+        "fileName": "④木のんホーム　1ページ3-1のコピー.pdf",
+        "pageTitle": "",
+        "ads": [],
+        "error": "parse: Unexpected end of JSON input",
+        "raw": "{\"error\":\"This operation expects the node's input data to contain a binary file 'data', but none was found [item 0]\"}"
+      },
+      {
+        "page": 5,
+        "fileName": "⑤安心メール　A4原稿のコピー.pdf",
+        "pageTitle": "学校安心メール協賛 企業の地域貢献＆事業",
+        "ads": [
+          {
+            "name": "TECHNOMIX",
+            "industry": "その他",
+            "industryDetail": "安心メール運営会社（メール配信サービス）",
+            "size": "1/2ページ",
+            "city": "",
+            "catch": "安心メール運営会社",
+            "points": [
+              "学校向けメール配信の運営",
+              "CSR（企業の地域貢献）に関する活動",
+              "協賛による地域とのつながり構築"
+            ],
+            "phone": "",
+            "instagram": ""
+          },
+          {
+            "name": "turtle ad",
+            "industry": "その他",
+            "industryDetail": "安心メール正規代理店（鹿児島エリア）",
+            "size": "1/4ページ",
+            "city": "鹿児島市",
+            "catch": "安心メールに関するお申込みや、お問い合わせはこちら",
+            "points": [
+              "鹿児島エリアの正規代理店",
+              "学校向け安心メールの申し込み窓口",
+              "電話での問い合わせ対応"
+            ],
+            "phone": "099-210-3511",
+            "instagram": ""
+          }
+        ],
+        "error": "",
+        "raw": ""
+      },
+      {
+        "page": 6,
+        "fileName": "⑥お役立ちのコピー.pdf",
+        "pageTitle": "地域のお役立ち情報",
+        "ads": [
+          {
+            "name": "株式会社 元脇板金工業",
+            "industry": "リフォーム/塗装・防水・板金",
+            "industryDetail": "建築板金工事（外壁工事・雨樋工事・屋根工事）",
+            "size": "1/2ページ",
+            "city": "指宿市",
+            "catch": "従業員募集！",
+            "points": [
+              "未経験者OK",
+              "経験者大歓迎",
+              "教育体制＆資格取得サポートでキャリアアップ"
+            ],
+            "phone": "0993-25-4114",
+            "instagram": ""
+          },
+          {
+            "name": "冨山塗装",
+            "industry": "リフォーム/塗装・防水・板金",
+            "industryDetail": "塗装工事・防水工事",
+            "size": "1/4ページ",
+            "city": "指宿市",
+            "catch": "塗装工事　防水工事",
+            "points": [
+              "官公庁工事対応",
+              "外壁・屋根の塗装",
+              "遮熱・断熱塗装・防水工事（屋根雨漏り等）"
+            ],
+            "phone": "0993-23-4552 / 携帯 090-9791-7346",
+            "instagram": ""
+          }
+        ],
+        "error": "",
+        "raw": ""
+      },
+      {
+        "page": 7,
+        "fileName": "⑦お役立ちのコピー.pdf",
+        "pageTitle": "地域のお役立ち情報",
+        "ads": [
+          {
+            "name": "上野住建",
+            "industry": "工務店・建築/リフォーム",
+            "industryDetail": "高性能住宅専門工務店",
+            "size": "1/2ページ",
+            "city": "南さつま市加世田東本町",
+            "catch": "お客様の健康と快適な暮らしを真剣に考えた家づくり",
+            "points": [
+              "高性能住宅専門",
+              "モデルハウス見学可（要予約）",
+              "自分家だからこだわりたい家づくりに寄り添う"
+            ],
+            "phone": "0993-52-2773",
+            "instagram": ""
+          },
+          {
+            "name": "えい中央温泉センター",
+            "industry": "観光・宿泊",
+            "industryDetail": "温泉センター",
+            "size": "小枠",
+            "city": "",
+            "catch": "えい中央温泉センター",
+            "points": [
+              "営業時間: 10時〜21時",
+              "休: 第2・4月曜/元旦",
+              "施設情報あり"
+            ],
+            "phone": "0993-36-3715",
+            "instagram": ""
+          },
+          {
+            "name": "ふれあいセンター わくわく川辺",
+            "industry": "観光・宿泊",
+            "industryDetail": "温泉・交流センター",
+            "size": "小枠",
+            "city": "",
+            "catch": "ふれあいセンター わくわく川辺",
+            "points": [
+              "営業時間: 10時〜21時",
+              "休: 第2・4水曜",
+              "地域交流施設"
+            ],
+            "phone": "0993-56-6288",
+            "instagram": ""
+          },
+          {
+            "name": "方違タタミ店",
+            "industry": "小売",
+            "industryDetail": "畳・ふすま（畳店）",
+            "size": "1/4ページ",
+            "city": "南九州市川辺町両添",
+            "catch": "畳張り替え始めました！",
+            "points": [
+              "一級畳技能士在籍",
+              "畳全般承ります",
+              "襖・網戸・張替対応"
+            ],
+            "phone": "0993-56-5250",
+            "instagram": ""
+          }
+        ],
+        "error": "",
+        "raw": ""
+      },
+      {
+        "page": 8,
+        "fileName": "⑧飲食タイトルのコピー.pdf",
+        "pageTitle": "南九州市 エリア（おすすめグルメ情報）",
+        "ads": [],
+        "error": "",
+        "raw": ""
+      },
+      {
+        "page": 9,
+        "fileName": "⑨南九州飲食のコピー.pdf",
+        "pageTitle": "おすすめ飲食店",
+        "ads": [
+          {
+            "name": "知覧茶屋",
+            "industry": "飲食",
+            "industryDetail": "茶屋・和食",
+            "size": "小枠",
+            "city": "南九州市知覧町",
+            "catch": "",
+            "points": [],
+            "phone": "0993-83-4774",
+            "instagram": ""
+          },
+          {
+            "name": "高城庵",
+            "industry": "飲食",
+            "industryDetail": "和食・定食",
+            "size": "小枠",
+            "city": "南九州市知覧町",
+            "catch": "",
+            "points": [],
+            "phone": "0993-83-3186",
+            "instagram": ""
+          },
+          {
+            "name": "とまと",
+            "industry": "飲食",
+            "industryDetail": "定食・とんかつ",
+            "size": "小枠",
+            "city": "南九州市知覧町",
+            "catch": "",
+            "points": [
+              "おすすめ!"
+            ],
+            "phone": "0993-83-2559",
+            "instagram": ""
+          },
+          {
+            "name": "円喜屋本店",
+            "industry": "飲食",
+            "industryDetail": "天ぷら・和食",
+            "size": "小枠",
+            "city": "南九州市知覧町",
+            "catch": "",
+            "points": [
+              "POINT!"
+            ],
+            "phone": "0993-84-0556",
+            "instagram": ""
+          },
+          {
+            "name": "南九州居酒屋 ナイス!郷",
+            "industry": "飲食",
+            "industryDetail": "居酒屋",
+            "size": "小枠",
+            "city": "南九州市川辺町",
+            "catch": "",
+            "points": [
+              "POINT!"
+            ],
+            "phone": "0993-56-1933",
+            "instagram": ""
+          },
+          {
+            "name": "レリーサカフェ",
+            "industry": "飲食",
+            "industryDetail": "カフェ",
+            "size": "小枠",
+            "city": "南九州市川辺町平山",
+            "catch": "",
+            "points": [
+              "おすすめ!"
+            ],
+            "phone": "0993-76-1684",
+            "instagram": ""
+          },
+          {
+            "name": "Ate 食堂",
+            "industry": "飲食",
+            "industryDetail": "食堂",
+            "size": "小枠",
+            "city": "南九州市頴娃町",
+            "catch": "",
+            "points": [
+              "おすすめ!"
+            ],
+            "phone": "0993-23-1806",
+            "instagram": ""
+          },
+          {
+            "name": "渕田家 招福そば 本店",
+            "industry": "飲食",
+            "industryDetail": "そば店",
+            "size": "小枠",
+            "city": "南九州市頴娃町牧之内",
+            "catch": "",
+            "points": [
+              "POINT!"
+            ],
+            "phone": "0993-36-3960",
+            "instagram": ""
+          }
+        ],
+        "error": "",
+        "raw": ""
+      },
+      {
+        "page": 10,
+        "fileName": "⑩マイタウンガイド（うめくさ）のコピー.pdf",
+        "pageTitle": "広告募集・激安印刷案内",
+        "ads": [
+          {
+            "name": "マイタウンガイド",
+            "industry": "その他",
+            "industryDetail": "広告掲載案内（広告募集）",
+            "size": "1/2ページ",
+            "city": "",
+            "catch": "広告募集 マイタウンガイドに掲載してみませんか？",
+            "points": [
+              "スーパーやコンビニ等の設置配布で多くの来店客に見られる",
+              "設置期間が1年間で費用対効果に期待、配布料や折込料が不要でコスト削減",
+              "スマホや冊子（アナログ）・電子書籍（デジタル）両方で見られるので集客幅が広い"
+            ],
+            "phone": "",
+            "instagram": ""
+          },
+          {
+            "name": "turtle ad",
+            "industry": "その他",
+            "industryDetail": "印刷・デザイン・広告企画・発行",
+            "size": "小枠",
+            "city": "鹿児島市",
+            "catch": "激安印刷／面倒なデザインもお任せください！",
+            "points": [
+              "A4チラシ・パンフレット等の格安印刷を提供",
+              "デザイン料や各種ロゴのデザインにも対応",
+              "冊子・デジタル両対応で広告掲載・配布の企画発行を実施"
+            ],
+            "phone": "099-210-3511",
+            "instagram": ""
+          }
+        ],
+        "error": "",
+        "raw": ""
+      },
+      {
+        "page": 11,
+        "fileName": "⑪振り込みのコピー.pdf",
+        "pageTitle": "特殊詐欺対策（警察啓発）",
+        "ads": [
+          {
+            "name": "警察庁・都道府県警察・SOS47",
+            "industry": "行政・団体",
+            "industryDetail": "特殊詐欺対策・啓発",
+            "size": "1ページ",
+            "city": "",
+            "catch": "自宅の固定電話が危ない！無料でできる特殊詐欺対策",
+            "points": [
+              "70歳以上または70歳以上の方と同居している契約者が対象",
+              "47都道府県の連携でオレオレ詐欺をストップ",
+              "不審な電話は警察に相談（相談窓口：SOS47）"
+            ],
+            "phone": "",
+            "instagram": ""
+          }
+        ],
+        "error": "",
+        "raw": ""
+      },
+      {
+        "page": 12,
+        "fileName": "⑫南九州市表紙1のコピー.pdf",
+        "pageTitle": "住宅・塗装・地域サービス",
+        "ads": [
+          {
+            "name": "有限会社日置住建 / アイホーム設計",
+            "industry": "工務店・建築",
+            "industryDetail": "住宅設計・建築",
+            "size": "1/4ページ",
+            "city": "南九州市川辺町",
+            "catch": "住宅性能が暮らしを支える。",
+            "points": [
+              "住宅性能重視",
+              "設計から施工まで対応",
+              "web・Instagramあり（QR）"
+            ],
+            "phone": "0993-57-3222 / 090-9593-9755",
+            "instagram": ""
+          },
+          {
+            "name": "株式会社塗木板金塗装（NBT）",
+            "industry": "塗装・防水・板金",
+            "industryDetail": "屋根・外壁・板金工事",
+            "size": "1/4ページ",
+            "city": "南九州市知覧町東別府",
+            "catch": "一級塗装技能士がいるので安心・安全",
+            "points": [
+              "一級塗装技能士在籍",
+              "ご相談・お見積り無料",
+              "屋根・外壁・板金工事対応"
+            ],
+            "phone": "0993-84-0408",
+            "instagram": ""
+          },
+          {
+            "name": "turtle ad（安心メール/TECHNOMIX）",
+            "industry": "その他",
+            "industryDetail": "学校安心メールサービス・広告代理",
+            "size": "1/4ページ",
+            "city": "鹿児島市",
+            "catch": "学校安心メール協賛　企業の地域貢献＆事業",
+            "points": [
+              "学校向け安心メール運営",
+              "地域とのつながり構築支援",
+              "申込・導入サポートあり"
+            ],
+            "phone": "099-210-3511",
+            "instagram": ""
+          }
+        ],
+        "error": "",
+        "raw": ""
+      }
+    ]
+  }
+]

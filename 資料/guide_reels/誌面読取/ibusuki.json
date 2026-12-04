@@ -1,0 +1,682 @@
+[
+  {
+    "area": "ibusuki",
+    "region": "南薩",
+    "areaName": "指宿市",
+    "readAt": "2026-11-05T07:38:01.943Z",
+    "skipped": [],
+    "pageCount": 12,
+    "pages": [
+      {
+        "page": 1,
+        "fileName": "①2025指宿市表紙1のコピー.pdf",
+        "pageTitle": "指宿（マイタウンガイド表紙）",
+        "ads": [
+          {
+            "name": "マイタウンガイド",
+            "industry": "その他",
+            "industryDetail": "地域情報誌・フリーペーパー",
+            "size": "1ページ",
+            "city": "指宿市",
+            "catch": "是非お持ち帰りください 地域のお得な情報が盛り沢山！",
+            "points": [
+              "地元の求人情報を掲載",
+              "スマホで見れる（QRコード）",
+              "地域密着の役立ち情報を紹介"
+            ],
+            "phone": "",
+            "instagram": "@MY_TOWN_GUIDE"
+          }
+        ],
+        "error": "",
+        "raw": ""
+      },
+      {
+        "page": 2,
+        "fileName": "②RISE2026のコピー.pdf",
+        "pageTitle": "根本改善整体サロン",
+        "ads": [
+          {
+            "name": "BodySalon RISE",
+            "industry": "美容・理容",
+            "industryDetail": "整体（腰痛・ダイエット専門整体サロン）",
+            "size": "1ページ",
+            "city": "指宿市、鹿児島市（谷山）",
+            "catch": "国家資格者による本格的な施術",
+            "points": [
+              "体質改善ダイエット",
+              "ブライダルエステ（整体）",
+              "膝痛・肩コリ・腰痛治療",
+              "薬いらずの体へ！不調改善"
+            ],
+            "phone": "080-4297-2503",
+            "instagram": ""
+          }
+        ],
+        "error": "",
+        "raw": ""
+      },
+      {
+        "page": 3,
+        "fileName": "③安心メール　A4原稿のコピー.pdf",
+        "pageTitle": "学校安心メール協賛 企業の地域貢献＆事業",
+        "ads": [
+          {
+            "name": "TECHNOMIX",
+            "industry": "その他",
+            "industryDetail": "安心メール運営会社",
+            "size": "1/4ページ",
+            "city": "",
+            "catch": "安心メール運営会社",
+            "points": [
+              "学校向けメールサービス運営",
+              "地域貢献・CSR支援",
+              "協賛企業の紹介方法提供"
+            ],
+            "phone": "",
+            "instagram": ""
+          },
+          {
+            "name": "turtle ad",
+            "industry": "その他",
+            "industryDetail": "安心メール正規代理店（鹿児島エリア）",
+            "size": "1/4ページ",
+            "city": "鹿児島市",
+            "catch": "安心メールに関するお申込みや、お問い合わせはコチラ",
+            "points": [
+              "鹿児島エリアの正規代理店",
+              "安心メールのお申込み・お問い合わせ受付",
+              "地域の事業所の協力・協賛を支援"
+            ],
+            "phone": "099-210-3511",
+            "instagram": ""
+          }
+        ],
+        "error": "",
+        "raw": ""
+      },
+      {
+        "page": 4,
+        "fileName": "④お役立ちのコピー.pdf",
+        "pageTitle": "地域のお役立ち情報",
+        "ads": [
+          {
+            "name": "(株)池田興産",
+            "industry": "工務店・建築/リフォーム",
+            "industryDetail": "土木・建築・解体工事・住宅リフォーム・外構工事",
+            "size": "1/4ページ",
+            "city": "指宿市池田",
+            "catch": "従業員募集！",
+            "points": [
+              "未経験者OK",
+              "地元密着での施工",
+              "建築・外構工事対応"
+            ],
+            "phone": "0993-28-1007",
+            "instagram": ""
+          },
+          {
+            "name": "えぷろんはうす池田",
+            "industry": "飲食",
+            "industryDetail": "お食事処・物産館",
+            "size": "1/4ページ",
+            "city": "指宿市池田",
+            "catch": "",
+            "points": [
+              "物産館併設",
+              "地元の食材を提供"
+            ],
+            "phone": "0993-26-2799",
+            "instagram": ""
+          },
+          {
+            "name": "(有)和田水道",
+            "industry": "工務店・建築/リフォーム",
+            "industryDetail": "水道工事・配管工事",
+            "size": "1/4ページ",
+            "city": "指宿市十二町",
+            "catch": "",
+            "points": [],
+            "phone": "0993-22-4522",
+            "instagram": ""
+          },
+          {
+            "name": "オートチャンプ",
+            "industry": "自動車",
+            "industryDetail": "車買取・査定（不動車・事故車対応）",
+            "size": "1/4ページ",
+            "city": "指宿市東方",
+            "catch": "高価買取",
+            "points": [
+              "無料出張査定",
+              "不動車・事故車でも買取",
+              "オークションで最適な車を探します"
+            ],
+            "phone": "0993-22-3661",
+            "instagram": ""
+          }
+        ],
+        "error": "",
+        "raw": ""
+      },
+      {
+        "page": 5,
+        "fileName": "⑤お役立ちのコピー.pdf",
+        "pageTitle": "地域のお役立ち情報",
+        "ads": [
+          {
+            "name": "株式会社 元脇板金工業",
+            "industry": "塗装・防水・板金",
+            "industryDetail": "建築板金・屋根工事・外壁工事",
+            "size": "1/2ページ",
+            "city": "指宿市",
+            "catch": "従業員募集！ 未経験者OK！ 経験者大歓迎！",
+            "points": [
+              "安心の教育体制",
+              "資格取得サポートでキャリアアップ",
+              "地域密着（平成8年創業）"
+            ],
+            "phone": "0993-25-4114",
+            "instagram": ""
+          },
+          {
+            "name": "冨山塗装",
+            "industry": "塗装・防水・板金",
+            "industryDetail": "塗装工事・防水工事（屋根雨漏り補修・ウレタン塗膜防水等）",
+            "size": "1/4ページ",
+            "city": "指宿市",
+            "catch": "塗装工事 防水工事",
+            "points": [
+              "官公庁工事対応",
+              "外壁・屋根・建築塗装",
+              "遮熱断熱塗装対応"
+            ],
+            "phone": "0993-23-4552",
+            "instagram": ""
+          }
+        ],
+        "error": "",
+        "raw": ""
+      },
+      {
+        "page": 6,
+        "fileName": "⑥飲食タイトルのコピー.pdf",
+        "pageTitle": "おすすめグルメ情報 指宿市エリア",
+        "ads": [],
+        "error": "",
+        "raw": ""
+      },
+      {
+        "page": 7,
+        "fileName": "⑦指宿飲食のコピー.pdf",
+        "pageTitle": "おすすめ飲食店",
+        "ads": [
+          {
+            "name": "長寿庵 指宿店",
+            "industry": "飲食",
+            "industryDetail": "そば・定食",
+            "size": "1/4ページ",
+            "city": "指宿市",
+            "catch": "",
+            "points": [],
+            "phone": "0993-22-5272",
+            "instagram": ""
+          },
+          {
+            "name": "むさし",
+            "industry": "飲食",
+            "industryDetail": "",
+            "size": "1/4ページ",
+            "city": "指宿市",
+            "catch": "",
+            "points": [],
+            "phone": "0993-23-3888",
+            "instagram": ""
+          },
+          {
+            "name": "季彩 けんきち",
+            "industry": "飲食",
+            "industryDetail": "和食・居酒屋",
+            "size": "1/4ページ",
+            "city": "指宿市",
+            "catch": "",
+            "points": [],
+            "phone": "0993-22-1072",
+            "instagram": ""
+          },
+          {
+            "name": "地魚 × 黒豚 旬感 Sai",
+            "industry": "飲食",
+            "industryDetail": "地魚・黒豚料理",
+            "size": "1/4ページ",
+            "city": "指宿市",
+            "catch": "",
+            "points": [],
+            "phone": "0993-26-4880",
+            "instagram": ""
+          },
+          {
+            "name": "黒豚と郷土料理 青葉",
+            "industry": "飲食",
+            "industryDetail": "郷土料理・黒豚",
+            "size": "1/4ページ",
+            "city": "指宿市",
+            "catch": "",
+            "points": [],
+            "phone": "0993-22-3356",
+            "instagram": ""
+          },
+          {
+            "name": "古民家で昼ごはん 梅里",
+            "industry": "飲食",
+            "industryDetail": "古民家ランチ",
+            "size": "1/4ページ",
+            "city": "指宿市",
+            "catch": "",
+            "points": [],
+            "phone": "0993-25-5111",
+            "instagram": ""
+          },
+          {
+            "name": "元祖 指宿らーめん二代目",
+            "industry": "飲食",
+            "industryDetail": "ラーメン",
+            "size": "1/4ページ",
+            "city": "指宿市",
+            "catch": "",
+            "points": [],
+            "phone": "0993-23-4035",
+            "instagram": ""
+          },
+          {
+            "name": "ラーメン TAKETORA",
+            "industry": "飲食",
+            "industryDetail": "ラーメン",
+            "size": "1/4ページ",
+            "city": "指宿市",
+            "catch": "",
+            "points": [],
+            "phone": "0993-22-5338",
+            "instagram": ""
+          }
+        ],
+        "error": "",
+        "raw": ""
+      },
+      {
+        "page": 8,
+        "fileName": "⑧大蔵堂2025 (1)のコピー.pdf",
+        "pageTitle": "葬祭案内",
+        "ads": [
+          {
+            "name": "有限会社 大蔵堂",
+            "industry": "葬祭",
+            "industryDetail": "家族葬・葬儀・法事",
+            "size": "1ページ",
+            "city": "指宿市",
+            "catch": "心温まる家族葬",
+            "points": [
+              "事前相談可",
+              "積立金不要・年会費不要",
+              "料金値引きなど特典多数",
+              "葬儀受付年中無休・24時間対応"
+            ],
+            "phone": "0993-22-2640",
+            "instagram": ""
+          }
+        ],
+        "error": "",
+        "raw": ""
+      },
+      {
+        "page": 9,
+        "fileName": "⑨斎場案内のコピー.pdf",
+        "pageTitle": "指宿市斎場案内",
+        "ads": [
+          {
+            "name": "(株)吉本葬祭",
+            "industry": "葬祭",
+            "industryDetail": "葬儀・斎場運営（家族葬ホール）",
+            "size": "1/2ページ",
+            "city": "指宿市",
+            "catch": "家族葬ホール／相談無料　事前相談・斎場見学",
+            "points": [
+              "指宿駅近く（まごころ斎場）",
+              "天然温泉・キッズスペース完備（癒し斎場）",
+              "相談無料・事前相談・斎場見学可能"
+            ],
+            "phone": "0993-22-2720",
+            "instagram": ""
+          }
+        ],
+        "error": "",
+        "raw": ""
+      },
+      {
+        "page": 10,
+        "fileName": "⑩指宿案内のコピー.pdf",
+        "pageTitle": "あなたの「好き」がきっとみつかる",
+        "ads": [
+          {
+            "name": "指宿 砂むし温泉",
+            "industry": "観光・宿泊",
+            "industryDetail": "砂むし温泉",
+            "size": "小枠",
+            "city": "指宿市",
+            "catch": "指宿 砂むし温泉",
+            "points": [],
+            "phone": "",
+            "instagram": ""
+          },
+          {
+            "name": "鰻温泉",
+            "industry": "観光・宿泊",
+            "industryDetail": "温泉",
+            "size": "小枠",
+            "city": "指宿市",
+            "catch": "鰻温泉",
+            "points": [],
+            "phone": "",
+            "instagram": ""
+          },
+          {
+            "name": "池田湖",
+            "industry": "観光・宿泊",
+            "industryDetail": "湖",
+            "size": "小枠",
+            "city": "指宿市",
+            "catch": "九州最大の湖 池田湖",
+            "points": [],
+            "phone": "",
+            "instagram": ""
+          },
+          {
+            "name": "龍宮神社",
+            "industry": "観光・宿泊",
+            "industryDetail": "神社",
+            "size": "小枠",
+            "city": "指宿市",
+            "catch": "龍宮神社",
+            "points": [],
+            "phone": "",
+            "instagram": ""
+          },
+          {
+            "name": "西大山駅",
+            "industry": "観光・宿泊",
+            "industryDetail": "駅（観光スポット）",
+            "size": "小枠",
+            "city": "指宿市",
+            "catch": "JR日本最南端の駅 西大山駅",
+            "points": [],
+            "phone": "",
+            "instagram": ""
+          },
+          {
+            "name": "開聞岳とひまわり",
+            "industry": "観光・宿泊",
+            "industryDetail": "景勝地（花畑・山）",
+            "size": "小枠",
+            "city": "指宿市",
+            "catch": "開聞岳とひまわり",
+            "points": [],
+            "phone": "",
+            "instagram": ""
+          },
+          {
+            "name": "知林ヶ島",
+            "industry": "観光・宿泊",
+            "industryDetail": "島（観光スポット）",
+            "size": "小枠",
+            "city": "指宿市",
+            "catch": "知林ヶ島",
+            "points": [],
+            "phone": "",
+            "instagram": ""
+          },
+          {
+            "name": "長崎鼻",
+            "industry": "観光・宿泊",
+            "industryDetail": "景勝地（岬）",
+            "size": "小枠",
+            "city": "指宿市",
+            "catch": "長崎鼻",
+            "points": [],
+            "phone": "",
+            "instagram": ""
+          }
+        ],
+        "error": "",
+        "raw": ""
+      },
+      {
+        "page": 11,
+        "fileName": "⑪指宿マップのコピー.pdf",
+        "pageTitle": "指宿市マップ",
+        "ads": [
+          {
+            "name": "(株)元脇板金工業",
+            "industry": "板金・塗装・防水/不動産など",
+            "industryDetail": "板金工業",
+            "size": "小枠",
+            "city": "指宿市",
+            "catch": "",
+            "points": [],
+            "phone": "",
+            "instagram": ""
+          },
+          {
+            "name": "セレモニーホール 指宿斎場",
+            "industry": "葬祭",
+            "industryDetail": "セレモニーホール・斎場",
+            "size": "小枠",
+            "city": "指宿市",
+            "catch": "",
+            "points": [],
+            "phone": "",
+            "instagram": ""
+          },
+          {
+            "name": "癒し斎場",
+            "industry": "葬祭",
+            "industryDetail": "斎場",
+            "size": "小枠",
+            "city": "指宿市",
+            "catch": "",
+            "points": [],
+            "phone": "",
+            "instagram": ""
+          },
+          {
+            "name": "(株)オートチャンプ",
+            "industry": "自動車",
+            "industryDetail": "自動車販売・整備",
+            "size": "小枠",
+            "city": "指宿市",
+            "catch": "",
+            "points": [],
+            "phone": "",
+            "instagram": ""
+          },
+          {
+            "name": "RISE",
+            "industry": "その他",
+            "industryDetail": "",
+            "size": "小枠",
+            "city": "指宿市",
+            "catch": "",
+            "points": [],
+            "phone": "",
+            "instagram": ""
+          },
+          {
+            "name": "冨山塗装",
+            "industry": "リフォーム/塗装・防水・板金/不動産",
+            "industryDetail": "塗装",
+            "size": "小枠",
+            "city": "指宿市",
+            "catch": "",
+            "points": [],
+            "phone": "",
+            "instagram": ""
+          },
+          {
+            "name": "(有)大蔵堂",
+            "industry": "葬祭",
+            "industryDetail": "葬祭関連",
+            "size": "小枠",
+            "city": "指宿市",
+            "catch": "",
+            "points": [],
+            "phone": "",
+            "instagram": ""
+          },
+          {
+            "name": "指宿家族葬ホール",
+            "industry": "葬祭",
+            "industryDetail": "家族葬ホール",
+            "size": "小枠",
+            "city": "指宿市",
+            "catch": "",
+            "points": [],
+            "phone": "",
+            "instagram": ""
+          },
+          {
+            "name": "(株)吉本葬祭 まごころ斎場",
+            "industry": "葬祭",
+            "industryDetail": "葬祭・斎場",
+            "size": "小枠",
+            "city": "指宿市",
+            "catch": "",
+            "points": [],
+            "phone": "",
+            "instagram": ""
+          },
+          {
+            "name": "浄敬会館 本館",
+            "industry": "葬祭",
+            "industryDetail": "会館（葬儀）",
+            "size": "小枠",
+            "city": "指宿市",
+            "catch": "",
+            "points": [],
+            "phone": "",
+            "instagram": ""
+          },
+          {
+            "name": "浄敬会館 別館",
+            "industry": "葬祭",
+            "industryDetail": "会館（葬儀）",
+            "size": "小枠",
+            "city": "指宿市",
+            "catch": "",
+            "points": [],
+            "phone": "",
+            "instagram": ""
+          },
+          {
+            "name": "セレモニーホール 結",
+            "industry": "葬祭",
+            "industryDetail": "セレモニーホール",
+            "size": "小枠",
+            "city": "指宿市",
+            "catch": "",
+            "points": [],
+            "phone": "",
+            "instagram": ""
+          },
+          {
+            "name": "(有)和田水道",
+            "industry": "その他",
+            "industryDetail": "水道設備工事",
+            "size": "小枠",
+            "city": "指宿市",
+            "catch": "",
+            "points": [],
+            "phone": "",
+            "instagram": ""
+          },
+          {
+            "name": "(有)池田興産",
+            "industry": "不動産",
+            "industryDetail": "興産（不動産）",
+            "size": "小枠",
+            "city": "指宿市",
+            "catch": "",
+            "points": [],
+            "phone": "",
+            "instagram": ""
+          },
+          {
+            "name": "えぶろんはうす池田",
+            "industry": "その他",
+            "industryDetail": "",
+            "size": "小枠",
+            "city": "指宿市",
+            "catch": "",
+            "points": [],
+            "phone": "",
+            "instagram": ""
+          }
+        ],
+        "error": "",
+        "raw": ""
+      },
+      {
+        "page": 12,
+        "fileName": "⑫2025A指宿市裏表紙のコピー.pdf",
+        "pageTitle": "広告案内",
+        "ads": [
+          {
+            "name": "turtle ad",
+            "industry": "行政・団体",
+            "industryDetail": "学校安心メール運営（学校向け安心メール）",
+            "size": "1/4ページ",
+            "city": "鹿児島市",
+            "catch": "学校安心メール協賛　企業の地域貢献＆事業",
+            "points": [
+              "学校安心メールの運営",
+              "地域とのつながりを構築",
+              "申込・お問い合わせ窓口あり"
+            ],
+            "phone": "099-210-3511",
+            "instagram": ""
+          },
+          {
+            "name": "BodySalon RISE",
+            "industry": "美容・理容",
+            "industryDetail": "根本改善整体サロン（整体・ダイエット専門）",
+            "size": "1/4ページ",
+            "city": "指宿市",
+            "catch": "根本改善整体サロン　国家資格者による本格的な施術",
+            "points": [
+              "体質改善ダイエット",
+              "膝痛・肩コリ・腰痛治療",
+              "ブライダルエステ（整体）"
+            ],
+            "phone": "080-4297-2503",
+            "instagram": ""
+          },
+          {
+            "name": "(有)和田水道",
+            "industry": "その他",
+            "industryDetail": "水道設備工事・水道業",
+            "size": "1/4ページ",
+            "city": "指宿市",
+            "catch": "(有)和田水道",
+            "points": [
+              "水道工事対応",
+              "地域密着サービス",
+              "連絡先で対応可能"
+            ],
+            "phone": "0993-22-4522",
+            "instagram": ""
+          }
+        ],
+        "error": "",
+        "raw": ""
+      }
+    ]
+  }
+]

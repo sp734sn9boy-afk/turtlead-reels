@@ -1,0 +1,371 @@
+[
+  {
+    "area": "satsuma",
+    "region": "北薩",
+    "areaName": "さつま町",
+    "readAt": "2026-11-05T07:34:30.956Z",
+    "skipped": [],
+    "pageCount": 8,
+    "pages": [
+      {
+        "page": 1,
+        "fileName": "①2026さつま町表紙のコピー.pdf",
+        "pageTitle": "さつま町 マイタウンガイド 表紙",
+        "ads": [],
+        "error": "",
+        "raw": ""
+      },
+      {
+        "page": 2,
+        "fileName": "②正徳林業1ページ2024さつま町のコピー.pdf",
+        "pageTitle": "求人情報",
+        "ads": [
+          {
+            "name": "株式会社 正徳林業",
+            "industry": "林業・農業",
+            "industryDetail": "林業・伐採・森林整備",
+            "size": "1ページ",
+            "city": "薩摩郡さつま町",
+            "catch": "私たちと一緒に働こう！",
+            "points": [
+              "講習中の日当もお支払いします！",
+              "責任ある素材生産事業体認証制度（CRL）「3つ星」認定",
+              "改善計画認定番号 第５６６号"
+            ],
+            "phone": "0996-52-0007",
+            "instagram": ""
+          }
+        ],
+        "error": "",
+        "raw": ""
+      },
+      {
+        "page": 3,
+        "fileName": "③お役立ちのコピー.pdf",
+        "pageTitle": "地域のお役立ち情報",
+        "ads": [
+          {
+            "name": "株式会社末吉土木",
+            "industry": "工務店・建築",
+            "industryDetail": "土木工事・解体工事",
+            "size": "1/4ページ",
+            "city": "薩摩郡さつま町虎居",
+            "catch": "土木工事から解体工事まで承ります",
+            "points": [
+              "従業員募集中",
+              "未経験者OK",
+              "鹿児島県知事許可（般-7）"
+            ],
+            "phone": "0996-53-3336",
+            "instagram": ""
+          },
+          {
+            "name": "株式会社正徳林業",
+            "industry": "林業・農業",
+            "industryDetail": "林業",
+            "size": "1/4ページ",
+            "city": "薩摩郡さつま町船木",
+            "catch": "従業員募集!!",
+            "points": [
+              "改善計画認定",
+              "未経験者可",
+              "経験者歓迎"
+            ],
+            "phone": "0996-52-0007",
+            "instagram": ""
+          },
+          {
+            "name": "宮田塗装店（MIYATATOSOUTEN）",
+            "industry": "塗装・防水・板金",
+            "industryDetail": "建築塗装工事・防水工事・コーキング工事",
+            "size": "1/2ページ",
+            "city": "出水市武本",
+            "catch": "MIYATATOSOUTEN",
+            "points": [
+              "建築塗装工事",
+              "防水工事",
+              "ドローン屋根外壁調査"
+            ],
+            "phone": "090-8298-0638",
+            "instagram": ""
+          },
+          {
+            "name": "ROLLER STONE",
+            "industry": "塗装・防水・板金",
+            "industryDetail": "Exterior Remake（外装リメイク）",
+            "size": "小枠",
+            "city": "",
+            "catch": "",
+            "points": [
+              ""
+            ],
+            "phone": "",
+            "instagram": ""
+          }
+        ],
+        "error": "",
+        "raw": ""
+      },
+      {
+        "page": 4,
+        "fileName": "④竹中池そうめん流しのコピー.pdf",
+        "pageTitle": "そうめん流し案内",
+        "ads": [
+          {
+            "name": "合同会社ナカハラ",
+            "industry": "飲食",
+            "industryDetail": "そうめん流し（流しそうめん）",
+            "size": "1/2ページ",
+            "city": "湧水町",
+            "catch": "筒羽野の疏水百選に選ばれた透明度の高い美しい水場のそばでそうめん流しを楽しむことができます！",
+            "points": [
+              "透明度の高い美しい水場での提供",
+              "季節営業（5月〜9月予定）",
+              "地元の川魚料理も提供（例：マス塩焼き等）"
+            ],
+            "phone": "0995-75-2318",
+            "instagram": ""
+          }
+        ],
+        "error": "",
+        "raw": ""
+      },
+      {
+        "page": 5,
+        "fileName": "⑤2026さつま町ルミエール1ページのコピー.pdf",
+        "pageTitle": "葬祭案内",
+        "ads": [
+          {
+            "name": "JA葬祭",
+            "industry": "葬祭",
+            "industryDetail": "一般葬・家族葬",
+            "size": "1/2ページ",
+            "city": "",
+            "catch": "家族と過ごす、いつも通りのさようならを",
+            "points": [
+              "小さな家族葬から一般葬まで",
+              "鹿児島県下57斎場",
+              "葬儀実績5,000件以上"
+            ],
+            "phone": "",
+            "instagram": ""
+          },
+          {
+            "name": "ルミエールさつま 紫泉閣",
+            "industry": "葬祭",
+            "industryDetail": "斎場・葬儀式場",
+            "size": "1/4ページ",
+            "city": "薩摩郡さつま町",
+            "catch": "年中無休 24時間受付",
+            "points": [
+              "一般葬・家族葬・社葬対応",
+              "スタッフ募集中",
+              "無料相談"
+            ],
+            "phone": "0996-53-0244",
+            "instagram": ""
+          },
+          {
+            "name": "ルミエール※",
+            "industry": "葬祭",
+            "industryDetail": "",
+            "size": "小枠",
+            "city": "薩摩川内市",
+            "catch": "",
+            "points": [
+              "斎場案内"
+            ],
+            "phone": "0996-22-5361",
+            "instagram": ""
+          },
+          {
+            "name": "ルミエール伊佐 忠元斎場",
+            "industry": "葬祭",
+            "industryDetail": "斎場",
+            "size": "小枠",
+            "city": "伊佐市",
+            "catch": "",
+            "points": [
+              "斎場案内"
+            ],
+            "phone": "0995-22-3978",
+            "instagram": ""
+          },
+          {
+            "name": "ルミエール伊佐 ※斎場",
+            "industry": "葬祭",
+            "industryDetail": "斎場",
+            "size": "小枠",
+            "city": "伊佐市",
+            "catch": "",
+            "points": [
+              "斎場案内"
+            ],
+            "phone": "0995-24-1544",
+            "instagram": ""
+          }
+        ],
+        "error": "",
+        "raw": ""
+      },
+      {
+        "page": 6,
+        "fileName": "⑥飲食タイトルのコピー.pdf",
+        "pageTitle": "さつま町エリア（おすすめグルメ情報）",
+        "ads": [],
+        "error": "",
+        "raw": ""
+      },
+      {
+        "page": 7,
+        "fileName": "⑦さつま町飲食案内のコピー.pdf",
+        "pageTitle": "おすすめ飲食店",
+        "ads": [
+          {
+            "name": "洋食レストラン キッチンいのうえ",
+            "industry": "飲食",
+            "industryDetail": "洋食レストラン",
+            "size": "1/4ページ",
+            "city": "さつま町",
+            "catch": "",
+            "points": [],
+            "phone": "0996-52-3689",
+            "instagram": ""
+          },
+          {
+            "name": "食彩 みやわき",
+            "industry": "飲食",
+            "industryDetail": "和食",
+            "size": "1/4ページ",
+            "city": "さつま町",
+            "catch": "",
+            "points": [],
+            "phone": "0996-57-1483",
+            "instagram": ""
+          },
+          {
+            "name": "嵯峨野",
+            "industry": "飲食",
+            "industryDetail": "和食・定食",
+            "size": "1/4ページ",
+            "city": "さつま町",
+            "catch": "",
+            "points": [],
+            "phone": "0996-53-2313",
+            "instagram": ""
+          },
+          {
+            "name": "居酒屋 慎",
+            "industry": "飲食",
+            "industryDetail": "居酒屋",
+            "size": "1/4ページ",
+            "city": "さつま町",
+            "catch": "",
+            "points": [],
+            "phone": "0996-26-1529",
+            "instagram": ""
+          },
+          {
+            "name": "醍醐食堂",
+            "industry": "飲食",
+            "industryDetail": "食堂",
+            "size": "1/4ページ",
+            "city": "さつま町",
+            "catch": "",
+            "points": [],
+            "phone": "0996-53-1919",
+            "instagram": ""
+          },
+          {
+            "name": "そば喜",
+            "industry": "飲食",
+            "industryDetail": "そば店",
+            "size": "1/4ページ",
+            "city": "さつま町",
+            "catch": "",
+            "points": [],
+            "phone": "0996-56-8499",
+            "instagram": ""
+          },
+          {
+            "name": "焼肉一福",
+            "industry": "飲食",
+            "industryDetail": "焼肉店",
+            "size": "1/4ページ",
+            "city": "さつま町",
+            "catch": "",
+            "points": [],
+            "phone": "0996-52-0311",
+            "instagram": ""
+          },
+          {
+            "name": "麺笑 やなぎ庵",
+            "industry": "飲食",
+            "industryDetail": "麺類・そば",
+            "size": "1/4ページ",
+            "city": "さつま町",
+            "catch": "",
+            "points": [],
+            "phone": "0996-59-8537",
+            "instagram": ""
+          }
+        ],
+        "error": "",
+        "raw": ""
+      },
+      {
+        "page": 8,
+        "fileName": "⑧さつま裏表紙のコピー.pdf",
+        "pageTitle": "地域企業広告",
+        "ads": [
+          {
+            "name": "株式会社はなぶさ",
+            "industry": "林業・農業",
+            "industryDetail": "森林整備・素材生産・運送事業",
+            "size": "1/4ページ",
+            "city": "薩摩郡さつま町",
+            "catch": "森林整備全般・素材生産業・運送事業",
+            "points": [
+              "森林整備全般",
+              "素材生産",
+              "運送事業"
+            ],
+            "phone": "0996-53-2188",
+            "instagram": ""
+          },
+          {
+            "name": "株式会社天隆",
+            "industry": "工務店・建築",
+            "industryDetail": "総合建設業",
+            "size": "1/4ページ",
+            "city": "薩摩郡さつま町",
+            "catch": "総合建設業",
+            "points": [
+              "総合建設業",
+              "地域密着"
+            ],
+            "phone": "0996-52-3302",
+            "instagram": ""
+          },
+          {
+            "name": "turtle ad",
+            "industry": "その他",
+            "industryDetail": "学校安心メールサービス／広告企画・発行",
+            "size": "1/2ページ",
+            "city": "鹿児島市",
+            "catch": "学校安心メール協賛　企業の地域貢献＆事業",
+            "points": [
+              "学校安心メールの運営",
+              "地域とのつながりの構築",
+              "申込・問い合わせ窓口を提供"
+            ],
+            "phone": "099-210-3511",
+            "instagram": ""
+          }
+        ],
+        "error": "",
+        "raw": ""
+      }
+    ]
+  }
+]
