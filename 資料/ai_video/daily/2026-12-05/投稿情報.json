@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-05",
+  "fact_checked": true,
+  "instagram": {
+    "video": "turtle_ai_2026-12-05_insta_tiktok.mp4",
+    "caption_file": "キャプション_instagram.txt"
+  },
+  "youtube": {
+    "video": "turtle_ai_2026-12-05_youtube.mp4",
+    "description_file": "概要欄_youtube.txt",
+    "enabled": true,
+    "tags": ["AI社員", "業務効率化", "自動化", "SNS自動投稿", "AI活用事例"]
+  }
+}
