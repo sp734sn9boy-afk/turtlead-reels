@@ -58,6 +58,7 @@ ONE_PAGE_NAMES = ['杉優鹿児島', '匠塗', '忠元斎場', '孔明閣', 'カ
                   '嘉和山業', '宮田塗装', '上野住建', '心栄建設', 'RISE', '大蔵堂', '日置住建', '松元塗装', '中原総建', 'SARIX', 'ひかり',
                   'アスカコーポレーション', '主婦の店', 'にくまる亭', 'JA葬祭', 'ルミエール', '竹中池']
 # まとめの地域の順番（2026-12-04 オーナー決定）。この順に毎日1本ずつ回す。ほかの版はこの後ろ
+ISLANDS = {'amami', 'tokunoshima', 'okinoerabu', 'tanegashima'}  # 飲食店のまとめは離島だけ（2026-12-04 オーナー決定）
 MATOME_ORDER = ['isa', 'aira', 'akune', 'soo', 'shibushi', 'kimotsuki', 'kanoya', 'matsumoto', 'amami']
 
 
@@ -189,6 +190,9 @@ def cmd_groups(xlsx):
             skipped.append((c, '誌面読取でページが見つからない'))
             continue
         c['key'], c['page'], c['size'] = key, hit[1], hit[2].get('size', '')
+        if c['genre'] == '飲食' and key not in ISLANDS:
+            skipped.append((c, '本土の飲食店はまとめに入れない（2026-12-04 オーナー決定。飲食店のまとめは離島だけ）'))
+            continue
         pool.setdefault((key, c['genre']), []).append(c)
     groups = []
     rest = {}
@@ -229,7 +233,7 @@ def cmd_groups(xlsx):
         wr = csv.writer(f)
         wr.writerow(['組ID', '順番', '版', '版キー', '業種', '会社1', 'ページ1', '会社2', 'ページ2', '会社3', 'ページ3', '会社4', 'ページ4', '投稿予定日', '状態'])
         for i, (key, genre, cs) in enumerate(order, 1):
-            row = [f'M{i:03d}', i, EDITIONS[key][1], key, genre]
+            row = [f'G{i:03d}', i, EDITIONS[key][1], key, genre]
             for j in range(4):
                 if j < len(cs):
                     row += [cs[j]['name'], cs[j]['page']]
@@ -791,7 +795,7 @@ UTC = datetime.timezone.utc
 JST = datetime.timezone(datetime.timedelta(hours=9))
 LAG = datetime.timedelta(minutes=5)          # 毎時0分の実行から「投稿済み」になるまでのずれ（実績 2〜13分）
 GOOD_HOURS = [9, 10, 11, 14, 15, 16, 17, 19, 20, 21]   # 日本時間。12・13・18時は他の投稿とぶつかりやすいので使わない
-ONE_PAGE_ORDER = ['P02', 'P01', 'P03', 'P04', 'P05', 'P06', 'P07', 'P08', 'P09', 'P10', 'P11', 'P12', 'P13', 'P14', 'P15', 'P16',
+ONE_PAGE_ORDER = ['P02', 'P01', 'P03', 'P07', 'P04', 'P05', 'P06', 'P08', 'P09', 'P10', 'P11', 'P12', 'P13', 'P14', 'P15', 'P16',
                   'P17', 'P18', 'P19', 'P20', 'P21', 'P22', 'P23']
 
 
