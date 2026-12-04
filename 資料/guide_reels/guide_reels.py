@@ -10,13 +10,13 @@
   one    <会社ID>      1ページ企業の月替わりリールを作る（spec_1page.json の1件）
   matome <組ID>        地域・業種まとめリールを作る（まとめ組.csv の1組）
   check  <mp4>         書き出した動画の確認（形式・長さ・音量・最初/途中/最後のコマ）
-  rows   <json>        予定表に入れる行（JSON）を作る（scheduleの結果から）
-  slots  <開始日> <日数>  投稿の空き時刻を、n8nの自動投稿のルールで計算して出す
+  track               予定表に入れる行.json から 月別の投稿管理.csv を作る（済の印は残す）
+  plan   <開始日> <終了日> 投稿時刻を n8n のルールどおりに計算し、予定表に入れる行（予定表に入れる行.json）を作る
 
 動画の形：1080x1920 / H.264 (yuv420p, high) / AAC 44.1kHz / 30fps / 15〜60秒
 声：VOICEVOX:春日部つむぎ（speaker 8）。my_town_guide の自動投稿は投稿文に「VOICEVOX:春日部つむぎ」が無いと止まる。
 """
-import json, os, re, subprocess, sys, math, glob, csv, hashlib, unicodedata, datetime, urllib.request
+import json, os, re, subprocess, sys, math, glob, csv, hashlib, unicodedata, datetime, urllib.request, urllib.parse
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -220,7 +220,11 @@ def cmd_groups(xlsx):
         while any(byed.get(k) for k in phase):
             for k in phase:
                 if byed.get(k):
-                    order.append(byed[k].pop(0))
+                    last = order[-1][1] if order else None
+                    j = next((i for i, g in enumerate(byed[k]) if g[1] != last and g[1] != 'お店・会社'), None)
+                    if j is None:
+                        j = next((i for i, g in enumerate(byed[k]) if g[1] != last), 0)
+                    order.append(byed[k].pop(j))
     with open(os.path.join(HERE, 'まとめ組.csv'), 'w', encoding='utf-8-sig', newline='') as f:
         wr = csv.writer(f)
         wr.writerow(['組ID', '順番', '版', '版キー', '業種', '会社1', 'ページ1', '会社2', 'ページ2', '会社3', 'ページ3', '会社4', 'ページ4', '投稿予定日', '状態'])
@@ -303,6 +307,14 @@ def wrap(text, f, maxw):
 
 
 def fit_text(text, maxw, maxh, start=96, rounded=False, minsize=34, spacing=1.25):
+    # まず「/ で区切った行を途中で折り返さない」大きさを探す（言葉の途中で改行しないため）
+    segs = text.split('/')
+    s = start
+    while s >= minsize:
+        f = font(s, rounded)
+        if all(f.getlength(x) <= maxw for x in segs) and len(segs) * s * spacing <= maxh:
+            return f, segs, s
+        s -= 2
     s = start
     while s >= minsize:
         f = font(s, rounded)
@@ -433,7 +445,7 @@ def draw_scene(sc, lt, bg, pg, edition, accent, cache, si):
         img2 = Image.blend(img, bg, 0)
         d = ImageDraw.Draw(img)
         f1 = font(46)
-        draw_lines(d, [kw.get('top', '')], f1, 46, W / 2, y0 + 40, (255, 255, 255))
+        draw_lines(d, [kw.get('top', '').replace('/', '')], f1, 46, W / 2, y0 + 40, (255, 255, 255))
         d.rectangle((0, y0 + 120, W, y0 + 420), fill=accent)
         f, ls, s = fit_text(kw['big'], 960, 270, 104, rounded=False, minsize=56, spacing=1.18)
         th = len(ls) * s * 1.18
@@ -475,9 +487,14 @@ def draw_scene(sc, lt, bg, pg, edition, accent, cache, si):
         f, ls, s = fit_text(kw['title'], 980, 120, 64, minsize=40, spacing=1.1)
         draw_lines(d, ls, f, s, W / 2, y0 + 30, (255, 255, 255), spacing=1.1)
         tels = kw['tel'] if isinstance(kw['tel'], list) else [kw['tel']]
-        ft, _, ts = fit_text('TEL ' + max(tels, key=len), 1000, 120, 92, minsize=56)
-        for i, tl in enumerate(tels[:2]):
-            draw_lines(d, ['TEL ' + tl], ft, ts, W / 2, y0 + 170 + i * (ts + 22), (255, 255, 255))
+        if len(tels) <= 2:
+            ft, _, ts = fit_text('TEL ' + max(tels, key=len), 1000, 120, 92, minsize=48)
+            for i, tl in enumerate(tels):
+                draw_lines(d, ['TEL ' + tl], ft, ts, W / 2, y0 + 170 + i * (ts + 22), (255, 255, 255))
+        else:
+            ft, _, ts = fit_text(max(tels, key=len), 1000, 60, 56, minsize=36)
+            for i, tl in enumerate(tels):
+                draw_lines(d, [tl], ft, ts, W / 2, y0 + 150 + i * (ts + 18), (255, 255, 255))
         if kw.get('addr'):
             f2, l2, s2 = fit_text(kw['addr'], 980, 110, 40, minsize=30, spacing=1.2)
             draw_lines(d, l2, f2, s2, W / 2, y0 + 410, (255, 255, 255), spacing=1.2)
@@ -582,6 +599,58 @@ def cmd_one(cid, spec_file=None):
     total = render_video(sc, pg, ed, out, os.path.join(WORK, cid), accent=acc)
     print(out, f'{total:.1f}s')
     return out
+
+
+def caption_one(sp):
+    c = sp['cap']
+    L = [f"【PR】{c['title']}", '', c['lead'], '']
+    for pt in sp['points']:
+        L.append('✔ ' + pt['text'].replace('/', ' '))
+    L.append('')
+    if c.get('addr'):
+        L.append('📍' + c['addr'])
+    for t in c['tel']:
+        L.append('📞 ' + t)
+    L += ['', '💬 ' + c['question'], '', f"マイタウンガイド2026({c['eds']})に掲載中📖",
+          '冊子は地域のお店などで無料配布中。電子ブックはプロフィールのリンクから見られます。', '',
+          '▶ 鹿児島の地域情報は @my_town_guide をフォローしてチェック！', '', 'VOICEVOX:春日部つむぎ', '',
+          f"#{c['tag'].replace(' ', '')} #{sp['area'].split('・')[0]} #鹿児島 #マイタウンガイド #PR"]
+    return '\n'.join(L)
+
+
+NG = ['治療', '治る', '治します', '完治', '薬いらず', '必ず痩', '絶対', '日本一', 'No.1', 'ナンバーワン', '最安']
+
+
+def caption_ok(cap, kind):
+    errs = [w for w in NG if w in cap]
+    if 'VOICEVOX:春日部つむぎ' not in cap:
+        errs.append('VOICEVOX表記なし')
+    if '企業' in kind and not re.search(r'[0-9]{2,4}-[0-9]{2,4}-[0-9]{3,4}', cap):
+        errs.append('電話番号なし')
+    if len(re.findall(r'#\S+', cap)) > 5:
+        errs.append('ハッシュタグ5個超')
+    if '#PR' not in cap:
+        errs.append('#PRなし')
+    return errs
+
+
+GENRE_Q = {'飲食店': '行ったことのあるお店はありますか？', '車屋さん': '車のことで、いま気になっていることはありますか？',
+           '工務店・建築会社': '家づくりで気になっていることはありますか？', 'リフォーム会社': 'おうちで直したい所はありますか？',
+           '塗装・板金の会社': 'おうちの外壁や屋根、気になっている所はありますか？'}
+
+
+def caption_matome(g):
+    ed, genre = g['版'], g['業種']
+    names = [g[f'会社{i}'] for i in range(1, 5) if g.get(f'会社{i}')]
+    n = len(names)
+    L = [f'【PR】{ed}の{genre} {n}選', '', f'マイタウンガイド2026({ed}版)に載っている{genre}を{n}つ紹介します。', '']
+    L += [f'{"①②③④"[i]} {nm}' for i, nm in enumerate(names)]
+    L += ['', '電話番号や営業時間などは、誌面でチェックしてください。', '',
+          '💬 ' + GENRE_Q.get(genre, '知っているお店・会社はありますか？') + ' コメントで教えてください', '',
+          f'マイタウンガイド2026({ed}版)に掲載中📖', '冊子は地域のお店などで無料配布中。電子ブックはプロフィールのリンクから見られます。', '',
+          '▶ 鹿児島の地域情報は @my_town_guide をフォローしてチェック！', '', 'VOICEVOX:春日部つむぎ', '',
+          f'#{ed} #{genre.replace("・", "")} #鹿児島 #マイタウンガイド #PR']
+    return '\n'.join(L)
 
 
 # ---------------------------------------------------------------- まとめ
@@ -717,6 +786,164 @@ def cmd_slots(start, days):
         print(d.isoformat(), 'まとめ', mat, '1ページ', ','.join(one) or '-')
 
 
+# ---------------------------------------------------------------- 投稿時刻の計画（n8n のルールをまねて計算）
+UTC = datetime.timezone.utc
+JST = datetime.timezone(datetime.timedelta(hours=9))
+LAG = datetime.timedelta(minutes=5)          # 毎時0分の実行から「投稿済み」になるまでのずれ（実績 2〜13分）
+GOOD_HOURS = [9, 10, 11, 14, 15, 16, 17, 19, 20, 21]   # 日本時間。12・13・18時は他の投稿とぶつかりやすいので使わない
+ONE_PAGE_ORDER = ['P02', 'P01', 'P03', 'P04', 'P05', 'P06', 'P07', 'P08', 'P09', 'P10', 'P11', 'P12', 'P13', 'P14', 'P15', 'P16',
+                  'P17', 'P18', 'P19', 'P20', 'P21', 'P22', 'P23']
+
+
+def _p(s):
+    return datetime.datetime.fromisoformat(s.replace('Z', '+00:00'))
+
+
+def plan(items, start_jst, end_jst, state_file=None, max_matome_per_day=1, sim_from=None):
+    """items: [{'key','account','company','caption','kind':'1p'|'matome'}] を順番どおりに、投稿される見込みの時刻へ割り当てる"""
+    st = json.load(open(state_file or os.path.join(HERE, '予定表の今の状態.json'), encoding='utf-8'))
+    hist = [dict(account=h['account'], t=_p(h['t']), cap=h['cap']) for h in st['posted']]
+    pend = [dict(account=r['account'], format=r['format'], postAt=_p(r['postAt']), company='', id=r['id']) for r in st['pending']]
+    d = (sim_from or start_jst).date()
+    while d <= end_jst.date() + datetime.timedelta(days=1):
+        for acc, hm in st['daily_stories_utc']:
+            t = datetime.datetime.fromisoformat(f'{d}T{hm}:00+00:00')
+            if t >= (sim_from or start_jst):
+                pend.append(dict(account=acc, format='STORIES', postAt=t, company='', id='auto'))
+        d += datetime.timedelta(days=1)
+
+    def can(acc, fmt, company, now):
+        if fmt == 'STORIES':
+            return True
+        h = [x for x in hist if x['account'] == acc]
+        lim = 3 if (acc == 'my_town_guide' and now < _p('2026-12-20T15:00:00Z')) else 2
+        if sum(1 for x in h if now - x['t'] < datetime.timedelta(days=1)) >= lim:
+            return False
+        if any(now - x['t'] < datetime.timedelta(hours=3) for x in h):
+            return False
+        if company and any(now - x['t'] < datetime.timedelta(days=30) and company in x['cap'] for x in h):
+            return False
+        return True
+
+    out = []
+    queue = list(items)
+    # ほかのアカウントの予定は「いま」から動かしておく（自分の行は start_jst から）
+    now = (sim_from or start_jst).replace(minute=0, second=0, microsecond=0)
+    matome_day = {}
+    while now <= end_jst and queue:
+        lh = now.astimezone(JST).hour
+        if 8 <= lh <= 22:
+            due = sorted([r for r in pend if r['postAt'] <= now], key=lambda r: r['postAt'])
+            due = [r for r in due if can(r['account'], r['format'], r['company'], now)]
+            if due:
+                r = due[0]
+                pend.remove(r)
+                if r['format'] != 'STORIES':
+                    hist.append(dict(account=r['account'], t=now + LAG, cap=''))
+            elif lh in GOOD_HOURS and now >= start_jst:
+                # 1ページを先に。まとめは1日1本まで
+                day = now.astimezone(JST).date()
+                for it in queue:
+                    if it['kind'] == 'matome' and matome_day.get(day, 0) >= max_matome_per_day:
+                        continue
+                    if can('my_town_guide', 'REELS', it['company'], now):
+                        queue.remove(it)
+                        out.append(dict(it, postAt=now.astimezone(UTC).strftime('%Y-%m-%dT%H:%M:%S.000Z'),
+                                        jst=now.astimezone(JST).strftime('%m/%d %H:%M')))
+                        hist.append(dict(account='my_town_guide', t=now + LAG, cap=it['caption'] + ' ' + it['company']))
+                        if it['kind'] == 'matome':
+                            matome_day[day] = matome_day.get(day, 0) + 1
+                    break  # 1回の実行で1件だけ。順番は守る（先頭が出せないときは待つ）
+        now += datetime.timedelta(hours=1)
+    return out, queue
+
+
+RAW = 'https://raw.githubusercontent.com/sp734sn9boy-afk/turtlead-reels/claude/inspiring-cerf-jyt9oe/'
+
+
+def raw_url(path):
+    rel = os.path.relpath(path, os.path.dirname(os.path.dirname(HERE)))
+    return RAW + urllib.parse.quote(rel)
+
+
+def cmd_plan(start, end, month='2026-12', note_day=None):
+    note_day = note_day or datetime.date.today().isoformat()
+    specs = {s['id']: s for s in json.load(open(os.path.join(HERE, 'spec_1page.json'), encoding='utf-8'))}
+    items = []
+    for pid in ONE_PAGE_ORDER:
+        sp = specs.get(pid)
+        f = sp and os.path.join(OUT, sp['month'], f"{pid}_{sp['file_stub']}_3つの強み_{sp['month']}.mp4")
+        if not sp or not os.path.exists(f):
+            continue
+        cap = caption_one(sp)
+        items.append(dict(key=pid, kind='1p', company=sp['company'], caption=cap, area=sp['area'], file=f))
+    for g in csv.DictReader(open(os.path.join(HERE, 'まとめ組.csv'), encoding='utf-8-sig')):
+        f = os.path.join(OUT, 'まとめ', f"{g['組ID']}_{g['版']}_{g['業種']}.mp4".replace('/', '・'))
+        if os.path.exists(f):
+            items.append(dict(key=g['組ID'], kind='matome', company=f"まとめ{g['組ID']} {g['版']}・{g['業種']}",
+                              caption=caption_matome(g), area=g['版'], file=f))
+    s0 = datetime.datetime.fromisoformat(start + 'T08:00:00+09:00')
+    e0 = datetime.datetime.fromisoformat(end + 'T22:00:00+09:00')
+    sim_from = datetime.datetime.now(JST) + datetime.timedelta(hours=1)
+    out, left = plan(items, s0, e0, sim_from=min(sim_from, s0))
+    rows = []
+    for o in out:
+        kind = '1ページ企業' if o['kind'] == '1p' else '地域・業種まとめ'
+        errs = caption_ok(o['caption'], kind)
+        if errs:
+            raise SystemExit(f"{o['key']} 投稿文の問題: {errs}")
+        rows.append(dict(postAt=o['postAt'], account='my_town_guide', format='REELS', kind=kind, company=o['company'], area=o['area'],
+                         fileId=raw_url(o['file']), fileName=os.path.basename(o['file']), caption=o['caption'], status='承認済み',
+                         highlight='', igMediaId='', note=f'{note_day} 仕組み担当(Claude)作成・動画確認済み（{o["key"]}）'))
+        print(o['jst'], o['key'], o['company'])
+    json.dump(rows, open(os.path.join(HERE, '予定表に入れる行.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    print('行', len(rows), '/ 入らなかった', [x['key'] for x in left])
+
+
+TRACK_EXTRA = [  # (会社, 版, メモ, {月: 予定})
+    ('宮田塗装店', '', '投稿済み10社。1月から新しい切り口で月1本', {'2027-01': '予定'}),
+    ('上野住建', '', '投稿済み10社。1月から新しい切り口で月1本', {'2027-01': '予定'}),
+    ('心栄建設', '伊佐', '投稿済み(2026-11-18)。1月から新しい切り口で月1本', {'2026-11': '済', '2027-01': '予定'}),
+    ('BodySalon RISE', '指宿市', '投稿済み(2026-11-09)。1月から新しい切り口で月1本', {'2026-11': '済', '2027-01': '予定'}),
+    ('大蔵堂', '指宿市', '投稿済み(2026-11-16)。1月から新しい切り口で月1本', {'2026-11': '済', '2027-01': '予定'}),
+    ('日置住建', '姶良市・南九州市', '投稿済み(2026-11-21)。1月から新しい切り口で月1本', {'2026-11': '済', '2027-01': '予定'}),
+    ('松元塗装', '霧島市', '投稿済み(2026-11-22)。1月から新しい切り口で月1本', {'2026-11': '済', '2027-01': '予定'}),
+    ('中原総建', '伊佐', '投稿済み(2026-11-09)。1月から新しい切り口で月1本', {'2026-11': '済', '2027-01': '予定'}),
+    ('SARIX GOLF STUDIO', '志布志', '投稿済み(2026-11-19)。1月から新しい切り口で月1本', {'2026-11': '済', '2027-01': '予定'}),
+    ('建築屋ひかり', '曽於市', '投稿済み(2026-11-17)。1月から新しい切り口で月1本', {'2026-11': '済', '2027-01': '予定'}),
+    ('あおきスタンド', '曽於市', '嘉和山業のエネルギー事業部。同じ会社30日ルールにかからないよう1月に', {'2027-01': '予定'}),
+    ('竹中池そうめん流し(合同会社ナカハラ)', '伊佐・霧島市・さつま町', 'オーナー決定：そうめん流しの時期(夏)に流す', {'2027-06': '予定'}),
+    ('SOUTH-HILL GOLF PARK', '種子島', '誌面の電話番号が「0997-2-9112」で桁が足りず、自動投稿の電話番号チェックで止まるため未作成。誌面の番号の確認待ち', {}),
+]
+
+
+def cmd_track():
+    months = ['2026-11', '2026-12'] + [f'2027-{m:02d}' for m in range(1, 13)]
+    rows = json.load(open(os.path.join(HERE, '予定表に入れる行.json'), encoding='utf-8'))
+    specs = {s['company']: s for s in json.load(open(os.path.join(HERE, 'spec_1page.json'), encoding='utf-8'))}
+    f = os.path.join(HERE, '月別の投稿管理.csv')
+    old = {}
+    if os.path.exists(f):
+        for r in csv.DictReader(open(f, encoding='utf-8-sig')):
+            old[r['会社']] = r
+    out = []
+    for r in rows:
+        if r['kind'] != '1ページ企業':
+            continue
+        sp = specs.get(r['company'], {})
+        t = _p(r['postAt']).astimezone(JST).strftime('%m/%d %H:%M')
+        out.append([r['company'], sp.get('cap', {}).get('eds', ''), '1ページ企業。毎月ちがう切り口で1本', {'2026-12': '予定 ' + t}])
+    for c, ed, memo, m in TRACK_EXTRA:
+        out.append([c, ed, memo, m])
+    with open(f, 'w', encoding='utf-8-sig', newline='') as fp:
+        w = csv.writer(fp)
+        w.writerow(['会社', '掲載の版', 'メモ'] + months)
+        for c, ed, memo, m in out:
+            o = old.get(c, {})
+            w.writerow([c, ed, memo] + [o.get(mm) if (o.get(mm) or '').startswith('済') else m.get(mm, '') for mm in months])
+    print(f, len(out))
+
+
 def jst(date, hm):
     dt = datetime.datetime.fromisoformat(f'{date}T{hm}:00+09:00')
     return dt.astimezone(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%S.000Z')
@@ -741,6 +968,10 @@ if __name__ == '__main__':
         cmd_matome(a[1])
     elif c == 'check':
         cmd_check(a[1])
+    elif c == 'track':
+        cmd_track()
+    elif c == 'plan':
+        cmd_plan(a[1], a[2])
     elif c == 'slots':
         cmd_slots(a[1], a[2])
     else:

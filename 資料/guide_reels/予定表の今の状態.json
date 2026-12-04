@@ -1,0 +1,37 @@
+{
+ "_説明": "2026-12-04 時点で n8n の予定表(c7H4zVyagZxXvxnH)から読み取った、投稿時刻の計算に必要な行だけ。plan コマンドが使う。次に使うときは get_data_table_rows で読み直して更新すること。t=投稿された時刻(updatedAt)。",
+ "posted": [
+  {"account":"my_town_guide","t":"2026-11-16T10:43:13Z","cap":"自社商品"},
+  {"account":"my_town_guide","t":"2026-11-17T03:43:13Z","cap":"自社商品"},
+  {"account":"my_town_guide","t":"2026-11-17T11:43:21Z","cap":"建築屋ひかり"},
+  {"account":"my_town_guide","t":"2026-11-18T04:13:18Z","cap":"心栄建設"},
+  {"account":"my_town_guide","t":"2026-11-19T00:13:13Z","cap":"自社商品"},
+  {"account":"my_town_guide","t":"2026-11-19T04:43:21Z","cap":"SARIX GOLF STUDIO"},
+  {"account":"my_town_guide","t":"2026-11-20T10:43:10Z","cap":"自社商品"},
+  {"account":"my_town_guide","t":"2026-11-21T10:13:15Z","cap":"日置住建 アイホーム設計"},
+  {"account":"my_town_guide","t":"2026-11-22T03:13:18Z","cap":"松元塗装"},
+  {"account":"my_town_guide","t":"2026-11-22T10:13:06Z","cap":"自社商品"},
+  {"account":"turtle_ad","t":"2026-12-01T00:02:08Z","cap":""},
+  {"account":"turtle_ad","t":"2026-12-01T04:01:54Z","cap":""},
+  {"account":"turtle_ad","t":"2026-12-02T05:01:55Z","cap":""},
+  {"account":"turtle_ad","t":"2026-12-03T06:01:52Z","cap":""},
+  {"account":"my_town_job","t":"2026-12-01T10:01:53Z","cap":""}
+ ],
+ "pending": [
+  {"id":63,"account":"turtle_ad","format":"CAROUSEL","postAt":"2026-12-01T09:00:00Z"},
+  {"id":64,"account":"turtle_ad","format":"REELS","postAt":"2026-12-02T09:00:00Z"},
+  {"id":65,"account":"turtle_ad","format":"CAROUSEL","postAt":"2026-12-03T09:00:00Z"},
+  {"id":106,"account":"turtle_ad","format":"STORIES","postAt":"2026-12-04T04:00:00Z"},
+  {"id":66,"account":"turtle_ad","format":"IMAGE","postAt":"2026-12-04T09:00:00Z"},
+  {"id":16,"account":"my_town_job","format":"IMAGE","postAt":"2026-12-04T10:00:00Z"},
+  {"id":88,"account":"my_town_guide","format":"STORIES","postAt":"2026-12-04T11:00:00Z"},
+  {"id":67,"account":"turtle_ad","format":"REELS","postAt":"2026-12-05T09:00:00Z"},
+  {"id":89,"account":"my_town_guide","format":"STORIES","postAt":"2026-12-07T11:00:00Z"},
+  {"id":90,"account":"my_town_guide","format":"STORIES","postAt":"2026-12-09T02:00:00Z"},
+  {"id":91,"account":"my_town_guide","format":"STORIES","postAt":"2026-12-11T02:00:00Z"},
+  {"id":92,"account":"my_town_guide","format":"STORIES","postAt":"2026-12-14T11:00:00Z"},
+  {"id":93,"account":"my_town_guide","format":"STORIES","postAt":"2026-12-16T02:00:00Z"},
+  {"id":94,"account":"my_town_guide","format":"STORIES","postAt":"2026-12-18T02:00:00Z"}
+ ],
+ "daily_stories_utc": [["my_town_job","03:30"],["turtle_ad","04:00"]]
+}
