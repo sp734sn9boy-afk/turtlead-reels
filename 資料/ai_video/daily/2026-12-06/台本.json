@@ -1,0 +1,94 @@
+{
+  "date": "2026-12-06",
+  "type": "sunday",
+  "speed": 1.15,
+  "title": "今週のAIニュース3本まとめ（Googleフォト・Google翻訳・ChatGPT）｜今週のまとめ 12/6",
+  "readings": {
+    "ChatGPT": "チャットジーピーティー",
+    "Google": "グーグル",
+    "dots": "ドッツ",
+    "Plus": "プラス"
+  },
+  "hook": {
+    "headline": "今週のAIニュース 3本",
+    "say": [
+      {"sub": "タートルアドのタートルです。", "read": "タートルアドの、タートルです。"},
+      {"sub": "今週のAIニュースを、/3つにまとめました。", "read": "今週のエーアイニュースを、みっつにまとめました。"}
+    ]
+  },
+  "items": [
+    {
+      "headline": "Googleフォトの「動画メーカー」",
+      "date_label": "発表 12月1日（米国）",
+      "source_label": "出典：Google公式",
+      "source_url": "https://blog.google/products-and-platforms/products/photos/google-photos-video-maker/",
+      "beats": [
+        {
+          "card": {"type": "title", "text": "Googleフォトに/**動画メーカー**", "chip": "写真から動画"},
+          "say": [
+            {"sub": "ひとつめ。Googleフォトに/「動画メーカー」が登場。", "read": "ひとつめ。グーグルフォトに、動画メーカーが登場。"},
+            {"sub": "作りたい動画を文章で伝えると、/写真を選んで自動でつなぎます。"}
+          ]
+        },
+        {
+          "card": {"type": "tip", "items": ["撮りためた写真 → **紹介動画のたたき台**", "アプリの曲は **宣伝に使えない**"]},
+          "say": [
+            {"sub": "お店の紹介動画のたたき台に。/ただ、アプリの曲は宣伝には使えません。"}
+          ]
+        }
+      ]
+    },
+    {
+      "headline": "Google翻訳の「イヤホンで同時通訳」",
+      "date_label": "発表 12月2日（米国）",
+      "source_label": "出典：Google公式",
+      "source_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
+      "beats": [
+        {
+          "card": {"type": "title", "text": "Google翻訳の同時通訳が/**速く・自然に**", "chip": "イヤホンで"},
+          "say": [
+            {"sub": "ふたつめ。Google翻訳の、イヤホンで聞く/同時通訳が新しくなりました。", "read": "ふたつめ。グーグル翻訳の、イヤホンで聞く同時通訳が、新しくなりました。"},
+            {"sub": "待ち時間が、3秒以上から/2秒未満に。日本語にも対応です。", "read": "待ち時間が、さんびょう以上から、にびょうみまんに。にほんごにも対応です。"}
+          ]
+        },
+        {
+          "card": {"type": "tip", "items": ["外国からのお客さま → **イヤホンで聞く**", "金額などは **紙や画面でも確認**"]},
+          "say": [
+            {"sub": "外国からのお客さま対応に。/金額などは紙や画面でも確かめましょう。"}
+          ]
+        }
+      ]
+    },
+    {
+      "headline": "ChatGPTの「dots」",
+      "date_label": "発表 12月2日",
+      "source_label": "出典：OpenAI公式",
+      "source_url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt",
+      "source_urls_extra": ["https://help.openai.com/en/articles/6825453-chatgpt-release-notes"],
+      "beats": [
+        {
+          "card": {"type": "title", "text": "ChatGPTの「dots」が/**Plusプラン**にも", "chip": "有料プラン"},
+          "say": [
+            {"sub": "みっつめ。頼む前に気づいて教えてくれる/ChatGPTの「dots」。", "read": "みっつめ。頼む前に気づいて教えてくれる、チャットジーピーティーの、ドッツ。"},
+            {"sub": "Plusなどの有料プランでも、/順番に使えるようになりました。", "read": "プラスなどの有料プランでも、順番に使えるようになりました。"}
+          ]
+        },
+        {
+          "card": {"type": "tip", "items": ["予定の重なり → **先に教えてもらう**", "最後の判断は **人が**"]},
+          "say": [
+            {"sub": "中小企業なら、予定の重なりを/先に知らせる秘書役に。"},
+            {"sub": "最後の判断は、/人がしましょう。"}
+          ]
+        }
+      ]
+    }
+  ],
+  "highlight": ["動画メーカー", "同時通訳", "有料プラン", "秘書役"],
+  "description_extra": "今週（12/1〜12/2）のAIニュースを3つ、短くまとめました。\n①Googleフォトに、文章で伝えると写真や動画を選んで自動でつなぐ「動画メーカー」（video maker）が登場（アプリの曲は個人的な非営利目的の利用に限られ、宣伝には使えません）\n②Google翻訳の、イヤホンで聞く同時通訳（ライブ翻訳）が新しくなり、待ち時間が3秒以上から2秒未満に（日本語にも対応・世界で順次）\n③ChatGPTの「dots」が、Plusなどの有料プランでも順番に使えるように（18歳以上・対応地域。無料プランは今回の対象に入っていません）",
+  "sns": {
+    "headline": "今週のAIニュース3本まとめ",
+    "body": "今週のAIニュースを3つにまとめました。\n①Googleフォトに「動画メーカー」（写真から動画のたたき台を自動で。アプリの曲は宣伝には使えません）\n②Google翻訳のイヤホン同時通訳が速く・自然に（日本語にも対応）\n③ChatGPTの「dots」がPlusなど有料プランにも\n中小企業なら、AIに下書きや気づきを任せて、最後の判断は人がするのが安心です。",
+    "short": "今週のAIニュース3本：Googleフォトの動画メーカー／Google翻訳のイヤホン同時通訳／ChatGPTのdotsが有料プランにも。",
+    "insta_hashtags": ["AI", "生成AI", "AIニュース", "Google", "Google翻訳", "ChatGPT", "中小企業", "AI活用", "タートルアド", "AI動画編集部"]
+  }
+}
