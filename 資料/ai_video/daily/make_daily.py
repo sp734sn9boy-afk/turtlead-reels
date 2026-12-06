@@ -449,7 +449,13 @@ def _build(sc, OUT, variant, PROJ, V):
         if w not in spk_ids: spk_ids[w] = speaker_id(st["voice"]["name"], st["voice"]["style"])
         return spk_ids[w], dict(DEFAULT_VOICE, **st["voice"]), float(st["speed"]), float(st.get("name_speed", st["speed"]))
     # 場面の並び：intro → item1..N → cta。各場面は beat（カード1枚）のリスト、beat はセリフ chunk のリスト
-    scenes = [{"name": "intro", "beats": [{"card": None, "say": sc["hook"]["say"]}]}]
+    # 2026-12-06 オーナー要望「冒頭2〜3秒でドーンと。答えを先に言う」：hook.punch があれば、最初に大きな文字の場面（つかみ）を出す
+    punch = sc["hook"].get("punch")
+    intro_say = list(sc["hook"]["say"])
+    if punch:
+        ps = punch["say"] if isinstance(punch.get("say"), dict) else {"sub": punch.get("say") or punch["text"]}
+        intro_say = [dict(ps, nocap=True, speed=ps.get("speed") or round(speed * 1.05, 3))] + intro_say
+    scenes = [{"name": "intro", "beats": [{"card": None, "say": intro_say}]}]
     wrap = sc.get("wrap_say", WRAP.get(sc["type"], []))
     for i, it in enumerate(sc["items"]):
         beats = it["beats"]
@@ -473,7 +479,8 @@ def _build(sc, OUT, variant, PROJ, V):
                 w = who_of(c, s["name"], b)
                 c_spk, c_vc, c_speed, c_name_speed = voice_for(w)
                 if chunks and chunks[-1]["who"] != w: t += 0.15   # 話す人が変わるときは少し間をあける
-                c = norm_chunk(c); c["sub"] = wrap_sub(c["sub"])
+                nocap = isinstance(c, dict) and c.get("nocap")
+                c = norm_chunk(c); c["sub"] = wrap_sub(c["sub"]); c["nocap"] = bool(nocap)
                 read = c["read"] or to_read(c["sub"], extra_read)
                 sp = c["speed"]
                 if sp is None and "タートルアド" in c["sub"] and (s["name"] == "intro" or w != "leader"): sp = c_name_speed
@@ -525,6 +532,8 @@ def _build(sc, OUT, variant, PROJ, V):
     def put(a, t_abs, gain):
         i = max(0, int(t_abs * SR)); sfx[i:i + len(a)] += a[:max(0, N - i)] * gain
     WH = whoosh(); POP = tone(880, 0.18, 30, 0.2)
+    if punch:   # つかみの「ドン」
+        put(tone(95, 0.5, 7, 0.6), 0.02, 0.55); put(tone(190, 0.25, 14, 0.3), 0.02, 0.25)
     for s in scenes[1:]:
         put(WH, s["start"] - 0.27, 0.22); put(chime(), s["vs"] - 0.02, 0.10)
     write_wav(os.path.join(AUD, "bgm.wav"), bgm_track(TOTAL, N)[:int(TOTAL * SR)])
@@ -533,7 +542,8 @@ def _build(sc, OUT, variant, PROJ, V):
 
     # --- 字幕
     caps = []
-    for c in chunks: caps.append([c["s"], c["e"], c["sub"]])
+    for c in chunks:
+        if not c.get("nocap"): caps.append([c["s"], c["e"], c["sub"]])
     for i in range(len(caps)):
         s_, e_, _ = caps[i]
         caps[i][0] = round(max(0.05, s_ - 0.04), 3)
@@ -922,6 +932,40 @@ def _build(sc, OUT, variant, PROJ, V):
                   f'    tl.fromTo("#wipe{i}-b", {{x:-2600, rotation:18}}, {{x:2200, rotation:18, duration:0.62, ease:"power2.inOut", immediateRender:false}}, {ws + 0.04:.3f});' for i, ws in enumerate(WB)),
               "    .wbar { position:absolute; left:0; top:-400px; width:900px; height:2720px; }")
 
+    # --- つかみ（hook.punch）：黄色の放射線の上に、白い極太文字（黒ふち）。大事な言葉は赤。タートルは上に重ねて話す
+    PUNCH_END = 0
+    if punch:
+        pc = scenes[0]["beats"][0]["chunks"][0]
+        PUNCH_END = round(max(pc["e"] + 0.3, 2.2), 3)
+        plines = punch["text"].split("/")
+        psizes = [fit([x], 260, 110, 980, "R") for x in plines]   # 行ごとに、横幅いっぱいの大きさ
+        def pmark(x):
+            return re.sub(r"\*\*(.+?)\*\*", r'<span class="pr">\1</span>', esc(x).replace("&ast;", "*"))
+        prow = "".join(f'<div id="pl{k}" class="pl" style="font-size:{psizes[k]}px;">{pmark(x)}</div>' for k, x in enumerate(plines))
+        kick = esc(punch.get("kicker") or f"{program} {d.month}/{d.day}")
+        comp_file(PROJ, "punch", f"""    <div id="p-bg" class="clip" data-start="0" data-duration="{PUNCH_END:.3f}" data-track-index="0" style="position:absolute;inset:0;">
+      <div id="p-rays"></div>
+      <div id="p-kick" data-layout-allow-overlap>{kick}</div>
+      <div id="p-text" data-layout-allow-overlap>{prow}</div>
+      <img id="p-turtle" src="assets/img/turtle_m1_b0.png" />
+    </div>""",
+            "\n".join([f'    tl.fromTo("#p-rays", {{rotation:0}}, {{rotation:25, duration:{PUNCH_END:.3f}, ease:"none"}}, 0);',
+                       '    tl.fromTo("#p-kick", {y:-80, opacity:0}, {y:0, opacity:1, duration:0.25, ease:"back.out(2)"}, 0.05);']
+                      + [f'    tl.fromTo("#pl{k}", {{scale:2.6, opacity:0}}, {{scale:1, opacity:1, duration:0.28, ease:"back.out(1.6)"}}, {0.02 + 0.12 * k:.3f});' for k in range(len(plines))]
+                      + [f'    tl.to("#p-text", {{scale:1.04, duration:0.12, yoyo:true, repeat:1, ease:"power1.inOut"}}, {0.4 + 0.12 * len(plines):.3f});',
+                         f'    tl.to("#p-bg", {{opacity:0, scale:1.08, duration:0.22, ease:"power2.in"}}, {PUNCH_END - 0.22:.3f});']),
+            """    #p-bg { background:#ffd23f; overflow:hidden; }
+    #p-rays { position:absolute; left:-900px; top:-500px; width:2880px; height:2880px;
+      background:repeating-conic-gradient(from 0deg at 50% 50%, #ffb21e 0deg 9deg, #ffe066 9deg 18deg); }
+    #p-kick { position:absolute; left:0; right:0; top:120px; text-align:center; }
+    #p-kick { font-family:"RoundM"; font-size:56px; color:#fff; }
+    #p-kick { text-shadow: 0 0 0 #000, 3px 3px 0 #1b1b1b, -3px -3px 0 #1b1b1b, 3px -3px 0 #1b1b1b, -3px 3px 0 #1b1b1b; }
+    #p-text { position:absolute; left:20px; right:20px; top:200px; height:1120px; display:flex; flex-direction:column; justify-content:center; align-items:center; }
+    #p-turtle { position:absolute; left:290px; top:1330px; width:500px; height:500px; image-rendering:pixelated; object-fit:contain; }
+    .pl { font-family:"RoundM"; font-weight:800; color:#fff; line-height:1.12; white-space:nowrap; letter-spacing:-0.02em;
+      -webkit-text-stroke:26px #111; paint-order:stroke fill; filter:drop-shadow(0 10px 0 rgba(0,0,0,0.35)); }
+    .pr { color:#ff3b3b; -webkit-text-stroke:26px #111; paint-order:stroke fill; }""")
+
     def host(n, s_, e_, track, z, kind="graphics"):
         return (f'      <div id="{n}" data-composition-id="{n}" data-composition-src="compositions/{n}.html" data-start="{s_:.3f}" '
                 f'data-duration="{e_ - s_:.3f}" data-track-index="{track}" data-track-kind="{kind}" data-width="1080" data-height="1920" style="z-index:{z};"></div>')
@@ -953,6 +997,7 @@ def _build(sc, OUT, variant, PROJ, V):
 {scene_hosts}
 {host("captions", 0, TOTAL, 3, 30, "captions")}
 {host("wipes", 0, TOTAL, 4, 40)}
+{host("punch", 0, PUNCH_END, 9, 25) if PUNCH_END else ""}
       <audio id="voice" class="clip" src="assets/audio/voice.wav" data-start="0" data-duration="{TOTAL}" data-track-index="6" data-volume="1"></audio>
       <audio id="bgm" class="clip" src="assets/audio/bgm.wav" data-start="0" data-duration="{TOTAL}" data-track-index="7" data-volume="0.22"></audio>
       <audio id="sfx" class="clip" src="assets/audio/sfx.wav" data-start="0" data-duration="{TOTAL}" data-track-index="8" data-volume="1"></audio>
