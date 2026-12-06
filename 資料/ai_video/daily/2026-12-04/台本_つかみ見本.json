@@ -1,0 +1,139 @@
+{
+ "date": "2026-12-04",
+ "type": "weekday",
+ "speed": 1.15,
+ "title": "ChatGPTの「dots」がPlusプランにも｜今日のAIニュース 12/4",
+ "readings": {
+  "ChatGPT": "チャットジーピーティー",
+  "dots": "ドッツ",
+  "Plus": "プラス"
+ },
+ "hook": {
+  "headline": "頼む前に 教えてくれるAI",
+  "punch": {
+   "text": "ChatGPTが/**頼む前に**/教えてくれる!?",
+   "say": {
+    "sub": "ChatGPTが、頼む前に教えてくれる！？",
+    "read": "チャットジーピーティーが、頼む前に、教えてくれる！？"
+   }
+  },
+  "say": [
+   {
+    "sub": "予定の重なりも、/**先に**知らせてくれる秘書に。"
+   },
+   {
+    "sub": "タートルアドのタートルです。",
+    "read": "タートルアドの、タートルです。"
+   }
+  ]
+ },
+ "items": [
+  {
+   "headline": "ChatGPTの「dots」",
+   "date_label": "発表 12月2日",
+   "source_label": "出典：OpenAI公式",
+   "source_url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt",
+   "source_urls_extra": [
+    "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+    "https://openai.com/business/customer-stories/leave-a-nest"
+   ],
+   "beats": [
+    {
+     "card": {
+      "type": "title",
+      "text": "ChatGPTの「dots」が/**Plusプラン**にも",
+      "chip": "有料プラン"
+     },
+     "say": [
+      {
+       "sub": "ChatGPTの「dots」が、/Plusプランでも順番に使えるように。",
+       "read": "チャットジーピーティーの、ドッツが、プラスプランでも順番に使えるように。"
+      }
+     ]
+    },
+    {
+     "card": {
+      "type": "points",
+      "items": [
+       "頼まれる前に **気づいて動く**",
+       "日本の会社でも **資料のまちがいを発見**"
+      ]
+     },
+     "say": [
+      {
+       "sub": "日本の会社の事例では、頼まれる前に/資料の古い説明に気づいて、",
+       "read": "にほんの会社の事例では、頼まれる前に、資料の古い説明に気づいて、"
+      },
+      {
+       "sub": "直す文まで、/出してくれたそうです。"
+      }
+     ]
+    },
+    {
+     "card": {
+      "type": "stamp",
+      "stamp": "有料プラン",
+      "text": "Plusなど・18歳以上・対応地域で順番に"
+     },
+     "say": [
+      {
+       "sub": "使えるのは有料プランで、/無料プランは対象に入っていません。"
+      }
+     ]
+    },
+    {
+     "card": {
+      "type": "tip",
+      "items": [
+       "予定の重なり・やり残し → **先に教えてもらう**",
+       "最後の判断は **人が**"
+      ]
+     },
+     "say": [
+      {
+       "sub": "メールや予定をつなげると、/重なりやもれを先に知らせます。"
+      },
+      {
+       "sub": "大事な操作の前には、/確認してくれるそうです。"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "highlight": [
+  "気づいて",
+  "Plusプラン",
+  "有料プラン",
+  "秘書役"
+ ],
+ "description_extra": "ChatGPTの「dots」が、有料のPlusプランでも順番に使えるようになりました（2026年12月2日発表・18歳以上・対応地域）。日本の会社の事例では、頼まれる前に資料の古い説明に気づき、直す文まで出したそうです。無料プランは対象に入っていません。中小企業での使いどころを30秒で紹介します。",
+ "sns": {
+  "headline": "ChatGPTの「dots」がPlusプランにも",
+  "body": "ChatGPTの「dots」が、有料のPlusプランでも順番に使えるように（12/2発表）。\n日本の会社の事例では、頼まれる前に資料の古い説明に気づいて、直す文まで出したそうです。\n中小企業なら、メールや予定をつなげて、予定の重なりなどを先に知らせてくれる秘書役に。",
+  "short": "ChatGPTの「dots」がPlusプランにも。頼む前に気づいて教えてくれる秘書役に（有料プラン）。",
+  "insta_hashtags": [
+   "AI",
+   "生成AI",
+   "AIニュース",
+   "ChatGPT",
+   "OpenAI",
+   "業務効率化",
+   "中小企業",
+   "AI活用",
+   "タートルアド",
+   "AI動画編集部"
+  ],
+  "tiktok_hashtags": [
+   "AI",
+   "AIニュース",
+   "ChatGPT",
+   "中小企業",
+   "業務効率化"
+  ],
+  "x_hashtags": [
+   "AIニュース",
+   "ChatGPT"
+  ]
+ }
+}
