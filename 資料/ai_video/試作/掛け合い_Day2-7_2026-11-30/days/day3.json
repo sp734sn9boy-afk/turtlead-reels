@@ -12,12 +12,6 @@
     {
      "from": "me",
      "text": "だれやめしよか"
-    },
-    {
-     "from": "ai",
-     "text": "誰を辞めさせますか?",
-     "red": true,
-     "size": 40
     }
    ],
    "title": "AIアシスタント"
@@ -30,14 +24,17 @@
   "actions": {
    "kai": "jump",
    "mina": "nod"
-  }
+  },
+  "hook_sub": true
  },
  "lines": [
   {
    "who": "kai",
    "sub": "AIに「だれやめしよか」/って言ったら…",
    "read": "エーアイに、だれやめしよかって言ったら…",
-   "expr": "happy"
+   "expr": "happy",
+   "speed": 1.0,
+   "pause_after": 0.4
   },
   {
    "who": "mina",
@@ -52,7 +49,9 @@
      140,
      210
     ]
-   }
+   },
+   "speed": 1.0,
+   "pause_after": 0.4
   },
   {
    "who": "kai",
@@ -75,13 +74,9 @@
      }
     ],
     "title": "AIアシスタント"
-   }
-  },
-  {
-   "who": "mina",
-   "sub": "会社がざわつくでしょ。",
-   "read": "会社が、ざわつくでしょ。",
-   "expr": "jito"
+   },
+   "speed": 1.0,
+   "pause_after": 0.4
   },
   {
    "who": "kai",
@@ -98,7 +93,9 @@
      }
     ],
     "title": "AIアシスタント"
-   }
+   },
+   "speed": 1.0,
+   "pause_after": 0.4
   },
   {
    "who": "mina",
@@ -118,7 +115,9 @@
      }
     ],
     "title": "AIアシスタント"
-   }
+   },
+   "speed": 1.0,
+   "pause_after": 0.4
   },
   {
    "who": "kai",
@@ -134,7 +133,9 @@
      }
     ],
     "title": "AIアシスタント"
-   }
+   },
+   "speed": 0.9,
+   "pause_after": 0.5
   },
   {
    "who": "mina",
@@ -154,7 +155,9 @@
      }
     ],
     "title": "AIアシスタント"
-   }
+   },
+   "speed": 1.0,
+   "pause_after": 0.4
   },
   {
    "who": "kai",
@@ -165,7 +168,9 @@
    "deco": {
     "text": "三つ目だけ真面目か!",
     "size": 104
-   }
+   },
+   "speed": 1.0,
+   "pause_after": 0.4
   },
   {
    "who": "mina",
@@ -180,7 +185,11 @@
      140,
      210
     ]
-   }
+   },
+   "speed": 1.0,
+   "pause_after": 0.4
   }
- ]
+ ],
+ "cta": false,
+ "tail": 0.7
 }

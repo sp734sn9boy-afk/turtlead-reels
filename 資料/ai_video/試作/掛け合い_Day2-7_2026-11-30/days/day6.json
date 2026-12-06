@@ -20,7 +20,8 @@
   "actions": {
    "kai": "jump",
    "mina": "laugh"
-  }
+  },
+  "hook_sub": true
  },
  "lines": [
   {
@@ -28,7 +29,8 @@
    "sub": "温かいのに冷たい！/新体験！",
    "read": "あたたかいのに、つめたい！しんたいけん！",
    "expr": "happy",
-   "style": "wai"
+   "style": "wai",
+   "speed": 1.1
   },
   {
    "who": "mina",
@@ -39,7 +41,8 @@
     "type": "image",
     "file": "ramen.png",
     "size": 520
-   }
+   },
+   "speed": 1.05
   },
   {
    "who": "kai",
@@ -73,7 +76,8 @@
     "type": "image",
     "file": "daikon.png",
     "size": 520
-   }
+   },
+   "speed": 1.05
   },
   {
    "who": "kai",
@@ -86,7 +90,8 @@
     "file": "macaron.png",
     "size": 560,
     "anim": "bounce"
-   }
+   },
+   "speed": 1.1
   },
   {
    "who": "mina",
@@ -97,7 +102,8 @@
     "type": "image",
     "file": "macaron.png",
     "size": 520
-   }
+   },
+   "speed": 1.05
   },
   {
    "who": "kai",
@@ -108,23 +114,10 @@
    "deco": {
     "text": "寝返った!",
     "size": 150
-   }
-  },
-  {
-   "who": "mina",
-   "sub": "アイデア出しはAI、/決めるのは人ね。",
-   "read": "アイデア出しはエーアイ、決めるのは人ね。",
-   "expr": "normal",
-   "deco": {
-    "text": "出すのはAI\n決めるのは人",
-    "size": 110,
-    "y": 500,
-    "color": [
-     40,
-     140,
-     210
-    ]
-   }
+   },
+   "speed": 1.1
   }
- ]
+ ],
+ "cta": false,
+ "tail": 0.8
 }
