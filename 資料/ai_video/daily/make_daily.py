@@ -1264,6 +1264,13 @@ def main():
         for lab, ts in (("つなぎ目の前", c - 1 / FPS), ("つなぎ目の後", c + 1 / FPS), ("問い合わせ", b["cta"]["beats"][1]["s"] + 1.8), ("しめ", b["bye"]["start"] + 0.9)):
             cmp_ims.append((f"{v} {lab}", grab(mp4s[v], ts, f"最後_{v}_{lab}.png")))
     sheet(cmp_ims, os.path.join(fdir, "最後_場所ごと.jpg"))
+    # 表紙（2026-12-06 オーナー要望：Instagramのカバー・YouTubeのサムネに、冒頭のタイトルの場面を使う）
+    # 冒頭1.5秒の場面（番組名・見出し・日付が全部出ている）を 表紙.jpg に書き出す。n8n が YouTube のサムネに使う
+    # Instagram は n8n が thumb_offset=1500（同じ1.5秒の場面）で指定する。秒数を変えるときは両方そろえる
+    COVER_SEC = 1.5
+    cover = os.path.join(OUT, "表紙.jpg")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{COVER_SEC:.3f}", "-i", mp4s[vlist[0]], "-frames:v", "1", "-q:v", "2", cover])
+    report.append(f"表紙: 表紙.jpg（{COVER_SEC}秒の場面）" + ("" if os.path.exists(cover) else " ← 作れませんでした"))
     times["verify"] = time.time() - t0
     total_t = time.time() - t_begin
     report.append("所要時間: " + " / ".join(f"{k} {v:.0f}秒" for k, v in times.items()) + f" / 合計 {total_t:.0f}秒")
@@ -1275,6 +1282,7 @@ def main():
         ("キャプション_instagram.txt", "Instagramリール：そのまま貼る（リンクは貼らない。プロフィールのリンクへ案内）"),
     ] + ([("キャプション_tiktok.txt", "TikTok：そのまま貼る"),
         ("投稿_x.txt", f"X：そのまま貼る（{tx['x_count']}/280カウント）")] if with_tx else []) + [
+        ("表紙.jpg", "表紙（YouTubeのサムネ・Instagramのカバーと同じ1.5秒の場面）"),
         ("確認コマ/contact_sheet.jpg", "場面ごとのコマ（見た目の確認）"),
         ("確認コマ/最後_場所ごと.jpg", "場所ごとの最後の部分の見くらべ")]
     lines = [f"# {sc['date']} 送るもの一覧（AI動画編集部）", ""]
