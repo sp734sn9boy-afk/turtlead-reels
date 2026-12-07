@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600"><defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4aa6f0"/><stop offset="1" stop-color="#cfeaff"/></linearGradient><clipPath id="r"><path d="M-20 600L380 170 840 420V600Z"/></clipPath></defs>
+<rect width="800" height="600" fill="url(#s)"/><circle cx="660" cy="110" r="55" fill="#fff5b0"/><circle cx="660" cy="110" r="80" fill="#fff5b0" opacity=".35"/>
+<g fill="#fff" opacity=".9"><ellipse cx="170" cy="110" rx="70" ry="24"/><ellipse cx="220" cy="95" rx="50" ry="26"/></g>
+<g clip-path="url(#r)"><rect width="800" height="600" fill="#6b5a52"/><g stroke="#574740" stroke-width="5">
+<path d="M-20 300L840 760M-20 360L840 820M-20 240L840 700M-20 180L840 640M-20 120L840 580M-20 60L840 520M-20 0L840 460M0-60L860 400"/></g>
+<path d="M-20 600L380 170 600 290 300 600Z" fill="#c8202a"/><g stroke="#a4161f" stroke-width="5"><path d="M-20 300L560 612M-20 240L590 570M-20 180L620 520M60 120L640 430M160 80L620 330"/></g>
+<path d="M300 600L600 290" stroke="#ff6b6b" stroke-width="6" opacity=".7"/></g>
+<path d="M-20 600L380 170 840 420" fill="none" stroke="#3a2a24" stroke-width="16" stroke-linejoin="round"/>
+<g transform="translate(560 300) rotate(42)"><rect x="-55" y="-22" width="110" height="44" rx="22" fill="#c8202a" stroke="#2c1d18" stroke-width="5"/><path d="M0 22v40" stroke="#bbb" stroke-width="10"/><rect x="-7" y="60" width="14" height="300" rx="7" fill="#e0b25a"/></g>
+</svg>
