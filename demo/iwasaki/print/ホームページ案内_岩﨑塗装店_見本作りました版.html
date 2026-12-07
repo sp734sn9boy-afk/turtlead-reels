@@ -1,0 +1,162 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+@page{size:A4;margin:0}*{margin:0;padding:0;box-sizing:border-box}
+:root{--navy:#080f22;--navy2:#0d1c40;--cy:#4fe3ff;--cyd:#0781a0;--yl:#ffd83a;--ink:#0e1a33;--sub:#5a6478;--bg:#f4f6fa;--red:#e23b2e}
+body{font-family:'Noto Sans JP',sans-serif;font-feature-settings:'palt';color:var(--ink);background:#fff}
+.num{font-family:'Outfit',sans-serif}
+.pg{position:relative;width:210mm;height:297mm;padding:14pt 17.6pt 0;overflow:hidden}
+.sheet{background:var(--bg);border-radius:10pt;overflow:hidden}
+.hero{position:relative;height:204pt;background:linear-gradient(160deg,#0d1c40 0%,var(--navy) 70%);color:#fff}
+.hero .top{position:absolute;left:18pt;right:18pt;top:11pt;display:flex;align-items:flex-end;gap:12pt}
+.hero .for{font-size:11pt;font-weight:700;color:#dbe3f1;white-space:nowrap}
+.hero .for b{font-size:15pt;font-weight:900;color:#fff;border-bottom:1.2pt solid rgba(255,255,255,.6);padding:0 4pt 1pt;margin-right:3pt}
+.date{margin-left:auto;font-size:10pt;font-weight:700;color:var(--navy);background:#fff;border-radius:4pt;padding:4pt 10pt;word-spacing:26pt;white-space:nowrap}
+.logo{display:flex;align-items:center;gap:4pt;font-family:'Outfit',sans-serif;font-weight:700;font-size:9.5pt;letter-spacing:.02em;white-space:nowrap;padding-bottom:1pt}
+.logo i{width:11pt;height:11pt;border:1.3pt solid var(--cy);border-radius:3pt;transform:rotate(45deg) scale(.8);display:block}
+.logo b{color:var(--cy);font-weight:700}
+.logo small{font-family:'Noto Sans JP';font-weight:500;font-size:6.5pt;color:#b9c3d6;margin-left:3pt}
+.hero h1{position:absolute;left:17pt;top:31pt;font-weight:900;color:var(--yl);line-height:1.13;letter-spacing:0;white-space:nowrap}
+.hero h1 span{display:block}
+.hero h1 .l1{font-size:51pt}
+.hero h1 .l2{font-size:50pt}
+.hero .go{position:absolute;left:18pt;top:143pt}
+.hero .arrow{width:388pt;height:36pt;background:var(--yl);clip-path:polygon(0 14%,91% 14%,91% 0,100% 50%,91% 100%,91% 86%,0 86%);display:flex;align-items:center;padding-left:12pt;font-size:17.5pt;font-weight:900;color:var(--navy);letter-spacing:.03em;white-space:nowrap}
+.hero .go p{margin-top:7pt;font-size:9.5pt;font-weight:700;color:#fff;display:flex;gap:10pt;align-items:center}
+.hero .go p i{width:1pt;height:9pt;background:rgba(255,255,255,.45)}
+.hero .go p span{font-weight:500;color:#dbe3f1}
+.hero .qrw{position:absolute;right:18pt;top:84pt;width:104pt;background:var(--yl);border-radius:7pt;padding:0 3pt 3pt}
+.hero .qrw em{display:block;font-style:normal;text-align:center;font-size:10pt;font-weight:900;color:var(--navy);line-height:17pt;letter-spacing:.06em}
+.hero .qr{width:98pt;height:98pt;background:#fff;border-radius:4.5pt;padding:8pt}
+.in{padding:7pt 18pt 6pt}
+.lead h2{font-size:18.5pt;font-weight:900;letter-spacing:.01em;white-space:nowrap}
+.lead h2 em{font-style:normal;background:linear-gradient(transparent 62%,#bff3fb 62%)}
+.lead p{margin-top:3pt;font-size:8.4pt;font-weight:700;line-height:1.5}
+.lead small{display:block;margin-top:1pt;font-size:6.5pt;color:var(--sub)}
+.ptsh{display:flex;align-items:center;gap:8pt;margin-top:4pt;padding:2.5pt 0;border-top:1.4pt solid var(--ink)}
+.ptsh b{font-size:11.5pt;font-weight:900}
+.ptsh b em{font-style:normal;color:var(--cyd)}
+.ptsh span{background:var(--red);color:#fff;font-size:8pt;font-weight:900;border-radius:9pt;padding:1.5pt 9pt}
+.pts{display:grid;grid-template-columns:repeat(3,1fr);border-top:1pt solid #cfd6e2;border-bottom:1pt solid #cfd6e2}
+.pt{padding:3pt 7pt 3pt 8pt;display:flex;gap:7pt;align-items:flex-start}
+.pt+.pt{border-left:1pt solid #cfd6e2}
+.pt:first-child{padding-left:2pt}
+.pt .ic{flex:none;font:800 11pt/1 'Outfit';color:#fff;background:var(--cyd);border-radius:4pt;padding:4pt 0;width:30pt;text-align:center;margin-top:1pt}
+.pt .ic small{display:block;font:700 5.6pt/1.2 'Noto Sans JP';margin-top:2pt}
+.pt .ic u{text-decoration:none}
+.pt h3{font-size:9pt;font-weight:900;line-height:1.35}
+.pt p{font-size:7pt;font-weight:500;line-height:1.45;margin-top:2pt;color:#344057}
+.ph{display:flex;align-items:baseline;gap:6pt;margin-top:4pt}
+.ph h2{font-size:15pt;font-weight:900}
+.ph h2 b{border-bottom:1pt solid var(--ink);padding:0 2pt;margin-right:3pt}
+.ph small{font-size:7.5pt;font-weight:500}
+.ph .tag{background:var(--ink);color:#fff;font-size:7.5pt;font-weight:700;border-radius:9pt;padding:2pt 8pt;align-self:center}
+.ph .en{margin-left:auto;font:700 8pt 'Outfit';letter-spacing:.2em;color:var(--cyd)}
+.plans{display:grid;grid-template-columns:.92fr 1.2fr 1fr;gap:8pt;margin-top:7pt;align-items:stretch}
+.pl{position:relative;background:#fff;border:1pt solid #dfe5ef;border-radius:8pt;padding:5pt 9pt 5pt;text-align:center;display:flex;flex-direction:column;justify-content:center}
+.pl.rec{border:2pt solid var(--cyd);padding-top:7pt}
+.pl .badge{position:absolute;left:50%;top:-8pt;transform:translateX(-50%);background:var(--cy);font-size:7.6pt;font-weight:900;border-radius:9pt;padding:1.5pt 13pt}
+.pl h4{font-size:11.5pt;font-weight:900}
+.pl.rec h4{font-size:13pt}
+.pl .was{font-size:7.2pt;font-weight:500;margin-top:1pt}
+.pl .was s{text-decoration-color:var(--red);text-decoration-thickness:1pt}
+.pl .yen{font:800 24pt/1.02 'Outfit';margin-top:1pt}
+.pl.rec .yen{font-size:28pt;color:var(--cyd)}
+.pl .yen small{font-family:'Noto Sans JP';font-size:9pt;font-weight:900}
+.pl hr{border:0;border-top:1pt dashed #cfd6e2;margin:3.5pt 0}
+.pl .pg2{font-size:8.6pt;font-weight:900}
+.pl .op{font-size:7pt;margin-top:2pt}
+.pl .op b{color:var(--cyd)}
+.pl.mine{background:var(--navy2);border-color:var(--navy2);color:#fff}
+.pl.mine .chip{align-self:center;background:var(--yl);color:var(--navy);font-size:7.4pt;font-weight:900;border-radius:9pt;padding:1.5pt 10pt}
+.pl.mine h4{margin-top:4pt;font-size:11pt;line-height:1.3}
+.pl.mine h4 em{font-style:normal;color:var(--yl)}
+.pl.mine h4 em.num{font-size:15pt;font-weight:800}
+.pl.mine hr{border-top-color:rgba(255,255,255,.3)}
+.pl.mine p{text-align:left;font-size:7pt;line-height:1.5;color:#dfe6f2}
+.pl.mine p b{color:var(--cy)}
+.allp{text-align:center;font-size:7.6pt;font-weight:700;margin-top:4pt}
+.allp b{color:var(--cyd)}
+.mo{display:flex;align-items:center;gap:14pt;margin-top:4pt;background:var(--navy2);border-radius:8pt;padding:5pt 16pt;color:#fff}
+.mo .l{flex:none;padding-right:14pt;border-right:1pt solid rgba(255,255,255,.2)}
+.mo .l em{font-style:normal;color:var(--cy);font-size:8pt;font-weight:700}
+.mo .l .y{font:800 25pt/1 'Outfit';margin-top:1pt}
+.mo .l .y small{font:900 8.5pt 'Noto Sans JP'}
+.mo .l .y sup{font:700 6.5pt 'Noto Sans JP';vertical-align:top;margin-left:1pt}
+.mo .l p{font-size:7pt;color:#cfd8ea;margin-top:2pt}
+.mo ul{list-style:none;display:flex;flex-wrap:wrap;gap:3.5pt 4pt}
+.mo li{font-size:7.2pt;font-weight:700;border:1pt solid rgba(79,227,255,.6);border-radius:10pt;padding:2pt 8pt}
+.mo .r p{font-size:7.4pt;margin-top:4pt;color:#dfe6f2}
+.mo .r p b{color:#fff}
+.mihon{margin-top:5pt;background:#fff;border:1.2pt solid var(--cyd);border-radius:8pt;padding:5pt 12pt}
+.mihon .t{display:flex;gap:10pt;align-items:center}
+.mihon .bx{flex:none;width:33pt;height:33pt;border-radius:5pt;background:#d6f6fc;display:grid;place-items:center;text-align:center;font-weight:900;font-size:7pt;line-height:1.1}
+.mihon .bx b{font-size:13pt}
+.mihon h5{font-size:10pt;font-weight:900}
+.mihon h5 em{font-style:normal;color:var(--cyd)}
+.mihon .t p{font-size:7pt;line-height:1.5;margin-top:1pt}
+.mihon .t p .req{color:var(--cyd);font-weight:900}
+.steps{display:flex;align-items:center;gap:6pt;border-top:1pt dashed #cfd6e2;margin-top:4pt;padding-top:4pt;font-size:8pt;font-weight:700}
+.steps i{font-style:normal;display:inline-grid;place-items:center;width:12pt;height:12pt;border-radius:50%;background:var(--cy);font:700 7pt 'Outfit';margin-right:3pt}
+.steps .ar{color:var(--cyd)}
+.steps .lim{margin-left:auto;border-left:1pt solid #dfe5ef;padding-left:10pt;font-size:7.4pt}
+.steps .lim b{color:var(--red);font-size:9.5pt;font-weight:900}
+.ft{background:var(--navy2);color:#fff;padding:6pt 18pt 6pt}
+.ft .row{display:flex;align-items:stretch;gap:16pt}
+.ft .lft{flex:none}
+.ft .a{font-size:10.5pt;font-weight:900}
+.ft .a em{font-style:normal;color:var(--yl)}
+.ft .b{font-size:7.8pt;color:#dfe6f2;margin-top:2pt}
+.ft .tel{display:flex;align-items:center;gap:9pt;margin-top:4pt}
+.ft .tel .ico{width:30pt;height:30pt;border-radius:50%;background:var(--cy);display:grid;place-items:center}
+.ft .tel .n{font:800 36pt/1 'Outfit';letter-spacing:.01em;white-space:nowrap}
+.ft .rgt{flex:1;border-left:1pt solid rgba(255,255,255,.25);padding-left:16pt;display:flex;flex-direction:column;justify-content:center}
+.ft .h{font-size:8.6pt;font-weight:700;line-height:1.6}
+.ft .h span{font-family:'Outfit';font-weight:600;font-size:9.5pt}
+.ft .co{border-top:1pt solid rgba(255,255,255,.2);margin-top:5pt;padding-top:5pt;font-size:7.4pt;line-height:1.55;color:#dfe6f2}
+.ft .co b{display:block;font-size:9pt;color:#fff}
+.ft .co span{display:block}
+.ft .nq{margin-top:5pt;background:rgba(79,227,255,.13);border-radius:5pt;padding:4pt 9pt;font-size:7.6pt;font-weight:700}
+.ft .nq em{font-style:normal;color:var(--cy)}
+.fine{padding:4pt 1pt 0;font-size:7.5pt;line-height:1.45;letter-spacing:-.02em;color:#344057}
+</style></head><body><div class="pg"><div class="sheet">
+<section class="hero">
+  <div class="top"><div class="for"><b>岩﨑塗装店</b>様</div><div class="date">令和 年 月 日</div><div class="logo"><i></i>turtle <b>ad</b><small>合同会社turtle ad（タートルアド）</small></div></div>
+  <h1><span class="l1">御社のホームページの</span><span class="l2">見本を作りました！</span></h1>
+  <div class="go"><div class="arrow">こちらからご覧いただけます</div><p>スマホのカメラで読み取り<i></i><span>見るだけでもかまいません</span></p></div>
+  <div class="qrw"><em>御社の見本</em><div class="qr"><svg width="100%" height="100%" version="1.1" viewBox="0 0 33 33" xmlns="http://www.w3.org/2000/svg"><path d="M0,0H1V1H0zM1,0H2V1H1zM2,0H3V1H2zM3,0H4V1H3zM4,0H5V1H4zM5,0H6V1H5zM6,0H7V1H6zM8,0H9V1H8zM9,0H10V1H9zM10,0H11V1H10zM13,0H14V1H13zM14,0H15V1H14zM15,0H16V1H15zM17,0H18V1H17zM18,0H19V1H18zM21,0H22V1H21zM22,0H23V1H22zM26,0H27V1H26zM27,0H28V1H27zM28,0H29V1H28zM29,0H30V1H29zM30,0H31V1H30zM31,0H32V1H31zM32,0H33V1H32zM0,1H1V2H0zM6,1H7V2H6zM8,1H9V2H8zM9,1H10V2H9zM10,1H11V2H10zM12,1H13V2H12zM13,1H14V2H13zM14,1H15V2H14zM16,1H17V2H16zM18,1H19V2H18zM19,1H20V2H19zM20,1H21V2H20zM21,1H22V2H21zM24,1H25V2H24zM26,1H27V2H26zM32,1H33V2H32zM0,2H1V3H0zM2,2H3V3H2zM3,2H4V3H3zM4,2H5V3H4zM6,2H7V3H6zM8,2H9V3H8zM9,2H10V3H9zM10,2H11V3H10zM13,2H14V3H13zM14,2H15V3H14zM16,2H17V3H16zM19,2H20V3H19zM20,2H21V3H20zM21,2H22V3H21zM22,2H23V3H22zM26,2H27V3H26zM28,2H29V3H28zM29,2H30V3H29zM30,2H31V3H30zM32,2H33V3H32zM0,3H1V4H0zM2,3H3V4H2zM3,3H4V4H3zM4,3H5V4H4zM6,3H7V4H6zM9,3H10V4H9zM11,3H12V4H11zM12,3H13V4H12zM14,3H15V4H14zM16,3H17V4H16zM18,3H19V4H18zM20,3H21V4H20zM21,3H22V4H21zM24,3H25V4H24zM26,3H27V4H26zM28,3H29V4H28zM29,3H30V4H29zM30,3H31V4H30zM32,3H33V4H32zM0,4H1V5H0zM2,4H3V5H2zM3,4H4V5H3zM4,4H5V5H4zM6,4H7V5H6zM8,4H9V5H8zM9,4H10V5H9zM13,4H14V5H13zM15,4H16V5H15zM16,4H17V5H16zM21,4H22V5H21zM22,4H23V5H22zM23,4H24V5H23zM26,4H27V5H26zM28,4H29V5H28zM29,4H30V5H29zM30,4H31V5H30zM32,4H33V5H32zM0,5H1V6H0zM6,5H7V6H6zM10,5H11V6H10zM11,5H12V6H11zM14,5H15V6H14zM15,5H16V6H15zM16,5H17V6H16zM17,5H18V6H17zM18,5H19V6H18zM19,5H20V6H19zM23,5H24V6H23zM26,5H27V6H26zM32,5H33V6H32zM0,6H1V7H0zM1,6H2V7H1zM2,6H3V7H2zM3,6H4V7H3zM4,6H5V7H4zM5,6H6V7H5zM6,6H7V7H6zM8,6H9V7H8zM10,6H11V7H10zM12,6H13V7H12zM14,6H15V7H14zM16,6H17V7H16zM18,6H19V7H18zM20,6H21V7H20zM22,6H23V7H22zM24,6H25V7H24zM26,6H27V7H26zM27,6H28V7H27zM28,6H29V7H28zM29,6H30V7H29zM30,6H31V7H30zM31,6H32V7H31zM32,6H33V7H32zM9,7H10V8H9zM11,7H12V8H11zM12,7H13V8H12zM13,7H14V8H13zM14,7H15V8H14zM15,7H16V8H15zM16,7H17V8H16zM22,7H23V8H22zM0,8H1V9H0zM3,8H4V9H3zM4,8H5V9H4zM5,8H6V9H5zM6,8H7V9H6zM7,8H8V9H7zM8,8H9V9H8zM11,8H12V9H11zM13,8H14V9H13zM14,8H15V9H14zM17,8H18V9H17zM20,8H21V9H20zM22,8H23V9H22zM23,8H24V9H23zM24,8H25V9H24zM25,8H26V9H25zM28,8H29V9H28zM30,8H31V9H30zM31,8H32V9H31zM32,8H33V9H32zM1,9H2V10H1zM2,9H3V10H2zM3,9H4V10H3zM10,9H11V10H10zM11,9H12V10H11zM12,9H13V10H12zM13,9H14V10H13zM15,9H16V10H15zM17,9H18V10H17zM18,9H19V10H18zM19,9H20V10H19zM22,9H23V10H22zM23,9H24V10H23zM28,9H29V10H28zM29,9H30V10H29zM30,9H31V10H30zM31,9H32V10H31zM32,9H33V10H32zM0,10H1V11H0zM1,10H2V11H1zM2,10H3V11H2zM3,10H4V11H3zM6,10H7V11H6zM11,10H12V11H11zM12,10H13V11H12zM13,10H14V11H13zM15,10H16V11H15zM20,10H21V11H20zM21,10H22V11H21zM22,10H23V11H22zM23,10H24V11H23zM26,10H27V11H26zM28,10H29V11H28zM29,10H30V11H29zM30,10H31V11H30zM31,10H32V11H31zM32,10H33V11H32zM8,11H9V12H8zM10,11H11V12H10zM13,11H14V12H13zM15,11H16V12H15zM18,11H19V12H18zM19,11H20V12H19zM22,11H23V12H22zM23,11H24V12H23zM25,11H26V12H25zM26,11H27V12H26zM27,11H28V12H27zM30,11H31V12H30zM32,11H33V12H32zM0,12H1V13H0zM3,12H4V13H3zM4,12H5V13H4zM6,12H7V13H6zM8,12H9V13H8zM10,12H11V13H10zM13,12H14V13H13zM15,12H16V13H15zM17,12H18V13H17zM19,12H20V13H19zM23,12H24V13H23zM24,12H25V13H24zM26,12H27V13H26zM27,12H28V13H27zM32,12H33V13H32zM0,13H1V14H0zM1,13H2V14H1zM2,13H3V14H2zM8,13H9V14H8zM9,13H10V14H9zM10,13H11V14H10zM12,13H13V14H12zM14,13H15V14H14zM18,13H19V14H18zM19,13H20V14H19zM20,13H21V14H20zM21,13H22V14H21zM23,13H24V14H23zM25,13H26V14H25zM26,13H27V14H26zM27,13H28V14H27zM0,14H1V15H0zM1,14H2V15H1zM4,14H5V15H4zM5,14H6V15H5zM6,14H7V15H6zM7,14H8V15H7zM10,14H11V15H10zM12,14H13V15H12zM14,14H15V15H14zM15,14H16V15H15zM17,14H18V15H17zM19,14H20V15H19zM20,14H21V15H20zM26,14H27V15H26zM28,14H29V15H28zM8,15H9V16H8zM9,15H10V16H9zM10,15H11V16H10zM11,15H12V16H11zM16,15H17V16H16zM18,15H19V16H18zM20,15H21V16H20zM22,15H23V16H22zM23,15H24V16H23zM24,15H25V16H24zM25,15H26V16H25zM28,15H29V16H28zM29,15H30V16H29zM30,15H31V16H30zM32,15H33V16H32zM1,16H2V17H1zM3,16H4V17H3zM4,16H5V17H4zM5,16H6V17H5zM6,16H7V17H6zM7,16H8V17H7zM8,16H9V17H8zM12,16H13V17H12zM13,16H14V17H13zM14,16H15V17H14zM15,16H16V17H15zM16,16H17V17H16zM22,16H23V17H22zM25,16H26V17H25zM26,16H27V17H26zM27,16H28V17H27zM28,16H29V17H28zM30,16H31V17H30zM0,17H1V18H0zM2,17H3V18H2zM5,17H6V18H5zM7,17H8V18H7zM8,17H9V18H8zM10,17H11V18H10zM12,17H13V18H12zM13,17H14V18H13zM14,17H15V18H14zM15,17H16V18H15zM16,17H17V18H16zM17,17H18V18H17zM18,17H19V18H18zM19,17H20V18H19zM20,17H21V18H20zM22,17H23V18H22zM26,17H27V18H26zM28,17H29V18H28zM30,17H31V18H30zM32,17H33V18H32zM0,18H1V19H0zM2,18H3V19H2zM4,18H5V19H4zM6,18H7V19H6zM8,18H9V19H8zM9,18H10V19H9zM13,18H14V19H13zM14,18H15V19H14zM15,18H16V19H15zM17,18H18V19H17zM18,18H19V19H18zM19,18H20V19H19zM22,18H23V19H22zM23,18H24V19H23zM27,18H28V19H27zM29,18H30V19H29zM30,18H31V19H30zM32,18H33V19H32zM1,19H2V20H1zM5,19H6V20H5zM7,19H8V20H7zM8,19H9V20H8zM10,19H11V20H10zM11,19H12V20H11zM12,19H13V20H12zM13,19H14V20H13zM15,19H16V20H15zM16,19H17V20H16zM19,19H20V20H19zM20,19H21V20H20zM22,19H23V20H22zM24,19H25V20H24zM26,19H27V20H26zM28,19H29V20H28zM29,19H30V20H29zM30,19H31V20H30zM32,19H33V20H32zM2,20H3V21H2zM4,20H5V21H4zM5,20H6V21H5zM6,20H7V21H6zM9,20H10V21H9zM10,20H11V21H10zM14,20H15V21H14zM16,20H17V21H16zM18,20H19V21H18zM19,20H20V21H19zM24,20H25V21H24zM29,20H30V21H29zM31,20H32V21H31zM0,21H1V22H0zM3,21H4V22H3zM4,21H5V22H4zM7,21H8V22H7zM11,21H12V22H11zM12,21H13V22H12zM22,21H23V22H22zM25,21H26V22H25zM26,21H27V22H26zM27,21H28V22H27zM28,21H29V22H28zM29,21H30V22H29zM30,21H31V22H30zM0,22H1V23H0zM2,22H3V23H2zM3,22H4V23H3zM6,22H7V23H6zM8,22H9V23H8zM11,22H12V23H11zM12,22H13V23H12zM13,22H14V23H13zM14,22H15V23H14zM17,22H18V23H17zM18,22H19V23H18zM19,22H20V23H19zM20,22H21V23H20zM21,22H22V23H21zM23,22H24V23H23zM24,22H25V23H24zM26,22H27V23H26zM27,22H28V23H27zM30,22H31V23H30zM31,22H32V23H31zM32,22H33V23H32zM0,23H1V24H0zM2,23H3V24H2zM4,23H5V24H4zM5,23H6V24H5zM7,23H8V24H7zM9,23H10V24H9zM10,23H11V24H10zM13,23H14V24H13zM15,23H16V24H15zM17,23H18V24H17zM19,23H20V24H19zM20,23H21V24H20zM23,23H24V24H23zM24,23H25V24H24zM25,23H26V24H25zM26,23H27V24H26zM27,23H28V24H27zM28,23H29V24H28zM30,23H31V24H30zM31,23H32V24H31zM0,24H1V25H0zM1,24H2V25H1zM2,24H3V25H2zM3,24H4V25H3zM4,24H5V25H4zM5,24H6V25H5zM6,24H7V25H6zM8,24H9V25H8zM10,24H11V25H10zM11,24H12V25H11zM13,24H14V25H13zM14,24H15V25H14zM16,24H17V25H16zM20,24H21V25H20zM24,24H25V25H24zM25,24H26V25H25zM26,24H27V25H26zM27,24H28V25H27zM28,24H29V25H28zM29,24H30V25H29zM31,24H32V25H31zM32,24H33V25H32zM8,25H9V26H8zM9,25H10V26H9zM11,25H12V26H11zM13,25H14V26H13zM14,25H15V26H14zM15,25H16V26H15zM17,25H18V26H17zM18,25H19V26H18zM21,25H22V26H21zM24,25H25V26H24zM28,25H29V26H28zM30,25H31V26H30zM31,25H32V26H31zM0,26H1V27H0zM1,26H2V27H1zM2,26H3V27H2zM3,26H4V27H3zM4,26H5V27H4zM5,26H6V27H5zM6,26H7V27H6zM8,26H9V27H8zM11,26H12V27H11zM13,26H14V27H13zM14,26H15V27H14zM15,26H16V27H15zM16,26H17V27H16zM17,26H18V27H17zM19,26H20V27H19zM20,26H21V27H20zM23,26H24V27H23zM24,26H25V27H24zM26,26H27V27H26zM28,26H29V27H28zM30,26H31V27H30zM0,27H1V28H0zM6,27H7V28H6zM8,27H9V28H8zM10,27H11V28H10zM11,27H12V28H11zM12,27H13V28H12zM13,27H14V28H13zM14,27H15V28H14zM17,27H18V28H17zM18,27H19V28H18zM19,27H20V28H19zM22,27H23V28H22zM23,27H24V28H23zM24,27H25V28H24zM28,27H29V28H28zM29,27H30V28H29zM30,27H31V28H30zM31,27H32V28H31zM32,27H33V28H32zM0,28H1V29H0zM2,28H3V29H2zM3,28H4V29H3zM4,28H5V29H4zM6,28H7V29H6zM8,28H9V29H8zM10,28H11V29H10zM15,28H16V29H15zM16,28H17V29H16zM17,28H18V29H17zM19,28H20V29H19zM20,28H21V29H20zM22,28H23V29H22zM23,28H24V29H23zM24,28H25V29H24zM25,28H26V29H25zM26,28H27V29H26zM27,28H28V29H27zM28,28H29V29H28zM0,29H1V30H0zM2,29H3V30H2zM3,29H4V30H3zM4,29H5V30H4zM6,29H7V30H6zM8,29H9V30H8zM11,29H12V30H11zM12,29H13V30H12zM16,29H17V30H16zM17,29H18V30H17zM18,29H19V30H18zM21,29H22V30H21zM23,29H24V30H23zM24,29H25V30H24zM25,29H26V30H25zM27,29H28V30H27zM29,29H30V30H29zM30,29H31V30H30zM31,29H32V30H31zM32,29H33V30H32zM0,30H1V31H0zM2,30H3V31H2zM3,30H4V31H3zM4,30H5V31H4zM6,30H7V31H6zM10,30H11V31H10zM13,30H14V31H13zM15,30H16V31H15zM18,30H19V31H18zM19,30H20V31H19zM21,30H22V31H21zM22,30H23V31H22zM25,30H26V31H25zM27,30H28V31H27zM28,30H29V31H28zM31,30H32V31H31zM32,30H33V31H32zM0,31H1V32H0zM6,31H7V32H6zM9,31H10V32H9zM10,31H11V32H10zM13,31H14V32H13zM19,31H20V32H19zM20,31H21V32H20zM22,31H23V32H22zM23,31H24V32H23zM26,31H27V32H26zM27,31H28V32H27zM28,31H29V32H28zM30,31H31V32H30zM31,31H32V32H31zM32,31H33V32H32zM0,32H1V33H0zM1,32H2V33H1zM2,32H3V33H2zM3,32H4V33H3zM4,32H5V33H4zM5,32H6V33H5zM6,32H7V33H6zM8,32H9V33H8zM9,32H10V33H9zM13,32H14V33H13zM15,32H16V33H15zM17,32H18V33H17zM19,32H20V33H19zM22,32H23V33H22zM24,32H25V33H24zM25,32H26V33H25zM27,32H28V33H27zM28,32H29V33H28zM29,32H30V33H29z" id="qr-path" fill="#000000" fill-opacity="1" fill-rule="nonzero" stroke="none"/></svg></div></div>
+</section>
+<div class="in">
+  <div class="lead"><h2><em>約6割</em>の人が、頼む前にホームページを見ています。</h2>
+  <p>ホームページは、お店の売り場と同じです。どんな仕事を、どんな思いでしているか。<br>誰がいつ見に来ても伝わるように、きちんと整えておきませんか。御社の見本を、先にお作りしました。</p>
+  <small>※NEXER Group調査（2026年2月・ネット調査500人）：購入や利用の前に、会社・店のホームページを確認する人 58.6％</small></div>
+  <div class="ptsh"><b>ホームページと一緒に、<em>見つけてもらうための基本設定</em>もお任せください</b><span>制作費に込み</span></div>
+  <div class="pts">
+    <div class="pt"><div class="ic">SEO<small>検索</small></div><div><h3>「出水 塗装」と<br>調べた人に見つかりやすく</h3><p>Googleなどで調べた人に、御社のページが見つかりやすいよう整えます。</p></div></div>
+    <div class="pt"><div class="ic">MEO<small>地図</small></div><div><h3>Googleマップで<br>探した人に見つかりやすく</h3><p>「近くの塗装屋さん」と地図で探す人に。マップの会社情報を整え、ホームページとつなぎます。</p></div></div>
+    <div class="pt"><div class="ic">AIO<small>AI検索</small></div><div><h3>AIに聞いた人にも<br>紹介されやすく</h3><p>ChatGPTやGoogleのAIで探す人が増えています。AIが御社の情報を正しく読める形に整えます。</p></div></div>
+  </div>
+  <div class="ph"><h2><b>岩﨑塗装店</b>様だけの特別価格です</h2><small>（すべて税込）</small><span class="tag">掲載企業さま価格</span><span class="en">PRICE</span></div>
+  <div class="plans">
+    <div class="pl mine"><span class="chip">御社の見本</span><h4>見本は<em class="num">55,000</em><em>円</em>の<br>プランで作りました</h4><hr><p>「スタンダード」プラン（<b>SEO・MEO・AIOの基本設定込み</b>）で作っています。</p></div>
+    <div class="pl rec"><span class="badge">おすすめ</span><h4>スタンダード</h4><div class="was">通常 <s class="num">88,000円〜</s></div><div class="yen">55,000<small>円〜</small></div><hr><div class="pg2">TOP＋基本4〜5ページ</div><div class="op">SNS連携／<b>SEO・MEO・AIO</b>（基本）込み</div></div>
+    <div class="pl"><h4>しっかり</h4><div class="was">通常 <s class="num">132,000円〜</s></div><div class="yen">88,000<small>円〜</small></div><hr><div class="pg2">TOP＋6〜8ページ</div><div class="op">SNS連携／SEO・MEO・AIO（基本）／ブログ機能</div></div>
+  </div>
+  <div class="allp">どのプランも<b>スマホ対応・お問い合わせフォーム・SEO・MEO・AIOの基本設定</b>込み。原稿づくり・写真撮影はオプション（別途お見積もり）。</div>
+  <div class="mo"><div class="l"><em>制作費とは別に</em><div class="y"><small>月々 </small>5,500<small>円</small><sup>税込</sup></div><p>ドメインは御社名義</p></div>
+    <div class="r"><ul><li>サーバー・ドメイン代</li><li>写真の差し替え・文章の変更</li><li>Googleマップの情報更新</li><li>WordPressの更新</li><li>セキュリティ対策・バックアップ</li></ul><p>写真の差し替えや文章の変更は、<b>LINEで送るだけ</b>。パソコンが苦手でも安心。</p></div></div>
+  <div class="mihon"><div class="t"><div class="bx"><div>御社の<br><b>見本</b></div></div><div><h5><em>御社の見本</em>は、<em>55,000円（SEO・MEO・AIOの基本設定込み）</em>のプランで作りました。</h5><p>見るだけ・お断りでも費用はかかりません。文章や写真は仮のもので、打ち合わせで直してから公開します。見本は御社にご覧いただくためだけのもので、お申込み期限を過ぎたら削除します。<b class="req">「こんなホームページにしたい」などのご要望があれば、ご契約後の打ち合わせでデザインや内容を変更できます。</b></p></div></div>
+    <div class="steps"><span><i>1</i>上のQRで見本を見る</span><span class="ar">→</span><span><i>2</i>気に入ったらお電話</span><span class="ar">→</span><span><i>3</i>打ち合わせで直して公開</span><span class="lim">お申込み期限 <b>＿＿月＿＿日まで</b></span></div></div>
+</div>
+<section class="ft">
+  <div class="row"><div class="lft">
+  <div class="a">気になったらお電話ください。<em>「見本を見た」</em>とお伝えください。</div>
+  <div class="b">こちらからお電話することはありません。見るだけでもかまいません。</div>
+  <div class="tel"><div class="ico"><svg width="15pt" height="15pt" viewBox="0 0 24 24" fill="#0e1a33"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></div>
+    <div class="n">099-210-3511</div></div></div>
+  <div class="rgt"><div class="h">受付 <span>9:00〜18:00</span>　土日祝休み<br><span>info@turtle-ad.com</span></div>
+  <div class="co"><b>合同会社turtle ad</b><span>代表 見立 大作</span><span>〒891-0109 鹿児島市清和3-25-15</span></div></div></div>
+  <div class="nq">QRが読めない方は、お電話で<em>「見本を見たい」</em>とお伝えください。見本のアドレスをお送りします。</div>
+</section></div>
+<div class="fine">※24か月以上のご利用で、サイトのデータ（ZIP）とドメインの移管手続きを無償でお渡しします。※ご解約は毎月25日までのご連絡で翌月分から停止します。※ページの追加・デザイン変更は別途お見積もりです。※特別価格はマイタウンガイド掲載企業さま限定です。詳しい条件は契約書に明記します。※SEO・MEO・AIOは基本設定までで、表示順位のお約束はできません。※同封のチラシでは、AI動画づくりもご紹介しています。</div>
+</div><script>document.fonts.ready.then(()=>{document.body.dataset.ok=1})</script></body></html>
