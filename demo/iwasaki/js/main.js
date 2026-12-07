@@ -211,7 +211,8 @@
         if (roller) { roller.style.left = o.p + '%'; roller.style.opacity = o.p > 98 ? 0 : 1; }
       }
       draw();
-      gsap.to(o, { p: 100, ease: 'none', onUpdate: draw, scrollTrigger: { trigger: pb, start: 'top 85%', end: 'center 45%', scrub: .6 } });
+      // スクロール連動だと途中で止めたときにローラーが文字に重なったままになるので、見えたら1回で塗り切る
+      gsap.to(o, { p: 100, duration: 1.1, ease: 'power1.inOut', onUpdate: draw, scrollTrigger: { trigger: pb, start: 'top 75%', once: true } });
     });
 
     // ビフォーアフター：見えたら1回だけ自動で動いて見せる
