@@ -1,0 +1,70 @@
+{
+  "date": "2026-12-09",
+  "type": "weekday",
+  "speed": 1.15,
+  "title": "Googleの新しい画像AI「Nano Banana 3」で写真の一部分だけ直せる｜今日のAIニュース 12/9",
+  "readings": {
+    "Google": "グーグル",
+    "Gemini": "ジェミニ",
+    "Nano Banana 3": "ナノバナナスリー",
+    "AIモード": "エーアイモード"
+  },
+  "hook": {
+    "headline": "画像の一部分だけ 直せる",
+    "punch": {
+      "text": "画像の/**一部分だけ**/AIで直せる!",
+      "say": {"sub": "画像の一部分だけ、AIで直せる！", "read": "画像の、一部分だけ、エーアイで直せる！"}
+    },
+    "say": [
+      {"sub": "チラシやSNSの写真を、/**そこだけ**直せます。", "read": "チラシや、エスエヌエスの写真を、そこだけ直せます。"},
+      {"sub": "タートルアドのタートルです。", "read": "タートルアドの、タートルです。"}
+    ]
+  },
+  "items": [
+    {
+      "headline": "Googleの画像AI「Nano Banana 3」",
+      "date_label": "発表 12月8日（米国）",
+      "source_label": "出典：Google公式",
+      "source_url": "https://blog.google/innovation-and-ai/products/gemini-app/nano-banana-3-gemini-app/",
+      "source_urls_extra": ["https://blog.google/products-and-platforms/products/search/nano-banana-3-search/", "https://support.google.com/websearch/answer/16011537"],
+      "beats": [
+        {
+          "card": {"type": "title", "text": "新しい画像AI/**Nano Banana 3**", "chip": "Geminiアプリ・検索"},
+          "say": [
+            {"sub": "Googleの新しい画像AI/「Nano Banana 3」が登場。", "read": "グーグルの新しい画像エーアイ、ナノバナナスリーが登場。"},
+            {"sub": "Geminiアプリと、Google検索の/AIモードで使えます。", "read": "ジェミニアプリと、グーグル検索の、エーアイモードで使えます。"}
+          ]
+        },
+        {
+          "card": {"type": "points", "items": ["ほかはそのまま → **一部分だけ直す**", "背景が **透明な画像**", "色やフォントを **登録して統一**"]},
+          "say": [
+            {"sub": "画像の中のひとつだけを選んで、/ほかはそのまま直せます。"},
+            {"sub": "背景が透明な画像も作れます。"}
+          ]
+        },
+        {
+          "card": {"type": "stamp", "stamp": "18歳以上", "text": "無料プランも・回数はプランで違う・順番に"},
+          "say": [
+            {"sub": "18歳以上なら無料プランでも使えて、/回数の上限はプランで違います。", "read": "じゅうはっさい以上なら、無料プランでも使えて、回数の上限はプランで違います。"},
+            {"sub": "世界で順番に届いています。"}
+          ]
+        },
+        {
+          "card": {"type": "tip", "items": ["チラシ・SNSの画像 → **写真の一部だけ直す**", "仕上がりは **自分の目で確認**"]},
+          "say": [
+            {"sub": "中小企業なら、チラシやSNS用の画像で、/写真の一部だけを直すのに。", "read": "中小企業なら、チラシや、エスエヌエス用の画像で、写真の一部だけを直すのに。"},
+            {"sub": "仕上がりは、必ず/自分の目で確かめましょう。"}
+          ]
+        }
+      ]
+    }
+  ],
+  "highlight": ["一部分だけ", "そこだけ", "無料プラン", "自分の目で"],
+  "description_extra": "Googleの新しい画像AI「Nano Banana 3（ナノバナナ3）」が、Geminiアプリと Google検索のAIモードで使えるようになりました（2026年12月8日・米国発表、世界で順次提供）。画像の中のひとつだけを選んで、ほかはそのままに直せるほか、背景が透明な画像も作れます。Geminiアプリは18歳以上なら無料プランでも使え、回数の上限はプランによって違います。中小企業での使いどころを30秒で紹介します。",
+  "sns": {
+    "headline": "Googleの新しい画像AI「Nano Banana 3」",
+    "body": "Googleの新しい画像AI「Nano Banana 3」が、Geminiアプリと検索のAIモードに（12/8・米国発表、世界で順次）。画像の一部分だけを、ほかはそのままで直せます。背景が透明な画像も。\n中小企業なら、チラシやSNS用の画像で写真の一部だけを直すのに。仕上がりは必ず自分の目で確認を。",
+    "short": "Googleの新しい画像AI「Nano Banana 3」で、画像の一部分だけを直せるように。",
+    "insta_hashtags": ["AI", "生成AI", "AIニュース", "Google", "Gemini", "画像編集", "中小企業", "AI活用", "タートルアド", "AI動画編集部"]
+  }
+}

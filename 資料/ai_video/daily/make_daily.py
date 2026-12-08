@@ -943,8 +943,8 @@ def _build(sc, OUT, variant, PROJ, V):
             return re.sub(r"\*\*(.+?)\*\*", r'<span class="pr">\1</span>', esc(x).replace("&ast;", "*"))
         prow = "".join(f'<div id="pl{k}" class="pl" style="font-size:{psizes[k]}px;">{pmark(x)}</div>' for k, x in enumerate(plines))
         kick = esc(punch.get("kicker") or f"{program} {d.month}/{d.day}")
-        comp_file(PROJ, "punch", f"""    <div id="p-bg" class="clip" data-start="0" data-duration="{PUNCH_END:.3f}" data-track-index="0" style="position:absolute;inset:0;">
-      <div id="p-rays"></div>
+        comp_file(PROJ, "punch", f"""    <div id="p-bg" class="clip" data-start="0" data-duration="{PUNCH_END:.3f}" data-track-index="0" data-layout-allow-overlap data-layout-allow-occlusion style="position:absolute;inset:0;">
+      <div id="p-rays" data-layout-allow-overlap data-layout-allow-occlusion></div>
       <div id="p-kick" data-layout-allow-overlap>{kick}</div>
       <div id="p-text" data-layout-allow-overlap>{prow}</div>
       <img id="p-turtle" src="assets/img/turtle_m1_b0.png" />
