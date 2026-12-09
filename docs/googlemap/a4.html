@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Googleマップとホームページをつなぐための準備リスト｜合同会社turtle ad</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Outfit:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 7mm 8mm; }
+  :root{
+    --navy:#060b18; --cyan:#4fe3ff; --teal:#0a7f99; --ink:#1b2333; --sub:#4a5568;
+    --line:#cfe9f2; --tint:#eefbff; --warn:#b4231a; --warn-tint:#fff4f2;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#fff}
+  body{font-family:"Noto Sans JP",sans-serif;color:var(--ink);font-size:9.6pt;line-height:1.5;
+       -webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .page{width:194mm;height:283mm;margin:0 auto;display:flex;flex-direction:column;gap:2.2mm;overflow:hidden}
+  .page>*{flex-shrink:0}
+  .en{font-family:"Outfit","Noto Sans JP",sans-serif}
+  b,strong{font-weight:700}
+
+  /* header */
+  .hd{background:var(--navy);color:#fff;border-radius:3mm;padding:2.4mm 5mm;display:flex;align-items:center;gap:4mm;position:relative;overflow:hidden}
+  .hd::after{content:"";position:absolute;right:-12mm;top:-14mm;width:46mm;height:46mm;border:1.2mm solid rgba(79,227,255,.18);border-radius:50%}
+  .hd svg{width:12mm;height:12mm;flex:none}
+  .hd .t{flex:1}
+  .hd .kicker{font-family:"Outfit",sans-serif;font-weight:700;letter-spacing:.18em;font-size:7.5pt;color:var(--cyan)}
+  .hd h1{font-size:16.5pt;font-weight:900;line-height:1.25;letter-spacing:.01em}
+  .hd .co{font-size:8.6pt;color:#d6e3f0;margin-top:.3mm}
+  .hd .co .en{color:#fff;font-weight:700}
+  .intro{font-size:9.2pt;line-height:1.45;color:var(--sub);padding:0 1mm}
+
+  /* section heading */
+  .sh{display:flex;align-items:center;gap:2mm;font-weight:900;font-size:11.2pt;color:var(--navy);margin-bottom:1mm}
+  .num{font-family:"Outfit",sans-serif;font-weight:800;background:var(--navy);color:var(--cyan);width:6.4mm;height:6.4mm;border-radius:1.6mm;display:inline-flex;align-items:center;justify-content:center;font-size:10.5pt;flex:none}
+  .sh small{font-size:9pt;font-weight:500;color:var(--sub)}
+  .lead{font-size:9.2pt;color:var(--sub);margin-bottom:1.4mm}
+
+  /* 1. choice */
+  .choices{display:grid;grid-template-columns:repeat(3,1fr);gap:2.4mm}
+  .ch{border:.5mm solid var(--line);border-radius:2.4mm;padding:1.6mm 2.4mm;display:flex;flex-direction:column;gap:1.4mm;background:#fff}
+  .ch .top{display:flex;gap:1.8mm;align-items:flex-start}
+  .box{width:4.6mm;height:4.6mm;border:.45mm solid var(--navy);border-radius:.8mm;flex:none;margin-top:.5mm;background:#fff}
+  .circ{font-weight:900;color:var(--teal);font-size:12pt;line-height:1.2}
+  .ch p{font-weight:700;font-size:9.6pt;line-height:1.45}
+  .go{margin-top:auto;align-self:flex-end;display:inline-flex;align-items:center;gap:1.4mm;background:var(--navy);color:#fff;border-radius:5mm;padding:.7mm 3.2mm .7mm 2.6mm;font-weight:700;font-size:9.8pt;white-space:nowrap;}
+  .go .arr{color:var(--cyan);font-weight:900;font-size:11pt;line-height:1}
+  .go .n{font-family:"Outfit",sans-serif;font-weight:800;color:var(--cyan);font-size:11pt}
+
+  /* 2-4 */
+  .mid{display:grid;grid-template-columns:1.12fr 1fr;gap:2.4mm}
+  .card{border:.5mm solid var(--line);border-radius:2.4mm;padding:2.2mm 2.8mm}
+  .card.strong{border-color:var(--navy);border-width:.6mm}
+  .tag{display:inline-block;white-space:nowrap;font-size:8.4pt;font-weight:700;color:var(--teal);background:var(--tint);border-radius:1mm;padding:0 1.6mm;margin-left:1mm}
+  ol.steps{list-style:none;display:flex;flex-direction:column;gap:1mm}
+  ol.steps li{display:flex;gap:2mm;align-items:flex-start;font-size:9.6pt;line-height:1.45}
+  ol.steps .sn{font-family:"Outfit",sans-serif;font-weight:800;flex:none;width:5.4mm;height:5.4mm;border-radius:50%;background:var(--cyan);color:var(--navy);display:inline-flex;align-items:center;justify-content:center;font-size:9.6pt;margin-top:.1mm}
+  ol.steps li:last-child .sn{background:var(--navy);color:var(--cyan)}
+  .mail{display:block;margin-top:1mm;font-size:9pt;color:var(--sub)}
+  .blank{display:inline-block;width:58mm;border-bottom:.4mm solid var(--navy);height:7mm;vertical-align:bottom;margin:0 .5mm;background:#fff}
+  .pre{font-size:9pt;font-weight:700;color:var(--teal);background:var(--tint);border-radius:1mm;padding:.5mm 1.4mm;margin-bottom:1.2mm;letter-spacing:-.03em;white-space:nowrap}
+  .note{display:block;font-size:8.4pt;color:var(--sub);line-height:1.35}
+  .after{margin-top:1.2mm;font-size:9pt;border-top:.3mm dashed var(--line);padding-top:1mm;color:var(--navy);letter-spacing:-.02em}
+  .right{display:flex;flex-direction:column;gap:2.4mm}
+  ul.dots{list-style:none;display:flex;flex-direction:column;gap:.6mm}
+  ul.dots li{position:relative;padding-left:3.2mm;font-size:9.2pt;line-height:1.45}
+  ul.dots li::before{content:"";position:absolute;left:.4mm;top:2.1mm;width:1.5mm;height:1.5mm;border-radius:50%;background:var(--teal)}
+  .card .sh{font-size:10.2pt;line-height:1.35;margin-bottom:1.2mm}
+  .card .sh .num{width:5.8mm;height:5.8mm;font-size:9.8pt}
+
+  /* checklist */
+  .check{border:.5mm solid var(--line);border-radius:2.4mm;padding:2mm 3mm;background:var(--tint)}
+  .cl{list-style:none;display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:repeat(5,auto);column-gap:5mm;row-gap:.2mm}
+  .cl li{display:flex;gap:1.8mm;align-items:center;font-size:9.6pt;line-height:1.35;padding-bottom:.3mm;border-bottom:.25mm dashed #b9dbe6}
+  .cl .box{margin-top:0}
+  .cl small{color:var(--sub);font-size:8.8pt}
+
+  /* bottom cards */
+  .trio{display:grid;grid-template-columns:.98fr 1.12fr .9fr;gap:2mm}
+  .mini{border-radius:2.4mm;padding:2mm 2.4mm;border:.5mm solid var(--line)}
+  .mini h3{display:flex;align-items:center;gap:1.6mm;font-size:10.2pt;font-weight:900;color:var(--navy);margin-bottom:1.2mm}
+  .mini h3 svg{width:5.4mm;height:5.4mm;flex:none}
+  .mini ul{list-style:none;display:flex;flex-direction:column;gap:.5mm}
+  .mini li{font-size:9.1pt;line-height:1.42;position:relative;padding-left:3mm}
+  .mini li::before{content:"";position:absolute;left:0;top:2mm;width:1.3mm;height:1.3mm;border-radius:50%;background:var(--teal)}
+  .mini.safe{background:var(--tint)}
+  .mini.warn{border-color:#f2c9c3;background:var(--warn-tint)}
+  .mini.warn h3{color:var(--warn)}
+  .mini.warn li::before{background:var(--warn)}
+  .mini.warn strong{color:var(--warn)}
+
+  /* footer */
+  .ft{margin-top:auto;border:.7mm solid var(--navy);border-radius:3mm;display:flex;align-items:stretch;overflow:hidden}
+  .ft .l{background:var(--navy);color:#fff;padding:1.4mm 4mm;display:flex;align-items:center;gap:2.4mm;font-weight:700;font-size:9.6pt;line-height:1.35}
+  .ft .l svg{width:8mm;height:8mm;flex:none}
+  .ft .r{flex:1;padding:1.2mm 4mm;display:flex;align-items:center;justify-content:space-between;gap:3mm}
+  .ft .name{font-size:10.4pt;font-weight:700}
+  .ft .id{font-family:"Outfit",sans-serif;font-weight:800;font-size:19pt;color:var(--navy);letter-spacing:.02em;line-height:1.1}
+  .ft .id span{font-family:"Noto Sans JP",sans-serif;font-size:9pt;font-weight:700;color:var(--teal);margin-right:1.4mm;vertical-align:middle}
+  .ft .co{font-size:8.6pt;color:var(--sub);text-align:right;line-height:1.4}
+
+  @media screen and (max-width:760px){
+    .page{width:auto;height:auto;padding:3mm}
+    .choices,.mid,.trio{grid-template-columns:1fr}
+    .cl{grid-auto-flow:row;grid-template-rows:none}
+    .ft{flex-direction:column}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="hd">
+    <svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="50.0,4.0 89.8,27.0 89.8,73.0 50.0,96.0 10.2,73.0 10.2,27.0" fill="#0D3A34" stroke="#3CD6F0" stroke-width="8" stroke-linejoin="round"/><path d="M50.0 4.0L50.0 29.8 M89.8 27.0L67.5 39.9 M89.8 73.0L67.5 60.1 M50.0 96.0L50.0 70.2 M10.2 73.0L32.5 60.1 M10.2 27.0L32.5 39.9" stroke="#3CD6F0" stroke-width="5" stroke-linecap="round" opacity=".85"/><polygon points="50.0,29.8 67.5,39.9 67.5,60.1 50.0,70.2 32.5,60.1 32.5,39.9" fill="none" stroke="#3CD6F0" stroke-width="7" stroke-linejoin="round"/><circle cx="50.0" cy="29.8" r="6.5" fill="#fff"/><circle cx="67.5" cy="39.9" r="6.5" fill="#fff"/><circle cx="67.5" cy="60.1" r="6.5" fill="#fff"/><circle cx="50.0" cy="70.2" r="6.5" fill="#fff"/><circle cx="32.5" cy="60.1" r="6.5" fill="#fff"/><circle cx="32.5" cy="39.9" r="6.5" fill="#fff"/><circle cx="50" cy="50" r="9" fill="#3CD6F0"/></svg>
+    <div class="t">
+      <div class="kicker">GOOGLE MAPS × WEBSITE</div>
+      <h1>Googleマップとホームページをつなぐための準備リスト</h1>
+      <div class="co">合同会社<span class="en">turtle ad</span>（タートルアド）</div>
+    </div>
+  </header>
+
+  <p class="intro">Googleマップとホームページをつなぐために、お願いしたいことをまとめました。上から順に進めてください。</p>
+
+  <section>
+    <div class="sh"><span class="num">1</span>まず確認<small>（どれか1つに印をつけてください）</small></div>
+    <p class="lead">「Googleマップにお店がもう出ているか」「だれのGoogleアカウントで登録しているか」を確かめます。</p>
+    <div class="choices">
+      <div class="ch">
+        <div class="top"><span class="box"></span><span class="circ">①</span><p>自分（お店）のGoogleアカウントで登録している</p></div>
+        <span class="go"><span class="arr">→</span><span>「<span class="n">2</span>」へ</span></span>
+      </div>
+      <div class="ch">
+        <div class="top"><span class="box"></span><span class="circ">②</span><p>まだだれも登録していない</p></div>
+        <span class="go"><span class="arr">→</span><span>「<span class="n">3</span>」へ</span></span>
+      </div>
+      <div class="ch">
+        <div class="top"><span class="box"></span><span class="circ">③</span><p>前の業者などが登録している・よく分からない</p></div>
+        <span class="go"><span class="arr">→</span><span>「<span class="n">4</span>」へ</span></span>
+      </div>
+    </div>
+  </section>
+
+  <div class="mid">
+    <section class="card strong">
+      <div class="sh"><span class="num">2</span>①の方：turtle adを「マネージャー」に招待してください<span class="tag">3分ほど</span></div>
+      <p class="pre">お店を登録したGoogleアカウントでログインした状態で行ってください</p>
+      <ol class="steps">
+        <li><span class="sn">1</span><span>スマホの「Googleアプリ」か「Chrome」で、お店の名前を検索</span></li>
+        <li><span class="sn">2</span><span>出てきたお店の情報の「︙」（点が縦に3つ）をタップ</span></li>
+        <li><span class="sn">3</span><span>「ビジネス プロフィールの設定」をタップ</span></li>
+        <li><span class="sn">4</span><span>「ユーザー」→「追加」をタップ<span class="note">※画面の名前が少し違うことがあります（例：ユーザーとアクセス権）</span></span></li>
+        <li><span class="sn">5</span><span>メールアドレスに【turtle adのメールアドレス：<span class="blank"></span>】を入れる</span></li>
+        <li><span class="sn">6</span><span>権限（できることの範囲）を「<b>マネージャー</b>」にする</span></li>
+        <li><span class="sn">7</span><span>「招待」をタップして完了</span></li>
+      </ol>
+      <p class="after">招待のあとは、turtle adが承認します。<b>お客さまは待つだけでOKです</b></p>
+    </section>
+
+    <div class="right">
+      <section class="card">
+        <div class="sh"><span class="num">3</span>②の方：お客さまのGoogleアカウントで新しく登録します</div>
+        <ul class="dots">
+          <li>登録はお客さまのGoogleアカウントで行います（お店の情報はお客さまのものになります）。</li>
+          <li>Googleの「オーナー確認（本人確認）」（電話・はがき・動画撮影など（方法はGoogleが選びます））は、お客さまご本人にお願いすることになります。確認に数日かかることがあります。</li>
+          <li>進め方はturtle adがご案内します。</li>
+        </ul>
+      </section>
+      <section class="card">
+        <div class="sh"><span class="num">4</span>③の方：スクリーンショットを送ってください</div>
+        <ul class="dots">
+          <li>Googleマップでお店を開いた画面のスクリーンショット（画面の写真）を送ってください。</li>
+          <li>turtle adが確認して、次の手順をご案内します。</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+
+  <section class="check">
+    <div class="sh" style="margin-bottom:1mm">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3" fill="#060b18"/><path d="M7.5 12.3l3 3 6-6.3" fill="none" stroke="#4fe3ff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      準備していただく情報<small>（チェックしてください）</small><span class="tag">①②③どの方も</span></div>
+    <ul class="cl">
+      <li><span class="box"></span>正式な店名</li>
+      <li><span class="box"></span>住所</li>
+      <li><span class="box"></span>電話番号</li>
+      <li><span class="box"></span>営業時間</li>
+      <li><span class="box"></span>定休日<small>（祝日は営業するか・休むか）</small></li>
+      <li><span class="box"></span>業種<small>（例：美容室、工務店など）</small></li>
+      <li><span class="box"></span>サービス内容</li>
+      <li><span class="box"></span>お店の紹介文<small>（ホームページ用と同じでOK）</small></li>
+      <li><span class="box"></span>写真<small>（外観・店内・スタッフ・商品やサービス）</small></li>
+      <li><span class="box"></span>ロゴ<small>（あれば）</small></li>
+    </ul>
+  </section>
+
+  <div class="trio">
+    <section class="mini safe">
+      <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l8 3v6c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10v-6z" fill="#060b18"/><path d="M8.3 12.2l2.6 2.6 4.9-5" fill="none" stroke="#4fe3ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>安心してください</h3>
+      <ul>
+        <li><strong>パスワードは教えなくて大丈夫です。</strong></li>
+        <li><strong>turtle adはいつでも外せます。</strong>お客さまの操作で「ユーザー」から削除できます。</li>
+        <li><strong>画面が分からないときは、スクリーンショットを送るだけでOKです。</strong>ボタンの名前は時期やスマホの機種によって少し変わることがあります。</li>
+      </ul>
+    </section>
+    <section class="mini">
+      <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7z" fill="#060b18"/><circle cx="12" cy="9" r="2.8" fill="#4fe3ff"/></svg>turtle adがやること</h3>
+      <ul>
+        <li>Googleマップの情報の入力・整理</li>
+        <li>ホームページのアドレス（URL）をGoogleマップに登録</li>
+        <li>ホームページにGoogleマップ（地図）を表示</li>
+        <li>写真の掲載</li>
+        <li><strong>公開後も</strong>、営業時間や写真などGoogleマップの情報の変更は、月額契約の中で対応します。LINEで送るだけでOKです。</li>
+      </ul>
+    </section>
+    <section class="mini warn">
+      <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3-4.6-4.4 6.3-.9z" fill="#b4231a"/></svg>口コミについてのお願い</h3>
+      <ul>
+        <li>お店の方や業者が口コミを書くこと、「口コミを書いたら割引」などのお願いは、<strong>Googleの決まりで禁止</strong>されています。</li>
+        <li>本物のお客さまに書いていただくための仕組み（口コミ用のQRコードなど）は、turtle adがお手伝いできます。</li>
+      </ul>
+    </section>
+  </div>
+
+  <footer class="ft">
+    <div class="l">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.6 1.6 4.9 4 6.4L5.2 21l4.3-2.6c.8.2 1.6.2 2.5.2 5.5 0 10-3.6 10-8S17.5 3 12 3z" fill="#4fe3ff"/><circle cx="8" cy="11" r="1.3" fill="#060b18"/><circle cx="12" cy="11" r="1.3" fill="#060b18"/><circle cx="16" cy="11" r="1.3" fill="#060b18"/></svg>
+      <span>お問い合わせ・<br>スクリーンショットの送り先</span>
+    </div>
+    <div class="r">
+      <div>
+        <div class="name">公式LINE「turtle ad」</div>
+        <div class="id"><span>ID</span>@486zunqz</div>
+      </div>
+      <div class="co">合同会社turtle ad<br>（タートルアド）</div>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>
