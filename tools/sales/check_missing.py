@@ -5,6 +5,7 @@
 - 日報: build_summary.py と同じ読み方（契約日・契約金額）。
 - 同じ金額で、日付がいちばん近いもの同士を1対1で組み合わせる（60日以内）。
 """
+import json
 import datetime as dt
 import os
 import sys
@@ -28,6 +29,12 @@ MAXDAYS = 60
 KNOWN = {
     (dt.date(2026, 2, 1), 330000): "前年（1月以前）に契約をもらった分の売掛金33万円を、2/1にまとめて入れたもの（2026-12-09 代表確認）",
 }
+# 日報側の確認済み（冊子・エリア, 会社名, 金額）→ 理由。
+# お客さまの名前を含むので、リポジトリには入れず、環境変数 KNOWN_NIPPO_JSON のファイルから読む
+# 形式: [["冊子・エリア", "会社名", 金額, "理由"], ...]
+KNOWN_NIPPO = {}
+if os.environ.get("KNOWN_NIPPO_JSON") and os.path.exists(os.environ["KNOWN_NIPPO_JSON"]):
+    KNOWN_NIPPO = {(bk, co, amt): why for bk, co, amt, why in json.load(open(os.environ["KNOWN_NIPPO_JSON"], encoding="utf-8"))}
 
 
 def color_name(cell):
@@ -155,6 +162,10 @@ def main(shuukei, folder, out):
             continue
         if y["date"] and not (lo <= y["date"] <= hi):
             continue
+        if (y["book"], y["company"], y["amount"]) in KNOWN_NIPPO:
+            known_rows.append(({"date": y["date"], "amount": y["amount"], "sheet": "日報", "cell": f"{y['book']} {y['company']}"},
+                               KNOWN_NIPPO[(y["book"], y["company"], y["amount"])]))
+            continue
         memo = "契約日が入っていません" if not y["date"] else ""
         row(ws2, r, [y["date"], y["book"], y["company"], y["amount"], y["paid_date"], memo], [(1, "yyyy/m/d"), (4, YEN), (5, "yyyy/m/d")], YEL if not y["date"] else RED)
         r += 1
@@ -189,7 +200,7 @@ def main(shuukei, folder, out):
     ws1["A2"].font = Font(name=FN, color="595959")
     wb.save(out)
     print(dict(shuukei=len(a), nippo=len(b), match=n3, only_shuukei=n1, only_nippo=n2,
-               only_shuukei_amount=sum(x["amount"] for i, x in enumerate(a) if i not in match and i not in combo) - sum(x["amount"] for x, _ in known_rows)))
+               only_shuukei_amount=sum(x["amount"] for i, x in enumerate(a) if i not in match and i not in combo) - sum(x["amount"] for x, _ in known_rows if x["sheet"] != "日報")))
 
 
 if __name__ == "__main__":
