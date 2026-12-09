@@ -192,13 +192,18 @@ def main(shuukei, folder, out):
     for j, y in enumerate(b):
         if j in ub:
             continue
+        old_year = False
         if y["date"] and not (lo <= y["date"] <= hi):
-            continue
+            # 「済」の付いていない新しい号で、契約日が今期より前 → 去年の日報をコピーして年が残っている可能性
+            if y["date"] < lo and "済" not in y["book"]:
+                old_year = True
+            else:
+                continue
         if (y["book"], y["company"], y["amount"]) in KNOWN_NIPPO:
             known_rows.append(({"date": y["date"], "amount": y["amount"], "sheet": "日報", "cell": f"{y['book']} {y['company']}"},
                                KNOWN_NIPPO[(y["book"], y["company"], y["amount"])]))
             continue
-        memo = "契約日が入っていません" if not y["date"] else ""
+        memo = "契約日が入っていません" if not y["date"] else ("契約日の年が去年のまま？（コピー元の年が残っているかも）" if old_year else "")
         row(ws2, r, [y["date"], y["book"], y["company"], y["amount"], y["paid_date"], memo], [(1, "yyyy/m/d"), (4, YEN), (5, "yyyy/m/d")], YEL if not y["date"] else RED)
         r += 1
     n2 = r - 4
