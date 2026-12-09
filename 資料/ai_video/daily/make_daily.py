@@ -1007,6 +1007,8 @@ def _build(sc, OUT, variant, PROJ, V):
         def pmark(x):
             return re.sub(r"\*\*(.+?)\*\*", r'<span class="pr">\1</span>', esc(x))
         prow = "".join(f'<div id="pl{k}" class="pl" style="font-size:{psizes[k]}px;">{pmark(x)}</div>' for k, x in enumerate(plines))
+        pre = esc(punch.get("pre", ""))   # 2026-12-10：小さな前置き（例「え？まさかの…」）。サムネのキーワード集（資料/ai_video/サムネ_クリックされる言葉.md）を参考に
+        if pre: prow = f'<div id="p-pre" class="ppre">{pre}</div>' + prow
         kick = esc(punch.get("kicker") or ("AIニュース" if sc["type"] != "staff" else "AI社員紹介"))
         bubble = esc(punch.get("bubble", ""))
         bsz = fit([bubble], 200, 90, 820, "R") if bubble else 0   # 2026-12-09 オーナー「吹き出しは倍くらい」
@@ -1032,6 +1034,7 @@ def _build(sc, OUT, variant, PROJ, V):
                        '    tl.fromTo("#p-mark", {scale:0, rotation:-40}, {scale:1, rotation:12, duration:0.25, ease:"back.out(3)"}, 0.38);']
                       + [f'    tl.fromTo("#pl{k}", {{scale:2.6, opacity:0}}, {{scale:1, opacity:1, duration:0.28, ease:"back.out(1.6)"}}, {0.02 + 0.12 * k:.3f});' for k in range(len(plines))]
                       + ([f'    tl.fromTo("#p-bub", {{scale:0, rotation:-20}}, {{scale:1, rotation:-4, duration:0.3, ease:"back.out(2.5)"}}, {0.35 + 0.12 * len(plines):.3f});'] if bubble else [])
+                      + (['    tl.fromTo("#p-pre", {x:-300, opacity:0}, {x:0, opacity:1, duration:0.25, ease:"back.out(2)"}, 0.0);'] if pre else [])
                       + [f'    tl.to("#p-text", {{scale:1.04, duration:0.12, yoyo:true, repeat:1, ease:"power1.inOut"}}, {0.4 + 0.12 * len(plines):.3f});',
                          f'    tl.to("#p-bg", {{opacity:0, scale:1.08, duration:0.22, ease:"power2.in"}}, {PUNCH_END - 0.22:.3f});']),
             f"""    #p-bg {{ background:{c1}; overflow:hidden; }}
@@ -1053,7 +1056,9 @@ def _build(sc, OUT, variant, PROJ, V):
     #p-bub::after {{ content:""; position:absolute; right:120px; bottom:-74px; border:34px solid transparent; border-top:46px solid #10142a; border-left-width:10px; }}
     .pl {{ font-family:"RoundM"; font-weight:800; color:#fff; line-height:1.12; white-space:nowrap; letter-spacing:-0.02em;
       -webkit-text-stroke:26px #10142a; paint-order:stroke fill; filter:drop-shadow(0 12px 0 rgba(16,20,42,0.45)); }}
-    .pr {{ color:{acc}; -webkit-text-stroke:26px #10142a; paint-order:stroke fill; }}""")
+    .pr {{ color:{acc}; -webkit-text-stroke:26px #10142a; paint-order:stroke fill; }}
+    .ppre {{ font-family:"RoundM"; font-size:72px; color:#fff; background:#ff3b3b; padding:6px 30px; margin-bottom:18px; border:7px solid #10142a;
+      border-radius:16px; transform:rotate(-2deg); white-space:nowrap; box-shadow:0 8px 0 rgba(16,20,42,0.45); }}""")
 
     def host(n, s_, e_, track, z, kind="graphics"):
         return (f'      <div id="{n}" data-composition-id="{n}" data-composition-src="compositions/{n}.html" data-start="{s_:.3f}" '
