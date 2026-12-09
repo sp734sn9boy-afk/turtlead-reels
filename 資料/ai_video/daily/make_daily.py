@@ -107,6 +107,64 @@ def staff_faces(src, out_dir, prefix):
                     clear(a, x0, x1, 144, 178); a[165:172, x0:x1 + 1] = CY
             p = os.path.join(out_dir, f"{prefix}_m{m}_b{b}.png"); Image.fromarray(a).save(p); out.append(p)
     return out
+
+# 2026-12-09 オーナー要望：つかみ（表紙）のタートルは、顔だけを右下にドーンと大きく、言葉に合わせて大げさな表情（びっくり・ガーン・笑い・怒り・泣き・ハート）
+# タートルの顔はドット（7px）の画面なので、画面の中に表情を描き直して、頭だけを切り出す
+REACTIONS = ("surprise", "shock", "laugh", "angry", "cry", "love")
+def reaction_head(src, face, out):
+    a = np.array(Image.open(src).convert("RGBA"))
+    SCR, CY, WH, PK = (8, 16, 36, 255), (60, 214, 240, 255), (255, 255, 255, 255), (255, 120, 160, 255)
+    RED, BL, TEAR = (255, 70, 70, 255), (90, 130, 255, 255), (130, 220, 255, 255)
+    X0, Y0, COLS, ROWS = 186, 123, 22, 15          # 画面の中（ドット 22×15）
+    for j in range(ROWS):                            # 画面の中を、ふちを残して消す
+        for i in range(1, COLS - 1):
+            y, x = Y0 + 7 * j, X0 + 7 * i
+            px = a[y + 3, x + 3]
+            if px[3] > 0 and not (px[2] > 120 and px[0] < 60 and px[1] < 90 and (i in (0, COLS - 1))): a[y:y + 7, x:x + 7] = SCR
+    def dot(r, c, col):
+        if 0 <= r < ROWS and 1 <= c < COLS - 1: a[Y0 + 7 * r:Y0 + 7 * r + 7, X0 + 7 * c:X0 + 7 * c + 7] = col
+    def ring(r0, c0, h, w, col):
+        for r in range(h):
+            for c in range(w):
+                edge = r in (0, h - 1) or c in (0, w - 1)
+                corner = (r in (0, h - 1)) and (c in (0, w - 1))
+                if edge and not corner: dot(r0 + r, c0 + c, col)
+    def fill(r0, c0, h, w, col):
+        for r in range(h):
+            for c in range(w): dot(r0 + r, c0 + c, col)
+    if face == "surprise":       # 目がまんまる・口が「お」
+        for c0 in (2, 13):
+            ring(1, c0, 7, 7, CY); fill(3, c0 + 2, 3, 3, WH); dot(3, c0 + 2, SCR)
+        ring(9, 9, 4, 4, CY); dot(9, 2, PK); dot(9, 3, PK); dot(9, 18, PK); dot(9, 19, PK)
+    elif face == "shock":        # ガーン：白目・青い縦線・波の口
+        for c in range(2, 20, 2):
+            for r in range(0, 3 + (c % 4 == 0)): dot(r, c, BL)
+        for c0 in (4, 14):
+            ring(4, c0, 5, 5, WH); dot(6, c0 + 2, CY)
+        for k, c in enumerate(range(6, 16)): dot(11 if k % 2 else 12, c, CY)
+    elif face == "laugh":        # 笑い：^ ^ の目・大きく開けた口
+        for cc in (5, 16):
+            dot(4, cc, CY); dot(5, cc - 1, CY); dot(5, cc + 1, CY); dot(6, cc - 2, CY); dot(6, cc + 2, CY)
+        fill(9, 7, 1, 8, CY); fill(10, 7, 2, 1, CY); fill(10, 14, 2, 1, CY); fill(10, 8, 2, 6, SCR); fill(11, 9, 1, 4, PK); fill(12, 8, 1, 6, CY)
+        dot(8, 2, PK); dot(8, 3, PK); dot(8, 18, PK); dot(8, 19, PK)
+    elif face == "angry":        # 怒り：赤いまゆ・細い目・への字口
+        for k in range(4): dot(1 + k, 3 + k, RED); dot(1 + k, 18 - k, RED)
+        fill(6, 4, 2, 3, CY); fill(6, 15, 2, 3, CY)
+        fill(11, 8, 1, 6, CY); dot(12, 7, CY); dot(12, 14, CY)
+        for (r, c) in ((0, 16), (0, 18), (1, 17), (2, 16), (2, 18)): dot(r, c, RED)
+    elif face == "cry":          # 泣き：> < の目・涙・波の口
+        for k, (r, c) in enumerate(((3, 3), (4, 4), (5, 5), (6, 4), (7, 3))): dot(r, c + 1, CY)
+        for k, (r, c) in enumerate(((3, 18), (4, 17), (5, 16), (6, 17), (7, 18))): dot(r, c - 1, CY)
+        for r in range(8, 15): dot(r, 4, TEAR); dot(r, 5, TEAR); dot(r, 16, TEAR); dot(r, 17, TEAR)
+        for k, c in enumerate(range(8, 14)): dot(11 if k % 2 else 12, c, CY)
+    elif face == "love":         # ハート：ハートの目
+        for c0 in (3, 13):
+            for (r, c) in ((2, 1), (2, 3), (3, 0), (3, 1), (3, 2), (3, 3), (3, 4), (4, 0), (4, 1), (4, 2), (4, 3), (4, 4), (5, 1), (5, 2), (5, 3), (6, 2)):
+                dot(r, c0 + c, RED)
+            dot(3, c0 + 1, WH)
+        fill(10, 9, 1, 4, CY); dot(9, 8, CY); dot(9, 13, CY)
+    Image.fromarray(a).crop((80, 22, 446, 236)).save(out)
+    return out
 ROOT = os.path.abspath(os.path.join(AV, "..", ".."))  # リポジトリの一番上
 TIP_LABEL = "中小企業ならこう使える"
 
@@ -951,19 +1009,27 @@ def _build(sc, OUT, variant, PROJ, V):
         prow = "".join(f'<div id="pl{k}" class="pl" style="font-size:{psizes[k]}px;">{pmark(x)}</div>' for k, x in enumerate(plines))
         kick = esc(punch.get("kicker") or ("AIニュース" if sc["type"] != "staff" else "AI社員紹介"))
         bubble = esc(punch.get("bubble", ""))
-        bsz = fit([bubble], 64, 40, 420, "R") if bubble else 0
+        bsz = fit([bubble], 104, 56, 480, "R") if bubble else 0
+        face = punch.get("face", "surprise")
+        if face not in REACTIONS: sys.exit(f"punch.face は {' / '.join(REACTIONS)} のどれか: {face}")
+        reaction_head(os.path.join(PROJ, "assets", "img", "turtle_m0_b0.png"), face, os.path.join(PROJ, "assets", "img", f"react_{face}.png"))
         comp_file(PROJ, "punch", f"""    <div id="p-bg" class="clip" data-start="0" data-duration="{PUNCH_END:.3f}" data-track-index="0" data-layout-allow-overlap data-layout-allow-occlusion style="position:absolute;inset:0;">
       <div id="p-rays" data-layout-allow-overlap data-layout-allow-occlusion></div>
       <div id="p-dots" data-layout-allow-overlap data-layout-allow-occlusion></div>
       <div id="p-kick" data-layout-allow-overlap><span class="k1">{kick}</span><span class="k2">{d.month}/{d.day}</span></div>
       <div id="p-text" data-layout-allow-overlap>{prow}</div>
+      <div id="p-burst" data-layout-allow-overlap data-layout-allow-occlusion></div>
+      <img id="p-head" src="assets/img/react_{face}.png" />
+      <div id="p-mark" data-layout-allow-overlap data-layout-allow-occlusion>{"!!" if face in ("surprise", "shock", "angry") else ("♪" if face in ("laugh", "love") else "!?")}</div>
       {f'<div id="p-bub" data-layout-allow-overlap style="font-size:{bsz}px;">{bubble}</div>' if bubble else ''}
-      <img id="p-turtle" src="assets/img/turtle_m1_b0.png" />
     </div>""",
             "\n".join([f'    tl.fromTo("#p-rays", {{x:0}}, {{x:-170, duration:{PUNCH_END:.3f}, ease:"none"}}, 0);',
                        '    tl.fromTo("#p-kick", {scale:2.4, rotation:-30, opacity:0}, {scale:1, rotation:-7, opacity:1, duration:0.3, ease:"back.out(2.2)"}, 0.05);',
-                       '    tl.fromTo("#p-turtle", {y:420, rotation:20}, {y:0, rotation:8, duration:0.35, ease:"back.out(1.8)"}, 0.1);',
-                       f'    tl.to("#p-turtle", {{y:-26, duration:0.18, yoyo:true, repeat:{max(1, int((PUNCH_END - 0.6) / 0.18) - 1)}, ease:"sine.inOut"}}, 0.45);']
+                       '    tl.fromTo("#p-head", {scale:0.2, rotation:40, y:300}, {scale:1, rotation:-10, y:0, duration:0.32, ease:"back.out(2.2)"}, 0.12);',
+                       f'    tl.to("#p-head", {{x:14, duration:0.05, yoyo:true, repeat:{max(1, int((PUNCH_END - 0.7) / 0.05) - 1)}, ease:"none"}}, 0.5);',
+                       f'    tl.fromTo("#p-burst", {{scale:0.3, opacity:0}}, {{scale:1, opacity:1, duration:0.3, ease:"power3.out"}}, 0.12);',
+                       f'    tl.fromTo("#p-burst", {{rotation:0}}, {{rotation:30, duration:{PUNCH_END:.3f}, ease:"none"}}, 0);',
+                       '    tl.fromTo("#p-mark", {scale:0, rotation:-40}, {scale:1, rotation:12, duration:0.25, ease:"back.out(3)"}, 0.38);']
                       + [f'    tl.fromTo("#pl{k}", {{scale:2.6, opacity:0}}, {{scale:1, opacity:1, duration:0.28, ease:"back.out(1.6)"}}, {0.02 + 0.12 * k:.3f});' for k in range(len(plines))]
                       + ([f'    tl.fromTo("#p-bub", {{scale:0, rotation:-20}}, {{scale:1, rotation:-4, duration:0.3, ease:"back.out(2.5)"}}, {0.35 + 0.12 * len(plines):.3f});'] if bubble else [])
                       + [f'    tl.to("#p-text", {{scale:1.04, duration:0.12, yoyo:true, repeat:1, ease:"power1.inOut"}}, {0.4 + 0.12 * len(plines):.3f});',
@@ -976,10 +1042,15 @@ def _build(sc, OUT, variant, PROJ, V):
     #p-kick .k1 {{ font-family:"RoundM"; font-size:64px; color:#10142a; background:{acc}; padding:6px 26px; border:7px solid #10142a; border-radius:18px 0 0 18px; }}
     #p-kick .k2 {{ font-family:"RoundM"; font-size:64px; color:#fff; background:#10142a; padding:6px 22px; border:7px solid #10142a; border-radius:0 18px 18px 0; }}
     #p-text {{ position:absolute; left:40px; right:40px; top:270px; height:880px; display:flex; flex-direction:column; justify-content:center; align-items:center; transform:rotate(-3deg); }}
-    #p-turtle {{ position:absolute; left:520px; top:1240px; width:560px; height:560px; image-rendering:pixelated; object-fit:contain; }}
-    #p-bub {{ position:absolute; left:60px; top:1300px; max-width:520px; padding:26px 34px; background:#fff; color:#10142a; font-family:"RoundM";
-      border:7px solid #10142a; border-radius:46px; line-height:1.25; white-space:nowrap; }}
-    #p-bub::after {{ content:""; position:absolute; right:-46px; top:60px; border:24px solid transparent; border-left:44px solid #10142a; }}
+    #p-burst {{ position:absolute; left:330px; top:1060px; width:1100px; height:1100px; border-radius:50%;
+      background:repeating-conic-gradient(from 0deg, rgba(255,255,255,0.55) 0deg 7deg, transparent 7deg 20deg);
+      -webkit-mask-image:radial-gradient(circle, #000 35%, transparent 70%); }}
+    #p-head {{ position:absolute; left:360px; top:1180px; width:860px; height:503px; image-rendering:pixelated; transform-origin:50% 60%; }}
+    #p-mark {{ position:absolute; left:330px; top:1090px; font-family:"RoundM"; font-size:170px; color:#ff3b3b; line-height:1;
+      -webkit-text-stroke:18px #10142a; paint-order:stroke fill; }}
+    #p-bub {{ position:absolute; left:40px; top:1320px; padding:20px 34px; background:#fff; color:#10142a; font-family:"RoundM";
+      border:8px solid #10142a; border-radius:50px; line-height:1.2; white-space:nowrap; transform:rotate(-6deg); box-shadow:0 10px 0 rgba(16,20,42,0.45); }}
+    #p-bub::after {{ content:""; position:absolute; right:-50px; top:40%; border:24px solid transparent; border-left:48px solid #10142a; }}
     .pl {{ font-family:"RoundM"; font-weight:800; color:#fff; line-height:1.12; white-space:nowrap; letter-spacing:-0.02em;
       -webkit-text-stroke:26px #10142a; paint-order:stroke fill; filter:drop-shadow(0 12px 0 rgba(16,20,42,0.45)); }}
     .pr {{ color:{acc}; -webkit-text-stroke:26px #10142a; paint-order:stroke fill; }}""")
