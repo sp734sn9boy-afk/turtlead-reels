@@ -85,6 +85,25 @@ def main(shuukei, folder, out):
             ub.add(j)
             match[i] = (j, diff)
 
+    # 2回目：月別集計の1件が、日報の2〜4件の合計になっているもの（同じ日から前後7日・同じ冊子）
+    from itertools import combinations
+    combo = {}
+    for i, x in enumerate(a):
+        if i in match or (x["date"], x["amount"]) in KNOWN:
+            continue
+        near = [j for j, y in enumerate(b) if j not in ub and y["date"] and abs((x["date"] - y["date"]).days) <= 7 and y["amount"] < x["amount"]]
+        found = None
+        for k in (2, 3, 4):
+            for js in combinations(near, k):
+                if len({b[j]["book"] for j in js}) == 1 and sum(b[j]["amount"] for j in js) == x["amount"]:
+                    found = js
+                    break
+            if found:
+                break
+        if found:
+            combo[i] = found
+            ub.update(found)
+
     wb = openpyxl.Workbook()
 
     def sheet(title, heads, widths, first=False):
@@ -116,7 +135,7 @@ def main(shuukei, folder, out):
     r = 4
     known_rows = []
     for i, x in enumerate(a):
-        if i in match:
+        if i in match or i in combo:
             continue
         if (x["date"], x["amount"]) in KNOWN:
             known_rows.append((x, KNOWN[(x["date"], x["amount"])]))
@@ -152,6 +171,12 @@ def main(shuukei, folder, out):
         y = b[j]
         row(ws3, r, [x["date"], x["amount"], x["color"], y["date"], diff, y["book"], y["company"]], [(1, "yyyy/m/d"), (2, YEN), (4, "yyyy/m/d")], YEL if diff >= 7 else GRN)
         r += 1
+    for i, js in combo.items():
+        x = a[i]
+        ys = [b[j] for j in js]
+        row(ws3, r, [x["date"], x["amount"], x["color"], ys[0]["date"], max(abs((x["date"] - y["date"]).days) for y in ys), ys[0]["book"],
+                     "＋".join(f"{y['company']} {y['amount']:,.0f}円" for y in ys) + "（合計で一致）"], [(1, "yyyy/m/d"), (2, YEN), (4, "yyyy/m/d")], GRN)
+        r += 1
     n3 = r - 4
 
     ws4 = sheet("④確認済み", ["月別集計の日付", "金額", "シート・セル", "理由"], [14, 12, 14, 80])
@@ -164,7 +189,7 @@ def main(shuukei, folder, out):
     ws1["A2"].font = Font(name=FN, color="595959")
     wb.save(out)
     print(dict(shuukei=len(a), nippo=len(b), match=n3, only_shuukei=n1, only_nippo=n2,
-               only_shuukei_amount=sum(x["amount"] for i, x in enumerate(a) if i not in match) - sum(x["amount"] for x, _ in known_rows)))
+               only_shuukei_amount=sum(x["amount"] for i, x in enumerate(a) if i not in match and i not in combo) - sum(x["amount"] for x, _ in known_rows)))
 
 
 if __name__ == "__main__":
