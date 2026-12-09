@@ -1,0 +1,132 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8">
+<link rel="stylesheet" href="fonts/sm/800.css"><link rel="stylesheet" href="fonts/sm/500.css">
+<link rel="stylesheet" href="fonts/ns/500.css"><link rel="stylesheet" href="fonts/ns/700.css"><link rel="stylesheet" href="fonts/ns/900.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1350px;overflow:hidden;position:relative;color:#1b2430;font-family:"Noto Sans JP";
+background:radial-gradient(ellipse 800px 500px at 85% 35%,#fff9ea 0%,rgba(255,249,234,0) 70%),linear-gradient(170deg,#f8f3e8 0%,#f1e9d8 60%,#eadfc8 100%)}
+body:before{content:"";position:absolute;inset:22px;border:2px solid #b8955a;border-radius:6px;z-index:8;pointer-events:none}
+body:after{content:"";position:absolute;inset:30px;border:1px solid rgba(184,149,90,.5);border-radius:4px;z-index:8;pointer-events:none}
+svg.rib{position:absolute;left:0;top:0;z-index:1}
+.kick{position:absolute;left:0;right:0;text-align:center;top:52px;font-size:32px;font-weight:700;color:#5a4a33;z-index:6}
+.kick b{color:#c0392b;font-weight:900}
+h1{position:absolute;left:0;right:0;text-align:center;top:96px;z-index:6;font-family:"Shippori Mincho B1";font-weight:800;line-height:1.16;color:#13233a}
+h1 .s{font-size:72px;letter-spacing:-1px}
+h1 em{font-style:normal;font-size:104px;letter-spacing:2px;background:linear-gradient(180deg,#d9b26a 0%,#a8772c 55%,#7a5218 100%);-webkit-background-clip:text;color:transparent}
+.lead{position:absolute;left:0;right:0;top:316px;text-align:center;font-size:29px;font-weight:700;color:#13233a;z-index:6}
+.lead b{color:#a8772c;font-weight:900}
+.band{position:absolute;left:0;top:372px;width:1080px;height:250px;z-index:3;perspective:1800px}
+.pc{position:absolute;width:270px;border-radius:8px;overflow:hidden;background:#fff;box-shadow:0 22px 40px rgba(60,40,10,.35),0 0 0 2px #fff}
+.pc .bar{height:18px;background:#efe9de;display:flex;gap:6px;align-items:center;padding-left:10px}
+.pc .bar i{width:8px;height:8px;border-radius:50%;background:#cdbfa6}
+.pc img{display:block;width:100%}
+.ph{position:absolute;width:104px;height:208px;border-radius:18px;padding:5px;background:#1a1a1a;padding:7px;box-shadow:0 22px 40px rgba(60,40,10,.4)}
+.ph img{width:100%;height:100%;object-fit:cover;object-position:50% 100%;border-radius:13px;display:block}
+.mihon{position:absolute;right:60px;top:616px;font-size:17px;color:#7d6a4c;z-index:6}
+.mid{position:absolute;left:0;right:0;top:634px;text-align:center;z-index:6}
+.mid .l1{font-size:34px;font-weight:900;color:#13233a}
+.mid .l1 span{color:#06a54a}
+.mid .l2{font-size:52px;line-height:1.3;font-weight:900;letter-spacing:-.5px;color:#13233a}
+.mid .l2 em{font-style:normal;color:#c0392b}
+.mid .l2 small{font-size:24px;font-weight:700;color:#5a4a33;margin-left:6px}
+.mid .l3{font-size:22px;font-weight:700;color:#5a4a33;margin-top:2px}
+.box{position:absolute;left:60px;right:60px;top:802px;background:#fffdf8;border:2px solid #b8955a;border-radius:6px;padding:14px 30px 10px;z-index:6}
+.box h2{font-family:"Shippori Mincho B1";font-size:33px;font-weight:800;text-align:center;color:#13233a;margin-bottom:2px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th{font-size:21px;color:#8a7756;font-weight:700;text-align:right;padding:0}
+td{padding:4px 0;border-top:1px solid #d9c9a8;text-align:right;font-weight:900;font-size:32px;white-space:nowrap}
+td.n{text-align:left;font-weight:700;font-size:19px;line-height:1.25;color:#5a4a33}
+tr.us td{color:#13233a}tr.us td.n{color:#13233a}
+tr.df td{color:#c0392b;font-size:36px}tr.df td.n{color:#13233a;font-size:23px}
+.cta{position:absolute;left:60px;right:60px;top:1106px;z-index:6;border-radius:6px;padding:18px 20px 20px;text-align:center;background:#c0392b;color:#fff;box-shadow:0 10px 24px rgba(150,40,20,.3)}
+.cta .t{font-size:33px;font-weight:900;letter-spacing:.5px}
+.after{position:absolute;left:0;right:0;top:1200px;text-align:center;font-size:27px;font-weight:900;color:#13233a;z-index:6}
+.after span{color:#06a54a}
+.cta .badge{position:absolute;right:16px;top:-20px;font-size:23px;font-weight:900;background:#13233a;color:#f3d48c;border-radius:999px;padding:2px 18px}
+.foot{position:absolute;left:60px;right:60px;bottom:42px;z-index:6;display:flex;align-items:flex-end;gap:18px}
+.foot .name{font-size:32px;font-weight:900;white-space:nowrap;color:#13233a}
+.foot .note{font-size:15.5px;line-height:1.4;color:#6e5f47}
+
+.kick{top:50px;font-size:31px}
+h1{top:92px}
+h1 .s{font-size:68px}
+h1 em{font-size:98px}
+.lead{top:296px;font-size:28px}
+.sec{position:absolute;left:60px;right:60px;top:350px;z-index:6;text-align:center}
+.sec h3{font-family:"Shippori Mincho B1";font-weight:800;font-size:40px;color:#13233a;display:inline-block;padding:0 26px;position:relative}
+.sec h3:before,.sec h3:after{content:"";position:absolute;top:50%;width:70px;height:2px;background:#b8955a}
+.sec h3:before{right:100%}.sec h3:after{left:100%}
+.sec p{font-size:21px;font-weight:700;line-height:1.5;color:#3d3426;margin-top:4px}
+.sec p b{color:#13233a;font-weight:900;background:linear-gradient(transparent 62%,#f3d48c 62%)}
+.row2{position:absolute;left:0;right:0;top:478px;height:210px;z-index:5}
+.band{top:0;left:0;width:610px;height:210px}
+.pts{position:absolute;right:60px;top:8px;width:400px;display:flex;flex-direction:column;gap:12px}
+.pt{display:flex;align-items:center;gap:14px;background:#13233a;color:#fff;border-radius:8px;padding:10px 16px;font-size:24px;font-weight:900;letter-spacing:.3px;white-space:nowrap;box-shadow:0 6px 14px rgba(19,35,58,.25)}
+.pt svg{flex:none;width:34px;height:34px}
+.pc{width:250px}
+.ph{width:86px;height:186px;border-radius:16px;padding:4px}
+.ph img{object-position:50% 0;border-radius:12px}
+.mihon{top:690px;left:60px;right:auto}
+.mid{top:712px}
+.mid .l1{font-size:32px}
+.mid .l2{font-size:50px;line-height:1.25}
+.box{top:868px}
+.cta{top:1138px;padding:15px 20px 17px}
+.after{top:1226px;font-size:26px}
+
+.pts{right:52px;width:430px;top:6px;gap:10px}
+.pt{font-size:21px;padding:8px 14px;gap:12px}
+.pt svg{width:30px;height:30px}
+.row2{top:474px;height:190px}
+.band{height:190px;width:600px}
+.pc{width:236px}
+.ph{width:80px;height:173px}
+.mihon{top:668px;left:60px;font-size:15px}
+.mid{top:690px}
+.mid .l1{font-size:31px}
+.mid .l2{font-size:48px;line-height:1.22}
+.box{top:852px;padding:10px 30px 6px}
+.box h2{font-size:30px;margin-bottom:0}
+th{font-size:20px}
+td{font-size:30px;padding:3px 0}
+tr.df td{font-size:33px}
+.cta{top:1114px;padding:14px 20px 16px}
+.after{top:1198px;font-size:26px}
+
+.mihon{top:650px;left:auto;right:56px;font-size:16px}
+.cta{top:1132px}
+.after{top:1214px}
+</style></head><body>
+<svg class="rib" width="1080" height="1350" viewBox="0 0 1080 1350"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b98a3e"/><stop offset=".3" stop-color="#f1d79a"/><stop offset=".55" stop-color="#c99a4b"/><stop offset=".8" stop-color="#f6e2ad"/><stop offset="1" stop-color="#a87a30"/></linearGradient></defs><path d="M-60 650 C 160 650, 360 590, 640 550" stroke="url(#g)" stroke-width="70" fill="none" opacity=".8"/><path d="M-60 618 C 160 618, 360 558, 640 518" stroke="#fff6dc" stroke-width="2" fill="none" opacity=".9"/></svg>
+
+
+<div class="kick">WordPressの<b>「更新してください」</b>、放置していませんか？</div>
+<h1><span class="s">WordPressの管理から、</span><br><em>卒業しませんか。</em></h1>
+<div class="lead">新しいサイトはWordPressを使いません。<b>更新は当社におまかせ。</b></div>
+<div class="sec"><h3>ねらわれやすい入口を、なくしました。</h3>
+<p>2026年、PHPやWordPressで国（IPA）が注意を呼びかける重大な弱点が続きました。<br><b>当社のサイトはPHPを使わない作りです。</b></p></div>
+<div class="row2">
+<div class="band">
+ <div class="pc" style="left:44px;top:36px;transform:rotateY(16deg) rotateZ(-4deg)"><div class="bar"><i></i><i></i><i></i></div><img src="seiko_pc_ad.png"></div>
+ <div class="ph" style="left:240px;top:6px;transform:rotateZ(-3deg);z-index:2"><img src="seiko_sp_ad.png"></div>
+ <div class="pc" style="left:318px;top:46px;transform:rotateZ(3deg);z-index:3"><div class="bar"><i></i><i></i><i></i></div><img src="soten_pc.png"></div>
+ <div class="ph" style="left:498px;top:-2px;transform:rotateZ(5deg);z-index:4"><img src="soten_sp.png"></div>
+</div>
+<div class="pts">
+ <div class="pt"><svg viewBox="0 0 24 24" fill="none" stroke="#f3d48c" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18"/><path d="M4 21L20 3"/></svg>管理画面・プラグインなし</div>
+ <div class="pt"><svg viewBox="0 0 24 24" fill="none" stroke="#f3d48c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18h10a4 4 0 0 0 .5-7.97A6 6 0 0 0 6.1 9.5 4.3 4.3 0 0 0 7 18z"/><path d="M12 10v5M9.5 12.5L12 10l2.5 2.5"/></svg>Cloudflareの攻撃対策の上で公開</div>
+ <div class="pt"><svg viewBox="0 0 24 24" fill="none" stroke="#f3d48c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>暗号化通信・バックアップ込み</div>
+</div></div>
+<div class="mihon">※当社が制作したホームページ（制作中を含む）</div>
+<div class="mid"><div class="l1">公開後の修正も、<span>LINEで送るだけ。</span></div>
+<div class="l2">制作費55,000円〜＋<em>月5,500円</em><small>（税込）</small></div>
+<div class="l3">月額にサーバー・ドメイン代・更新・文章や写真の変更込み</div></div>
+<div class="box"><h2>最初0円でも、総額で比べてください（試算）</h2>
+<table><tr><th></th><th>3年</th><th>5年</th><th>10年</th></tr>
+<tr><td class="n">例：月額9,800円（税別）<br>＝税込10,780円の場合</td><td>38.8万円</td><td>64.7万円</td><td>129.4万円</td></tr>
+<tr class="us"><td class="n">turtle ad<br>（ライトプラン・税込）</td><td>25.3万円</td><td>38.5万円</td><td>71.5万円</td></tr>
+<tr class="df"><td class="n">差額</td><td>約13.5万円</td><td>約26万円</td><td>約58万円</td></tr></table></div>
+<div class="cta"><div class="badge">月3社まで</div><div class="t">今のサイトをもとに、トップページの見本を無料で作ります</div></div>
+<div class="after"><span>申し込みはLINEから。</span>見るだけでもOK</div>
+<div class="foot"><div class="name">turtle ad</div><div class="note">※2026年12月 当社試算。税込・月額を続けた場合。例は特定の会社の料金ではありません。<br>サービス内容・ページ数は会社により異なります。</div></div>
+</body></html>
