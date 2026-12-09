@@ -1,0 +1,72 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8">
+<link rel="stylesheet" href="fonts/sm/800.css"><link rel="stylesheet" href="fonts/sm/500.css">
+<link rel="stylesheet" href="fonts/ns/500.css"><link rel="stylesheet" href="fonts/ns/700.css"><link rel="stylesheet" href="fonts/ns/900.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1350px;overflow:hidden;position:relative;color:#fff;font-family:"Noto Sans JP";
+background:radial-gradient(ellipse 900px 600px at 78% 40%,#16508a 0%,rgba(12,40,80,0) 70%),
+radial-gradient(ellipse 700px 500px at 10% 90%,#0e3766 0%,rgba(12,40,80,0) 70%),linear-gradient(180deg,#061428 0%,#0a2244 55%,#06142a 100%)}
+svg.rib{position:absolute;left:0;top:0;z-index:1}
+.kick{position:absolute;left:60px;top:48px;font-size:33px;font-weight:700;color:#8fd8ff;letter-spacing:1px;z-index:6}
+.kick b{color:#fff;background:rgba(143,216,255,.16);padding:0 8px;border-radius:6px;font-weight:700}
+h1{position:absolute;left:54px;top:92px;z-index:6;font-family:"Shippori Mincho B1";font-weight:800;font-size:92px;line-height:1.18;letter-spacing:-1px;
+text-shadow:0 4px 22px rgba(0,10,30,.75)}
+h1 .s{font-size:80px}
+h1 em{font-style:normal;font-size:100px;color:#aeeaff;text-shadow:0 0 28px rgba(60,190,255,.75),0 4px 14px rgba(0,10,30,.8)}
+.band{position:absolute;left:0;top:318px;width:1080px;height:330px;z-index:3;perspective:1800px}
+.pc{position:absolute;width:330px;border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 26px 50px rgba(0,0,0,.55),0 0 0 2px rgba(255,255,255,.85)}
+.pc .bar{height:18px;background:#e8eef4;display:flex;gap:6px;align-items:center;padding-left:10px}
+.pc .bar i{width:8px;height:8px;border-radius:50%;background:#c2cbd4}
+.pc img{display:block;width:100%}
+.ph{position:absolute;width:128px;height:256px;border-radius:22px;background:#0b0f16;padding:7px;box-shadow:0 26px 50px rgba(0,0,0,.6),0 0 0 2px rgba(180,225,255,.6)}
+.ph img{width:100%;height:100%;object-fit:cover;object-position:50% 100%;border-radius:18px;display:block}
+.mihon{position:absolute;right:44px;top:648px;font-size:17px;color:#9fc0da;z-index:6}
+.mid{position:absolute;left:0;right:0;top:672px;text-align:center;z-index:6}
+.mid .l1{font-size:38px;font-weight:900;letter-spacing:1px}
+.mid .l1 span{color:#06c755;}
+.mid .l2{margin-top:0;font-size:56px;font-weight:900;letter-spacing:-.5px}
+.mid .l2 em{font-style:normal;color:#7fdcff}
+.mid .l2 small{font-size:26px;font-weight:700;color:#cfe3f3;margin-left:6px}
+.box{position:absolute;left:44px;right:44px;top:818px;background:rgba(255,255,255,.97);color:#13263b;border-radius:22px;padding:18px 34px 14px;z-index:6;box-shadow:0 20px 40px rgba(0,0,0,.35)}
+.box h2{font-size:31px;font-weight:900;text-align:center;color:#0c2a4a;margin-bottom:4px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th{font-size:22px;color:#6a7b8c;font-weight:700;text-align:right;padding:2px 0}
+td{padding:5px 0;border-top:2px solid #e2e9f0;text-align:right;font-weight:900;font-size:33px;white-space:nowrap}
+td.n{text-align:left;font-weight:700;font-size:21px;line-height:1.25}
+tr.us td{color:#0a6fd6}tr.us td.n{color:#0a6fd6}
+tr.df td{color:#d9480f;font-size:36px}tr.df td.n{color:#13263b;font-size:24px}
+.cta{position:absolute;left:44px;right:44px;top:1158px;z-index:6;border-radius:20px;padding:18px 20px 20px;text-align:center;
+background:linear-gradient(90deg,#00b4ff,#3fe0ff);color:#04203c;box-shadow:0 0 40px rgba(60,200,255,.45)}
+.cta .t{font-size:38px;font-weight:900;letter-spacing:.5px}
+.cta .badge{position:absolute;right:18px;top:-20px;font-size:24px;font-weight:900;background:#ffd24a;color:#04203c;border-radius:999px;padding:2px 18px;box-shadow:0 4px 10px rgba(0,0,0,.3)}
+.foot{position:absolute;left:44px;right:44px;bottom:14px;z-index:6;display:flex;align-items:flex-end;gap:20px}
+.foot .name{font-size:34px;font-weight:900;white-space:nowrap;letter-spacing:.5px}
+.foot .note{font-size:17px;line-height:1.4;color:#a9c3d8}
+</style></head><body>
+<svg class="rib" width="1080" height="1350" viewBox="0 0 1080 1350">
+<defs><linearGradient id="g" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#1ab6ff" stop-opacity=".0"/><stop offset=".35" stop-color="#36c6ff" stop-opacity=".55"/><stop offset=".7" stop-color="#9fe6ff" stop-opacity=".7"/><stop offset="1" stop-color="#ffffff" stop-opacity=".2"/></linearGradient>
+<filter id="bl"><feGaussianBlur stdDeviation="14"/></filter><filter id="bl2"><feGaussianBlur stdDeviation="3"/></filter></defs>
+<path d="M-80 640 C 220 640, 380 500, 560 480 S 900 380, 1160 300" stroke="url(#g)" stroke-width="210" fill="none" filter="url(#bl)" opacity=".55"/>
+<path d="M-80 590 C 220 610, 380 460, 560 440 S 900 340, 1160 250" stroke="#bfefff" stroke-width="3" fill="none" filter="url(#bl2)" opacity=".9"/>
+<path d="M-80 690 C 240 690, 400 550, 580 530 S 920 430, 1160 360" stroke="#5fd2ff" stroke-width="2" fill="none" opacity=".7"/>
+</svg>
+<div class="kick">WordPressの<b>「更新してください」</b>、放置していませんか？</div>
+<h1><span class="s">WordPressの管理から、</span><br><em>卒業しませんか。</em></h1>
+<div class="band">
+ <div class="pc" style="left:-20px;top:120px;transform:rotateY(22deg) rotateZ(-7deg)"><div class="bar"><i></i><i></i><i></i></div><img src="d0.png"></div>
+ <div class="ph" style="left:300px;top:40px;transform:rotateY(18deg) rotateZ(-6deg)"><img src="m1.png"></div>
+ <div class="pc" style="left:440px;top:40px;transform:rotateY(-18deg) rotateZ(-6deg);z-index:2"><div class="bar"><i></i><i></i><i></i></div><img src="d1.png"></div>
+ <div class="ph" style="left:905px;top:-28px;transform:rotateY(-18deg) rotateZ(5deg);z-index:3"><img src="m2.png"></div>
+ <div class="pc" style="left:700px;top:88px;transform:rotateY(-20deg) rotateZ(-5deg);z-index:4;width:320px"><div class="bar"><i></i><i></i><i></i></div><img src="d2.png"></div>
+</div>
+<div class="mihon">※当社が制作したホームページ見本</div>
+<div class="mid"><div class="l1">直したいところは、<span>LINEで送るだけ。</span></div>
+<div class="l2">制作費55,000円〜＋<em>月5,500円</em><small>（税込）</small></div></div>
+<div class="box"><h2>最初0円でも、総額で比べてください（試算）</h2>
+<table><tr><th></th><th>3年</th><th>5年</th><th>10年</th></tr>
+<tr><td class="n">例：月額9,800円<br>（税別）の場合</td><td>38.8万円</td><td>64.7万円</td><td>129.4万円</td></tr>
+<tr class="us"><td class="n">turtle ad<br>（ライトプラン・税込）</td><td>25.3万円</td><td>38.5万円</td><td>71.5万円</td></tr>
+<tr class="df"><td class="n">差額</td><td>約13万円</td><td>約26万円</td><td>約58万円</td></tr></table></div>
+<div class="cta"><div class="badge">月3社まで</div><div class="t">無料で、今のサイトの作り直し見本をつくります</div></div>
+<div class="foot"><div class="name">turtle ad</div><div class="note">※2026年12月 当社試算。税込・月額を続けた場合。例は特定の会社の料金ではありません。<br>サービス内容・ページ数は会社により異なります。</div></div>
+</body></html>
