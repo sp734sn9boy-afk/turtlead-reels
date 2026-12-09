@@ -24,6 +24,10 @@ thin = Side(style="thin", color="BFBFBF")
 BD = Border(left=thin, right=thin, top=thin, bottom=thin)
 YEN = '#,##0;-#,##0;"-"'
 MAXDAYS = 60
+# 代表に確認して「漏れではない」と分かったもの（月別集計の日付, 金額）: 理由
+KNOWN = {
+    (dt.date(2026, 2, 1), 330000): "前年（1月以前）に契約をもらった分の売掛金33万円を、2/1にまとめて入れたもの（2026-12-09 代表確認）",
+}
 
 
 def color_name(cell):
@@ -110,8 +114,12 @@ def main(shuukei, folder, out):
     ws1 = sheet("①集計にあって日報にない", ["月別集計の日付", "金額", "文字の色", "シート・セル", "日報の候補（同じ金額・日付は離れている）"], [14, 12, 14, 14, 70], first=True)
     ws1["A1"] = "① 月別集計に入っているのに、日報に見つからない売上（日報への入れ忘れ、または契約日の入れ間違いの可能性）"
     r = 4
+    known_rows = []
     for i, x in enumerate(a):
         if i in match:
+            continue
+        if (x["date"], x["amount"]) in KNOWN:
+            known_rows.append((x, KNOWN[(x["date"], x["amount"])]))
             continue
         cands = [y for y in b if y["amount"] == x["amount"]]
         cand = "、".join(f"{y['book']} {y['company']}（契約日{y['date']:%Y/%m/%d}）" if y["date"] else f"{y['book']} {y['company']}（契約日なし）" for y in cands[:4]) or "同じ金額の行が日報にありません"
@@ -146,13 +154,17 @@ def main(shuukei, folder, out):
         r += 1
     n3 = r - 4
 
-    for ws in (ws1, ws2, ws3):
+    ws4 = sheet("④確認済み", ["月別集計の日付", "金額", "シート・セル", "理由"], [14, 12, 14, 80])
+    ws4["A1"] = "④ 代表に確認して、漏れではないと分かったもの"
+    for k, (x, why) in enumerate(known_rows):
+        row(ws4, 4 + k, [x["date"], x["amount"], f"{x['sheet']} {x['cell']}", why], [(1, "yyyy/m/d"), (2, YEN)], GRN)
+    for ws in (ws1, ws2, ws3, ws4):
         ws["A1"].font = Font(name=FN, bold=True, size=12)
     ws1["A2"] = f"月別集計 {len(a)}件 ／ 日報 {len(b)}件 → 一致 {n3}件、①集計だけ {n1}件、②日報だけ {n2}件　（同じ金額で、日付が{MAXDAYS}日以内のものを同じ売上とみなしています）"
     ws1["A2"].font = Font(name=FN, color="595959")
     wb.save(out)
     print(dict(shuukei=len(a), nippo=len(b), match=n3, only_shuukei=n1, only_nippo=n2,
-               only_shuukei_amount=sum(x["amount"] for i, x in enumerate(a) if i not in match)))
+               only_shuukei_amount=sum(x["amount"] for i, x in enumerate(a) if i not in match) - sum(x["amount"] for x, _ in known_rows)))
 
 
 if __name__ == "__main__":
