@@ -88,7 +88,10 @@ def main(shuukei, folder, out):
                     pairs.append((diff, i, j))
     pairs.sort()
     ua, ub, match = set(), set(), {}
+    # 1回目：日付の差が7日以内のものだけ先に組む（離れた日付の組み合わせは、合計の照合のあとで）
     for diff, i, j in pairs:
+        if diff > 7:
+            break
         if i not in ua and j not in ub:
             ua.add(i)
             ub.add(j)
@@ -132,6 +135,13 @@ def main(shuukei, folder, out):
             for i in found:
                 split[i] = (j, found)
             ub.add(j)
+
+    # 4回目：残りを、日付の差が8〜60日のものまで広げて組む
+    for diff, i, j in pairs:
+        if diff > 7 and i not in ua and i not in combo and i not in split and j not in ub:
+            ua.add(i)
+            ub.add(j)
+            match[i] = (j, diff)
 
     wb = openpyxl.Workbook()
 
