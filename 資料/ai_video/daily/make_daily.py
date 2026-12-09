@@ -1003,13 +1003,13 @@ def _build(sc, OUT, variant, PROJ, V):
             ("#4d7bff", "#2f5cf0", "#ffe14d")]
         c1, c2, acc = THEMES[d.weekday()] if not punch.get("colors") else punch["colors"]
         plines = punch["text"].split("/")
-        psizes = [fit([x], 240, 100, 930, "R") for x in plines]   # 行ごとに、横幅いっぱいの大きさ
+        psizes = [fit([x], 215, 100, 930, "R") for x in plines]   # 行ごとに、横幅いっぱいの大きさ
         def pmark(x):
             return re.sub(r"\*\*(.+?)\*\*", r'<span class="pr">\1</span>', esc(x))
         prow = "".join(f'<div id="pl{k}" class="pl" style="font-size:{psizes[k]}px;">{pmark(x)}</div>' for k, x in enumerate(plines))
         kick = esc(punch.get("kicker") or ("AIニュース" if sc["type"] != "staff" else "AI社員紹介"))
         bubble = esc(punch.get("bubble", ""))
-        bsz = fit([bubble], 104, 56, 480, "R") if bubble else 0
+        bsz = fit([bubble], 200, 90, 820, "R") if bubble else 0   # 2026-12-09 オーナー「吹き出しは倍くらい」
         face = punch.get("face", "surprise")
         if face not in REACTIONS: sys.exit(f"punch.face は {' / '.join(REACTIONS)} のどれか: {face}")
         reaction_head(os.path.join(PROJ, "assets", "img", "turtle_m0_b0.png"), face, os.path.join(PROJ, "assets", "img", f"react_{face}.png"))
@@ -1041,16 +1041,16 @@ def _build(sc, OUT, variant, PROJ, V):
     #p-kick {{ position:absolute; left:50px; top:110px; transform:rotate(-7deg); transform-origin:left center; display:flex; align-items:center; gap:0; }}
     #p-kick .k1 {{ font-family:"RoundM"; font-size:64px; color:#10142a; background:{acc}; padding:6px 26px; border:7px solid #10142a; border-radius:18px 0 0 18px; }}
     #p-kick .k2 {{ font-family:"RoundM"; font-size:64px; color:#fff; background:#10142a; padding:6px 22px; border:7px solid #10142a; border-radius:0 18px 18px 0; }}
-    #p-text {{ position:absolute; left:40px; right:40px; top:270px; height:880px; display:flex; flex-direction:column; justify-content:center; align-items:center; transform:rotate(-3deg); }}
-    #p-burst {{ position:absolute; left:330px; top:1060px; width:1100px; height:1100px; border-radius:50%;
+    #p-text {{ position:absolute; left:40px; right:40px; top:210px; height:740px; display:flex; flex-direction:column; justify-content:center; align-items:center; transform:rotate(-3deg); }}
+    #p-burst {{ position:absolute; left:330px; top:1140px; width:1100px; height:1100px; border-radius:50%;
       background:repeating-conic-gradient(from 0deg, rgba(255,255,255,0.55) 0deg 7deg, transparent 7deg 20deg);
       -webkit-mask-image:radial-gradient(circle, #000 35%, transparent 70%); }}
-    #p-head {{ position:absolute; left:360px; top:1180px; width:860px; height:503px; image-rendering:pixelated; transform-origin:50% 60%; }}
-    #p-mark {{ position:absolute; left:330px; top:1090px; font-family:"RoundM"; font-size:170px; color:#ff3b3b; line-height:1;
+    #p-head {{ position:absolute; left:360px; top:1260px; width:860px; height:503px; image-rendering:pixelated; transform-origin:50% 60%; }}
+    #p-mark {{ position:absolute; left:880px; top:1170px; font-family:"RoundM"; font-size:170px; color:#ff3b3b; line-height:1;
       -webkit-text-stroke:18px #10142a; paint-order:stroke fill; }}
-    #p-bub {{ position:absolute; left:40px; top:1320px; padding:20px 34px; background:#fff; color:#10142a; font-family:"RoundM";
-      border:8px solid #10142a; border-radius:50px; line-height:1.2; white-space:nowrap; transform:rotate(-6deg); box-shadow:0 10px 0 rgba(16,20,42,0.45); }}
-    #p-bub::after {{ content:""; position:absolute; right:-50px; top:40%; border:24px solid transparent; border-left:48px solid #10142a; }}
+    #p-bub {{ position:absolute; left:30px; top:985px; padding:18px 44px; background:#fff; color:#10142a; font-family:"RoundM";
+      border:8px solid #10142a; border-radius:70px; line-height:1.15; white-space:nowrap; transform:rotate(-6deg); box-shadow:0 10px 0 rgba(16,20,42,0.45); }}
+    #p-bub::after {{ content:""; position:absolute; right:120px; bottom:-74px; border:34px solid transparent; border-top:46px solid #10142a; border-left-width:10px; }}
     .pl {{ font-family:"RoundM"; font-weight:800; color:#fff; line-height:1.12; white-space:nowrap; letter-spacing:-0.02em;
       -webkit-text-stroke:26px #10142a; paint-order:stroke fill; filter:drop-shadow(0 12px 0 rgba(16,20,42,0.45)); }}
     .pr {{ color:{acc}; -webkit-text-stroke:26px #10142a; paint-order:stroke fill; }}""")
