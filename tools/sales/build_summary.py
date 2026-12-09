@@ -13,7 +13,7 @@ import sys
 from collections import defaultdict
 
 # フォルダに入っているが、去年発行した号の日報（今年の売上に数えない）。2026-12-09 代表確認
-SKIP_BOOKS = {"2026指宿済", "マイホームvol4済"}
+SKIP_BOOKS = {"2026指宿済", "2026南九州済", "2026伊佐湧水済", "マイホームvol4済"}
 
 import openpyxl
 from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
