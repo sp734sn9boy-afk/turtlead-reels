@@ -1,0 +1,21 @@
+ChatGPTに1回質問、電気はテレビ15秒分？OpenAIが目安を公表｜今日のAIニュース 12/10 #Shorts
+
+▼ お問い合わせ・ご相談はこちら
+LINE公式：https://line.me/R/ti/p/@486zunqz
+お問い合わせフォーム：https://www.turtle-ad.com/contact/
+ホームページ：https://www.turtle-ad.com/
+キャラクターAI動画・リール動画：https://www.turtle-ad.com/reel/
+AI活用サポート・AI顧問：https://www.turtle-ad.com/ai/
+ホームページ制作：https://www.turtle-ad.com/hp/
+電話：099-210-3511（受付 9:00〜18:00、土日祝休み）
+
+OpenAIが、ChatGPTとCodexへの質問1回で使う電気と水の目安を公表しました（2026年12月9日・米国発表）。2026年7月の実際の利用記録とデータセンターの記録をもとにしたOpenAI自身の見積もりで、ふつうの質問（中央値）なら電気は0.33ワット時（テレビ約15秒分）、データセンターで使う水は0.002ミリリットル（ごま粒ほど）。平均は2.9ワット時で、大きな仕事はもっと使います。発電に使う水やCO2の数字は米国の拠点のみです。中小企業での使いどころを30秒で紹介します。
+
+■ 出典
+・OpenAIの「電気と水の目安」（OpenAI公式）
+  https://openai.com/index/how-much-water-and-electricity-does-ai-use/
+
+この動画は、タートルアドのAIチームが情報収集から台本・音声・映像まで作っています。
+音声：VOICEVOX:猫使ビィ
+
+#AIニュース #生成AI #中小企業 #タートルアド
