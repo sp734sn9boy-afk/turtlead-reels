@@ -932,39 +932,57 @@ def _build(sc, OUT, variant, PROJ, V):
                   f'    tl.fromTo("#wipe{i}-b", {{x:-2600, rotation:18}}, {{x:2200, rotation:18, duration:0.62, ease:"power2.inOut", immediateRender:false}}, {ws + 0.04:.3f});' for i, ws in enumerate(WB)),
               "    .wbar { position:absolute; left:0; top:-400px; width:900px; height:2720px; }")
 
-    # --- つかみ（hook.punch）：黄色の放射線の上に、白い極太文字（黒ふち）。大事な言葉は赤。タートルは上に重ねて話す
+    # --- つかみ（hook.punch）：AIニュースの表紙にもなる場面
+    # 2026-12-06 決定「答えを先に、ドーンと」／2026-12-09 オーナー要望「掛け合い動画（黄色の放射線）と区別がつくように色を変える。
+    #   AIの方はもう少しおふざけでいい。サムネに変化を」→ 曜日ごとに色を変えた斜めのしま模様＋「AIニュース」のシール＋タートルのつっこみ吹き出し
     PUNCH_END = 0
     if punch:
         pc = scenes[0]["beats"][0]["chunks"][0]
         PUNCH_END = round(max(pc["e"] + 0.3, 2.2), 3)
+        THEMES = [  # 曜日（月〜日）ごと。黄色（掛け合い動画の色）は使わない
+            ("#1ec8e8", "#12a6c9", "#ffe14d"), ("#ff6fae", "#ff4b95", "#fff35c"), ("#3ed98a", "#1fbd70", "#fff35c"),
+            ("#9b7bff", "#7b58f2", "#ffe14d"), ("#ff7a52", "#f45a32", "#fff35c"), ("#2fd1c0", "#16b2a2", "#ffe14d"),
+            ("#4d7bff", "#2f5cf0", "#ffe14d")]
+        c1, c2, acc = THEMES[d.weekday()] if not punch.get("colors") else punch["colors"]
         plines = punch["text"].split("/")
-        psizes = [fit([x], 260, 110, 980, "R") for x in plines]   # 行ごとに、横幅いっぱいの大きさ
+        psizes = [fit([x], 240, 100, 930, "R") for x in plines]   # 行ごとに、横幅いっぱいの大きさ
         def pmark(x):
-            return re.sub(r"\*\*(.+?)\*\*", r'<span class="pr">\1</span>', esc(x).replace("&ast;", "*"))
+            return re.sub(r"\*\*(.+?)\*\*", r'<span class="pr">\1</span>', esc(x))
         prow = "".join(f'<div id="pl{k}" class="pl" style="font-size:{psizes[k]}px;">{pmark(x)}</div>' for k, x in enumerate(plines))
-        kick = esc(punch.get("kicker") or f"{program} {d.month}/{d.day}")
+        kick = esc(punch.get("kicker") or ("AIニュース" if sc["type"] != "staff" else "AI社員紹介"))
+        bubble = esc(punch.get("bubble", ""))
+        bsz = fit([bubble], 64, 40, 420, "R") if bubble else 0
         comp_file(PROJ, "punch", f"""    <div id="p-bg" class="clip" data-start="0" data-duration="{PUNCH_END:.3f}" data-track-index="0" data-layout-allow-overlap data-layout-allow-occlusion style="position:absolute;inset:0;">
       <div id="p-rays" data-layout-allow-overlap data-layout-allow-occlusion></div>
-      <div id="p-kick" data-layout-allow-overlap>{kick}</div>
+      <div id="p-dots" data-layout-allow-overlap data-layout-allow-occlusion></div>
+      <div id="p-kick" data-layout-allow-overlap><span class="k1">{kick}</span><span class="k2">{d.month}/{d.day}</span></div>
       <div id="p-text" data-layout-allow-overlap>{prow}</div>
+      {f'<div id="p-bub" data-layout-allow-overlap style="font-size:{bsz}px;">{bubble}</div>' if bubble else ''}
       <img id="p-turtle" src="assets/img/turtle_m1_b0.png" />
     </div>""",
-            "\n".join([f'    tl.fromTo("#p-rays", {{rotation:0}}, {{rotation:25, duration:{PUNCH_END:.3f}, ease:"none"}}, 0);',
-                       '    tl.fromTo("#p-kick", {y:-80, opacity:0}, {y:0, opacity:1, duration:0.25, ease:"back.out(2)"}, 0.05);']
+            "\n".join([f'    tl.fromTo("#p-rays", {{x:0}}, {{x:-170, duration:{PUNCH_END:.3f}, ease:"none"}}, 0);',
+                       '    tl.fromTo("#p-kick", {scale:2.4, rotation:-30, opacity:0}, {scale:1, rotation:-7, opacity:1, duration:0.3, ease:"back.out(2.2)"}, 0.05);',
+                       '    tl.fromTo("#p-turtle", {y:420, rotation:20}, {y:0, rotation:8, duration:0.35, ease:"back.out(1.8)"}, 0.1);',
+                       f'    tl.to("#p-turtle", {{y:-26, duration:0.18, yoyo:true, repeat:{max(1, int((PUNCH_END - 0.6) / 0.18) - 1)}, ease:"sine.inOut"}}, 0.45);']
                       + [f'    tl.fromTo("#pl{k}", {{scale:2.6, opacity:0}}, {{scale:1, opacity:1, duration:0.28, ease:"back.out(1.6)"}}, {0.02 + 0.12 * k:.3f});' for k in range(len(plines))]
+                      + ([f'    tl.fromTo("#p-bub", {{scale:0, rotation:-20}}, {{scale:1, rotation:-4, duration:0.3, ease:"back.out(2.5)"}}, {0.35 + 0.12 * len(plines):.3f});'] if bubble else [])
                       + [f'    tl.to("#p-text", {{scale:1.04, duration:0.12, yoyo:true, repeat:1, ease:"power1.inOut"}}, {0.4 + 0.12 * len(plines):.3f});',
                          f'    tl.to("#p-bg", {{opacity:0, scale:1.08, duration:0.22, ease:"power2.in"}}, {PUNCH_END - 0.22:.3f});']),
-            """    #p-bg { background:#ffd23f; overflow:hidden; }
-    #p-rays { position:absolute; left:-900px; top:-500px; width:2880px; height:2880px;
-      background:repeating-conic-gradient(from 0deg at 50% 50%, #ffb21e 0deg 9deg, #ffe066 9deg 18deg); }
-    #p-kick { position:absolute; left:0; right:0; top:120px; text-align:center; }
-    #p-kick { font-family:"RoundM"; font-size:56px; color:#fff; }
-    #p-kick { text-shadow: 0 0 0 #000, 3px 3px 0 #1b1b1b, -3px -3px 0 #1b1b1b, 3px -3px 0 #1b1b1b, -3px 3px 0 #1b1b1b; }
-    #p-text { position:absolute; left:20px; right:20px; top:200px; height:1120px; display:flex; flex-direction:column; justify-content:center; align-items:center; }
-    #p-turtle { position:absolute; left:290px; top:1330px; width:500px; height:500px; image-rendering:pixelated; object-fit:contain; }
-    .pl { font-family:"RoundM"; font-weight:800; color:#fff; line-height:1.12; white-space:nowrap; letter-spacing:-0.02em;
-      -webkit-text-stroke:26px #111; paint-order:stroke fill; filter:drop-shadow(0 10px 0 rgba(0,0,0,0.35)); }
-    .pr { color:#ff3b3b; -webkit-text-stroke:26px #111; paint-order:stroke fill; }""")
+            f"""    #p-bg {{ background:{c1}; overflow:hidden; }}
+    #p-rays {{ position:absolute; left:-400px; top:-400px; width:2100px; height:2800px;
+      background:repeating-linear-gradient(135deg, {c1} 0px, {c1} 60px, {c2} 60px, {c2} 120px); }}
+    #p-dots {{ position:absolute; inset:0; background-image:radial-gradient(rgba(255,255,255,0.22) 7px, transparent 8px); background-size:44px 44px; }}
+    #p-kick {{ position:absolute; left:50px; top:110px; transform:rotate(-7deg); transform-origin:left center; display:flex; align-items:center; gap:0; }}
+    #p-kick .k1 {{ font-family:"RoundM"; font-size:64px; color:#10142a; background:{acc}; padding:6px 26px; border:7px solid #10142a; border-radius:18px 0 0 18px; }}
+    #p-kick .k2 {{ font-family:"RoundM"; font-size:64px; color:#fff; background:#10142a; padding:6px 22px; border:7px solid #10142a; border-radius:0 18px 18px 0; }}
+    #p-text {{ position:absolute; left:40px; right:40px; top:270px; height:880px; display:flex; flex-direction:column; justify-content:center; align-items:center; transform:rotate(-3deg); }}
+    #p-turtle {{ position:absolute; left:520px; top:1240px; width:560px; height:560px; image-rendering:pixelated; object-fit:contain; }}
+    #p-bub {{ position:absolute; left:60px; top:1300px; max-width:520px; padding:26px 34px; background:#fff; color:#10142a; font-family:"RoundM";
+      border:7px solid #10142a; border-radius:46px; line-height:1.25; white-space:nowrap; }}
+    #p-bub::after {{ content:""; position:absolute; right:-46px; top:60px; border:24px solid transparent; border-left:44px solid #10142a; }}
+    .pl {{ font-family:"RoundM"; font-weight:800; color:#fff; line-height:1.12; white-space:nowrap; letter-spacing:-0.02em;
+      -webkit-text-stroke:26px #10142a; paint-order:stroke fill; filter:drop-shadow(0 12px 0 rgba(16,20,42,0.45)); }}
+    .pr {{ color:{acc}; -webkit-text-stroke:26px #10142a; paint-order:stroke fill; }}""")
 
     def host(n, s_, e_, track, z, kind="graphics"):
         return (f'      <div id="{n}" data-composition-id="{n}" data-composition-src="compositions/{n}.html" data-start="{s_:.3f}" '
