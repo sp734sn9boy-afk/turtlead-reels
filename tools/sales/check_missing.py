@@ -111,6 +111,26 @@ def main(shuukei, folder, out):
             combo[i] = found
             ub.update(found)
 
+    # 3回目：日報の1件が、月別集計の2〜4件（同じ日）に分けて入っているもの（前後7日）
+    split = {}
+    for j, y in enumerate(b):
+        if j in ub or not y["date"]:
+            continue
+        near = [i for i, x in enumerate(a) if i not in match and i not in combo and i not in split
+                and (x["date"], x["amount"]) not in KNOWN and abs((x["date"] - y["date"]).days) <= 7 and x["amount"] < y["amount"]]
+        found = None
+        for k in (2, 3, 4):
+            for is_ in combinations(near, k):
+                if len({a[i]["date"] for i in is_}) == 1 and sum(a[i]["amount"] for i in is_) == y["amount"]:
+                    found = is_
+                    break
+            if found:
+                break
+        if found:
+            for i in found:
+                split[i] = (j, found)
+            ub.add(j)
+
     wb = openpyxl.Workbook()
 
     def sheet(title, heads, widths, first=False):
@@ -142,7 +162,7 @@ def main(shuukei, folder, out):
     r = 4
     known_rows = []
     for i, x in enumerate(a):
-        if i in match or i in combo:
+        if i in match or i in combo or i in split:
             continue
         if (x["date"], x["amount"]) in KNOWN:
             known_rows.append((x, KNOWN[(x["date"], x["amount"])]))
@@ -188,6 +208,14 @@ def main(shuukei, folder, out):
         row(ws3, r, [x["date"], x["amount"], x["color"], ys[0]["date"], max(abs((x["date"] - y["date"]).days) for y in ys), ys[0]["book"],
                      "＋".join(f"{y['company']} {y['amount']:,.0f}円" for y in ys) + "（合計で一致）"], [(1, "yyyy/m/d"), (2, YEN), (4, "yyyy/m/d")], GRN)
         r += 1
+    for i, (j, is_) in split.items():
+        if i != is_[0]:
+            continue
+        x, y = a[i], b[j]
+        row(ws3, r, [x["date"], sum(a[k]["amount"] for k in is_), x["color"], y["date"], abs((x["date"] - y["date"]).days), y["book"],
+                     f"{y['company']}（月別集計では" + "＋".join(f"{a[k]['amount']:,.0f}円" for k in is_) + "に分けて入っている）"],
+            [(1, "yyyy/m/d"), (2, YEN), (4, "yyyy/m/d")], GRN)
+        r += 1
     n3 = r - 4
 
     ws4 = sheet("④確認済み", ["月別集計の日付", "金額", "シート・セル", "理由"], [14, 12, 14, 80])
@@ -200,7 +228,7 @@ def main(shuukei, folder, out):
     ws1["A2"].font = Font(name=FN, color="595959")
     wb.save(out)
     print(dict(shuukei=len(a), nippo=len(b), match=n3, only_shuukei=n1, only_nippo=n2,
-               only_shuukei_amount=sum(x["amount"] for i, x in enumerate(a) if i not in match and i not in combo) - sum(x["amount"] for x, _ in known_rows if x["sheet"] != "日報")))
+               only_shuukei_amount=sum(x["amount"] for i, x in enumerate(a) if i not in match and i not in combo and i not in split) - sum(x["amount"] for x, _ in known_rows if x["sheet"] != "日報")))
 
 
 if __name__ == "__main__":
