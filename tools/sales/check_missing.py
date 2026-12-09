@@ -26,6 +26,8 @@ BD = Border(left=thin, right=thin, top=thin, bottom=thin)
 YEN = '#,##0;-#,##0;"-"'
 MAXDAYS = 60
 # 代表に確認して「漏れではない」と分かったもの（月別集計の日付, 金額）: 理由
+from build_summary import SKIP_BOOKS  # noqa: E402
+
 KNOWN = {
     (dt.date(2026, 2, 1), 330000): "前年（1月以前）に契約をもらった分の売掛金33万円を、2/1にまとめて入れたもの（2026-12-09 代表確認）",
 }
@@ -70,7 +72,7 @@ def main(shuukei, folder, out):
     issues = []
     b = []
     for f in sorted(os.listdir(folder)):
-        if f.endswith(".xlsx") and "売上まとめ" not in f and "契約一覧" not in f and not f.startswith("★"):
+        if f.endswith(".xlsx") and "売上まとめ" not in f and "契約一覧" not in f and not f.startswith("★") and f[:-5] not in SKIP_BOOKS:
             rows = read_nippo(os.path.join(folder, f), issues)
             if rows:
                 b += [x for x in rows if x["amount"]]

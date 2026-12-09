@@ -12,6 +12,9 @@ import re
 import sys
 from collections import defaultdict
 
+# フォルダに入っているが、去年発行した号の日報（今年の売上に数えない）。2026-12-09 代表確認
+SKIP_BOOKS = {"2026指宿済"}
+
 import openpyxl
 from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 from openpyxl.utils import get_column_letter as L
@@ -180,7 +183,7 @@ def build(src_dir, out_path, fy_start, today):
     contracts_found = False
     for p in sorted(glob.glob(os.path.join(src_dir, "*.xlsx"))):
         base = os.path.basename(p)
-        if base.startswith("~$") or "売上まとめ" in base:
+        if base.startswith("~$") or "売上まとめ" in base or os.path.splitext(base)[0] in SKIP_BOOKS:
             continue
         if "契約一覧" in base:
             recs += read_contracts(p, issues, fy_start, fy_end)
