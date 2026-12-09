@@ -19,7 +19,7 @@ import openpyxl
 from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 from openpyxl.utils import get_column_letter as L
 
-TYPES = ["マイタウンガイド", "マイホームガイド", "マイタウンジョブ", "HP制作", "HP月額", "AI顧問", "名刺・チラシ・その他"]
+TYPES = ["マイタウンガイド", "マイホームガイド", "マイタウンジョブ", "HP制作", "HP月額", "AI顧問", "名刺・チラシ・その他", "前期からの繰越"]
 MONTHLY = {"HP月額", "AI顧問"}
 FN = "游ゴシック"
 HEAD = PatternFill("solid", fgColor="1F4E78")
@@ -59,6 +59,8 @@ def num(v):
 
 def type_of(fname, c3):
     n = fname + " " + str(c3 or "")
+    if "繰越" in fname:
+        return "前期からの繰越"
     if "マイホーム" in fname:
         return "マイホームガイド"
     if "ジョブ" in fname:
@@ -253,7 +255,7 @@ def build(src_dir, out_path, fy_start, today):
     put(ws, 7, 1, "確認してほしいこと", bold=True, fill=WARN)
     put(ws, 7, 2, f"{len(issues)}件 →「確認してほしいこと」シート", bold=True)
     labels = ["月"] + TYPES + ["合計", "うち毎月入る売上", "件数"]
-    hdr(ws, 9, labels, [30, 15, 15, 15, 13, 13, 13, 15, 14, 15, 8])
+    hdr(ws, 9, labels, [30, 15, 15, 15, 13, 13, 13, 15, 14, 14, 15, 8])
     r0 = 10
     keys = (["前"] if any(k == "前" for (k, _) in agg) else []) + months + (["後"] if any(k == "後" for (k, _) in agg) else []) + (["日付なし"] if any(k == "日付なし" for (k, _) in agg) else [])
     for i, k in enumerate(keys):
