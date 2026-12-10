@@ -1,0 +1,69 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><title>案B 速報帯</title><style>
+:root{--c1:#9b7bff;--c2:#7b58f2;--acc:#ffe14d}
+
+@font-face{font-family:Dela;src:url("DelaGothicOne-Regular.ttf");}
+@font-face{font-family:Potta;src:url("PottaOne-Regular.ttf");}
+@font-face{font-family:Noto;src:url("NotoSansJP[wght].ttf");font-weight:100 900;}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden}
+body{position:relative;background:var(--c2)}
+.stripes{position:absolute;inset:0;background:repeating-linear-gradient(135deg,
+  color-mix(in srgb,var(--c2) 78%,#10142a) 0 60px,color-mix(in srgb,var(--c2) 88%,#10142a) 60px 120px)}
+.ln{position:relative;white-space:nowrap;line-height:1;width:max-content}
+.ly{display:block;white-space:nowrap}
+.ly+.ly{position:absolute;left:0;top:0}
+.w{display:inline-block;position:relative}
+.c{display:inline-block;transform:translateY(var(--y)) rotate(var(--r))}
+/* ふち：外側 白（＋影）→ 内側 紺 → 中身。主役だけ一番外に紺の細線を足して3重 */
+.o3{filter:drop-shadow(0 .07em 0 rgba(16,20,42,.7))}
+.o3 .c{color:#10142a;-webkit-text-stroke:.40em #10142a;paint-order:stroke fill}
+.o2 .c{color:#fff;-webkit-text-stroke:.32em #fff;paint-order:stroke fill}
+.sub .o2 .c{-webkit-text-stroke:.24em #fff}
+.sub .o2{filter:drop-shadow(0 .07em 0 rgba(16,20,42,.6))}
+.o1 .c{color:#10142a;-webkit-text-stroke:.19em #10142a;paint-order:stroke fill}
+.sub .o1 .c{-webkit-text-stroke:.12em #10142a}
+.f .c{color:#fff}
+.f .kk .c{color:#fff35c;background:linear-gradient(180deg,#fff35c 30%,#ffb020 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.kick{position:absolute;left:50px;top:270px;transform:rotate(-6deg);transform-origin:left center;display:flex;z-index:20}
+.kick span{font-family:Noto;font-weight:900;font-size:56px;padding:2px 24px 8px;border:7px solid #10142a}
+.kick .k1{color:#10142a;background:var(--acc);border-radius:16px 0 0 16px}
+.kick .k2{color:#fff;background:#10142a;border-radius:0 16px 16px 0}
+.head{position:absolute;left:330px;top:1300px;width:800px;height:607px;image-rendering:pixelated;transform:rotate(-10deg);transform-origin:50% 60%;z-index:8}
+
+.pre{position:absolute;left:56px;top:400px;font-family:Noto;font-weight:900;font-size:60px;color:#fff;background:#ff3b3b;
+ padding:0 26px 8px;border:7px solid #10142a;transform:rotate(-4deg);z-index:8;box-shadow:8px 8px 0 #10142a}
+.band{position:absolute;left:-40px;right:-40px;top:470px;padding:34px 100px 26px;background:#10142a;transform:rotate(-4deg);z-index:6;
+ border-top:10px solid #fff;border-bottom:10px solid #fff;box-shadow:0 14px 0 rgba(16,20,42,.45)}
+.bl{font-family:Noto;font-weight:900;font-size:86px;color:#fff;line-height:1.18;letter-spacing:-.03em;white-space:nowrap}
+.bl+.bl{margin-left:110px}
+.zabwrap{position:absolute;left:70px;top:790px;z-index:7;transform:rotate(-7deg)}
+.zab{background:#ff3b3b;padding:6px 30px 16px;border:8px solid #10142a;box-shadow:10px 10px 0 #10142a}
+.zab .w{font-family:Noto;font-weight:900;letter-spacing:-.02em}
+.keywrap{position:absolute;left:60px;top:880px;z-index:6;transform:rotate(-7deg)}
+.key .w{font-family:Dela;letter-spacing:-.05em}
+.key .w.kk{letter-spacing:-.09em;margin-right:.03em}
+.key .w.n{vertical-align:baseline}
+.bub{position:absolute;left:40px;top:1360px;z-index:9;transform:rotate(-5deg)}
+.bub .t{position:relative;display:inline-block;font-family:Noto;font-weight:900;font-size:68px;color:#10142a;background:#fff;padding:6px 32px 14px;
+ border:8px solid #10142a;border-radius:22px;box-shadow:10px 10px 0 #10142a;letter-spacing:-.02em}
+.bub .t .q{color:#ff3b3b}
+.bub .t::after{content:"";position:absolute;right:80px;bottom:-56px;border:26px solid transparent;border-top:40px solid #10142a;border-left-width:8px}
+.bang{position:absolute;left:820px;top:1200px;font-family:Dela;font-size:150px;color:#ff3b3b;-webkit-text-stroke:.16em #fff;paint-order:stroke fill;
+ filter:drop-shadow(0 8px 0 #10142a);transform:rotate(12deg);z-index:9}
+</style></head><body>
+<div class="stripes"></div>
+<div class="pre">実際どうなの？</div>
+<div class="band"><div class="bl">ChatGPTに1回質問</div><div class="bl">ふつうなら電気は</div></div>
+<div class="zabwrap"><div class="ln zab"><span class="ly f"><span class="w n" style="font-size:120px"><span class="c" style="--r:-0.0deg;--y:0.000em">テ</span><span class="c" style="--r:0.0deg;--y:-0.000em">レ</span><span class="c" style="--r:-0.0deg;--y:0.000em">ビ</span></span></span></div></div>
+<div class="keywrap"><div class="ln key"><span class="ly o3"><span class="w kk" style="font-size:382px"><span class="c" style="--r:7.0deg;--y:-0.060em">1</span><span class="c" style="--r:-6.0deg;--y:0.090em">5</span></span><span class="w n" style="font-size:225px"><span class="c" style="--r:3.0deg;--y:-0.080em">秒</span><span class="c" style="--r:-7.0deg;--y:0.050em">分</span></span></span><span class="ly o2"><span class="w kk" style="font-size:382px"><span class="c" style="--r:7.0deg;--y:-0.060em">1</span><span class="c" style="--r:-6.0deg;--y:0.090em">5</span></span><span class="w n" style="font-size:225px"><span class="c" style="--r:3.0deg;--y:-0.080em">秒</span><span class="c" style="--r:-7.0deg;--y:0.050em">分</span></span></span><span class="ly o1"><span class="w kk" style="font-size:382px"><span class="c" style="--r:7.0deg;--y:-0.060em">1</span><span class="c" style="--r:-6.0deg;--y:0.090em">5</span></span><span class="w n" style="font-size:225px"><span class="c" style="--r:3.0deg;--y:-0.080em">秒</span><span class="c" style="--r:-7.0deg;--y:0.050em">分</span></span></span><span class="ly f"><span class="w kk" style="font-size:382px"><span class="c" style="--r:7.0deg;--y:-0.060em">1</span><span class="c" style="--r:-6.0deg;--y:0.090em">5</span></span><span class="w n" style="font-size:225px"><span class="c" style="--r:3.0deg;--y:-0.080em">秒</span><span class="c" style="--r:-7.0deg;--y:0.050em">分</span></span></span></div></div>
+<div class="bub"><div class="t">意外と少ない<span class="q">!?</span></div></div>
+<div class="bang">!!</div>
+<div class="kick"><span class="k1">AIニュース</span><span class="k2">12/10</span></div>
+<img class="head" src="head_surprise.png">
+<script>
+// 右端120pxをこえる行だけ縮める（make_daily.py では fit() で大きさを決めるので不要）
+document.fonts.ready.then(()=>{for(const el of document.querySelectorAll('.ln')){
+ const r=el.getBoundingClientRect();const lim=940;if(r.right>lim){const s=(lim-r.left)/r.width;el.style.transform=getComputedStyle(el).transform.replace('none','')+` scale(${s})`;el.style.transformOrigin='left center';}}
+ document.body.dataset.ready=1;});
+</script></body></html>
