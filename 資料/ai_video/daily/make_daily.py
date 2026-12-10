@@ -1003,7 +1003,7 @@ def _build(sc, OUT, variant, PROJ, V):
             ("#4d7bff", "#2f5cf0", "#ffe14d")]
         c1, c2, acc = THEMES[d.weekday()] if not punch.get("colors") else punch["colors"]
         plines = punch["text"].split("/")
-        psizes = [fit([x], 215, 100, 930, "R") for x in plines]   # 行ごとに、横幅いっぱいの大きさ
+        psizes = [fit([x], 185 if punch.get("pre") else 215, 100, 930, "R") for x in plines]   # 前置きがある日は少し小さく（重なり防止）   # 行ごとに、横幅いっぱいの大きさ
         def pmark(x):
             return re.sub(r"\*\*(.+?)\*\*", r'<span class="pr">\1</span>', esc(x))
         prow = "".join(f'<div id="pl{k}" class="pl" style="font-size:{psizes[k]}px;">{pmark(x)}</div>' for k, x in enumerate(plines))

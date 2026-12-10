@@ -1,0 +1,7 @@
+hyperframes check（YouTube）: ok=True エラー 0 / 注意 23
+hyperframes check（Instagramリール）: ok=True エラー 0 / 注意 23
+注意: なし
+turtle_ai_2026-12-11_youtube.mp4: 54.20 秒（予定 54.18 秒）・音声 aac・本編＋最後の部分をつないだ
+turtle_ai_2026-12-11_insta_tiktok.mp4: 54.14 秒（予定 54.11 秒）・音声 aac・本編＋最後の部分をつないだ
+表紙: 表紙.jpg（1.5秒の場面）
+所要時間: voice+build 1秒 / check 24秒 / render_head0 159秒 / render_tail_youtube 45秒 / render_tail_insta_tiktok 42秒 / render 246秒 / verify 5秒 / 合計 277秒

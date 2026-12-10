@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-11",
+  "fact_checked": true,
+  "instagram": {
+    "video": "turtle_ai_2026-12-11_insta_tiktok.mp4",
+    "caption_file": "キャプション_instagram.txt"
+  },
+  "youtube": {
+    "video": "turtle_ai_2026-12-11_youtube.mp4",
+    "description_file": "概要欄_youtube.txt",
+    "enabled": true,
+    "tags": ["Claude", "ClaudeDuet", "Anthropic", "AI秘書", "業務効率化"]
+  }
+}
