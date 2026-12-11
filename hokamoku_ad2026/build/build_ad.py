@@ -67,7 +67,7 @@ vis_a = vis_html('外囿木工 広告A 絵', VA_W, '''
 <div class="waku" style="left:0;top:0;width:%(w)smm;height:6mm"></div>
 <div class="waku" style="left:0;top:55mm;width:%(w)smm;height:7mm"></div>
 %(l)s%(r)s
-''' % {'w': VA_W, 'l': shoji(-2, 6, 26, 49, 'l', cols=3, rowh=6.4, koshi=0.01), 'r': shoji(62, 6, 26, 49, 'r', cols=3, rowh=6.4, koshi=7.2)})
+''' % {'w': VA_W, 'l': shoji(-2, 6, 26, 49, 'l', cols=3, rowh=6.4, koshi=7.2), 'r': shoji(62, 6, 26, 49, 'r', cols=3, rowh=6.4, koshi=0.01)})
 
 # ---------- 絵 B：右に絵（仕上がり x95〜180 ＋右塗り足し3 → 幅88mm） ----------
 VB_W = 88
@@ -108,7 +108,7 @@ html,body{width:188mm;height:64mm;background:#fff;-webkit-print-color-adjust:exa
 .mail{font-family:"BUDP";font-size:7.4pt;line-height:1}
 .tag{background:#8b3a28;color:#fff;font-size:6.6pt;line-height:1;padding:.7mm 1.4mm .8mm}
 .tag--w{background:#f6f3ec;color:#211e1c}
-.tan{display:flex;justify-content:center;background:#8b3a28;color:#fff;font-size:6.9pt;line-height:1.0;letter-spacing:0;padding:1mm 0}
+.tan{display:flex;justify-content:center;align-items:center;background:#8b3a28;color:#fff;font-family:"BUD";font-weight:700;font-size:8.3pt;line-height:1.0;letter-spacing:0;padding:1mm 0}
 .kyatchi{color:#211e1c;line-height:1.12;letter-spacing:.04em}
 '''
 
@@ -123,9 +123,11 @@ def T(x):  # 仕上がり座標→版の座標
 
 def name_block(x, y, name_mm=10.5):
     # ふりがな＋店名
-    w = round(name_mm * 4 * 1.06, 2)
-    return ('<div class="a kana" style="left:%smm;top:%smm;width:%smm;text-align:center;padding-left:.9em">ほかぞの</div>'
-            '<div class="a na" style="left:%smm;top:%smm;font-size:%smm">外囿木工</div>') % (T(x), T(y), w, T(x), T(y + 3.2), name_mm)
+    # 「ほか」は「外」の真上、「ぞの」は「囿」の真上（1字の送り＝name_mm×1.06、字の中心＝送りの左から name_mm/2）
+    adv = name_mm * 1.06
+    kana = ''.join('<div class="a kana" style="left:%smm;top:%smm;width:%smm;text-align:center;letter-spacing:.35em;padding-left:.35em">%s</div>'
+                   % (round(T(x) + i * adv + name_mm / 2 - 6, 2), T(y), 12, t) for i, t in enumerate(['ほか', 'ぞの']))
+    return kana + '<div class="a na" style="left:%smm;top:%smm;font-size:%smm">外囿木工</div>' % (T(x), T(y + 3.2), name_mm)
 
 QR = qr_svg(15)
 
@@ -134,11 +136,11 @@ A = []
 A.append('<img class="vimg" src="img/vis_A.png" style="left:%smm;top:%smm;height:65mm;width:%smm" alt="">' % (PAD - O, PAD - O, VA_W + 2 * O))
 A.append('<div class="hashira" style="left:%smm;width:3.6mm"></div>' % (T(83) - .3))
 # 左の障子に縦書きキャッチ
-A.append('<div class="a min tate kyatchi" style="left:%smm;top:%smm;font-weight:900;font-size:5.3mm;height:46mm">障子・ふすまを、<br><span style="padding-top:9.5mm;display:inline-block">木の扉に。</span></div>' % (T(3.6), T(6.6)))
+A.append('<div class="a min tate kyatchi" style="left:%smm;top:%smm;font-weight:900;font-size:6.0mm;line-height:1.08;height:40mm">ふすまを、<br><span style="padding-top:6.5mm;display:inline-block">木の扉に。</span></div>' % (T(3.6), T(5.6)))
 # 右の障子に仕事の短冊
 tans = ['ふすま・障子・網戸の新調・貼替', 'オーダー家具・建具制作', '屋内外の手すり設置']
 for i, t in enumerate(tans):
-    A.append('<div class="a tate tan" style="left:%smm;top:%smm;width:4.1mm;height:37mm">%s</div>' % (T(65.2 + i * 5.1), T(4.9), t))
+    A.append('<div class="a tate tan" style="left:%smm;top:%smm;width:4.7mm;height:45mm">%s</div>' % (T(64.4 + i * 5.5), T(4.7), t))
 A.append('<div class="a tag" style="left:%smm;top:%smm">施工例：木の引き戸</div>' % (T(23.6), T(46.2)))
 # 情報
 A.append('<div class="a" style="left:%smm;top:%smm">%s</div>' % (T(86.6), T(5.0), crest(10.5)))
@@ -161,9 +163,9 @@ Bb.append('<div class="hashira" style="left:%smm;width:3.6mm"></div>' % (T(92) -
 Bb.append('<div class="a tag" style="left:%smm;top:%smm">before</div>' % (T(116.5), T(4.4)))
 Bb.append('<div class="a tag tag--w" style="left:%smm;top:%smm">after：木の引き戸</div>' % (T(137.5), T(36.8)))
 # 敷居の帯に仕事
-Bb.append('<div class="a" style="left:%smm;top:%smm;width:82mm;text-align:center;color:#fff;font-size:7pt;line-height:1.55;letter-spacing:.04em">ふすま・障子・網戸の新調・貼替<br>オーダー家具・建具制作　／　屋内外の手すり設置</div>' % (T(96.5), T(45.0)))
+Bb.append('<div class="a" style="left:%smm;top:%smm;width:82mm;text-align:center;color:#fff;font-size:8.3pt;line-height:1.42;letter-spacing:.03em">ふすま・障子・網戸の新調・貼替<br>オーダー家具・建具制作　／　屋内外の手すり設置</div>' % (T(96.5), T(43.9)))
 # 情報（左）
-Bb.append('<div class="a min" style="left:%smm;top:%smm;font-weight:700;font-size:3.9mm;line-height:1;letter-spacing:.02em">木になる？ 職人の<span style="color:#8b3a28;font-weight:900">「木が効く」</span>リフォーム</div>' % (T(3), T(3.0)))
+Bb.append('<div class="a min" style="left:%smm;top:%smm;font-weight:700;font-size:3.62mm;line-height:1;letter-spacing:0">木になる？ 木工屋職人の<span style="color:#8b3a28;font-weight:900">「木が効く」</span>リフォーム</div>' % (T(3), T(3.0)))
 Bb.append('<div class="a" style="left:%smm;top:%smm">%s</div>' % (T(3), T(11.2), crest(10.0)))
 Bb.append(name_block(14.6, 8.4, 10.2))
 Bb.append('<div class="a sub" style="left:%smm;top:%smm">伊佐の建具職人<br>昭和42年創業</div>' % (T(61.8), T(9.9)))

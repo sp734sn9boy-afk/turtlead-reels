@@ -24,6 +24,13 @@ const srv = http.createServer((q, r) => { const f = path.join(ROOT, decodeURICom
     await p2.evaluate(() => document.fonts.ready);
     const fam = await p2.evaluate(() => [...document.fonts].map(f => f.family + ':' + f.status).join(' '));
     console.log(v, fam);
+    const bad = await p2.evaluate(() => { const k = 96 / 25.4, out = [];
+      document.querySelectorAll('.a').forEach(e => { const r = e.getBoundingClientRect();
+        const L = r.left / k - 4, R = r.right / k - 4, T = r.top / k - 4, B = r.bottom / k - 4;
+        if (L < 2.9 || R > 177.1 || T < 2.9 || B > 53.1 || e.scrollHeight > e.clientHeight + 1 || e.scrollWidth > e.clientWidth + 1)
+          out.push(e.textContent.slice(0, 14) + ` [${L.toFixed(1)},${T.toFixed(1)}]-[${R.toFixed(1)},${B.toFixed(1)}] sh${e.scrollHeight}/${e.clientHeight}`); });
+      return out; });
+    console.log(v, 'はみ出し候補:', bad.length ? bad.join(' | ') : 'なし');
     await p2.screenshot({ path: `${W}/ad_${v}_full.png`, clip: { x: 96 / 25.4, y: 96 / 25.4, width: 186 * 96 / 25.4, height: 62 * 96 / 25.4 } });
     await p2.pdf({ path: `${W}/ad_${v}_rgb.pdf`, width: '188mm', height: '64mm', printBackground: true, pageRanges: '1' });
   }
