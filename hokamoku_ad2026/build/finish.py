@@ -7,7 +7,7 @@ from pypdf import Transformation
 W = '/tmp/claude-0/s/179607190409/scratchpad/ad26/work'
 OUT = '/home/user/turtlead-reels/hokamoku_ad2026'
 MM = 72 / 25.4
-names = {'A': '外囿木工_マイタウンガイド2026_180x56_入稿用.pdf', 'B': '外囿木工_マイタウンガイド2026_180x56_B案_入稿用.pdf'}
+names = {'A': '外囿木工_マイタウンガイド2026_180x56_入稿用.pdf', 'B': '外囿木工_マイタウンガイド2026_180x56_B案_入稿用.pdf', 'C': '外囿木工_マイタウンガイド2026_180x56_C案_入稿用.pdf'}
 
 for v in sys.argv[1:] or ['A', 'B']:
     src, mid, dst = f'{W}/ad_{v}_rgb.pdf', f'{W}/ad_{v}_cmyk.pdf', f'{OUT}/{names[v]}'
@@ -21,8 +21,13 @@ for v in sys.argv[1:] or ['A', 'B']:
     # 墨（#211e1c）とQRの黒は4色の混色になるので、にじみ防止にK100（スミ1色）へ置き換える
     cs = p['/Contents'].get_object()
     data = cs.get_data().decode('latin1')
-    n0 = len(re.findall(r'0\.675 0\.663 0\.675 0\.757 [kK]|0\.722 0\.675 0\.671 0\.882 [kK]', data))
-    data = re.sub(r'(0\.675 0\.663 0\.675 0\.757|0\.722 0\.675 0\.671 0\.882) ([kK])', r'0 0 0 1 \2', data)
+    def kuro(m):  # 墨に近い色（CMYがそれぞれ0.55以上・Kが0.7以上）だけをK100に
+        c, mm, y, k = map(float, m.group(1, 2, 3, 4))
+        return ('0 0 0 1 ' + m.group(5)) if min(c, mm, y) >= .55 and k >= .7 else m.group(0)
+    pat = r'(?<![\d.])([\d.]+) ([\d.]+) ([\d.]+) ([\d.]+) ([kK])\b'
+    before = data
+    data = re.sub(pat, kuro, data)
+    n0 = sum(1 for a, b in zip(re.findall(pat, before), re.findall(pat, data)) if a != b)
     cs.set_data(data.encode('latin1'))
     print(v, 'K100に置き換え', n0, '箇所')
     # 版の左下を原点(0,0)にそろえる

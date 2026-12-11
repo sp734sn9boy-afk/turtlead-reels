@@ -5,3 +5,5 @@
 - 麻の葉の紋・障子の組子 … 自作（SVG/CSS）
 書体：Zen Old Mincho / BIZ UDGothic / BIZ UDPGothic（SIL Open Font License）。PDFでは文字をアウトライン化済み
 QRコード：https://x.gd/yBa3I を新しく作り直したもの（読み取り確認済み）
+C案の書体：Noto Serif JP Black（店名・大きな「木」）／M PLUS 1 Black・Bold（キャッチ・電話・仕事の札など）。どちらも Google Fonts（SIL Open Font License・商用可）。比較した書体は 書体くらべ_C案.png
+C案の黄土の戸・障子・≪≫の印・矢印：自作（CSS/SVG）
