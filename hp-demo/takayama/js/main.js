@@ -47,6 +47,23 @@
     });
   });
 
+  /* ---- ページ上部の電話ボタンが画面下（カプセルの位置）にある間は、カプセルを下へ隠す（重なり防止） ---- */
+  var dock = d.querySelector('.dock');
+  var heroBtns = d.querySelector('.hero .btns, .khero .bigtel');
+  if (dock && heroBtns) {
+    var ticking = false;
+    var check = function () {
+      ticking = false;
+      if (getComputedStyle(dock).display === 'none') return;
+      var r = heroBtns.getBoundingClientRect(), zone = window.innerHeight - 110;
+      dock.classList.toggle('is-off', r.bottom > zone && r.top < window.innerHeight);
+    };
+    var onScroll = function () { if (!ticking) { ticking = true; requestAnimationFrame(check); } };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    check();
+  }
+
   /* ---- 動き ---- */
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduce || !window.gsap || !window.ScrollTrigger) { root.classList.remove('js'); return; }
@@ -125,7 +142,7 @@
     });
 
     // カプセルが下から出る
-    gsap.from('.dock', { y: 90, opacity: 0, duration: .7, delay: .5, ease: 'back.out(1.4)', clearProps: 'transform' });
+    if (dock && !dock.classList.contains('is-off')) gsap.from(dock, { y: 90, opacity: 0, duration: .7, delay: .5, ease: 'back.out(1.4)', clearProps: 'transform,opacity' });
 
     window.addEventListener('load', function () { ScrollTrigger.refresh(); });
   } catch (err) {

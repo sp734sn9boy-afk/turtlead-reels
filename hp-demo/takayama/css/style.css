@@ -408,3 +408,16 @@ html.js .cbox path{stroke-dashoffset:24}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
+
+/* チェック係の修正（2026-12-11）：ヘッダーの折り返し／カプセルの退避 */
+.logo-txt small{white-space:nowrap}
+.head-area{white-space:nowrap;flex-shrink:0}
+@media (max-width:419px){
+  .logo-txt b{font-size:16px;letter-spacing:.03em}
+  .logo-txt small{font-size:10px;letter-spacing:.12em}
+  .head-area{font-size:11px}
+  .head-area b{font-size:12px}
+}
+@media (max-width:359px){ .head-area{display:none} }
+.dock{transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .25s ease}
+.dock.is-off{transform:translateY(calc(100% + 30px));opacity:0;pointer-events:none}
