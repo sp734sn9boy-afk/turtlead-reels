@@ -1,0 +1,131 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+@page{size:A4;margin:0}*{margin:0;padding:0;box-sizing:border-box}
+:root{--navy:#080f22;--navy2:#0d1c40;--cy:#4fe3ff;--cyd:#0781a0;--yl:#ffd83a;--ink:#0e1a33;--sub:#5a6478;--bg:#f4f6fa;--red:#e23b2e}
+body{font-family:'Noto Sans JP',sans-serif;font-feature-settings:'palt';color:var(--ink);background:#fff}
+.num{font-family:'Outfit',sans-serif}
+.pg{position:relative;width:210mm;height:297mm;padding:14pt 17.6pt 0;overflow:hidden}
+.sheet{background:var(--bg);border-radius:10pt;overflow:hidden}
+.hero{position:relative;height:199pt;background:linear-gradient(160deg,#0d1c40 0%,var(--navy) 70%);color:#fff}
+.hero .top{position:absolute;left:18pt;right:18pt;top:11pt;display:flex;align-items:flex-end;gap:12pt}
+.hero .for{font-size:11pt;font-weight:700;color:#dbe3f1;white-space:nowrap}
+.hero .for b{font-size:15pt;font-weight:900;color:#fff;border-bottom:1.2pt solid rgba(255,255,255,.6);padding:0 4pt 1pt;margin-right:3pt}
+.date{margin-left:auto;font-size:10pt;font-weight:700;color:var(--navy);background:#fff;border-radius:4pt;padding:4pt 10pt;word-spacing:26pt;white-space:nowrap}
+.logo{display:flex;align-items:center;gap:4pt;font-family:'Outfit',sans-serif;font-weight:700;font-size:9.5pt;letter-spacing:.02em;white-space:nowrap;padding-bottom:1pt}
+.logo i{width:11pt;height:11pt;border:1.3pt solid var(--cy);border-radius:3pt;transform:rotate(45deg) scale(.8);display:block}
+.logo b{color:var(--cy);font-weight:700}
+.logo small{font-family:'Noto Sans JP';font-weight:500;font-size:6.5pt;color:#b9c3d6;margin-left:3pt}
+.hero h1{position:absolute;left:17pt;top:31pt;font-weight:900;color:var(--yl);line-height:1.13;letter-spacing:0;white-space:nowrap}
+.hero h1 span{display:block}
+.hero h1 .l1{font-size:51pt}
+.hero h1 .l2{font-size:50pt}
+.hero .go{position:absolute;left:18pt;top:143pt}
+.hero .arrow{width:388pt;height:36pt;background:var(--yl);clip-path:polygon(0 14%,91% 14%,91% 0,100% 50%,91% 100%,91% 86%,0 86%);display:flex;align-items:center;padding-left:12pt;font-size:17.5pt;font-weight:900;color:var(--navy);letter-spacing:.03em;white-space:nowrap}
+.hero .go p{margin-top:5pt;font-size:9.5pt;font-weight:700;color:#fff;display:flex;gap:10pt;align-items:center}
+.hero .go p i{width:1pt;height:9pt;background:rgba(255,255,255,.45)}
+.hero .go p span{font-weight:500;color:#dbe3f1}
+.hero .qrw{position:absolute;right:18pt;top:80pt;width:104pt;background:var(--yl);border-radius:7pt;padding:0 3pt 3pt}
+.hero .qrw em{display:block;font-style:normal;text-align:center;font-size:10pt;font-weight:900;color:var(--navy);line-height:17pt;letter-spacing:.06em}
+.hero .qr{width:98pt;height:98pt;background:#fff;border-radius:4.5pt;padding:8pt}
+.in{padding:6pt 18pt 5pt}
+.lead h2{font-size:18.5pt;font-weight:900;letter-spacing:.01em;white-space:nowrap}
+.lead h2 em{font-style:normal;background:linear-gradient(transparent 62%,#bff3fb 62%)}
+.lead p{margin-top:2pt;font-size:8.4pt;font-weight:700;line-height:1.45}
+.lead small{display:block;margin-top:1pt;font-size:6.5pt;color:var(--sub)}
+.ptsh{display:flex;align-items:center;gap:8pt;margin-top:3pt;padding:2.5pt 0;border-top:1.4pt solid var(--ink)}
+.ptsh b{font-size:11.5pt;font-weight:900}
+.ptsh b em{font-style:normal;color:var(--cyd)}
+.ptsh span{background:var(--red);color:#fff;font-size:8pt;font-weight:900;border-radius:9pt;padding:1.5pt 9pt}
+.pts{display:grid;grid-template-columns:repeat(3,1fr);border-top:1pt solid #cfd6e2;border-bottom:1pt solid #cfd6e2}
+.pt{padding:2.5pt 7pt 2.5pt 8pt;display:flex;gap:7pt;align-items:flex-start}
+.pt+.pt{border-left:1pt solid #cfd6e2}
+.pt:first-child{padding-left:2pt}
+.pt .ic{flex:none;font:800 11pt/1 'Outfit';color:#fff;background:var(--cyd);border-radius:4pt;padding:4pt 0;width:30pt;text-align:center;margin-top:1pt}
+.pt .ic small{display:block;font:700 5.6pt/1.2 'Noto Sans JP';margin-top:2pt}
+.pt h3{font-size:9pt;font-weight:900;line-height:1.35}
+.pt p{font-size:7pt;font-weight:500;line-height:1.4;margin-top:2pt;color:#344057}
+.ph{display:flex;align-items:baseline;gap:6pt;margin-top:3pt}
+.ph h2{font-size:15pt;font-weight:900;white-space:nowrap}
+.ph h2 b{border-bottom:1pt solid var(--ink);padding:0 2pt;margin-right:3pt}
+.ph small{font-size:7.5pt;font-weight:500;white-space:nowrap}
+.ph .tag{background:var(--ink);color:#fff;font-size:7.5pt;font-weight:700;border-radius:9pt;padding:2pt 8pt;align-self:center;white-space:nowrap}
+.ph .en{margin-left:auto;font:700 8pt 'Outfit';letter-spacing:.2em;color:var(--cyd)}
+.plans{display:grid;grid-template-columns:.92fr 1.2fr 1fr;gap:8pt;margin-top:5pt;align-items:stretch}
+.pl{position:relative;background:#fff;border:1pt solid #dfe5ef;border-radius:8pt;padding:4pt 9pt 4pt;text-align:center;display:flex;flex-direction:column;justify-content:center}
+.pl.rec{border:2pt solid var(--cyd);padding-top:6pt}
+.pl .badge{position:absolute;left:50%;top:-8pt;transform:translateX(-50%);background:var(--cy);font-size:7.6pt;font-weight:900;border-radius:9pt;padding:1.5pt 13pt}
+.pl h4{font-size:11.5pt;font-weight:900}
+.pl.rec h4{font-size:13pt}
+.pl .was{font-size:7.2pt;font-weight:500;margin-top:1pt}
+.pl .was s{text-decoration-color:var(--red);text-decoration-thickness:1pt}
+.pl .yen{font:800 23pt/1.02 'Outfit';margin-top:1pt}
+.pl.rec .yen{font-size:27pt;color:var(--cyd)}
+.pl .yen small{font-family:'Noto Sans JP';font-size:9pt;font-weight:900}
+.pl hr{border:0;border-top:1pt dashed #cfd6e2;margin:3.5pt 0}
+.pl .pg2{font-size:8.6pt;font-weight:900}
+.pl .op{font-size:7pt;margin-top:2pt}
+.pl .op b{color:var(--cyd)}
+.pl.mine{background:var(--navy2);border-color:var(--navy2);color:#fff}
+.pl.mine .chip{align-self:center;background:var(--yl);color:var(--navy);font-size:7.4pt;font-weight:900;border-radius:9pt;padding:1.5pt 10pt}
+.pl.mine h4{margin-top:3pt;font-size:11pt;line-height:1.3}
+.pl.mine h4 em{font-style:normal;color:var(--yl)}
+.pl.mine h4 em.num{font-size:15pt;font-weight:800}
+.pl.mine hr{border-top-color:rgba(255,255,255,.3)}
+.pl.mine p{text-align:left;font-size:7pt;line-height:1.5;color:#dfe6f2}
+.pl.mine p b{color:var(--cy)}
+.allp{text-align:center;font-size:7.6pt;font-weight:700;margin-top:3pt}
+.allp b{color:var(--cyd)}
+.mo{display:flex;align-items:center;gap:14pt;margin-top:4pt;background:var(--navy2);border-radius:8pt;padding:4pt 16pt;color:#fff}
+.mo .l{flex:none;padding-right:14pt;border-right:1pt solid rgba(255,255,255,.2)}
+.mo .l em{font-style:normal;color:var(--cy);font-size:8pt;font-weight:700}
+.mo .l .y{font:800 25pt/1 'Outfit';margin-top:1pt}
+.mo .l .y small{font:900 8.5pt 'Noto Sans JP'}
+.mo .l .y sup{font:700 6.5pt 'Noto Sans JP';vertical-align:top;margin-left:1pt}
+.mo .l p{font-size:7pt;color:#cfd8ea;margin-top:2pt}
+.mo ul{list-style:none;display:flex;flex-wrap:wrap;gap:3pt 4pt}
+.mo li{font-size:7.2pt;font-weight:700;border:1pt solid rgba(79,227,255,.6);border-radius:10pt;padding:2pt 8pt}
+.mo .r p{font-size:7.4pt;margin-top:3pt;color:#dfe6f2}
+.mo .r p b{color:#fff}
+.loc{display:flex;align-items:center;gap:10pt;margin-top:4pt;background:#fffbea;border:1pt solid #dfe5ef;border-left:3.5pt solid var(--yl);border-radius:6pt;padding:3pt 10pt}
+.loc h5{flex:none;font-size:9.6pt;font-weight:900;line-height:1.25}
+.loc h5 em{font-style:normal;color:var(--cyd)}
+.loc ul{list-style:none;font-size:7.3pt;font-weight:700;line-height:1.5;border-left:1pt solid #dfe5ef;padding-left:10pt}
+.loc li::before{content:'✓';color:var(--cyd);font-weight:900;margin-right:3pt}
+.loc li b{color:var(--cyd)}
+.mihon{margin-top:4pt;background:#fff;border:1.2pt solid var(--cyd);border-radius:8pt;padding:4pt 12pt}
+.mihon .t{display:flex;gap:10pt;align-items:center}
+.mihon .bx{flex:none;width:33pt;height:33pt;border-radius:5pt;background:#d6f6fc;display:grid;place-items:center;text-align:center;font-weight:900;font-size:7pt;line-height:1.1}
+.mihon .bx b{font-size:13pt}
+.mihon h5{font-size:10pt;font-weight:900}
+.mihon h5 em{font-style:normal;color:var(--cyd)}
+.mihon .t p{font-size:7pt;line-height:1.45;margin-top:1pt}
+.mihon .t p .req{color:var(--cyd);font-weight:900}
+.steps{display:flex;align-items:center;gap:6pt;border-top:1pt dashed #cfd6e2;margin-top:3pt;padding-top:3pt;font-size:8pt;font-weight:700}
+.steps i{font-style:normal;display:inline-grid;place-items:center;width:12pt;height:12pt;border-radius:50%;background:var(--cy);font:700 7pt 'Outfit';margin-right:3pt}
+.steps .ar{color:var(--cyd)}
+.steps .lim{margin-left:auto;border-left:1pt solid #dfe5ef;padding-left:10pt;font-size:7.4pt}
+.steps .lim b{color:var(--red);font-size:9.5pt;font-weight:900}
+.ft{background:var(--navy2);color:#fff;padding:5pt 18pt 5pt}
+.ft .row{display:flex;align-items:stretch;gap:12pt}
+.ft .lft{flex:none}
+.ft .a{font-size:10pt;font-weight:900;white-space:nowrap}
+.ft .a em{font-style:normal;color:var(--yl)}
+.ft .b{font-size:7.8pt;color:#dfe6f2;margin-top:2pt}
+.ft .tel{display:flex;align-items:center;gap:9pt;margin-top:3pt}
+.ft .tel .ico{width:30pt;height:30pt;border-radius:50%;background:var(--cy);display:grid;place-items:center}
+.ft .tel .n{font:800 36pt/1 'Outfit';letter-spacing:.01em;white-space:nowrap}
+.ft .rgt{flex:1;border-left:1pt solid rgba(255,255,255,.25);padding-left:12pt;display:flex;flex-direction:column;justify-content:center}
+.ft .h{font-size:8.2pt;font-weight:700;line-height:1.55;white-space:nowrap}
+.ft .h span{font-family:'Outfit';font-weight:600;font-size:9pt}
+.ft .co{border-top:1pt solid rgba(255,255,255,.2);margin-top:4pt;padding-top:4pt;font-size:7.4pt;line-height:1.55;color:#dfe6f2}
+.ft .co b{display:block;font-size:9pt;color:#fff}
+.ft .co span{display:block}
+.ft .nq{margin-top:4pt;background:rgba(79,227,255,.13);border-radius:5pt;padding:3pt 9pt;font-size:7.6pt;font-weight:700}
+.ft .nq em{font-style:normal;color:var(--cy)}
+.ft .line{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;border-left:1pt solid rgba(255,255,255,.25);padding-left:12pt}
+.ft .line .lq{width:66pt;background:#06c755;border-radius:6pt;padding:0 3pt 3pt}
+.ft .line .lq em{display:block;font-style:normal;text-align:center;font-size:7.6pt;font-weight:900;color:#fff;line-height:13pt;letter-spacing:.04em}
+.ft .line .lq div{width:60pt;height:60pt;background:#fff;border-radius:3.5pt;padding:4pt}
+.fine{padding:3pt 1pt 0;font-size:7.5pt;line-height:1.4;letter-spacing:-.02em;color:#344057}
+</style></head>
