@@ -157,7 +157,7 @@ h1,h2,h3{word-break:auto-phrase;text-wrap:balance}
 .real-tag{left:8px;bottom:6px}
 
 /* ---- ヒーロー ---- */
-.hero{position:relative;height:100svh;min-height:620px;max-height:1100px;color:#fff;overflow:hidden;display:flex;align-items:flex-end;background:var(--ink)}
+.hero{position:relative;min-height:max(620px,min(100svh,1100px));padding-top:calc(var(--hd) + 48px);color:#fff;overflow:hidden;display:flex;align-items:flex-end;background:var(--ink)}
 .hero__bg{position:absolute;inset:-4% 0;}
 .hero__bg img{width:100%;height:100%;object-fit:cover;object-position:46% 30%;transform-origin:47% 35%}
 .hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(11,23,17,.55) 0%,rgba(11,23,17,.05) 30%,rgba(11,23,17,.35) 55%,rgba(11,23,17,.92) 100%)}
@@ -641,3 +641,6 @@ h1,h2,h3{word-break:auto-phrase;text-wrap:balance}
   *,*::before,*::after{animation:none!important;transition:none!important}
   html{scroll-behavior:auto}
 }
+
+/* 背の低い画面（ノートPCなど）で見出しがロゴの下にもぐらないように */
+@media (min-width:900px) and (max-height:800px){.hero__title{font-size:clamp(40px,min(10.6vw,11vh),108px)}}
