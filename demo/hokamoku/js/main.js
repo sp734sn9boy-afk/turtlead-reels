@@ -67,7 +67,7 @@
     var km = prep(gsap.utils.toArray(hero.querySelectorAll('.shoji .km')));
     var tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
     tl.to(km, { strokeDashoffset: 0, duration: big ? 1.1 : 0.7, stagger: 0.05, ease: 'power2.inOut' }, 0)
-      .from(hero.querySelectorAll('.hero__mon svg, .hero__mon b'), { autoAlpha: 0, y: 12, duration: 0.6, stagger: 0.12 }, 0.1)
+      .from(hero.querySelectorAll('.hero__mon img'), { autoAlpha: 0, scale: 0.9, duration: 0.6, stagger: 0.12 }, 0.1)
       .to('.hero__mon', { autoAlpha: 0, duration: 0.35 }, big ? 1.35 : 0.8)
       .to(hero.querySelector('.hero__to--l'), { xPercent: -101, duration: big ? 1.5 : 1.1, ease: 'power3.inOut' }, big ? 1.45 : 0.85)
       .to(hero.querySelector('.hero__to--r'), { xPercent: 101, duration: big ? 1.5 : 1.1, ease: 'power3.inOut' }, '<')
@@ -77,7 +77,7 @@
       .from(hero.querySelectorAll('.hero__sub, .lead'), { autoAlpha: 0, y: 16, duration: 0.7 }, '-=0.8')
       .from(hero.querySelectorAll('.hero__btns .btn'), { autoAlpha: 0, y: 18, duration: 0.6, stagger: 0.1 }, '-=0.4')
       .from(hero.querySelectorAll('.hero__tags li'), { autoAlpha: 0, duration: 0.5, stagger: 0.08 }, '-=0.3')
-      .from(hero.querySelectorAll('.hero__tate'), { autoAlpha: 0, y: -20, duration: 0.8 }, '-=0.6')
+      .from(hero.querySelectorAll('.hero__tate, .hero__jitsu'), { autoAlpha: 0, y: -20, duration: 0.8 }, '-=0.6')
       ;
     // 念のため：タイムラインが止まっても、少しあとに必ず開ききる
     gsap.delayedCall(big ? 3.4 : 2.4, function () { doc.classList.add('is-akeru'); });
@@ -125,7 +125,7 @@
   });
 
   // ---- 仕事カード・施工写真：順に出る ----
-  ScrollTrigger.batch('.dekiru__l > li, .works__g > li, .kokoro__l > li, .nenpyo li', {
+  ScrollTrigger.batch('.dekiru__l > li, .works__g > li, .kokoro__l > li, .nenpyo li, .toku__l > li, .area__ken li', {
     start: 'top 88%', once: true,
     onEnter: function (els) { gsap.from(els, { y: 50, autoAlpha: 0, duration: 0.9, stagger: 0.14, ease: 'power3.out', overwrite: true }); }
   });

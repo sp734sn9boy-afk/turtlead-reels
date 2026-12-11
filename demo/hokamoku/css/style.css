@@ -457,3 +457,90 @@ h1,h2,h3{font-family:var(--min);font-weight:700;line-height:1.5;letter-spacing:.
   .yousu__mado{overflow:hidden;margin-right:150px}
   .in[style*="max-width"]{max-width:min(960px,var(--w))!important}
 }
+
+/* ===== 本物の資料を入れた版の追加 ===== */
+.hero__mon img{width:150px;height:150px;margin:0 auto;background:#fff;box-shadow:0 10px 30px -12px rgba(0,0,0,.45)}
+.hero__jitsu{position:absolute;right:10px;top:74px;z-index:3;margin:0;font-size:12px;color:#fff;background:rgba(20,17,15,.7);padding:1px 8px;letter-spacing:.06em}
+@media (min-width:861px){.hero__mon img{width:200px;height:200px}.hero__jitsu{top:auto;bottom:10px}}
+.hd .logo svg{color:var(--beni3)}
+.hd.is-s .logo svg{color:var(--beni)}
+
+/* 3つのこだわり */
+.toku{background:var(--washi2)}
+.toku__g{display:grid;gap:30px;padding-top:24px}
+.toku__ph{position:relative;aspect-ratio:4/3;overflow:hidden}
+.toku__ph img{width:100%;height:100%;object-fit:cover}
+.toku__l{margin:26px 0 0;padding:0;list-style:none;display:grid;gap:4px}
+.toku__l li{display:grid;grid-template-columns:44px 1fr;gap:14px;padding:18px 0;border-bottom:1px solid var(--washi3)}
+.toku__mon svg{width:44px;height:44px;color:var(--beni)}
+.toku__l h3{font-size:21px;margin:4px 0 6px;letter-spacing:.06em}
+.toku__l p{margin:0;color:var(--sumi2)}
+@media (min-width:861px){.toku__g{grid-template-columns:6fr 5fr;gap:56px;align-items:center}.toku__ph{aspect-ratio:4/5}}
+
+/* 伺えるエリア */
+.area{margin:28px 0 0;display:grid;gap:18px}
+.area__ken{display:grid;grid-template-columns:5.5em 1fr;gap:10px;align-items:start}
+.area__ken b{font-family:var(--min);font-size:18px;background:var(--sumi);color:#fff;text-align:center;padding:4px 0;letter-spacing:.1em}
+.area__ken ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.area__ken li{border:1px solid var(--beni);color:var(--beni);font-weight:700;padding:3px 12px;background:#fff;font-size:16px}
+.area__hoka{margin:4px 0 0;color:var(--sumi2)}
+
+/* 手摺り */
+.tesuri{padding:56px 0;background:var(--washi)}
+.tesuri__in{display:grid;grid-template-columns:52px 1fr;gap:18px;align-items:start;border:1px solid var(--washi3);background:#fff;padding:24px 20px;max-width:900px}
+.tesuri__mon svg{width:52px;height:52px;color:var(--beni)}
+.tesuri h2{font-size:22px;margin:4px 0 8px}
+.tesuri p{margin:0;color:var(--sumi2)}
+
+/* 料金表 */
+.nedan{width:100%;max-width:640px;border-collapse:collapse;margin:26px 0 0;background:var(--washi);color:var(--sumi)}
+.nedan th,.nedan td{padding:16px 16px;border-bottom:1px solid var(--washi3);text-align:left;vertical-align:middle}
+.nedan th{font-family:var(--min);font-size:18px;font-weight:700}
+.nedan th small{display:block;font-family:var(--go);font-size:14px;font-weight:400;color:var(--sumi2);margin-top:2px}
+.nedan td{text-align:right;font-family:var(--go);font-weight:700;font-size:26px;color:var(--beni);white-space:nowrap}
+.nedan td span{font-size:15px;color:var(--sumi);margin-left:2px}
+.nedan__note{margin:10px 0 26px;font-size:15px;color:rgba(255,255,255,.85)}
+
+/* 施工例：2枚組 */
+.wk .ph--2{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--washi)}
+.wk .ph--2 img{height:100%}
+.wk__tag{margin-top:12px}
+
+/* ビフォーアフター（並べて見せる） */
+.ba__l1{margin:30px 0 0;padding:0;list-style:none;display:grid;gap:40px}
+.ba h3{font-size:22px;margin:0 0 4px}
+.ba > p{margin:0 0 14px;color:var(--sumi2)}
+.ba__g{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center;position:relative}
+.ba__g figure{margin:0;position:relative;background:#fff;padding:6px;box-shadow:0 8px 20px -14px rgba(0,0,0,.5)}
+.ba__g img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.ba__l{position:absolute;left:12px;top:12px;z-index:2;background:var(--sumi);color:#fff;font-family:var(--en);font-size:14px;letter-spacing:.12em;padding:1px 10px}
+.ba__l--ato{background:var(--beni)}
+.ba__ya{position:absolute;left:50%;top:50%;z-index:3;width:34px;height:34px;margin:-17px 0 0 -17px;background:var(--beni);transform:rotate(45deg);box-shadow:0 0 0 4px var(--washi2)}
+.ba__ya::after{content:"";position:absolute;left:9px;top:13px;width:9px;height:9px;border-top:2px solid #fff;border-right:2px solid #fff}
+.ba__one{margin:44px auto 0;max-width:560px;background:#fff;padding:8px}
+.ba__one figcaption{font-size:14px;color:var(--sumi2);padding:8px 4px 2px}
+@media (min-width:861px){.ba__l1{grid-template-columns:1fr 1fr;gap:40px 48px}}
+
+/* お店のこと */
+.logo-fuda{margin:0 auto;max-width:340px;text-align:center}
+.logo-fuda img{width:100%;background:#fff;box-shadow:0 20px 40px -24px rgba(40,25,10,.5)}
+.logo-fuda figcaption{font-size:13px;color:var(--sumi3);margin-top:8px}
+.kodawari__g{display:grid;gap:28px}
+.kodawari__g .omise__ph{aspect-ratio:4/3}
+@media (min-width:861px){.kodawari__g{grid-template-columns:1fr 1fr;gap:56px;align-items:center}}
+.gaiyo__tel{font-family:var(--go);font-weight:700}
+.ft__fuda{width:120px;height:120px;background:#fff}
+.ba__g img{object-position:50% 0}
+.ba--yoko .ba__g img{aspect-ratio:3/2;object-position:50% 50%}
+@media (max-width:860px){
+  .ba--yoko .ba__g{grid-template-columns:1fr;gap:14px}
+  .ba--yoko .ba__ya{transform:rotate(135deg)}
+}
+.mokuji li:last-child{grid-column:1/-1}
+@media (min-width:861px){.mokuji{grid-template-columns:repeat(5,1fr)}.mokuji li:last-child{grid-column:auto}}
+.kokoro__l h3{text-combine-upright:none}
+@media (min-width:861px){
+  .hero h1{font-size:clamp(34px,3.5vw,54px)}
+  .ba__l1{grid-template-columns:1fr;max-width:860px}
+}
+.anshin .imgnote{right:auto;left:8px}

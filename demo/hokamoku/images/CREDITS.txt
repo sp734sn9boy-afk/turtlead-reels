@@ -1,19 +1,26 @@
-外囿木工 HP見本の写真の出どころ（すべて Pexels・Pexelsライセンス／2026-12-11 取得）
-人物の顔が写るものは使っていません。本物の写真が手に入ったら同じファイル名で差し替えてください。
+外囿木工 HP見本の写真の出どころ（2026-12-11）
 
-photo-hero.jpg        https://www.pexels.com/photo/traditional-japanese-house-14729992/
-photo-chashitsu.jpg   https://www.pexels.com/photo/traditional-japanese-tea-room-with-garden-view-30999012/
-photo-yuugure.jpg     https://www.pexels.com/photo/cozy-japanese-room-with-shoji-screens-at-dusk-29443326/
-work-washitsu.jpg     https://www.pexels.com/photo/traditional-japanese-room-with-kotatsu-table-30987884/
-work-tategu.jpg       https://www.pexels.com/photo/traditional-japanese-shoji-door-interior-31729703/
-work-hikido.jpg       https://www.pexels.com/photo/yard-and-exterior-of-a-japanese-style-house-6226120/
-work-furui.jpg        https://www.pexels.com/photo/traditional-japanese-tatami-room-in-shirakawa-38086262/
-work-amido.jpg        https://www.pexels.com/photo/insect-on-gray-background-4096910/
-work-kagu.jpg         https://www.pexels.com/photo/close-up-of-a-wooden-table-11112739/
-work-kagu-tana.jpg    https://www.pexels.com/photo/potted-plant-and-ornaments-on-wooden-shelves-on-a-white-wall-6692615/
-work-kanna.jpg        https://www.pexels.com/photo/crop-man-shaping-wood-with-hand-plane-in-workshop-5974403/
-work-kanna2.jpg       https://www.pexels.com/photo/person-using-a-hand-plane-on-a-wood-11637161/
-work-nomi.jpg         https://www.pexels.com/photo/hands-of-anonymous-woodworker-using-hammer-and-chisel-in-carpentry-5974417/
-shop-dougu.jpg        https://www.pexels.com/photo/set-of-professional-tools-on-wall-5973878/
-shop-kezuri.jpg       https://pexels.com/photo/arts-and-crafts-carpentry-wood-wood-shavings-175709
-work-shoji.jpg        https://www.pexels.com/photo/serene-japanese-room-with-shoji-screen-and-garden-view-33116159/
+■ お店の本物の写真・ロゴ（今のサイト r.goope.jp/hokamoku の画像と、2025マイタウンガイド原稿の写真）※「※イメージ」は付けていない
+photo-hero.jpg            mtg2025/230809200837956d_l.jpg（組子の入った障子）
+jitsu-hikido-koushi.jpg   site_img/2308041528306ecp_l.jpg
+jitsu-hikido-koushi2.jpg  site_img/250118183405-678b758de2398.jpg
+jitsu-getabako.jpg        site_img/23080415290095ce_l.jpg
+jitsu-door-soto.jpg       site_img/230804152936kvys_l.jpg
+jitsu-hikido-mokume.jpg   site_img/230809201519u94t_l.jpg
+ba-fusuma-mae/ato.jpg     site_img/250118193546-678b840244611.jpg（上下に分けて、元の before/after の文字を切り落とした）
+ba-genkan-mae/ato.jpg     site_img/250118193645-678b843d4c7fd.jpg（左右に分けた）
+ba-door.jpg               site_img/250118193657-678b8449a6363.jpg（そのまま）
+jitsu-door-shitsunai1/2   site_img/260803100548-… / 260803100600-…
+jitsu-yusui-k1/k2.jpg     site_img/261020091424kuhq_l.png（黄色のラベルを切り落とし、2枚に分けた）
+jitsu-isa-h1/h2.jpg       site_img/261020091505dbd5_l.png（同上）
+jitsu-satsumasendai-k.jpg site_img/261020091701tz6s_l.png（ラベルを切り落とし）
+jitsu-genkan-door.jpg     site_img/261111120655pa4y_l.png（同上）
+jitsu-washitsu.jpg        site_img/261111120721gmnc_l.png（同上）
+jitsu-door-shuno.jpg      site_img/261111120740ww62_l.png（同上）
+logo.png                  site_img/2501181058554d3g_l.png（お店のロゴ）
+
+■ Pexels（Pexelsライセンス・人物の顔なし）※画面に「※イメージ」を表示
+work-amido.jpg     https://www.pexels.com/photo/insect-on-gray-background-4096910/
+work-kanna2.jpg    https://www.pexels.com/photo/person-using-a-hand-plane-on-a-wood-11637161/
+shop-kezuri.jpg    https://pexels.com/photo/arts-and-crafts-carpentry-wood-wood-shavings-175709
+photo-yuugure.jpg  https://www.pexels.com/photo/cozy-japanese-room-with-shoji-screens-at-dusk-29443326/
