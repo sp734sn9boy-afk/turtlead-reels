@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@600;700;900&display=block" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px}
+body{font-family:'Noto Sans JP',sans-serif;color:#fff;overflow:hidden;
+  background:radial-gradient(ellipse at 50% 0%,#1a2236 0%,#0b1120 55%,#070b15 100%);position:relative}
+.bg{position:absolute;inset:0;z-index:0}
+.wrap{position:relative;z-index:1;padding:44px 56px 0}
+.gold{background:linear-gradient(180deg,#f6e3a6 0%,#d9b56a 40%,#a97d35 75%,#e2c27a 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+h1{font-family:'Noto Serif JP',serif;font-weight:900;font-size:78px;letter-spacing:0;line-height:1.15;text-align:center;white-space:nowrap}
+h1 .w{color:#fff}
+.sub{text-align:center;font-size:31px;font-weight:700;margin-top:10px;letter-spacing:1px}
+.cards{display:flex;gap:24px;margin-top:28px}
+.card{flex:1;position:relative;border:1.5px solid rgba(214,180,110,.75);border-radius:20px;
+  background:linear-gradient(180deg,rgba(18,26,44,.93),rgba(10,15,28,.93));padding:26px 28px 24px}
+.tag{position:absolute;top:-19px;right:22px;background:linear-gradient(180deg,#f3dc9c,#c99a4b);color:#1a1408;
+  font-weight:900;font-size:22px;padding:4px 18px;border-radius:999px}
+.pname{font-family:'Noto Serif JP',serif;font-weight:900;font-size:38px;line-height:1.2}
+.pname small{font-size:28px;color:#fff;margin-left:6px}
+.row{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px;font-size:25px;font-weight:500;
+  border-bottom:1px solid rgba(214,180,110,.25);padding-bottom:10px}
+.row b{font-size:32px;font-weight:700}
+.row b span{font-size:19px;font-weight:500}
+.row.minus b{color:#e7d3a2}
+.burden{margin-top:16px;text-align:center}
+.burden .lbl{font-size:24px;font-weight:700;color:#e9dcbc}
+.burden .num{font-family:'Noto Serif JP',serif;font-weight:900;line-height:1.05;margin-top:2px}
+.burden .num .pre{font-size:34px}
+.burden .num .big{font-size:104px;letter-spacing:-1px}
+.burden .num .unit{font-size:46px}
+.common{margin-top:26px;font-size:25px;font-weight:500;line-height:1.6;padding:0 6px}
+.common li{list-style:none;padding-left:1.1em;text-indent:-1.1em}
+.common li::before{content:"・";color:#d9b56a}
+.point{margin-top:18px;border:1.2px solid rgba(214,180,110,.55);border-radius:16px;background:rgba(9,14,26,.88);padding:16px 24px 16px}
+.point h2{font-family:'Noto Serif JP',serif;font-size:27px;font-weight:900;margin-bottom:6px}
+.point li{list-style:none;font-size:22px;line-height:1.55;padding-left:1.1em;text-indent:-1.1em;color:#e8e8ee}
+.point li::before{content:"・";color:#d9b56a}
+.btn{margin-top:30px;border-radius:20px;text-align:center;padding:20px 10px 18px;
+  background:linear-gradient(180deg,#f4e1a6 0%,#e0bf78 45%,#c4985a 100%);color:#1c1609;
+  box-shadow:0 10px 30px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.6)}
+.btn .l{font-family:'Noto Serif JP',serif;font-weight:900;font-size:38px;letter-spacing:1px}
+.btn .s{font-weight:700;font-size:23px;margin-top:4px}
+.foot{position:absolute;left:56px;right:56px;bottom:26px;display:flex;align-items:flex-end;gap:28px;z-index:1}
+.note{flex:1;font-size:16.5px;line-height:1.5;color:#b9bccb}
+.logo{font-weight:900;font-size:40px;white-space:nowrap;letter-spacing:.5px}
+</style>
+</head>
+<body>
+<svg class="bg" width="1080" height="1350" viewBox="0 0 1080 1350">
+  <defs>
+    <linearGradient id="g1" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#3a2a12" stop-opacity="0"/>
+      <stop offset=".25" stop-color="#b8904c" stop-opacity=".85"/>
+      <stop offset=".5" stop-color="#f3dea3" stop-opacity=".95"/>
+      <stop offset=".75" stop-color="#9c7436" stop-opacity=".8"/>
+      <stop offset="1" stop-color="#3a2a12" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="g2" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#6b4f22" stop-opacity="0"/>
+      <stop offset=".4" stop-color="#d8b878" stop-opacity=".6"/>
+      <stop offset="1" stop-color="#6b4f22" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="blur"><feGaussianBlur stdDeviation="6"/></filter>
+    <filter id="blur2"><feGaussianBlur stdDeviation="1.2"/></filter>
+  </defs>
+  <!-- flowing gold silk band --><g transform="translate(0,-110)">
+  <g filter="url(#blur)" opacity=".75">
+    <path d="M-60 560 C 200 420, 380 760, 620 620 S 980 420, 1160 560 L1160 640 C 980 520, 820 760, 600 720 S 200 560, -60 680 Z" fill="url(#g1)"/>
+  </g>
+  <g filter="url(#blur2)" opacity=".9">
+    <path d="M-60 600 C 200 470, 380 790, 620 650 S 980 460, 1160 590" fill="none" stroke="url(#g1)" stroke-width="3"/>
+    <path d="M-60 630 C 220 500, 400 810, 640 680 S 990 500, 1160 620" fill="none" stroke="url(#g2)" stroke-width="2"/>
+    <path d="M-60 660 C 240 540, 420 830, 660 710 S 1000 540, 1160 650" fill="none" stroke="url(#g1)" stroke-width="1.5" opacity=".7"/>
+  </g></g>
+  <g filter="url(#blur)" opacity=".45">
+    <path d="M-60 1080 C 260 980, 480 1180, 760 1080 S 1060 980, 1160 1040 L1160 1090 C 1000 1040, 900 1180, 700 1150 S 240 1060, -60 1140 Z" fill="url(#g2)"/>
+  </g>
+  <!-- sparkles -->
+  <g fill="#f3dea3">
+    <circle cx="120" cy="520" r="1.6" opacity=".8"/><circle cx="210" cy="590" r="1.1" opacity=".6"/>
+    <circle cx="330" cy="660" r="1.8" opacity=".7"/><circle cx="470" cy="640" r="1.2" opacity=".6"/>
+    <circle cx="760" cy="560" r="1.5" opacity=".8"/><circle cx="880" cy="520" r="1.1" opacity=".6"/>
+    <circle cx="990" cy="600" r="1.7" opacity=".7"/><circle cx="60" cy="700" r="1.2" opacity=".5"/>
+    <circle cx="560" cy="700" r="1" opacity=".6"/><circle cx="1030" cy="680" r="1.3" opacity=".6"/>
+    <circle cx="160" cy="1100" r="1.3" opacity=".5"/><circle cx="900" cy="1060" r="1.4" opacity=".5"/>
+    <circle cx="80" cy="90" r="1" opacity=".4"/><circle cx="1000" cy="140" r="1.2" opacity=".4"/>
+  </g>
+</svg>
+
+<div class="wrap">
+  <h1><span class="gold">補助金で、</span><span class="w">ホームページを。</span></h1>
+  <p class="sub">補助金を使いたい方向けの「一括プラン」</p>
+
+  <div class="cards">
+    <div class="card">
+      <div class="pname"><span class="gold">ライト</span><small>一括プラン</small></div>
+      <div class="row"><span>一括</span><b>330,000円<span>（税込）</span></b></div>
+      <div class="row minus"><span>補助金</span><b>−200,000円</b></div>
+      <div class="burden">
+        <div class="lbl">お客さまのご負担</div>
+        <div class="num gold"><span class="pre">実質 </span><span class="big">13</span><span class="unit">万円</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="tag">おすすめ</div>
+      <div class="pname"><span class="gold">スタンダード</span><small>一括プラン</small></div>
+      <div class="row"><span>一括</span><b>550,000円<span>（税込）</span></b></div>
+      <div class="row minus"><span>補助金</span><b>−300,000円<span>（上限）</span></b></div>
+      <div class="burden">
+        <div class="lbl">お客さまのご負担</div>
+        <div class="num gold"><span class="pre">実質 </span><span class="big">25</span><span class="unit">万円</span></div>
+      </div>
+    </div>
+  </div>
+
+  <ul class="common">
+    <li>制作費に、1年分のサーバー・ドメイン・保守（月5,500円×12か月分）が込み</li>
+    <li>2年目からは月5,500円（税込）</li>
+    <li>SEO・MEO・AIOの基本設定も込み</li>
+  </ul>
+
+  <div class="point">
+    <h2 class="gold">補助金のポイント</h2>
+    <ul>
+      <li>小規模事業者持続化補助金（通常枠）の場合：かかった費用（税抜）の3分の2を補助</li>
+      <li>ホームページ代の補助は30万円まで</li>
+      <li>ホームページ代だけでは申し込めません（チラシ・広告などと一緒に申請）</li>
+      <li>補助金は事業が終わったあとに支払われます（いったん全額のお支払いが必要です）</li>
+    </ul>
+  </div>
+
+  <div class="btn">
+    <div class="l">補助金のご相談・お見積りはLINEから</div>
+    <div class="s">申請に必要な見積書・ホームページの内容説明をご用意します</div>
+  </div>
+</div>
+
+<div class="foot">
+  <p class="note">※2026年12月時点の情報をもとにした試算です。補助金は審査があり、必ず受けられるものではありません。内容は公募回によって変わるため、最新の公募要領をご確認ください。補助金は税抜金額で計算しています（ご負担額＝税込金額−補助金）。</p>
+  <div class="logo">turtle ad</div>
+</div>
+</body>
+</html>
