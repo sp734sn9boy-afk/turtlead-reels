@@ -13,4 +13,4 @@ D案（扉が開く）
 - d_mokume.jpg … 同じ写真の板の部分を切り抜いて暗くしたもの（障子の腰板の木目）
 - vis_D.png … 上の写真に、障子・光・影・柱（CSSで描画）を重ねて400dpiで書き出したもの（build/build_D.py → build/render_D.js）
 - 麻の葉の紋 … 自作SVG（ロゴの紋を参考）
-書体：Dela Gothic One / M PLUS 1 / Yuji Syuku（すべて Google Fonts・SIL Open Font License）。PDFでは文字をアウトライン化済み
+書体：Zen Kaku Gothic New Black / M PLUS 1 / Yuji Syuku（すべて Google Fonts・SIL Open Font License）。PDFでは文字をアウトライン化済み

@@ -2,7 +2,7 @@
 # 仕上がり180x56mm／塗り足し3mm。版は端のずれ対策で188x64mmに描く（座標＝仕上がり＋4mm）
 # 使い方: python3 build_D.py → vis_D.html / ad_D.html / fonts/d-*.woff2 / img/d_*.jpg
 import os, re, subprocess, qrcode, qrcode.constants
-from PIL import Image, ImageEnhance
+from PIL import Image, ImageEnhance, ImageFilter
 
 OUT = '/home/user/turtlead-reels/hokamoku_ad2026'
 FSRC = '/tmp/claude-0/s/179607190409/scratchpad/ad26/fonts'
@@ -15,7 +15,7 @@ def T(x):  # 仕上がり座標 → 版の座標
 
 # ---------- 写真の下ごしらえ ----------
 src = Image.open(SHIRYO + '/mtg2025/230809201519u94t_l.jpg').convert('RGB')
-src.crop((330, 0, 1600, 1350)).save(OUT + '/img/d_after.jpg', quality=95)           # すき間に見える完成した木の引き戸
+src.crop((330, 0, 1600, 1350)).filter(ImageFilter.UnsharpMask(radius=2, percent=60, threshold=2)).save(OUT + '/img/d_after.jpg', quality=96)           # すき間に見える完成した木の引き戸
 ImageEnhance.Color(ImageEnhance.Brightness(src.crop((1080, 160, 1500, 640))).enhance(.5)).enhance(1.6).save(OUT + '/img/d_mokume.jpg', quality=95)  # 腰板の木目（同じ写真の板）
 
 # ---------- 寸法（仕上がり座標 mm） ----------
@@ -51,12 +51,9 @@ VIS = '''<!doctype html><html lang="ja"><head><meta charset="utf-8"><title>外�
 .waku{border:1.5mm solid #3b2a1d;box-shadow:inset 0 0 0 .3mm #6e553e}
 </style></head><body><div id="vis">
 <!-- すき間の向こう：完成した木の引き戸＋光 -->
-<img class="ph" src="img/d_after.jpg" style="left:%(gapL)smm;top:%(ky)smm;width:%(gapW)smm;height:%(gh)smm;object-position:38%% 50%%;filter:brightness(.98) contrast(1.3) saturate(1.45)">
+<img class="ph" src="img/d_after.jpg" style="left:%(gapL)smm;top:%(ky)smm;width:%(gapW)smm;height:%(gh)smm;object-position:38%% 50%%;filter:contrast(1.08) saturate(1.12)">
 <div style="left:%(gapL)smm;top:%(ky)smm;width:%(gapW)smm;height:%(gh)smm;mix-blend-mode:screen;
- background:radial-gradient(ellipse 62%% 58%% at 50%% 46%%,rgba(255,244,200,.95),rgba(255,205,110,.35) 18%%,rgba(255,170,60,0) 48%%)"></div>
-<div style="left:%(gapL)smm;top:%(ky)smm;width:%(gapW)smm;height:%(gh)smm;mix-blend-mode:screen;opacity:.42;
- background:repeating-conic-gradient(from 0deg at 50%% 46%%,rgba(255,236,180,.0) 0deg 7deg,rgba(255,236,180,.75) 9deg 11deg,rgba(255,236,180,0) 13deg 20deg);
- -webkit-mask:radial-gradient(ellipse 80%% 75%% at 50%% 46%%,#000 20%%,transparent 85%%)"></div>
+ background:radial-gradient(ellipse 62%% 58%% at 50%% 46%%,rgba(255,225,160,.22),rgba(255,205,120,.1) 40%%,rgba(255,170,60,0) 70%%)"></div>
 %(speed)s
 <!-- 鴨居・敷居（光が床に落ちる） -->
 <div class="wood" style="left:0;top:0;width:188mm;height:%(kamoi)smm;border-bottom:.6mm solid #120e0b"></div>
@@ -86,8 +83,8 @@ VIS = '''<!doctype html><html lang="ja"><head><meta charset="utf-8"><title>外�
 
 gh = SHIKI - KAMOI
 speed = []
-speed.append('<div style="left:%smm;top:%smm;width:%smm;height:%smm;box-shadow:inset 0 0 5mm 1.5mm rgba(20,10,0,.6)"></div>' % (T(LS_R - 2), T(KAMOI), RS_L - LS_R + 4, SHIKI - KAMOI))
-for (dx, op) in [(2.6, .5), (5.6, .3), (9.0, .15)]:  # 動いた跡（残像）
+speed.append('<div style="left:%smm;top:%smm;width:%smm;height:%smm;box-shadow:inset 0 0 3mm .6mm rgba(20,10,0,.5)"></div>' % (T(LS_R - 2), T(KAMOI), RS_L - LS_R + 4, SHIKI - KAMOI))
+for (dx, op) in []:  # 動いた跡（残像）
     speed.append('<i style="left:%smm;top:%smm;width:2.4mm;height:%smm;background:rgba(248,244,234,%s);border-left:.5mm solid rgba(80,55,35,.5);filter:blur(.3mm)"></i>' % (T(LS_R + dx - 1.6), T(KAMOI), SHIKI - KAMOI, op))
     speed.append('<i style="left:%smm;top:%smm;width:2.4mm;height:%smm;background:rgba(248,244,234,%s);border-left:.5mm solid rgba(80,55,35,.5);filter:blur(.3mm)"></i>' % (T(RS_L - dx - .6), T(KAMOI), SHIKI - KAMOI, op * .8))
 
@@ -117,7 +114,7 @@ def qr_svg(size_mm):
     return '<svg style="display:block;width:%smm;height:%smm" viewBox="0 0 %d %d" shape-rendering="crispEdges"><rect width="%d" height="%d" fill="#fff"/><path d="%s" fill="#000"/></svg>' % (size_mm, size_mm, n + 2 * b, n + 2 * b, n + 2 * b, n + 2 * b, d)
 
 CSS = '''
-@font-face{font-family:"DELA";src:url(fonts/d-dela.woff2) format("woff2")}
+@font-face{font-family:"ZKG";src:url(fonts/d-zenkaku.woff2) format("woff2")}
 @font-face{font-family:"MP";src:url(fonts/d-mplus.woff2) format("woff2");font-weight:100 900}
 @font-face{font-family:"SYU";src:url(fonts/d-syuku.woff2) format("woff2")}
 @page{size:188mm 64mm;margin:0}
@@ -131,7 +128,7 @@ html,body{width:188mm;height:64mm;background:#fff;-webkit-print-color-adjust:exa
 .tan{font-weight:800;color:#fff;letter-spacing:.02em}
 .tan i{font-style:normal;color:%(K)s;margin-right:.6mm}
 .kana{font-family:"MP";font-weight:800;color:%(K)s;font-size:2.35mm;text-align:center}
-.na{font-family:"SYU";letter-spacing:.02em;-webkit-text-stroke:.28mm #fff}
+.na{font-family:"SYU";letter-spacing:.02em;-webkit-text-stroke:.1mm #fff}
 .lbl{display:flex;flex-direction:column;justify-content:center;align-items:center;background:%(B)s;color:#fff;font-weight:900;line-height:1.08}
 .kei{display:flex;align-items:center;justify-content:center;border:.35mm solid %(K)s;color:%(K)s;font-weight:800}
 .ken{display:flex;border:.35mm solid #fff;background:#fff}
@@ -152,8 +149,8 @@ A.append('<img class="bg" src="img/vis_D.png" alt="">')
 # キャッチ（左の障子の紙に）
 cx = 3.4
 A.append('<div class="a sumi halo" data-w="50.5" style="left:%smm;top:%smm;font-size:4.3mm"><span class="ben">木</span>になる？木工屋職人の</div>' % (T(cx), T(6.2)))
-A.append('<div class="a sumi halo" data-w="50.5" style="left:%smm;top:%smm;font-family:DELA;font-size:10mm;letter-spacing:-.02em"><span class="ben">木</span>が効く！</div>' % (T(cx), T(12.6)))
-A.append('<div class="a" style="left:%smm;top:%smm;width:50.5mm;height:11mm;background:%s;display:flex;align-items:center;justify-content:center"><span data-w="42" style="font-family:DELA;font-size:8mm;letter-spacing:.06em;color:#fff">リフォーム</span></div>' % (T(cx), T(25.4), BENGARA))
+A.append('<div class="a sumi halo" data-w="50.5" style="left:%smm;top:%smm;font-family:ZKG;font-size:10mm;letter-spacing:-.01em"><span class="ben">木</span>が効く！</div>' % (T(cx), T(12.6)))
+A.append('<div class="a" style="left:%smm;top:%smm;width:50.5mm;height:11mm;background:%s;display:flex;align-items:center;justify-content:center"><span data-w="42" style="font-family:ZKG;font-size:8mm;letter-spacing:0;color:#fff">リフォーム</span></div>' % (T(cx), T(25.4), BENGARA))
 # 仕事（腰板に）
 for i, t in enumerate(['ふすま・障子・網戸の新調・貼替', 'オーダー家具・建具制作', '屋内外の手すり設置']):
     A.append('<div class="a tan" style="left:%smm;top:%smm;font-size:3.15mm"><i>■</i>%s</div>' % (T(cx), T(40.6 + i * 3.95), t))
@@ -166,9 +163,7 @@ adv = NS * 1.02
 for i, t in enumerate(['ほか', 'ぞの']):
     A.append('<div class="a kana" style="left:%smm;top:%smm;width:%smm;letter-spacing:.3em;padding-left:.3em">%s</div>' % (round(T(NX) + i * adv, 2), T(3.1), round(adv, 2), t))
 A.append('<div class="a na" id="na" style="left:%smm;top:%smm;font-size:%smm">外囿木工</div>' % (T(NX), T(4.9), NS))
-# 柱に縦書き（ロゴの「伊佐の建具職人 昭和四十二年創業」の並び）
-A.append('<div class="a kin" style="left:%smm;top:%smm;writing-mode:vertical-rl;font-size:2.35mm;font-weight:800;letter-spacing:.06em;line-height:1">伊佐の建具職人　昭和<span style="text-combine-upright:all">42</span>年創業</div>' % (T(HASHIRA[0] + .52), T(9.0)))
-A.append('<div class="a" style="left:%smm;top:%smm;font-size:3.0mm;font-weight:800;letter-spacing:.03em">伊佐市大口里675</div>' % (T(INFO_L), T(19.4)))
+A.append('<div class="a" style="left:%smm;top:%smm;font-size:2.95mm;font-weight:800;letter-spacing:.02em">伊佐市大口里675<span class="kin" style="font-size:2.6mm;margin-left:2mm">伊佐の建具職人・昭和42年創業</span></div>' % (T(INFO_L), T(19.4)))
 # 電話
 A.append('<div class="a lbl" style="left:%smm;top:%smm;width:7.6mm;height:9.2mm;font-size:2.35mm">TEL<br>&amp;FAX</div>' % (T(INFO_L), T(23.0)))
 A.append('<div class="a kin" data-w="58.2" style="left:%smm;top:%smm;font-size:11mm;letter-spacing:-.01em">0995-22-7115</div>' % (T(INFO_L + 8.8), T(22.2)))
@@ -191,7 +186,7 @@ open(OUT + '/ad_D.html', 'w').write(ad)
 # ---------- 使う文字だけのフォント ----------
 txt = re.sub(r'<[^>]+>', '', ad) + 'ほかぞの外囿木工0123456789-&■'
 open(WORK + '/chars.txt', 'w').write(txt)
-for s, d in [('DelaGothicOne-Regular.ttf', 'd-dela'), ('MPLUS1[wght].ttf', 'd-mplus'), ('YujiSyuku-Regular.ttf', 'd-syuku')]:
+for s, d in [('/tmp/claude-0/s/179607190409/scratchpad/adD/ZenKakuGothicNew-Black.ttf', 'd-zenkaku'), ('MPLUS1[wght].ttf', 'd-mplus'), ('YujiSyuku-Regular.ttf', 'd-syuku')]:
     subprocess.run(['pyftsubset', os.path.join(FSRC, s), '--text-file=' + WORK + '/chars.txt', '--layout-features=*',
                     '--flavor=woff2', '--output-file=' + os.path.join(OUT, 'fonts', d + '.woff2')], check=True)
 print('ok')
