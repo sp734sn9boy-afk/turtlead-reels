@@ -314,7 +314,7 @@ index = f'''<section class="hero" aria-label="トップ">
     {eyebrow('FOR FOREST OWNERS', '山林所有者さまへ')}
     <h2 class="h2" id="ow-h" data-lines>{ln('その山、どうするか。', '一緒に考えます。')}</h2>
     <ul class="worries" data-up>
-      <li>相続した山が<br>どこにあるか分からない</li>
+      <li>伐りどきかどうか<br>見てほしい</li>
       <li>手入れが<br>できていない</li>
       <li>木を売れるのか<br>知りたい</li>
     </ul>
@@ -385,7 +385,7 @@ for i, (sid, no, en, jp, h, img, alt, w, hh, body, steps, note) in enumerate(SVC
 '''
 
 FAQ_OWN = [
-    ('自分の山がどこにあるか、はっきり分かりません。相談できますか？', 'はい、ご相談ください。分かる範囲の情報をお聞きしたうえで、どう進めるかご一緒に考えます。'),
+    ('伐ったあとの山は、どうなりますか？', '「伐ったら植える」が私たちの考えです。伐ったあとの植え付けや下刈りまで、ご相談に応じてお手伝いします。'),
     ('山の木が売れるかどうか、見てもらえますか？', '現地を確認したうえで、立木の買取などをご提案します。まずはお電話ください。'),
     ('伐ったあとの山は、どうなりますか？', '私たちは「伐ったら植える」を大切にしています。伐ったあとの植え付けや、その後の管理もご相談いただけます。'),
     ('伊佐市以外の山でも頼めますか？', '伊佐市の本社と霧島市の営業所を拠点にしています。対応できる地域は、お気軽にお問い合わせください。'),
@@ -697,7 +697,7 @@ company = phero('COMPANY', '会社概要', '1978年の設立以来、鹿児島�
       <label><span class="form__lb">お名前<em>必須</em></span><input type="text" name="name" autocomplete="name" required></label>
       <label><span class="form__lb">電話番号<em>必須</em></span><input type="tel" name="tel" autocomplete="tel" inputmode="tel" required></label>
       <label><span class="form__lb">メールアドレス</span><input type="email" name="email" autocomplete="email"></label>
-      <label><span class="form__lb">山の場所・ご相談内容</span><textarea name="msg" rows="5" placeholder="例）伊佐市○○の山。相続したが場所がよく分からない など"></textarea></label>
+      <label><span class="form__lb">山の場所・ご相談内容</span><textarea name="msg" rows="5" placeholder="例）伊佐市○○の山。木が育ってきたので一度見てほしい など"></textarea></label>
       <button class="btn btn--red form__btn" type="submit"><span>この内容で送信する</span><i aria-hidden="true"></i></button>
       <p class="form__msg" tabindex="-1" role="status">見本のため送信されません</p>
     </form>

@@ -69,9 +69,9 @@ h1,h2,h3{word-break:auto-phrase;text-wrap:balance}
 .logo__pro{font-size:10px;letter-spacing:.32em;color:var(--wood2);line-height:1}
 .logo img{height:22px;width:auto}
 .hd__tel{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;border:1px solid rgba(255,255,255,.35);position:relative;z-index:3}
-.menu-btn{width:var(--hd);height:var(--hd);background:var(--red);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;position:relative;z-index:3}
-.menu-btn i{display:block;width:24px;height:2px;background:#fff;transition:transform .4s var(--ease)}
-.menu-btn b{font-family:var(--fe);font-size:10px;letter-spacing:.2em;font-weight:600;line-height:1;margin-top:2px}
+.menu-btn{width:56px;height:56px;border-radius:50%;margin-right:12px;box-shadow:0 6px 18px rgba(0,0,0,.25);background:var(--red);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;position:relative;z-index:3}
+.menu-btn i{display:block;width:20px;height:2px;background:#fff;transition:transform .4s var(--ease)}
+.menu-btn b{font-family:var(--fe);font-size:8.5px;letter-spacing:.2em;font-weight:600;line-height:1;margin-top:2px}
 .menu-open .menu-btn i:nth-of-type(1){transform:translateY(4px) rotate(20deg)}
 .menu-open .menu-btn i:nth-of-type(2){transform:translateY(-4px) rotate(-20deg)}
 .nav{position:fixed;inset:0;background:var(--ink);color:#fff;padding:calc(var(--hd) + 24px) var(--pad) 40px;display:flex;flex-direction:column;gap:28px;overflow-y:auto;clip-path:circle(0 at calc(100% - 32px) 32px);transition:clip-path .7s var(--ease);visibility:hidden}
