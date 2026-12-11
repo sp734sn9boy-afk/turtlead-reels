@@ -7,3 +7,10 @@
 QRコード：https://x.gd/yBa3I を新しく作り直したもの（読み取り確認済み）
 C案の書体：Noto Serif JP Black（店名・大きな「木」）／M PLUS 1 Black・Bold（キャッチ・電話・仕事の札など）。どちらも Google Fonts（SIL Open Font License・商用可）。比較した書体は 書体くらべ_C案.png
 C案の黄土の戸・障子・≪≫の印・矢印：自作（CSS/SVG）
+
+D案（扉が開く）
+- d_after.jpg … hokamoku_shiryo/mtg2025/230809201519u94t_l.jpg を切り抜き（すき間に見える完成した木の引き戸）
+- d_mokume.jpg … 同じ写真の板の部分を切り抜いて暗くしたもの（障子の腰板の木目）
+- vis_D.png … 上の写真に、障子・光・影・柱（CSSで描画）を重ねて400dpiで書き出したもの（build/build_D.py → build/render_D.js）
+- 麻の葉の紋 … 自作SVG（ロゴの紋を参考）
+書体：Dela Gothic One / M PLUS 1 / Yuji Syuku（すべて Google Fonts・SIL Open Font License）。PDFでは文字をアウトライン化済み

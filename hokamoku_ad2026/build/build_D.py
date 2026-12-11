@@ -51,10 +51,10 @@ VIS = '''<!doctype html><html lang="ja"><head><meta charset="utf-8"><title>外�
 .waku{border:1.5mm solid #3b2a1d;box-shadow:inset 0 0 0 .3mm #6e553e}
 </style></head><body><div id="vis">
 <!-- すき間の向こう：完成した木の引き戸＋光 -->
-<img class="ph" src="img/d_after.jpg" style="left:%(gapL)smm;top:%(ky)smm;width:%(gapW)smm;height:%(gh)smm;object-position:38%% 50%%;filter:brightness(1.05) contrast(1.18) saturate(1.25) sepia(.12)">
+<img class="ph" src="img/d_after.jpg" style="left:%(gapL)smm;top:%(ky)smm;width:%(gapW)smm;height:%(gh)smm;object-position:38%% 50%%;filter:brightness(.98) contrast(1.3) saturate(1.45)">
 <div style="left:%(gapL)smm;top:%(ky)smm;width:%(gapW)smm;height:%(gh)smm;mix-blend-mode:screen;
- background:radial-gradient(ellipse 62%% 58%% at 50%% 46%%,rgba(255,240,190,.95),rgba(255,200,100,.45) 30%%,rgba(255,170,60,0) 68%%)"></div>
-<div style="left:%(gapL)smm;top:%(ky)smm;width:%(gapW)smm;height:%(gh)smm;mix-blend-mode:screen;opacity:.5;
+ background:radial-gradient(ellipse 62%% 58%% at 50%% 46%%,rgba(255,244,200,.95),rgba(255,205,110,.35) 18%%,rgba(255,170,60,0) 48%%)"></div>
+<div style="left:%(gapL)smm;top:%(ky)smm;width:%(gapW)smm;height:%(gh)smm;mix-blend-mode:screen;opacity:.42;
  background:repeating-conic-gradient(from 0deg at 50%% 46%%,rgba(255,236,180,.0) 0deg 7deg,rgba(255,236,180,.75) 9deg 11deg,rgba(255,236,180,0) 13deg 20deg);
  -webkit-mask:radial-gradient(ellipse 80%% 75%% at 50%% 46%%,#000 20%%,transparent 85%%)"></div>
 %(speed)s
@@ -82,7 +82,6 @@ VIS = '''<!doctype html><html lang="ja"><head><meta charset="utf-8"><title>外�
 <!-- 柱と情報の面 -->
 <div style="left:%(hsL)smm;top:0;width:%(hsW)smm;height:64mm;background:linear-gradient(90deg,#2a1f16,#4b3626 45%%,#2a1f16);box-shadow:-1.2mm 0 2mm rgba(0,0,0,.55)"></div>
 <div style="left:%(infoL)smm;top:0;width:%(infoW)smm;height:64mm;background:%(SUMI)s"></div>
-<div style="left:%(infoL)smm;top:0;width:%(infoW)smm;height:.9mm;background:%(KIN)s;top:%(kinT)smm"></div>
 </div></body></html>'''
 
 gh = SHIKI - KAMOI
@@ -132,7 +131,7 @@ html,body{width:188mm;height:64mm;background:#fff;-webkit-print-color-adjust:exa
 .tan{font-weight:800;color:#fff;letter-spacing:.02em}
 .tan i{font-style:normal;color:%(K)s;margin-right:.6mm}
 .kana{font-family:"MP";font-weight:800;color:%(K)s;font-size:2.35mm;text-align:center}
-.na{font-family:"SYU";letter-spacing:.04em}
+.na{font-family:"SYU";letter-spacing:.02em;-webkit-text-stroke:.28mm #fff}
 .lbl{display:flex;flex-direction:column;justify-content:center;align-items:center;background:%(B)s;color:#fff;font-weight:900;line-height:1.08}
 .kei{display:flex;align-items:center;justify-content:center;border:.35mm solid %(K)s;color:%(K)s;font-weight:800}
 .ken{display:flex;border:.35mm solid #fff;background:#fff}
@@ -161,20 +160,20 @@ for i, t in enumerate(['ふすま・障子・網戸の新調・貼替', 'オー�
 # 施工例の札
 A.append('<div class="a" style="left:%smm;top:%smm;background:rgba(27,23,20,.0);color:#fff;font-size:2.3mm;font-weight:800;background:%s;padding:.6mm 1.1mm">施工例：木の引き戸</div>' % (T(LS_R + 2.4), T(47.6), SUMI))
 # 店名
-A.append('<div class="a" style="left:%smm;top:%smm">%s</div>' % (T(INFO_L), T(5.6), crest(10.0)))
-NX, NS = INFO_L + 12.2, 11.8
-adv = NS * 1.04
+A.append('<div class="a" style="left:%smm;top:%smm">%s</div>' % (T(INFO_L), T(6.2), crest(9.8)))
+NX, NS = INFO_L + 11.4, 13.2
+adv = NS * 1.02
 for i, t in enumerate(['ほか', 'ぞの']):
     A.append('<div class="a kana" style="left:%smm;top:%smm;width:%smm;letter-spacing:.3em;padding-left:.3em">%s</div>' % (round(T(NX) + i * adv, 2), T(3.1), round(adv, 2), t))
-A.append('<div class="a na" id="na" style="left:%smm;top:%smm;font-size:%smm">外囿木工</div>' % (T(NX), T(5.4), NS))
+A.append('<div class="a na" id="na" style="left:%smm;top:%smm;font-size:%smm">外囿木工</div>' % (T(NX), T(4.9), NS))
 # 柱に縦書き（ロゴの「伊佐の建具職人 昭和四十二年創業」の並び）
 A.append('<div class="a kin" style="left:%smm;top:%smm;writing-mode:vertical-rl;font-size:2.35mm;font-weight:800;letter-spacing:.06em;line-height:1">伊佐の建具職人　昭和<span style="text-combine-upright:all">42</span>年創業</div>' % (T(HASHIRA[0] + .52), T(9.0)))
-A.append('<div class="a" style="left:%smm;top:%smm;font-size:3.0mm;font-weight:800;letter-spacing:.03em">伊佐市大口里675</div>' % (T(INFO_L), T(18.4)))
+A.append('<div class="a" style="left:%smm;top:%smm;font-size:3.0mm;font-weight:800;letter-spacing:.03em">伊佐市大口里675</div>' % (T(INFO_L), T(19.4)))
 # 電話
-A.append('<div class="a lbl" style="left:%smm;top:%smm;width:7.6mm;height:9.4mm;font-size:2.35mm">TEL<br>&amp;FAX</div>' % (T(INFO_L), T(22.4)))
-A.append('<div class="a kin" data-w="58.2" style="left:%smm;top:%smm;font-size:11mm;letter-spacing:-.01em">0995-22-7115</div>' % (T(INFO_L + 8.8), T(21.6)))
-A.append('<div class="a kei" style="left:%smm;top:%smm;width:7.6mm;height:5.4mm;font-size:2.45mm">携帯</div>' % (T(INFO_L), T(33.6)))
-A.append('<div class="a" data-w="40" style="left:%smm;top:%smm;font-size:6mm">090-2586-2619</div>' % (T(INFO_L + 8.8), T(33.3)))
+A.append('<div class="a lbl" style="left:%smm;top:%smm;width:7.6mm;height:9.2mm;font-size:2.35mm">TEL<br>&amp;FAX</div>' % (T(INFO_L), T(23.0)))
+A.append('<div class="a kin" data-w="58.2" style="left:%smm;top:%smm;font-size:11mm;letter-spacing:-.01em">0995-22-7115</div>' % (T(INFO_L + 8.8), T(22.2)))
+A.append('<div class="a kei" style="left:%smm;top:%smm;width:7.6mm;height:5.4mm;font-size:2.45mm">携帯</div>' % (T(INFO_L), T(34.0)))
+A.append('<div class="a" data-w="40" style="left:%smm;top:%smm;font-size:6mm">090-2586-2619</div>' % (T(INFO_L + 8.8), T(33.7)))
 # 検索・メール・QR
 A.append('<div class="a ken" style="left:%smm;top:%smm;width:50mm;height:6.2mm"><span>伊佐市　外囿木工</span><b>検索</b></div>' % (T(INFO_L), T(41.4)))
 A.append('<div class="a" style="left:%smm;top:%smm;font-size:2.55mm;font-weight:700;letter-spacing:.01em">E-mail　hokamoku7115@yahoo.co.jp</div>' % (T(INFO_L), T(49.6)))
