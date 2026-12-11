@@ -1,0 +1,18 @@
+伊佐愛林 見本サイト 画像の出どころ（2026-12-11）
+[本物の素材（伊佐愛林さま提供・原稿より）]
+worker-forest-h.jpg  社員さんの下刈り写真（worker-forest.jpg を1800pxに縮小）
+logyard-aerial-small.jpg  土場の空撮
+logo-white.png / favicon.png / apple-touch-icon.png  2025マイタウンガイド原稿のロゴ（src/logo_band.png→logo-genko.png）から白抜きで作成。1行目「山のプロフェッショナル」は文字で表示
+[Pexels 無料素材（※イメージ表示）  https://www.pexels.com/photo/<ID>/]
+px-cedar-slope.jpg   15846391 Forest Growing on the Hillside
+px-fog-mountain.jpg  116360   Foggy Mountain With Green Trees
+px-dawn-valley.jpg   9348877  Scenic Forest View with Misty Morning Fog
+px-log-pile.jpg      28280240 Pile of Wood（森の中の丸太の山）
+px-log-ends.jpg      28441065 Stacked Timber Logs in Forest Setting
+px-planting.jpg      34300364 Hands Planting Seedlings in Fresh Soil
+px-seedling.jpg      5029780  Person Holding a Seedling
+px-solar.jpg         4320481  Modern photovoltaic solar energy station
+px-sunrays.jpg       4096864  Sun rays shining through trees
+px-forest-rays.jpg   1757363  Scenic Photo of Forest With Sunlight
+px-bark.jpg          34365309 Close-up of Textured Tree Bark
+※ロゴ入りのチェーンソー・重機の写真は使っていない
