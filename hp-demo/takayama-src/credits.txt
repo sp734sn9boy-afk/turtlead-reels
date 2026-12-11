@@ -1,0 +1,21 @@
+髙山自動車板金塗装 HP見本 写真の出どころ（2026-12-11 デザイン係）
+
+■ お客さまの本物の写真
+- img/booth.jpg … 工場の塗装ブース（マイタウンガイド広告用にいただいた写真）。※イメージ表記なし
+
+■ 素材写真（Pexels・Pexelsライセンス：商用無料・クレジット不要）すべて画面に「※写真はイメージです」を表示
+- img/px-polish.jpg   … Pexels ID 5233259 「A Person Polishing the Black Car」 https://www.pexels.com/photo/a-person-polishing-the-black-car-5233259/
+- img/px-spray.jpg    … Pexels ID 6870314 「Person Using Paint Spray Gun」（Gustavo Fring） https://www.pexels.com/photo/person-using-paint-spray-gun-6870314/
+- img/px-bumper.jpg   … Pexels ID 30250199 「Professional Auto Body Spray Painting Workshop」（Mohammad Hammad） https://www.pexels.com/photo/professional-auto-body-spray-painting-workshop-30250199/ （防護服の胸のメーカーロゴを当社で消去）
+- img/px-engine.jpg   … Pexels ID 4116225 「A Person Repairing Car Engine」（Jose Ricardo Barraza Morachis） https://www.pexels.com/photo/a-person-repairing-car-engine-4116225/
+- img/px-car.jpg      … Pexels ID 9544521 「White Car on the Roadside」 https://www.pexels.com/photo/white-car-on-the-roadside-9544521/
+- img/px-road.jpg     … Pexels ID 38344688 「Winding Mountain Road with Scenic Landscape」 https://www.pexels.com/photo/winding-mountain-road-with-scenic-landscape-38344688/ （上下を切り抜き）
+- img/px-key.jpg      … Pexels ID 39901070 「Close-up of a modern car key with remote unlock」（Shadow Photography） https://www.pexels.com/photo/close-up-of-a-modern-car-key-with-remote-unlock-39901070/
+- img/px-smartkey.jpg … Pexels ID 11731973 「A Close-Up Shot of a Car Key and an Electronic Handbrake」（Daniel Andraski） https://www.pexels.com/photo/a-close-up-shot-of-a-car-key-and-an-electronic-handbrake-11731973/
+
+ダウンロード：https://images.pexels.com/photos/<ID>/pexels-photo-<ID>.jpeg?auto=compress&cs=tinysrgb&w=1600 → 1600px以内・JPEG品質80で保存
+選んだ基準：顔が大きく写らない（手元・後ろ姿・マスク）、車のメーカーのロゴ・ナンバーがはっきり写らない
+撮影者名はPexelsの検索結果の表記（未記入のものは検索結果に名前が出なかったもの）。公開前にPexelsの各ページで再確認すること
+
+■ ロゴ
+- 画像のロゴはなし。屋号は文字ロゴ（はしご高「髙」）＋塗装の色見本チップ形のマークを当社で作成（img/favicon.png・apple-touch-icon.png も同じ）
