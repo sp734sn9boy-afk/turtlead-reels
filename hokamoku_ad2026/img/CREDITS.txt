@@ -1,0 +1,7 @@
+写真の出どころ（すべて外囿木工さんから届いた本物の写真。フリー素材・人の顔・他社ロゴはなし）
+- after_hikido.jpg … hokamoku_shiryo/mtg2025/230809201519u94t_l.jpg（木の引き戸。2025年の広告で after に使った写真）
+- before_shoji.jpg … hokamoku_shiryo/mtg2025/230809200837956d_l.jpg を切り抜き（障子。2025年の広告で before に使った写真。B案だけで使用）
+- vis_A.png / vis_B.png … 上の写真に、障子の絵（CSSで描画）と影を重ねて400dpiで書き出したもの
+- 麻の葉の紋・障子の組子 … 自作（SVG/CSS）
+書体：Zen Old Mincho / BIZ UDGothic / BIZ UDPGothic（SIL Open Font License）。PDFでは文字をアウトライン化済み
+QRコード：https://x.gd/yBa3I を新しく作り直したもの（読み取り確認済み）
