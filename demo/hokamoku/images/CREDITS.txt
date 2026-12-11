@@ -4,9 +4,10 @@
 photo-hero.jpg        https://www.pexels.com/photo/traditional-japanese-house-14729992/
 photo-chashitsu.jpg   https://www.pexels.com/photo/traditional-japanese-tea-room-with-garden-view-30999012/
 photo-yuugure.jpg     https://www.pexels.com/photo/cozy-japanese-room-with-shoji-screens-at-dusk-29443326/
-work-shoji.jpg        https://www.pexels.com/photo/traditional-japanese-room-with-kotatsu-table-30987884/
-work-shoji-door.jpg   https://www.pexels.com/photo/traditional-japanese-shoji-door-interior-31729703/
-work-tategu.jpg       https://www.pexels.com/photo/wooden-table-near-windows-13129824/
+work-washitsu.jpg     https://www.pexels.com/photo/traditional-japanese-room-with-kotatsu-table-30987884/
+work-tategu.jpg       https://www.pexels.com/photo/traditional-japanese-shoji-door-interior-31729703/
+work-hikido.jpg       https://www.pexels.com/photo/yard-and-exterior-of-a-japanese-style-house-6226120/
+work-furui.jpg        https://www.pexels.com/photo/traditional-japanese-tatami-room-in-shirakawa-38086262/
 work-amido.jpg        https://www.pexels.com/photo/insect-on-gray-background-4096910/
 work-kagu.jpg         https://www.pexels.com/photo/close-up-of-a-wooden-table-11112739/
 work-kagu-tana.jpg    https://www.pexels.com/photo/potted-plant-and-ornaments-on-wooden-shelves-on-a-white-wall-6692615/
@@ -15,4 +16,4 @@ work-kanna2.jpg       https://www.pexels.com/photo/person-using-a-hand-plane-on-
 work-nomi.jpg         https://www.pexels.com/photo/hands-of-anonymous-woodworker-using-hammer-and-chisel-in-carpentry-5974417/
 shop-dougu.jpg        https://www.pexels.com/photo/set-of-professional-tools-on-wall-5973878/
 shop-kezuri.jpg       https://pexels.com/photo/arts-and-crafts-carpentry-wood-wood-shavings-175709
-shop-mado.jpg         https://www.pexels.com/photo/serene-japanese-room-with-shoji-screen-and-garden-view-33116159/
+work-shoji.jpg        https://www.pexels.com/photo/serene-japanese-room-with-shoji-screen-and-garden-view-33116159/

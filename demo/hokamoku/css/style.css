@@ -24,7 +24,7 @@ h1,h2,h3{font-family:var(--min);font-weight:700;line-height:1.5;letter-spacing:.
 .pc{display:none}
 @media (min-width:861px){.sp{display:none}.pc{display:inline}:root{--pad:40px}}
 .note{font-size:13px;color:var(--sumi3);letter-spacing:.06em;margin:8px 0 0}
-.imgnote{position:absolute;right:8px;bottom:6px;z-index:3;font-size:11px;color:#fff;background:rgba(33,30,28,.55);padding:1px 8px;margin:0;letter-spacing:.08em;line-height:1.7}
+.imgnote{position:absolute;right:8px;bottom:6px;z-index:3;font-size:11px;color:#fff!important;background:rgba(20,17,15,.82);font-weight:700;padding:1px 8px;margin:0!important;letter-spacing:.08em;line-height:1.7}
 
 /* ---------- ヘッダー ---------- */
 .hd{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;gap:8px;padding:10px 10px 10px 14px;transition:background .35s,box-shadow .35s,color .35s;color:#fff}
@@ -37,7 +37,7 @@ h1,h2,h3{font-family:var(--min);font-weight:700;line-height:1.5;letter-spacing:.
 .hd__nav{display:none}
 .hd__tel{display:flex;align-items:center;gap:5px;text-decoration:none;background:var(--beni);color:#fff;font-weight:700;font-size:14px;padding:0 10px;height:44px;letter-spacing:.08em;white-space:nowrap}
 .hd__tel svg{width:17px;height:17px}
-.hd__tel em{display:none;font-style:normal;font-family:var(--en);font-size:19px;letter-spacing:.06em}
+.hd__tel em{display:none;font-style:normal;font-family:var(--go);font-weight:700;font-size:18px;letter-spacing:.04em}
 .hd__menu{appearance:none;border:1px solid currentColor;background:transparent;color:inherit;height:44px;min-width:56px;padding:0 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer;font:inherit}
 .hd__menu svg{width:20px;height:20px}
 .hd__menu span{font-size:10px;font-weight:700;letter-spacing:.12em;line-height:1}
@@ -69,7 +69,7 @@ h1,h2,h3{font-family:var(--min);font-weight:700;line-height:1.5;letter-spacing:.
 .menu nav a[aria-current]{color:var(--beni)}
 .menu__tel{display:block;text-align:center;max-width:420px;margin:24px auto 0;width:100%;background:var(--beni);color:#fff;text-decoration:none;padding:12px}
 .menu__tel small{display:block;font-size:13px;letter-spacing:.1em}
-.menu__tel b{font-family:var(--en);font-size:30px;font-weight:400;letter-spacing:.06em}
+.menu__tel b{font-family:var(--go);font-size:28px;font-weight:700;letter-spacing:.04em}
 .menu__close{position:absolute;top:12px;right:12px;z-index:2;appearance:none;background:var(--sumi);color:#fff;border:0;height:44px;padding:0 14px;font:inherit;font-weight:700;font-size:14px;letter-spacing:.1em;cursor:pointer}
 
 /* ---------- ロゴ印（組子の判子） ---------- */
@@ -156,8 +156,8 @@ h1,h2,h3{font-family:var(--min);font-weight:700;line-height:1.5;letter-spacing:.
 .masu li.is-on::before{opacity:1}
 .masu li span{position:relative}
 .masu li svg{position:relative;width:30px;height:30px;color:var(--beni);flex:none}
-.komari__shime{margin:30px 0 0;font-family:var(--min);font-size:19px;font-weight:700;line-height:1.8}
-.komari__shime b{background:linear-gradient(transparent 62%,rgba(168,77,56,.22) 0)}
+.komari__shime{margin:30px 0 26px;font-family:var(--min);font-size:19px;font-weight:700;line-height:1.8}
+.komari__shime b{display:inline-block;margin-top:4px;padding:0 4px;line-height:1.45;background:linear-gradient(transparent 58%,rgba(168,77,56,.25) 58%,rgba(168,77,56,.25) 92%,transparent 92%)}
 @media (min-width:861px){
   .komari .in{display:grid;grid-template-columns:5fr 7fr;gap:60px;align-items:start}
   .masu{margin:0;grid-template-columns:repeat(3,1fr)}
@@ -259,14 +259,14 @@ h1,h2,h3{font-family:var(--min);font-weight:700;line-height:1.5;letter-spacing:.
 .toi__box::before{content:"";position:absolute;inset:6px;border:1px solid var(--washi3);pointer-events:none}
 .toi__num{display:block;text-decoration:none;text-align:center}
 .toi__num small{display:block;font-size:14px;font-weight:700;letter-spacing:.12em;color:var(--sumi2)}
-.toi__num b{display:block;font-family:var(--en);font-weight:400;font-size:42px;letter-spacing:.04em;line-height:1.3;color:var(--beni)}
+.toi__num b{display:block;font-family:var(--go);font-weight:700;font-size:32px;letter-spacing:.02em;white-space:nowrap;line-height:1.3;color:var(--beni)}
 .toi__jikan{text-align:center;margin:4px 0 18px;font-weight:700;font-size:16px}
 .toi__btns{display:grid;gap:10px}
 .toi__adr{text-align:center;margin:16px 0 0;font-size:15px;color:var(--sumi2)}
 @media (min-width:861px){
   .toi .in{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
   .toi__box{margin:0;padding:40px}
-  .toi__num b{font-size:56px}
+  .toi__num b{font-size:50px}
   .toi__btns{grid-template-columns:1fr 1fr}
 }
 
@@ -383,7 +383,7 @@ h1,h2,h3{font-family:var(--min);font-weight:700;line-height:1.5;letter-spacing:.
 .ft__logo b{font-family:var(--min);font-size:24px;letter-spacing:.18em;color:#fff;display:block;line-height:1.2}
 .ft__logo small{font-family:var(--en);letter-spacing:.2em;font-size:11px}
 .ft address{font-style:normal;line-height:2}
-.ft address a{color:#fff;text-decoration:none;font-family:var(--en);font-size:22px;letter-spacing:.06em}
+.ft address a{color:#fff;text-decoration:none;font-family:var(--go);font-weight:700;font-size:20px;letter-spacing:.04em}
 .ft__nav{display:flex;flex-wrap:wrap;gap:4px 20px}
 .ft__nav a{text-decoration:none;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.2)}
 .ft__waza{font-size:14px;color:rgba(255,255,255,.7)}
@@ -420,4 +420,40 @@ h1,h2,h3{font-family:var(--min);font-weight:700;line-height:1.5;letter-spacing:.
   .is-js .hiraki__l,.is-js .hiraki__r{display:none}
   .is-js .nagare__sen i{transform:none}
   .masu li{background:#fbf9f3}
+}
+
+/* 読み込みに失敗・遅れても、障子は必ず開いた状態にする */
+.is-akeru .hero__to--l{transform:translateX(-101%)!important}
+.is-akeru .hero__to--r{transform:translateX(101%)!important}
+.is-akeru .hero__mon{opacity:0!important;visibility:hidden}
+
+/* 施工の様子：差し替えの札 */
+.kae{position:absolute;left:10px;top:10px;z-index:3;display:inline-flex;align-items:center;gap:6px;background:var(--hinoki);color:var(--sumi);border:1px solid #b8945e;font-size:12px;font-weight:700;letter-spacing:.06em;padding:3px 10px 3px 8px;box-shadow:0 4px 10px -4px rgba(0,0,0,.5)}
+.kae::before{content:"";width:6px;height:6px;border-radius:50%;background:#7a5636}
+
+/* スマホ：右下の木札の代わりに、画面下に横長の檜の板（本文に重ならないよう下に余白） */
+.ita{display:none}
+@media (max-width:860px){
+  .fuda{display:none}
+  body{padding-bottom:78px}
+  .ita{display:flex;position:fixed;left:8px;right:8px;bottom:8px;z-index:40;height:60px;gap:0;transition:transform .6s cubic-bezier(.3,1.3,.5,1),opacity .4s;
+    background:var(--hinoki);background-image:repeating-linear-gradient(0deg,rgba(150,105,55,.10) 0 1px,transparent 1px 5px,rgba(150,105,55,.07) 5px 6px,transparent 6px 12px),linear-gradient(90deg,#ecd8b0,#e2c592 60%,#ddbf88);
+    border:1px solid #b08a52;box-shadow:0 10px 24px -10px rgba(40,25,10,.7),inset 0 0 0 3px rgba(255,255,255,.22);
+    clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 10px,100% calc(100% - 10px),calc(100% - 10px) 100%,10px 100%,0 calc(100% - 10px),0 10px)}
+  .ita.is-hide{transform:translateY(140%);opacity:0;pointer-events:none}
+  .ita a{display:flex;align-items:center;text-decoration:none;color:var(--sumi)}
+  .ita__tel{flex:1;gap:10px;padding:0 10px 0 12px;min-width:0}
+  .ita__han{flex:none;display:grid;place-items:center;width:40px;height:40px;background:var(--beni);color:#fff;border-radius:3px}
+  .ita__han svg{width:20px;height:20px}
+  .ita__tel small{display:block;font-size:11px;font-weight:700;letter-spacing:.04em;line-height:1.2;color:var(--sumi2)}
+  .ita__tel b{display:block;font-family:var(--go);font-weight:700;font-size:21px;letter-spacing:.02em;line-height:1.25}
+  .ita__map{flex:none;flex-direction:column;justify-content:center;gap:1px;width:84px;border-left:1px dashed #a9844c;font-size:12px;font-weight:700;letter-spacing:.04em}
+  .ita__map svg{width:20px;height:20px;color:var(--beni)}
+}
+
+/* PC：右下の木札の分だけ、本文の右側をあけておく（重なりをなくす） */
+@media (min-width:861px){
+  :root{--w:min(1180px,calc(100vw - 300px))}
+  .yousu__mado{overflow:hidden;margin-right:150px}
+  .in[style*="max-width"]{max-width:min(960px,var(--w))!important}
 }

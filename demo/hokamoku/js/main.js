@@ -79,6 +79,8 @@
       .from(hero.querySelectorAll('.hero__tags li'), { autoAlpha: 0, duration: 0.5, stagger: 0.08 }, '-=0.3')
       .from(hero.querySelectorAll('.hero__tate'), { autoAlpha: 0, y: -20, duration: 0.8 }, '-=0.6')
       ;
+    // 念のため：タイムラインが止まっても、少しあとに必ず開ききる
+    gsap.delayedCall(big ? 3.4 : 2.4, function () { doc.classList.add('is-akeru'); });
     // 写真はずっとゆっくり寄っていく
     gsap.to(hero.querySelector('.hero__ph img'), { scale: 1.13, duration: 16, ease: 'sine.inOut', repeat: -1, yoyo: true, delay: 4.8 });
     // スクロールで写真が少し遅れてついてくる
@@ -145,7 +147,7 @@
 
   // ---- 仕事のようす：写真の列がスクロールで横へ流れる ----
   gsap.utils.toArray('.yousu__row').forEach(function (r) {
-    gsap.fromTo(r, { x: 0 }, { x: function () { return -Math.max(0, r.scrollWidth - window.innerWidth + 40); }, ease: 'none', scrollTrigger: { trigger: r, start: 'top 95%', end: 'bottom 10%', scrub: 0.6, invalidateOnRefresh: true } });
+    gsap.fromTo(r, { x: 0 }, { x: function () { return -Math.max(0, r.scrollWidth - r.parentNode.clientWidth + 20); }, ease: 'none', scrollTrigger: { trigger: r, start: 'top 95%', end: 'bottom 10%', scrub: 0.6, invalidateOnRefresh: true } });
   });
 
   // ---- ご依頼の流れ：線が下へのびていく ----
@@ -159,10 +161,11 @@
   });
 
   // 木札：トップの最初の画面（電話ボタンがある所）では隠し、過ぎたら下から出す
-  var fuda = document.querySelector('.fuda'), bigHero = document.querySelector('.hero');
-  if (fuda && bigHero) {
-    fuda.classList.add('is-hide');
-    ScrollTrigger.create({ trigger: bigHero, start: 'top top', end: 'bottom 70%', onLeave: function () { fuda.classList.remove('is-hide'); }, onEnterBack: function () { fuda.classList.add('is-hide'); } });
+  var fudas = document.querySelectorAll('.fuda, .ita'), bigHero = document.querySelector('.hero');
+  if (fudas.length && bigHero) {
+    var setF = function (h) { fudas.forEach(function (f) { f.classList.toggle('is-hide', h); }); };
+    setF(window.scrollY < bigHero.offsetHeight * 0.3);
+    ScrollTrigger.create({ trigger: bigHero, start: 'top top', end: '30% top', onLeave: function () { setF(false); }, onEnterBack: function () { setF(true); } });
   }
   // 木札はたまにゆれる
   document.querySelectorAll('.fuda a').forEach(function (a) { a.classList.add('yure'); });
