@@ -1,0 +1,104 @@
+{
+  "date": "2026-12-13",
+  "type": "sunday",
+  "speed": 1.15,
+  "title": "今週のAIニュース3本まとめ（Search Console・ChatGPT・Claude）｜今週のまとめ 12/13",
+  "readings": {
+    "ChatGPT": "チャットジーピーティー",
+    "Google": "グーグル",
+    "Search Console": "サーチコンソール",
+    "Claude": "クロード",
+    "Duet": "デュエット",
+    "OpenAI": "オープンエーアイ",
+    "AIモード": "エーアイモード"
+  },
+  "hook": {
+    "headline": "今週のAIニュース 3本",
+    "punch": {
+      "pre": "知らないと損！",
+      "text": "今週のAIニュース/**3本**で/まるっと復習!",
+      "bubble": "サクッと!",
+      "face": "laugh",
+      "say": {"sub": "知らないと損！今週のAIニュース、3本でまるっと復習！", "read": "知らないと損！今週のエーアイニュース、さんぼんで、まるっと復習！"}
+    },
+    "say": [
+      {"sub": "社長に役立つ3本を、/**ぎゅっと**まとめました。"},
+      {"sub": "タートルアドのタートルです。", "read": "タートルアドの、タートルです。"}
+    ]
+  },
+  "items": [
+    {
+      "headline": "Search Consoleで AIからのクリック数",
+      "date_label": "発表 12月1日（米国）",
+      "source_label": "出典：Google公式",
+      "source_url": "https://blog.google/products-and-platforms/products/search/discovery-updates-insights/",
+      "source_urls_extra": ["https://support.google.com/webmasters/answer/16984139?hl=ja"],
+      "beats": [
+        {
+          "card": {"type": "title", "text": "GoogleのAIからの/**クリック数**が見える", "chip": "Search Console"},
+          "say": [
+            {"sub": "ひとつめ。Googleの/Search Consoleで、", "read": "ひとつめ。グーグルの、サーチコンソールで、"},
+            {"sub": "AIからのクリック数が/見られるように。", "read": "エーアイからの、クリック数が、見られるように。"}
+          ]
+        },
+        {
+          "card": {"type": "tip", "items": ["ホームページ → **AIから読まれているか確認**", "表示が少ないと **出ないことも**"]},
+          "say": [
+            {"sub": "日本のサイトも対象。/ホームページを直す目安にできます。", "read": "にほんのサイトも対象。ホームページを直す目安にできます。"}
+          ]
+        }
+      ]
+    },
+    {
+      "headline": "ChatGPTの電気と水の目安",
+      "date_label": "発表 12月9日（米国）",
+      "source_label": "出典：OpenAI公式",
+      "source_url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use/",
+      "beats": [
+        {
+          "card": {"type": "title", "text": "ふつうの質問1回は/**テレビ約15秒分**", "chip": "OpenAIの目安"},
+          "say": [
+            {"sub": "ふたつめ。OpenAIによると、/ChatGPTのふつうの質問1回の電気は、", "read": "ふたつめ。オープンエーアイによると、チャットジーピーティーの、ふつうの質問1回の電気は、"},
+            {"sub": "テレビ約15秒分。", "read": "テレビ約じゅうごびょう分。"}
+          ]
+        },
+        {
+          "card": {"type": "tip", "items": ["OpenAI自身の **見積もり**", "大きな仕事は **何倍も**"]},
+          "say": [
+            {"sub": "OpenAI自身の見積もりで、/大きな仕事は何倍も使います。", "read": "オープンエーアイ自身の見積もりで、大きな仕事は何倍も使います。"}
+          ]
+        }
+      ]
+    },
+    {
+      "headline": "Claude Duetが順番待ちなしに",
+      "date_label": "発表 12月10日（米国）",
+      "source_label": "出典：Anthropic公式",
+      "source_url": "https://claude.com/changelog/claude-duet-out-of-research-preview",
+      "source_urls_extra": ["https://support.claude.com/en/articles/17631495-get-started-with-claude-duet"],
+      "beats": [
+        {
+          "card": {"type": "title", "text": "頼む前に/**仕事を拾う**AI", "chip": "有料プラン"},
+          "say": [
+            {"sub": "みっつめ。Claude Duetが、/有料プランで順番待ちなしに。", "read": "みっつめ。クロードデュエットが、有料プランで、順番待ちなしに。"},
+            {"sub": "毎朝、今日やることを/まとめて届けてくれます。"}
+          ]
+        },
+        {
+          "card": {"type": "tip", "items": ["朝の予定確認 → **先回りで準備**", "送る前・払う前は **自分で確認**"]},
+          "say": [
+            {"sub": "中小企業なら、朝の予定確認に。/送る前、払う前は自分で確かめましょう。"}
+          ]
+        }
+      ]
+    }
+  ],
+  "highlight": ["ぎゅっと", "クリック数", "テレビ約15秒分", "仕事を拾う"],
+  "description_extra": "今週のAIニュースを3つ、短くまとめました。\n①GoogleのSearch Consoleで、Google検索の「AIによる概要」「AIモード」からのクリック数・クリック率が見られるように（12/1・米国発表、日本のサイトも対象。AI機能での表示が少ないサイトはレポートが出ないことも）\n②OpenAIによると、ChatGPTのふつうの質問（中央値）1回の電気はテレビ約15秒分、データセンターの水はごま粒ほど（12/9・米国発表。OpenAI自身の見積もりで、大きな仕事はもっと使います）\n③Claude Duetが、有料プランで順番待ちなしに（12/10・米国発表。つないだメールや予定を見て頼む前に仕事を拾い、毎朝今日やることを届けます。日本も対象国）",
+  "sns": {
+    "headline": "今週のAIニュース3本まとめ",
+    "body": "今週のAIニュースを3つにまとめました。\n①Search ConsoleでGoogleのAIからのクリック数が見えるように\n②ChatGPTのふつうの質問1回の電気はテレビ約15秒分（OpenAIの見積もり）\n③頼む前に仕事を拾うAI「Claude Duet」が有料プランで順番待ちなしに\n中小企業なら、ホームページの見直しや朝の予定確認に。送る前・払う前は自分で確認を。",
+    "short": "今週のAIニュース3本：Search ConsoleのAIクリック数／ChatGPTの電気の目安／Claude Duet。",
+    "insta_hashtags": ["AI", "生成AI", "AIニュース", "Google", "ChatGPT", "Claude", "中小企業", "AI活用", "タートルアド", "AI動画編集部"]
+  }
+}

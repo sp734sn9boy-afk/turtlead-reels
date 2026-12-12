@@ -1,0 +1,30 @@
+今週のAIニュース3本まとめ（Search Console・ChatGPT・Claude）｜今週のまとめ 12/13 #Shorts
+
+▼ お問い合わせ・ご相談はこちら
+LINE公式：https://line.me/R/ti/p/@486zunqz
+お問い合わせフォーム：https://www.turtle-ad.com/contact/
+ホームページ：https://www.turtle-ad.com/
+キャラクターAI動画・リール動画：https://www.turtle-ad.com/reel/
+AI活用サポート・AI顧問：https://www.turtle-ad.com/ai/
+ホームページ制作：https://www.turtle-ad.com/hp/
+電話：099-210-3511（受付 9:00〜18:00、土日祝休み）
+
+今週のAIニュースを3つ、短くまとめました。
+①GoogleのSearch Consoleで、Google検索の「AIによる概要」「AIモード」からのクリック数・クリック率が見られるように（12/1・米国発表、日本のサイトも対象。AI機能での表示が少ないサイトはレポートが出ないことも）
+②OpenAIによると、ChatGPTのふつうの質問（中央値）1回の電気はテレビ約15秒分、データセンターの水はごま粒ほど（12/9・米国発表。OpenAI自身の見積もりで、大きな仕事はもっと使います）
+③Claude Duetが、有料プランで順番待ちなしに（12/10・米国発表。つないだメールや予定を見て頼む前に仕事を拾い、毎朝今日やることを届けます。日本も対象国）
+
+■ 出典
+・Search Consoleで AIからのクリック数（Google公式）
+  https://blog.google/products-and-platforms/products/search/discovery-updates-insights/
+・ChatGPTの電気と水の目安（OpenAI公式）
+  https://openai.com/index/how-much-water-and-electricity-does-ai-use/
+・Claude Duetが順番待ちなしに（Anthropic公式）
+  https://claude.com/changelog/claude-duet-out-of-research-preview
+  https://support.google.com/webmasters/answer/16984139?hl=ja
+  https://support.claude.com/en/articles/17631495-get-started-with-claude-duet
+
+この動画は、タートルアドのAIチームが情報収集から台本・音声・映像まで作っています。
+音声：VOICEVOX:猫使ビィ
+
+#AIニュース #生成AI #中小企業 #タートルアド
