@@ -1195,7 +1195,9 @@ def write_texts(sc, OUT, info, with_tiktok_x=False):
     warn = []
 
     # --- Instagram（リンクは押せないので貼らない）
-    ig_tags = sns.get("insta_hashtags") or ["#AI", "#生成AI", "#AI活用", extra_tag, "#中小企業", "#業務効率化", "#DX", "#AI動画", "#タートルアド", "#AI動画編集部"]
+    # 2026-12-12 オーナー決定（AI3人で検討→チェック役が審査）：Instagramのハッシュタグは上限5個（2025-12〜Instagramの仕様）。
+    # 全国の経営者・個人事業主に届く5個に固定。台本の insta_hashtags があっても先頭5個までしか使わない。
+    ig_tags = (sns.get("insta_hashtags") or ["#AI活用", "#生成AI", "#中小企業", "#個人事業主", "#業務効率化"])[:5]
     ig = "\n".join(x for x in [
         headline, "", body, "",
         "▼ くわしくはプロフィールのリンクから",
@@ -1204,7 +1206,7 @@ def write_texts(sc, OUT, info, with_tiktok_x=False):
         "", ai_note, f"音声：{credit}", "", tagline(ig_tags)] if x is not None)
     ig = re.sub(r"\n{3,}", "\n\n", ig).strip() + "\n"
     if len(ig) > 2200: warn.append(f"Instagramのキャプションが {len(ig)} 字（上限2200字）")
-    if not (8 <= len(ig_tags) <= 15): warn.append(f"Instagramのハッシュタグが {len(ig_tags)} 個（10個前後に）")
+    if not (1 <= len(ig_tags) <= 5): warn.append(f"Instagramのハッシュタグが {len(ig_tags)} 個（5個まで）")
     open(os.path.join(OUT, "キャプション_instagram.txt"), "w").write(ig)
 
     if not with_tiktok_x:  # 2026-12-04 オーナー決定：TikTok・X はやめた
