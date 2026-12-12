@@ -27,6 +27,8 @@ YEN = '#,##0;-#,##0;"-"'
 MAXDAYS = 60
 # 代表に確認して「漏れではない」と分かったもの（月別集計の日付, 金額）: 理由
 from build_summary import SKIP_BOOKS  # noqa: E402
+# 今期の始まり（決算は1月末）。今の号の日報で年が去年のまま残った契約日を、今期として読み替えるのに使う
+FY_START = dt.date(2026, 2, 1)
 
 KNOWN = {
     # 2/1の前期繰越33万円は、日報「2026前期繰越」に入れたので、ここには置かない
@@ -73,7 +75,7 @@ def main(shuukei, folder, out):
     b = []
     for f in sorted(os.listdir(folder)):
         if f.endswith(".xlsx") and "売上まとめ" not in f and "契約一覧" not in f and not f.startswith("★") and f[:-5] not in SKIP_BOOKS:
-            rows = read_nippo(os.path.join(folder, f), issues)
+            rows = read_nippo(os.path.join(folder, f), issues, FY_START)
             if rows:
                 b += [x for x in rows if x["amount"]]
     lo = min(x["date"] for x in a)

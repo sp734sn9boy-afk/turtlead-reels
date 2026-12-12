@@ -96,7 +96,7 @@ def parse_month(v):
     return None
 
 
-def read_nippo(path, issues):
+def read_nippo(path, issues, fy_start=None):
     name = os.path.splitext(os.path.basename(path))[0]
     wb = openpyxl.load_workbook(path, data_only=True, read_only=True)
     if "売上管理表" not in wb.sheetnames:
@@ -113,6 +113,18 @@ def read_nippo(path, issues):
         if not company and not amount and not paid:
             continue
         d = to_date(r[5])
+        # 今の号の日報は去年の行をコピーして使うので、年が去年のまま残ることがある。
+        # 代表は月日だけ見ているので、「済」でも「繰越」でもない冊子では今期の日付として読み替える。
+        if d and fy_start and d < fy_start and "済" not in name and "繰越" not in name:
+            nd = d
+            while nd < fy_start:
+                try:
+                    nd = nd.replace(year=nd.year + 1)
+                except ValueError:  # 2/29
+                    nd = nd.replace(year=nd.year + 1, day=28)
+            issues.append((f"{name} の No.{r[0]}（{company or '会社名なし'}）",
+                           f"契約日の年が{d.year}年のままだったので、{nd:%Y/%m/%d}として数えました"))
+            d = nd
         rec = dict(date=d, kind=kind, book=name, company=company or "（会社名なし）", amount=amount,
                    paid_date=to_date(r[13]), paid=paid, no=r[0], note=str(r[10] or ""))
         out.append(rec)
@@ -192,7 +204,7 @@ def build(src_dir, out_path, fy_start, today):
             contracts_found = True
             continue
         try:
-            rows = read_nippo(p, issues)
+            rows = read_nippo(p, issues, fy_start)
         except Exception as e:  # 壊れたファイルなどは飛ばして知らせる
             issues.append((base, f"読めませんでした（{e}）"))
             continue
