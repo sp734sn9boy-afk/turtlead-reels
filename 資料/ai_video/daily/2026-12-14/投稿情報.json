@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-14",
+  "fact_checked": true,
+  "instagram": {
+    "video": "turtle_ai_2026-12-14_insta_tiktok.mp4",
+    "caption_file": "キャプション_instagram.txt"
+  },
+  "youtube": {
+    "video": "turtle_ai_2026-12-14_youtube.mp4",
+    "description_file": "概要欄_youtube.txt",
+    "enabled": true,
+    "tags": ["ChatGPT", "OpenAI", "GPT-6.3", "議事録", "業務効率化"]
+  }
+}
