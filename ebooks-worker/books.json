@@ -1,0 +1,14 @@
+[
+ {"key": "myhome-vol6", "type": "myhome", "src": "myhome6", "issue": "vol.6",
+  "page": "/myhome-ebooks/vol6.html", "assets": "/myhome-ebooks/vol6/",
+  "rules": [
+   {"from": "<section id=\"vol5\"", "to": "<section id=\"vol6\" class=\"mh-panel\" aria-label=\"マイホームガイド vol.6\">\n    <a class=\"lk mh-back\" href=\"./\">← 表紙の一覧へ戻る</a>\n    <iframe loading=\"lazy\" title=\"マイホームガイド vol.6 電子ブック\" src=\"vol6.html\"></iframe>\n  </section>\n  <section id=\"vol5\""},
+   {"from": "<a class=\"mh-card\" href=\"#vol5\">", "to": "<a class=\"mh-card\" href=\"#vol6\"><img src=\"{cover}\" alt=\"マイホームガイド vol.6 表紙\" loading=\"lazy\"><h2>vol.6</h2><p>2026年12月発行・全{n}ページ</p><span class=\"mh-read\">電子ブックを読む →</span></a>\n      <a class=\"mh-card\" href=\"#vol5\">"}
+  ]},
+ {"key": "ibusuki-2026", "type": "mytown", "src": "ibusuki", "area": "指宿", "issue": "2026",
+  "page": "/ebooks/ibusuki-2026/", "pageAlt": "/ebooks/ibusuki-2026/index.html", "pageNoSlash": "/ebooks/ibusuki-2026", "assets": "/ebooks/ibusuki-2026/v1/",
+  "rules": [
+   {"from": "<a class=\"book\" href=\"https://www.turtle-ad.com/ebooks/ibusuki-2025/\" target=\"_blank\" rel=\"noopener\"><img src=\"../images/ebooks/ibusuki-2025-cover.webp\" alt=\"指宿版表紙\" width=\"400\" height=\"565\" loading=\"lazy\"><span class=\"bk-name\">指宿版</span><span class=\"bk-info\">2025年・全12ページ</span></a>",
+    "to": "<a class=\"book\" href=\"https://www.turtle-ad.com/ebooks/ibusuki-2026/\" target=\"_blank\" rel=\"noopener\"><img src=\"{cover}\" alt=\"指宿版表紙\" width=\"400\" height=\"565\" loading=\"lazy\"><span class=\"bk-name\">指宿版</span><span class=\"bk-info\">2026年・全{n}ページ</span></a>"}
+  ]}
+]
