@@ -1,0 +1,36 @@
+写真の出どころ（2026-12-14 デザイン係B が保存）
+
+■ リビング亀沢さまの今のホームページの写真（r- で始まるもの）
+  見本（提案用）として、お客さま自身のサイトから借りています。人の顔・他社ロゴは入れていません。
+  出どころの詳細は ../livingkamezawa/img/CREDITS.txt と同じ（同じファイルをコピー）。
+  r-kitchen-k7-*  … https://www.livingkamezawa.com/works/kitchen/k_7.html
+  r-kitchen-f2-*  … https://www.livingkamezawa.com/works/kitchen/f_2.html
+  r-bath-f1-*     … https://www.livingkamezawa.com/works/bath/f_1.html
+  r-bath-i1-*     … https://www.livingkamezawa.com/works/bath/i_1.html
+  r-bath-d1-after … https://www.livingkamezawa.com/works/bath/d_1.html
+  r-wc-k6-*       … https://www.livingkamezawa.com/works/wc/k_6.html
+  r-ldk-shimoda-* … 全面リフォーム事例（works/assets_c/2026/01/simodasekou...）
+  r-exterior-after … 外壁屋根事例（works/assets_c/2026/02/sekouyanekurosudekai...）
+  r-showroom-exterior … images/gaiheki_img/history/002.jpg（看板のマークにモザイク済み）
+  r-showroom-inside   … hajimeni/tc/reason_06_03.jpg（人の顔が写る部分は切り取り済み）
+
+■ Pexels の写真（px- で始まるもの）… サイトでは必ず「※イメージ」を付けている
+  Pexelsライセンス（無料・商用可・クレジット不要）。幅1920px（縦長は1100px）・WebP品質72に縮小。人の顔・ロゴなし。
+  元ファイル：https://images.pexels.com/photos/<番号>/pexels-photo-<番号>.jpeg
+  px-bath-tub-dark.webp   … https://www.pexels.com/photo/6585755/
+  px-shower-stone.webp    … https://www.pexels.com/photo/6585765/
+  px-wash-marble.webp     … https://www.pexels.com/photo/6585753/
+  px-wash-marble2.webp    … https://www.pexels.com/photo/6585758/
+  px-wash-round.webp      … https://www.pexels.com/photo/6585754/
+  px-living-walnut.webp   … https://www.pexels.com/photo/6585764/
+  px-living-dark.webp     … https://www.pexels.com/photo/6585763/
+  px-dining-marble.webp   … https://www.pexels.com/photo/6585767/
+  px-dining-walnut.webp   … https://www.pexels.com/photo/6585751/
+  px-kitchen-walnut.webp  … https://www.pexels.com/photo/6585769/
+  px-kitchen-island.webp  … https://www.pexels.com/photo/6782572/
+  px-mirror-ring.webp     … https://www.pexels.com/photo/6782580/
+  px-led-mirror.webp      … https://www.pexels.com/photo/6436776/
+  px-gallery-stair.webp   … https://www.pexels.com/photo/7031403/
+  px-concrete-night.webp  … https://www.pexels.com/photo/7031410/
+  px-bath-amber.webp      … https://www.pexels.com/photo/7534564/
+  px-water.webp           … https://www.pexels.com/photo/355288/
