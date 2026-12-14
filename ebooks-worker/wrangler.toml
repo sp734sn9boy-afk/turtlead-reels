@@ -14,5 +14,12 @@ routes = [
   { pattern = "www.turtle-ad.com/mytown-ebooks/", zone_id = "fe88d28485d01025fc168501ac8ca04b" },
   { pattern = "www.turtle-ad.com/mytown-ebooks/index.html", zone_id = "fe88d28485d01025fc168501ac8ca04b" },
   { pattern = "www.turtle-ad.com/ebooks/ibusuki-2026*", zone_id = "fe88d28485d01025fc168501ac8ca04b" },
-  { pattern = "www.turtle-ad.com/ebooks/minamikyushu-2026b*", zone_id = "fe88d28485d01025fc168501ac8ca04b" },
+  { pattern = "www.turtle-ad.com/ebooks/minamikyushu-2027*", zone_id = "fe88d28485d01025fc168501ac8ca04b" },
+  { pattern = "turtle-ad.com/myhome-ebooks/", zone_id = "fe88d28485d01025fc168501ac8ca04b" },
+  { pattern = "turtle-ad.com/myhome-ebooks/index.html", zone_id = "fe88d28485d01025fc168501ac8ca04b" },
+  { pattern = "turtle-ad.com/myhome-ebooks/vol6*", zone_id = "fe88d28485d01025fc168501ac8ca04b" },
+  { pattern = "turtle-ad.com/mytown-ebooks/", zone_id = "fe88d28485d01025fc168501ac8ca04b" },
+  { pattern = "turtle-ad.com/mytown-ebooks/index.html", zone_id = "fe88d28485d01025fc168501ac8ca04b" },
+  { pattern = "turtle-ad.com/ebooks/ibusuki-2026*", zone_id = "fe88d28485d01025fc168501ac8ca04b" },
+  { pattern = "turtle-ad.com/ebooks/minamikyushu-2027*", zone_id = "fe88d28485d01025fc168501ac8ca04b" },
 ]
