@@ -50,68 +50,66 @@ a{color:inherit}
 .top .logo{display:inline-flex}
 .top .co{font-size:12px;font-weight:700;color:var(--muted);text-align:right;line-height:1.4}
 
-/* 見出し */
-.hero{margin-top:22px;text-align:center}
-.hero .kicker{display:inline-block;font-size:13px;font-weight:900;color:var(--cyan);letter-spacing:.08em;border:1px solid rgba(60,214,240,.5);border-radius:999px;padding:2px 14px}
-.hero h1{margin-top:12px;font-size:27px;font-weight:900;line-height:1.4;letter-spacing:.01em}
+/* 見出し（広告と同じ言葉） */
+.hero{margin-top:16px;text-align:center}
+.hero h1{font-size:28px;font-weight:900;line-height:1.38;letter-spacing:.01em}
 .hero h1 em{font-style:normal;color:var(--cyan)}
-.hero .limit{display:inline-block;margin-top:10px;font-size:15px;font-weight:900;color:var(--ink);background:var(--cyan);border-radius:8px;padding:2px 12px}
-.hero .lead{margin-top:10px;font-size:14px;color:var(--sub);line-height:1.6}
+.hero .lead{margin-top:10px;font-size:15px;color:var(--sub);line-height:1.6}
+.hero .free{display:inline-block;margin-top:10px;font-size:15px;font-weight:900;color:var(--ink);background:var(--cyan);border-radius:10px;padding:5px 14px;line-height:1.45}
+.hero .free small{font-size:13px}
 
-/* 実績：PC画面＋スマホ画面を重ねる（/wp/ の見せ方を参考） */
-.work{margin-top:18px;padding:18px 14px 12px;border-radius:18px;
+/* 実績：PC画面＋スマホ画面を重ねる。横に指で動かすと2つ目（scroll-snap・JSなし） */
+.works{margin:12px -16px 0;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 16px 6px;scroll-padding:0 16px;
+  -webkit-overflow-scrolling:touch;scrollbar-width:none}
+.works::-webkit-scrollbar{display:none}
+.work{flex:0 0 86%;scroll-snap-align:start;padding:16px 12px 10px;border-radius:18px;
   background:radial-gradient(120% 80% at 50% 0%,rgba(60,214,240,.20),rgba(8,16,36,0) 62%),rgba(8,16,36,.7);border:1px solid var(--line)}
-.stage{position:relative;aspect-ratio:100/68}
+.stage{position:relative;aspect-ratio:100/66}
 .mk{position:absolute;overflow:hidden;background:#fff;box-shadow:0 18px 40px rgba(0,0,0,.55),0 0 0 1px rgba(160,230,255,.45)}
 .mk img{display:block;width:100%;height:auto}
 .mk.pc{width:84%;left:0;top:0;border-radius:8px}
-.mk.pc .bar{height:12px;background:#eef1f5;display:flex;gap:4px;align-items:center;padding-left:7px}
+.mk.pc .bar{height:11px;background:#eef1f5;display:flex;gap:4px;align-items:center;padding-left:7px}
 .mk.pc .bar i{display:block;width:5px;height:5px;border-radius:50%;background:#c7ced6}
-.mk.sp{width:26%;right:0;top:20%;border-radius:14px;border:4px solid #111}
-.mk.sp img{border-radius:9px}
-.work .cap{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:10px}
-.work .cap b{font-size:15px;font-weight:900}
-.work .cap span{font-size:12px;color:var(--muted)}
-.note{margin-top:6px;font-size:12px;color:var(--muted);text-align:right}
+.mk.sp{width:26%;right:0;top:20%;border-radius:12px;border:3px solid #111}
+.mk.sp img{border-radius:8px}
+.work .cap{margin-top:4px;font-size:14px;font-weight:900;text-align:center}
+.works-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px;font-size:12px;color:var(--muted);line-height:1.5}
+.works-foot .swipe{flex:none;color:var(--cyan);font-weight:700}
 
-/* 2本柱 */
-.pillars{list-style:none;display:grid;gap:12px;margin-top:18px}
-.pl{display:block;padding:16px 16px 14px;border-radius:16px;text-decoration:none;background:var(--card);border:1px solid rgba(60,214,240,.45);
-  -webkit-tap-highlight-color:transparent;transition:transform .15s,background .15s}
-.pl:hover{background:rgba(22,38,80,.85)}
+/* 大きなボタン2つ */
+.pillars{list-style:none;display:grid;gap:12px;margin-top:14px}
+.pl{display:flex;align-items:center;gap:10px;min-height:76px;padding:12px 14px 12px 16px;border-radius:16px;text-decoration:none;color:var(--ink);
+  background:linear-gradient(90deg,var(--cyan),var(--cyan-hi));box-shadow:0 8px 24px rgba(60,214,240,.28);
+  -webkit-tap-highlight-color:transparent;transition:transform .15s,filter .15s}
+.pl:hover{filter:brightness(1.06)}
 .pl:active{transform:scale(.98)}
-.pl:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
-.pl .tag{display:inline-block;font-size:12px;font-weight:900;color:var(--cyan);border:1px solid rgba(60,214,240,.55);border-radius:999px;padding:1px 10px}
-.pl b{display:block;margin-top:6px;font-size:20px;font-weight:900;line-height:1.4}
-.pl .how{display:block;margin-top:2px;font-size:13px;color:var(--muted)}
-.pl .go{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:12px;min-height:50px;border-radius:12px;
-  font-weight:900;font-size:16px;color:var(--ink);background:linear-gradient(90deg,var(--cyan),var(--cyan-hi));box-shadow:0 8px 24px rgba(60,214,240,.28)}
-.pl .go svg{flex:none;width:18px;height:18px}
-.price{margin-top:12px;text-align:center;font-size:13px;color:var(--sub);line-height:1.6}
+.pl:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.pl .tx{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;line-height:1.4}
+.pl b{font-size:18px;font-weight:900}
+.pl .tx span{font-size:13px;font-weight:700;color:#163050}
+.pl .go{flex:none;display:flex;align-items:center;gap:2px;font-size:13px;font-weight:900;background:var(--ink);color:#fff;border-radius:999px;padding:6px 8px 6px 12px}
+.pl .go svg{width:16px;height:16px}
+.price{margin-top:12px;text-align:center;font-size:14px;color:var(--sub)}
 .price b{color:var(--text);font-weight:900}
-.only-biz{margin-top:8px;font-size:13px;font-weight:700;color:#ffd75a;text-align:center;line-height:1.6}
+.only-biz{margin-top:6px;font-size:13px;font-weight:700;color:#ffd75a;text-align:center;line-height:1.6}
 
-/* ほかの制作例 */
-.more-h{margin-top:28px;display:flex;align-items:center;gap:12px;font-size:14px;font-weight:700;letter-spacing:.1em;color:var(--cyan)}
-.more-h::before,.more-h::after{content:"";flex:1;height:1px;background:var(--line)}
-.more-h + .work{margin-top:12px}
+/* その他：小さな文字リンク1段＋SNSアイコン */
+.etc{margin-top:28px;padding-top:18px;border-top:1px solid var(--line);text-align:center}
+.etc .tl{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 0;list-style:none;font-size:14px;font-weight:700}
+.etc .tl li+li::before{content:"｜";color:var(--line);margin:0 4px}
+.etc .tl a{color:var(--sub);text-decoration:underline;text-decoration-color:rgba(60,214,240,.5);text-underline-offset:4px;padding:6px 2px;display:inline-block}
+.etc .tl a:focus-visible,.sns a:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.etc .tel{display:block;margin-top:4px;font-family:var(--en);font-size:17px;font-weight:700;letter-spacing:.03em;color:var(--text);text-decoration:none}
+.etc .tel small{font-family:var(--jp);font-size:12px;font-weight:500;color:var(--muted);margin-left:6px;letter-spacing:0}
+.sns{display:flex;justify-content:center;gap:14px;margin-top:14px;list-style:none}
+.sns a{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--card);border:1px solid var(--line);color:var(--cyan)}
+.sns svg{width:22px;height:22px}
 
-/* その他（小さくまとめる） */
-.etc{margin-top:28px}
-.etc ul{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
-.etc a{display:flex;align-items:center;gap:8px;min-height:52px;padding:8px 10px;border-radius:12px;text-decoration:none;
-  background:var(--card);border:1px solid var(--line);font-size:14px;font-weight:700;line-height:1.35}
-.etc a:hover{border-color:rgba(60,214,240,.6)}
-.etc a:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
-.etc a svg{flex:none;width:20px;height:20px;color:var(--cyan)}
-.etc a small{display:block;font-size:11px;font-weight:500;color:var(--muted)}
-.etc .wide{grid-column:1 / -1}
-.etc .tel b{font-family:var(--en);font-size:17px;font-weight:700;letter-spacing:.03em}
-
-.ft{margin-top:28px;text-align:center;font-size:12px;color:var(--muted);line-height:1.8}
+.ft{margin-top:26px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:12px;color:var(--muted);line-height:1.6;text-align:left}
+.ft img{width:40px;height:40px;border-radius:50%;box-shadow:0 0 0 1px rgba(60,214,240,.5)}
 .ft .copy{font-family:var(--en);letter-spacing:.04em}
 
-@media (prefers-reduced-motion:reduce){.pl{transition:none}.pl:active{transform:none}}
+@media (prefers-reduced-motion:reduce){.pl{transition:none}.pl:active{transform:none}.works{scroll-behavior:auto}}
 </style>
 <link rel="icon" href="../favicon.ico?v=2" sizes="16x16 32x32 48x48"><link rel="apple-touch-icon" href="../images/logo/apple-touch-icon.png?v=2"><link rel="manifest" href="../site.webmanifest">
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@800&amp;text=turtle%20ad&amp;display=swap" rel="stylesheet">
@@ -129,81 +127,75 @@ a{color:inherit}
   </header>
 
   <section class="hero" aria-labelledby="h1">
-    <p class="kicker">ホームページ制作</p>
-    <h1 id="h1">作る前に、無料で<br><em>トップページの見本</em>を</h1>
-    <p class="limit">月3社まで</p>
-    <p class="lead">今のサイトや資料をもとに、<wbr>新しいトップページを作ってお見せします。</p>
+    <h1 id="h1"><em>WordPress</em>を使わない、<br>ホームページ。</h1>
+    <p class="lead">更新ボタンも、プラグインも、なし。<br>直したいときはLINEで送るだけ。</p>
+    <p class="free">無料でトップページの見本を作ります<br><small>（月3社まで）</small></p>
   </section>
 
-  <!-- 実績1：SEIKO不動産（画像は /wp/img/ と同じもの） -->
-  <figure class="work">
-    <div class="stage">
-      <div class="mk pc"><div class="bar"><i></i><i></i><i></i></div><img src="seiko_pc.webp" width="960" height="600" alt="SEIKO不動産のホームページ（パソコン表示）"></div>
-      <div class="mk sp"><img src="seiko_sp.webp" width="390" height="844" alt="SEIKO不動産のホームページ（スマホ表示）"></div>
-    </div>
-    <figcaption class="cap"><b>こんな感じで作れます</b><span>制作例：SEIKO不動産</span></figcaption>
-  </figure>
-  <p class="note">※制作中を含みます</p>
+  <!-- 実績：SEIKO不動産 → 横に動かすと蒼天産業（画像は /wp/img/ と同じ。自社制作のサイトの画面） -->
+  <div class="works" role="region" aria-label="当社が作ったホームページ（横に動かせます）" tabindex="0">
+    <figure class="work">
+      <div class="stage">
+        <div class="mk pc"><div class="bar"><i></i><i></i><i></i></div><img src="seiko_pc.webp" width="960" height="600" alt="SEIKO不動産のホームページ（パソコン表示）"></div>
+        <div class="mk sp"><img src="seiko_sp.webp" width="390" height="844" alt="SEIKO不動産のホームページ（スマホ表示）"></div>
+      </div>
+      <figcaption class="cap">SEIKO不動産</figcaption>
+    </figure>
+    <figure class="work">
+      <div class="stage">
+        <div class="mk pc"><div class="bar"><i></i><i></i><i></i></div><img src="soten_pc.webp" width="960" height="600" loading="lazy" alt="蒼天産業のホームページ（パソコン表示）"></div>
+        <div class="mk sp"><img src="soten_sp.webp" width="390" height="844" loading="lazy" alt="蒼天産業のホームページ（スマホ表示）"></div>
+      </div>
+      <figcaption class="cap">蒼天産業</figcaption>
+    </figure>
+  </div>
+  <p class="works-foot"><span>当社が作ったホームページ<br>（制作中を含みます）</span><span class="swipe" aria-hidden="true">横に動かせます →</span></p>
 
-  <!-- 2本柱 -->
+  <!-- 大きなボタンは2つだけ（押すとページが開く） -->
   <ul class="pillars">
-    <li><a class="pl" href="../wp/?utm_source=instagram&amp;utm_medium=links">
-      <span class="tag">全国・オンライン</span>
-      <b>WordPressからの乗り換え</b>
-      <span class="how">LINEで「見本」と送るだけ</span>
-      <span class="go">くわしく見る<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
+    <li><a class="pl" href="../wp/?utm_source=instagram&amp;utm_medium=links" data-ev="click_links_wp">
+      <span class="tx"><b>WordPressから<wbr>乗り換えたい</b><span>全国・オンライン</span></span>
+      <span class="go">くわしく見る<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
     </a></li>
-    <li><a class="pl" href="../hp/?utm_source=instagram&amp;utm_medium=links">
-      <span class="tag">鹿児島のお店・会社</span>
-      <b>鹿児島のホームページ制作</b>
-      <span class="how">フォーム・お電話で受付</span>
-      <span class="go">くわしく見る<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
+    <li><a class="pl" href="../hp/?utm_source=instagram&amp;utm_medium=links" data-ev="click_links_hp">
+      <span class="tx"><b>鹿児島でホームページを<wbr>作りたい</b><span>フォーム・電話</span></span>
+      <span class="go">くわしく見る<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
     </a></li>
   </ul>
-  <p class="price">制作費 <b>55,000円〜</b>（税込）<br>＋月額 <b>5,500円</b>（税込・必須）</p>
+  <p class="price">制作費<b>55,000円〜</b>＋月額<b>5,500円</b>（税込）</p>
   <p class="only-biz">※無料見本はお店・会社の方への特典です<br>（同業の制作会社さまはご遠慮ください）</p>
 
-  <!-- 実績2：蒼天産業 -->
-  <h2 class="more-h">ほかの制作例</h2>
-  <figure class="work">
-    <div class="stage">
-      <div class="mk pc"><div class="bar"><i></i><i></i><i></i></div><img src="soten_pc.webp" width="960" height="600" loading="lazy" alt="蒼天産業のホームページ（パソコン表示）"></div>
-      <div class="mk sp"><img src="soten_sp.webp" width="390" height="844" loading="lazy" alt="蒼天産業のホームページ（スマホ表示）"></div>
-    </div>
-    <figcaption class="cap"><b>蒼天産業</b><span>パソコン・スマホ対応</span></figcaption>
-  </figure>
-  <p class="note">※制作中を含みます</p>
-
-  <!-- その他（小さくまとめる。TikTok・Xは載せない） -->
-  <section class="etc" aria-labelledby="etc-h">
-    <h2 class="more-h" id="etc-h">そのほか</h2>
-    <ul>
-      <li class="wide"><a href="https://line.me/R/ti/p/@486zunqz" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5c0 4.1-4 7.5-9 7.5-1 0-2-.1-2.9-.4L5 20.5l1.2-3.6C4.2 15.6 3 13.6 3 11.5 3 7.4 7 4 12 4s9 3.4 9 7.5z"/><path d="M8 11.5h.01M12 11.5h.01M16 11.5h.01" stroke-width="2.6"/></svg>
-        <span>LINEで相談する<small>なんでもお気軽に</small></span></a></li>
-      <li><a href="../reel/">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="14" height="14" rx="2"/><path d="M17 10l4-2.5v9L17 14"/></svg>
-        <span>AI動画<small>リール動画など</small></span></a></li>
-      <li><a href="../ai/">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/></svg>
-        <span>AI活用<small>使い方を一緒に</small></span></a></li>
-      <li class="wide"><a class="tel" href="tel:0992103511">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
-        <span><b>099-210-3511</b><small>電話 9:00〜18:00（土日祝休み）</small></span></a></li>
-      <li><a href="https://www.youtube.com/@タートルアドAI動画編集部" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/></svg>
-        <span>YouTube<small>AI動画編集部</small></span></a></li>
-      <li><a href="https://www.instagram.com/turtle_ad_pro" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg>
-        <span>Instagram<small>@turtle_ad_pro</small></span></a></li>
+  <!-- その他：小さな文字リンク1段。TikTok・Xは載せない -->
+  <nav class="etc" aria-label="そのほかのリンク">
+    <ul class="tl">
+      <li><a href="https://line.me/R/ti/p/@486zunqz" target="_blank" rel="noopener" data-ev="click_links_line">LINEで相談</a></li>
+      <li><a href="../contact/" data-ev="click_links_contact">お問い合わせ</a></li>
+      <li><a href="../reel/" data-ev="click_links_reel">AI動画</a></li>
+      <li><a href="../ai/" data-ev="click_links_ai">AI活用</a></li>
     </ul>
-  </section>
+    <a class="tel" href="tel:0992103511" data-ev="click_links_tel">099-210-3511<small>9:00〜18:00（土日祝休み）</small></a>
+    <ul class="sns">
+      <li><a href="https://www.youtube.com/@タートルアドAI動画編集部" target="_blank" rel="noopener" aria-label="YouTube（AI動画編集部）" data-ev="click_links_youtube">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/></svg></a></li>
+      <li><a href="https://www.instagram.com/turtle_ad_pro" target="_blank" rel="noopener" aria-label="Instagram（@turtle_ad_pro）" data-ev="click_links_instagram">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg></a></li>
+    </ul>
+  </nav>
 
   <footer class="ft">
-    <p>合同会社turtle ad（タートルアド）</p>
-    <p class="copy">&copy; turtle ad</p>
+    <!-- タートル（自社キャラクター）。元：資料/youtube/icon_800.png（今の /links/turtle.jpg と同じ） -->
+    <img src="turtle.jpg" width="400" height="400" loading="lazy" alt="タートルアドのキャラクター「タートル」">
+    <p>合同会社turtle ad（タートルアド）<br><span class="copy">&copy; turtle ad</span></p>
   </footer>
 
 </main>
+<script>
+/* 押された数を数える（GA4のイベント名 click_links_wp など）。gtag が無くてもエラーにしない */
+document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('a[data-ev]');
+  if(!a)return;
+  try{if(typeof gtag==='function'){gtag('event',a.getAttribute('data-ev'),{link_url:a.href,transport_type:'beacon'});}}catch(_){}
+});
+</script>
 </body>
 </html>
