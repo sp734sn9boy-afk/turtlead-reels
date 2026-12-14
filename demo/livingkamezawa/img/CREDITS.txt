@@ -1,0 +1,32 @@
+写真の出どころ（2026-12-14 デザイン係が保存）
+
+■ リビング亀沢さまの今のホームページの写真（r- で始まるもの）
+  見本（提案用）として、お客さま自身のサイトから借りています。人の顔・他社ロゴは入れていません。
+  r-kitchen-k7-before.jpg / r-kitchen-k7-after.jpg  … https://www.livingkamezawa.com/works/kitchen/k_7.html
+  r-kitchen-f2-before.jpg / r-kitchen-f2-after.jpg  … https://www.livingkamezawa.com/works/kitchen/f_2.html
+  r-bath-f1-before.jpg / r-bath-f1-after.jpg        … https://www.livingkamezawa.com/works/bath/f_1.html
+  r-bath-i1-before.jpg / r-bath-i1-after.jpg        … https://www.livingkamezawa.com/works/bath/i_1.html
+  r-bath-d1-after.jpg                               … https://www.livingkamezawa.com/works/bath/d_1.html
+  r-wc-k6-before.jpg / r-wc-k6-after.jpg            … https://www.livingkamezawa.com/works/wc/k_6.html
+  r-ldk-shimoda-after.jpg / r-ldk-shimoda-after2.jpg … https://www.livingkamezawa.com/works/assets_c/2026/01/simodasekou000017・000019（全面リフォーム事例）
+  r-ldk-shimoda-before.jpg                          … https://www.livingkamezawa.com/works/simodasekou000033.jpg
+  r-exterior-after.jpg                              … https://www.livingkamezawa.com/works/assets_c/2026/02/sekouyanekurosudekai000001（外壁屋根事例）
+  r-showroom-exterior.jpg … https://www.livingkamezawa.com/images/gaiheki_img/history/002.jpg
+                            （看板の丸いマークは他社マークの可能性があるため、モザイクをかけた）
+  r-showroom-inside.jpg   … https://www.livingkamezawa.com/hajimeni/tc/reason_06_03.jpg
+                            （左側のテレビ画面・ポスターに人の顔があるため、その部分を切り取った）
+
+■ Pexels の写真（px- で始まるもの）… サイトでは必ず「※イメージ」を付ける
+  Pexelsライセンス（無料・商用可・クレジット不要）。幅1600px・品質80に縮小。
+  px-kitchen-hero.jpg   … https://www.pexels.com/photo/280232/
+  px-kitchen-island.jpg … https://www.pexels.com/photo/2089698/
+  px-kitchen-white.jpg  … https://www.pexels.com/photo/6969829/
+  px-bath-window.jpg    … https://www.pexels.com/photo/1358912/
+  px-bath-warm.jpg      … https://www.pexels.com/photo/8082552/
+  px-wash-white.jpg     … https://www.pexels.com/photo/6444256/
+  px-living.jpg         … https://www.pexels.com/photo/1571468/
+  元ファイル：https://images.pexels.com/photos/<番号>/pexels-photo-<番号>.jpeg
+
+■ ロゴの参考（img ではなく _research/ に保存）
+  _research/logo-ref_ft_title.png … https://www.livingkamezawa.com/images/ft_title.png（260x136・小さい）
+  _research/logo-ref_hd_title.jpg … https://www.livingkamezawa.com/images/hd_title_pc.jpg
