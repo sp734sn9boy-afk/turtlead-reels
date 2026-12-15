@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /kanri/
 
 Sitemap: https://seiko-fudousan.jp/sitemap.xml

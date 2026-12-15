@@ -629,3 +629,43 @@ html:not(.js) .curtain, .no-motion .curtain { display: none; }
   .hero__body { bottom: 186px; }
   .slide img { object-position: 50% 35%; }
 }
+
+/* ---- お知らせ・ブログ（/news/・2026-12-15） ---- */
+.nw-hero { padding-bottom: clamp(28px, 4vw, 48px); }
+.nw-ttl { font-size: clamp(26px, 4vw, 46px); line-height: 1.4; letter-spacing: .03em; max-width: 22em; position: relative; z-index: 1; }
+.nw-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font-family: var(--f-e); font-weight: 700; font-size: 14px; color: var(--mute); margin: 0 0 8px; letter-spacing: .08em; }
+.nw-meta--hero { margin-top: 20px; font-size: 15px; }
+.nw-tag { font-family: var(--f-j); font-size: 12px; background: var(--navy); color: #fff; border-radius: 999px; padding: 2px 12px; letter-spacing: .04em; }
+.nw-sec { padding-top: clamp(24px, 4vw, 48px); }
+.nw-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 2vw, 26px); }
+.nw-card a { display: flex; flex-direction: column; height: 100%; background: #fff; border-radius: var(--r); overflow: hidden; text-decoration: none; transition: transform .4s var(--ease), box-shadow .4s; }
+.nw-card a:hover { transform: translateY(-4px); box-shadow: 0 18px 36px -20px rgba(15,35,80,.45); }
+.nw-card__pic { aspect-ratio: 4/3; background: var(--sky); overflow: hidden; }
+.nw-card__pic img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease); }
+.nw-card a:hover .nw-card__pic img { transform: scale(1.05); }
+.nw-card__noimg { display: grid; place-items: center; height: 100%; font-family: var(--f-d); font-size: 44px; color: color-mix(in srgb, var(--navy) 18%, transparent); letter-spacing: .1em; }
+.nw-card__txt { padding: 18px 20px 22px; }
+.nw-card h2 { font-size: 17px; line-height: 1.55; margin-bottom: 8px; }
+.nw-ex { font-size: 13px; color: var(--mute); line-height: 1.75; margin: 0; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+@media (max-width: 899px) { .nw-list { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 559px) { .nw-list { grid-template-columns: 1fr; } .nw-card a { flex-direction: row; } .nw-card__pic { flex: 0 0 38%; aspect-ratio: auto; min-height: 120px; } .nw-card__txt { padding: 14px 16px; } .nw-card h2 { font-size: 15px; } .nw-ex { -webkit-line-clamp: 2; } }
+.nw-pager { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 40px; }
+.nw-pager a, .nw-pager span { min-width: 46px; height: 46px; display: grid; place-items: center; border-radius: 999px; background: #fff; text-decoration: none; font-family: var(--f-e); font-weight: 700; }
+.nw-pager span { background: var(--navy); color: #fff; }
+.nw-wrap { max-width: 780px; }
+.nw-body { background: #fff; border-radius: var(--r); padding: clamp(22px, 5vw, 56px); font-size: 17px; line-height: 2; }
+.nw-body p { margin: 0 0 1.3em; word-break: normal; overflow-wrap: anywhere; }
+.nw-body a { color: var(--blue); font-weight: 700; }
+.nw-h { font-size: clamp(19px, 2.4vw, 23px); margin: 1.8em 0 .8em; padding-left: 14px; border-left: 6px solid var(--yellow); }
+.nw-fig { margin: 0 0 1.4em; }
+.nw-fig img { width: 100%; height: auto; border-radius: 14px; background: var(--sky); }
+.nw-fig--top { margin-bottom: 1.8em; }
+.nw-gal { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 1.6em; }
+.nw-gal .nw-fig { margin: 0; }
+.nw-gal .nw-fig img { aspect-ratio: 1; object-fit: cover; }
+@media (max-width: 559px) { .nw-body { font-size: 16px; } .nw-gal { grid-template-columns: 1fr; } .nw-gal .nw-fig img { aspect-ratio: auto; } }
+.nw-pn { display: grid; grid-template-columns: 1fr auto 1fr; gap: 14px; align-items: center; margin-top: 30px; }
+.nw-pn__a { display: block; background: #fff; border-radius: 16px; padding: 14px 18px; text-decoration: none; font-size: 14px; font-weight: 700; line-height: 1.5; }
+.nw-pn__a small { display: block; font-size: 12px; color: var(--mute); font-weight: 500; }
+.nw-pn__a--r { text-align: right; }
+@media (max-width: 699px) { .nw-pn { grid-template-columns: 1fr; } .nw-pn__a--r { text-align: left; } .nw-pn__list { order: 3; justify-self: center; } }

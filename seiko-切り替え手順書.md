@@ -15,10 +15,11 @@
 | メール | さくらのメールボックスに info@seiko-fudousan.jp 作成済み（初期ドメイン seikofudousan.sakura.ne.jp／ホスト www3383.sakura.ne.jp）。まだ届くのは KAGOYA |
 | サイトのファイル | `seiko-demo-20261211/`（本番用に直し済み：noindex外し・canonical/OGP/sitemap/robots を https://seiko-fudousan.jp/ に・見本表示を削除・フォームを n8n に接続・OGP画像追加・GA4はWorkerが自動で入れる） |
 | 置き場所 | Cloudflare Worker `seiko-fudousan-site`（＋写真用 `seiko-fudousan-img1〜3`）を配置済み。確認用URL：https://seiko-fudousan-site.hp-rise.workers.dev/ （検索には出ない設定）。**seiko-fudousan.jp にはまだ向けていない** |
+| お知らせ・ブログ | 旧ブログ48件（写真・PDFも）を新サイトに移し済み：一覧 `/news/`・記事 `/news/番号/`。社長はスマホの専用画面 `/kanri/` から投稿・直す・消す（下の 6）。旧URLは301で転送 |
 | フォーム | n8n「SEIKO HP問い合わせ・来店予約受付」（未公開・テストモード）。表「SEIKO HP問い合わせ」。今あるturtle ad用の「HP問い合わせフォーム受付」は触っていない |
 | Cloudflareのゾーン | seiko-fudousan.jp はまだ無い。今のトークンには「ゾーン追加」「DNS編集」の権限がない（読み取りのみ）→ 下の 1-A を代表が行う |
 
-Worker の作り直し方：`seiko-site-worker/` で `node build.mjs` → `dist/img1〜3` と `dist/site` で `CLOUDFLARE_API_TOKEN=proxy-injected npx wrangler@3 deploy`（写真のWorkerを先に）。
+Worker の作り直し方：`seiko-site-worker/` で `node build.mjs` → `dist/img1〜3` と `dist/site` で `CLOUDFLARE_API_TOKEN=proxy-injected npx wrangler@3 deploy`（写真のWorkerを先に）。お知らせの記事・写真は KV に入っているので、作り直しても消えない。
 
 ---
 
@@ -59,7 +60,8 @@ Worker の作り直し方：`seiko-site-worker/` で `node build.mjs` → `dist/
 
 - [ ] さくらの転入が完了した（さくらから完了メール／会員メニューのドメイン一覧に seiko-fudousan.jp が出る）
 - [ ] 1-A・1-B が終わっている
-- [ ] **旧ブログ（/news/ の記事 48件）をどうするか決まっている** ← 未決定（下の「残っている決めごと」）
+- [x] 旧ブログ（/news/ の記事 48件）→ 新サイトに移し済み（12/15 代表決定A）。**切り替えの直前に、旧ブログに新しい記事が増えていないか確かめる**（増えていたら 6-D で足す）
+- [ ] 社長に「お知らせ用リンク」と出し方（6-B）を渡してある（代表）。旧WordPressには切り替え後は書けなくなることも伝える
 - [ ] SEIKOさんのメールソフトの設定を、当日さくらに変えられる段取り（だれが・いつ）。今は KAGOYA で POP受信の 1アカウント
 - [ ] ネットウェーブさんに「切り替え確認が終わるまで KAGOYA（サイト・メール・DNS）を止めない」ことを伝えてある（12/15 代表が依頼済み）
 - [ ] 切り替えは、水曜（定休日）か営業時間外が安全
@@ -106,7 +108,7 @@ Cloudflare のゾーンが「アクティブ」になってから行う。
 1. `@` と `www` の古い A／AAAA／CNAME を消す（IPは控えてある）
 2. `seiko-site-worker/wrangler.site.toml` の `routes` の `#` を外す（`seiko-fudousan.jp` と `www.seiko-fudousan.jp` をカスタムドメインにする）。GA4の測定IDがあれば `GA_ID` に入れる
 3. `node build.mjs` → `dist/site` で deploy（写真のWorkerは変更がなければそのまま）
-4. 確認：https://seiko-fudousan.jp/ が開く・全9ページ・写真・スマホ表示・`www` 付きが本番に転送される・`/company/` など旧URLが新ページに転送される・ソースに noindex が無い・GA4のリアルタイムに自分が出る
+4. 確認：https://seiko-fudousan.jp/ が開く・全9ページ・写真・スマホ表示・`www` 付きが本番に転送される・`/company/` など旧URLが新ページに転送される・旧ブログの記事URL（例：Googleで出てくる /news/〇〇/）が新しい記事に転送される・/news/ の一覧と記事・ソースに noindex が無い・GA4のリアルタイムに自分が出る
 
 ### 3-D. フォームを本番にする（Claude・約5分）
 1. n8n「SEIKO HP問い合わせ・来店予約受付」https://turtlead.app.n8n.cloud/workflow/UahmKbABlUU7SOVJ を開く
@@ -130,7 +132,7 @@ Cloudflare のゾーンが「アクティブ」になってから行う。
 
 ### 3-G. 後片付け（切り替えから数日後）
 - さくらの会員メニューで、ドメインの登録者を「株式会社SEIKO」に変える（転入は今の登録者名のまま申し込んだため）
-- ネットウェーブさんに「切り替え完了。KAGOYA を止めてよい」と連絡（代表）※旧ブログの記事を残す場合は、止める前に保存する
+- ネットウェーブさんに「切り替え完了。KAGOYA を止めてよい」と連絡（代表）※旧ブログの記事・写真は新サイトに移し済み（`seiko-site-worker/news-import/` にも控えあり）
 - サーチコンソールで「インデックス登録」が進んでいるか、1週間後に確認
 
 ---
@@ -145,10 +147,33 @@ Cloudflare のゾーンが「アクティブ」になってから行う。
 
 ## 5. 残っている決めごと（切り替え前に必要）
 
-1. **旧ブログ（seiko-fudousan.jp/news/ の記事 48件・12/7 にも更新あり）**：新サイトは静的なので、切り替えるとWordPressのブログは消える。新サイトの「ブログ」リンクと「お役立ち」の記事リンク（6本）も旧ブログを指している。
-   - 案1：記事を新サイトに静的ページとして移す（これからの物件告知はInstagram中心にする）
-   - 案2：新しい書き方の仕組みを用意する（AI顧問の毎朝の仕組みとつなぐ等・別見積もりの可能性）
-   - 案3：ブログはやめて、リンクを外す
-   - 決まるまでの仮：`/news/…` は「お役立ち」ページへ一時転送にしてある（`NEWS_REDIRECT`）
+1. ~~旧ブログの扱い~~ → 12/15 代表決定（A）：全部移す＋社長がスマホで出せる仕組み。済み（下の 6）
 2. GA4 を誰の名義のGoogleアカウントで作るか
 3. 旧サイトの無料査定ページ（/satei/）はWordPressのフォームだった → 新サイトでは「お問い合わせ（売却・買取りの相談）」に変えた（査定専用フォームが要るなら追加）
+
+---
+
+## 6. お知らせ・ブログの仕組み（2026-12-15 作成）
+
+### 6-A. しくみ（費用0円：Cloudflare 無料プランだけ）
+- 記事と写真は Cloudflare の KV（無料の置き場所）`seiko-fudousan-news` に入れている。サイトの Worker が毎回そこから組み立てるので、**出した記事は数分以内に一覧・記事ページ・sitemap.xml に出る**（作り直しや手作業は要らない）
+- 社長の投稿画面：`/kanri/`（検索に出さない）。**社長専用リンク**（`/kanri/#k=…`）で開いたときだけ使える。鍵は Worker の「秘密」`ADMIN_KEY` に入れてあり、**このファイル・メモ・リポジトリには書いていない**（リンクは代表にだけ渡した）
+- 写真はスマホの中で長い辺1600pxに縮めてから送る（位置情報などは消える）。1記事10枚まで
+- 消した記事は「消したお知らせ」に残り、**元に戻せる**
+- 旧WordPressのURL → 新しいURLへ 301：`/news/日本語の題名/`→`/news/番号/`、`/?p=番号`、`/news/page/2/`、`/blog_tag/…`・`/blog_author/…`→`/news/`、旧写真 `/seiko/wp-content/uploads/…`→新しい写真、`/seiko-property/…`→土地・買うのページ
+- 取り込み元の控え：`seiko-site-worker/news-import/`（記事 posts.json・写真とPDF img/・転送表 redirects.json）。KV に入れ直す道具 `upload-news.py`（最初の1回だけ使う）
+- Instagram などにつなぐとき：`/news/feed.json`（新しい20件・題名・本文・写真のURL）を n8n で読めばよい（今回は作っていない）
+- 無料の範囲：KV の書き込みは1日1,000回まで（1記事で数回。ふつうの使い方なら余裕）
+
+### 6-B. 社長に渡す「お知らせの出し方」
+1. turtle ad から届いた「お知らせ用リンク」を押す（社長専用です。人に送らないでください。毎回このリンクから開けばOK）
+2. 「＋ お知らせを書く」を押して、題名と本文を入れ、「写真を選ぶ」で写真を選ぶ（10枚まで。1枚目が一番上に出ます）
+3. 「この内容で出す」を押す。数分でホームページに出ます
+- 直す・消すとき：同じ画面の一覧で「直す」「消す」を押す。消してしまっても「消したお知らせ」から元に戻せます
+
+### 6-C. リンクが人に知られたとき・スマホを替えたとき（Claude・約3分）
+- 新しい鍵を作って Worker の秘密 `ADMIN_KEY` を入れ替える（Cloudflare API：`PUT /accounts/<アカウントID>/workers/scripts/seiko-fudousan-site/secrets`）。古いリンクはすぐ使えなくなる。新しいリンク `https://seiko-fudousan.jp/kanri/#k=<新しい鍵>` を代表に渡す（鍵はどこにも書かない）
+- 代表が自分でやる場合：https://dash.cloudflare.com/ →「Workers & Pages」→ `seiko-fudousan-site` →「設定」→「変数とシークレット」→ `ADMIN_KEY` の「編集」→ 長い文字（英数字24文字以上）を入れて保存
+
+### 6-D. 切り替えまでに旧ブログに記事が増えたら
+- `seiko-site-worker/news-import/` の作り方（旧サイトの `/wp-json/wp/v2/news` から読む）で足すか、社長に新しい画面で同じ内容を出してもらう。切り替えの前日に1回確かめる

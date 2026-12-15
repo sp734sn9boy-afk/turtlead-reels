@@ -14,5 +14,8 @@ preview_urls = false
 [vars]
 # ★GA4の測定ID（G-から始まる）を作ったらここに入れる。空のあいだはタグを入れない
 GA_ID = ""
-# 旧ブログ /news/ の一時的な転送先（ブログの扱いが決まったら変える）
-NEWS_REDIRECT = "/guide.html"
+
+# お知らせ・ブログの記事と写真の置き場所（Cloudflare KV・無料）。社長の投稿画面の鍵 ADMIN_KEY は Worker の「秘密」に入れてある（ここには書かない）
+[[kv_namespaces]]
+binding = "NEWS"
+id = "c48ec2b0d8f24886a84113159e15f804"

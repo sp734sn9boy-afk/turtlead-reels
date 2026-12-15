@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0f2350">
+<title>お知らせを出す｜SEIKO不動産</title>
+<link rel="icon" href="/images/favicon.ico">
+<link rel="apple-touch-icon" href="/images/logo-open.png">
+<style>
+:root { --navy:#0f2350; --yellow:#ffd23f; --line:#dde2ea; --mute:#5b6478; --red:#c62828; }
+* { box-sizing: border-box; }
+body { margin:0; background:#f7f5f0; color:#18213a; font-family:"Hiragino Sans","Noto Sans JP",sans-serif; font-size:18px; line-height:1.7; }
+header { background:var(--navy); color:#fff; padding:14px 18px; display:flex; align-items:center; justify-content:space-between; gap:10px; position:sticky; top:0; z-index:5; }
+header b { font-size:17px; }
+header a { color:#fff; font-size:14px; }
+main { max-width:640px; margin:0 auto; padding:18px 16px 80px; }
+h2 { font-size:20px; margin:28px 0 10px; }
+.big { display:block; width:100%; border:0; border-radius:16px; background:var(--yellow); color:var(--navy); font-size:21px; font-weight:800; padding:20px 14px; text-align:center; cursor:pointer; text-decoration:none; }
+.big:disabled { opacity:.5; }
+.sub { display:inline-block; border:2px solid var(--navy); background:#fff; color:var(--navy); border-radius:12px; font-size:16px; font-weight:700; padding:8px 14px; cursor:pointer; text-decoration:none; }
+.sub.red { border-color:var(--red); color:var(--red); }
+.item { background:#fff; border-radius:14px; padding:12px 14px; margin-bottom:10px; display:grid; grid-template-columns:64px 1fr; gap:12px; align-items:center; }
+.item img, .item .noimg { width:64px; height:64px; object-fit:cover; border-radius:10px; background:#e9eef5; }
+.item .t { font-weight:700; font-size:16px; line-height:1.45; word-break:break-all; }
+.item .d { font-size:13px; color:var(--mute); }
+.item .acts { grid-column:1 / -1; display:flex; gap:8px; flex-wrap:wrap; }
+label { display:block; font-weight:800; margin:18px 0 6px; }
+input[type=text], input[type=date], textarea { width:100%; font-size:18px; padding:12px; border:2px solid var(--line); border-radius:12px; background:#fff; font-family:inherit; }
+textarea { min-height:260px; line-height:1.7; }
+.hint { font-size:14px; color:var(--mute); margin:6px 0 0; }
+.photos { display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; margin-top:10px; }
+.photos div { position:relative; aspect-ratio:1; border-radius:10px; overflow:hidden; background:#e9eef5; }
+.photos img { width:100%; height:100%; object-fit:cover; }
+.photos button { position:absolute; top:4px; right:4px; width:36px; height:36px; border-radius:50%; border:0; background:rgba(0,0,0,.65); color:#fff; font-size:20px; line-height:1; cursor:pointer; }
+.photos span { position:absolute; left:4px; bottom:4px; background:rgba(15,35,80,.85); color:#fff; font-size:12px; padding:1px 8px; border-radius:99px; }
+.msg { border-radius:12px; padding:14px; margin:14px 0; font-weight:700; }
+.msg.ok { background:#e6f4ea; color:#1b5e20; }
+.msg.ng { background:#fdecea; color:var(--red); }
+.msg.wait { background:#e9f2fc; color:var(--navy); }
+details { margin-top:30px; }
+summary { cursor:pointer; color:var(--mute); }
+.hide { display:none !important; }
+</style>
+</head>
+<body>
+<header><b>SEIKO不動産 お知らせ</b><a href="/news/" target="_blank" rel="noopener">ホームページで見る</a></header>
+<main>
+  <div id="nokey" class="hide">
+    <p class="msg ng">このページは、turtle adから届いた「お知らせ用のリンク」から開いてください。</p>
+  </div>
+
+  <section id="home" class="hide">
+    <a class="big" href="#new" id="btnNew">＋ お知らせを書く</a>
+    <div id="homeMsg"></div>
+    <h2>出したお知らせ</h2>
+    <div id="list"><p class="hint">読み込み中…</p></div>
+    <button class="sub" id="more" type="button">もっと見る</button>
+    <details id="trashBox" class="hide"><summary>消したお知らせ（元に戻せます）</summary><div id="trash" style="margin-top:10px"></div></details>
+  </section>
+
+  <section id="edit" class="hide">
+    <p><a class="sub" href="#" id="back">← もどる</a></p>
+    <h2 id="editH">お知らせを書く</h2>
+    <label for="title">題名</label>
+    <input type="text" id="title" maxlength="120" placeholder="例：【新着】売マンション公開 〇〇">
+    <label for="text">本文</label>
+    <textarea id="text" placeholder="例：新しい物件を公開しました。&#10;駅まで歩いて5分、日当たりのよいお部屋です。"></textarea>
+    <p class="hint">改行はそのまま出ます。写真は、1枚目が本文の上、2枚目からは本文の下に並びます。</p>
+    <label>写真（10枚まで）</label>
+    <input type="file" id="file" accept="image/*" multiple class="hide">
+    <button class="sub" type="button" id="pick">写真を選ぶ</button>
+    <div class="photos" id="photos"></div>
+    <label for="date">日付</label>
+    <input type="date" id="date">
+    <p class="hint">ふつうは今日のままで大丈夫です。</p>
+    <div id="editMsg"></div>
+    <p style="margin-top:22px"><button class="big" type="button" id="send">この内容で出す</button></p>
+  </section>
+</main>
+<script>
+(function () {
+  var KEYNAME = 'seikoNewsKey', DRAFT = 'seikoNewsDraft';
+  var m = location.hash.match(/k=([A-Za-z0-9_-]{24,})/);
+  var key = m ? m[1] : (localStorage.getItem(KEYNAME) || '');
+  if (m) { try { localStorage.setItem(KEYNAME, key); } catch (e) {} }
+  var $ = function (id) { return document.getElementById(id); };
+  var posts = [], shown = 20, editing = null, photos = []; // photos: {name?, file?, url, w, h}
+  var busy = false;
+
+  function api(path, opt) {
+    opt = opt || {}; opt.headers = Object.assign({ authorization: 'Bearer ' + key }, opt.headers || {});
+    return fetch('/kanri/api/' + path, opt).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) throw new Error(j.error || ('エラー ' + r.status)); return j; });
+    });
+  }
+  function msg(el, cls, t) { el.innerHTML = ''; if (!t) return; var p = document.createElement('p'); p.className = 'msg ' + cls; p.textContent = t; el.appendChild(p); }
+  function show(id) { ['nokey', 'home', 'edit'].forEach(function (x) { $(x).classList.toggle('hide', x !== id); }); window.scrollTo(0, 0); }
+  function today() { var d = new Date(Date.now() + 9 * 3600e3); return d.toISOString().slice(0, 10); }
+  function fmt(d) { return (d || '').slice(0, 10).replace(/-/g, '.'); }
+
+  // ---- 一覧 ----
+  function loadList() {
+    return api('list').then(function (j) {
+      posts = j.posts || []; drawList();
+      var tr = j.trash || []; $('trashBox').classList.toggle('hide', !tr.length);
+      var box = $('trash'); box.innerHTML = '';
+      tr.forEach(function (x) { box.appendChild(row(x, true)); });
+    }).catch(function (e) { $('list').innerHTML = ''; msg($('homeMsg'), 'ng', e.message); });
+  }
+  function row(x, isTrash) {
+    var d = document.createElement('div'); d.className = 'item';
+    var im;
+    if (x.thumb) { im = document.createElement('img'); im.src = '/news/img/' + x.thumb; im.alt = ''; im.loading = 'lazy'; }
+    else { im = document.createElement('div'); im.className = 'noimg'; }
+    var tx = document.createElement('div');
+    var t = document.createElement('div'); t.className = 't'; t.textContent = x.title;
+    var dd = document.createElement('div'); dd.className = 'd'; dd.textContent = fmt(x.date) + (isTrash ? '（消したお知らせ）' : '');
+    tx.appendChild(t); tx.appendChild(dd);
+    var acts = document.createElement('div'); acts.className = 'acts';
+    function b(label, cls, fn) { var e = document.createElement('button'); e.type = 'button'; e.className = 'sub ' + (cls || ''); e.textContent = label; e.onclick = fn; acts.appendChild(e); }
+    if (isTrash) {
+      b('元に戻す', '', function () { if (busy) return; busy = true; api('restore', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id: x.id }) }).then(function () { msg($('homeMsg'), 'ok', '「' + x.title + '」を元に戻しました。'); return loadList(); }).catch(function (e) { msg($('homeMsg'), 'ng', e.message); }).then(function () { busy = false; }); });
+    } else {
+      var v = document.createElement('a'); v.className = 'sub'; v.href = '/news/' + x.id + '/'; v.target = '_blank'; v.rel = 'noopener'; v.textContent = '見る'; acts.appendChild(v);
+      b('直す', '', function () { openEdit(x.id); });
+      b('消す', 'red', function () {
+        if (busy || !confirm('「' + x.title + '」を消しますか？\n（あとで「元に戻す」ことができます）')) return;
+        busy = true;
+        api('delete', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id: x.id }) }).then(function () { msg($('homeMsg'), 'ok', '「' + x.title + '」を消しました。'); return loadList(); }).catch(function (e) { msg($('homeMsg'), 'ng', e.message); }).then(function () { busy = false; });
+      });
+    }
+    d.appendChild(im); d.appendChild(tx); d.appendChild(acts);
+    return d;
+  }
+  function drawList() {
+    var box = $('list'); box.innerHTML = '';
+    if (!posts.length) { box.innerHTML = '<p class="hint">まだありません。</p>'; }
+    posts.slice(0, shown).forEach(function (x) { box.appendChild(row(x, false)); });
+    $('more').classList.toggle('hide', posts.length <= shown);
+  }
+  $('more').onclick = function () { shown += 20; drawList(); };
+
+  // ---- 書く・直す ----
+  function drawPhotos() {
+    var box = $('photos'); box.innerHTML = '';
+    photos.forEach(function (p, i) {
+      var d = document.createElement('div');
+      var im = document.createElement('img'); im.src = p.url; im.alt = '';
+      var x = document.createElement('button'); x.type = 'button'; x.textContent = '×'; x.setAttribute('aria-label', '写真' + (i + 1) + 'をはずす');
+      x.onclick = function () { photos.splice(i, 1); drawPhotos(); };
+      var n = document.createElement('span'); n.textContent = i === 0 ? '1枚目（上）' : (i + 1) + '枚目';
+      d.appendChild(im); d.appendChild(x); d.appendChild(n); box.appendChild(d);
+    });
+    $('pick').classList.toggle('hide', photos.length >= 10);
+  }
+  function saveDraft() { if (editing) return; try { localStorage.setItem(DRAFT, JSON.stringify({ title: $('title').value, text: $('text').value })); } catch (e) {} }
+  ['title', 'text'].forEach(function (id) { $(id).addEventListener('input', saveDraft); });
+  function openNew() {
+    editing = null; photos = []; msg($('editMsg'));
+    var dr = {}; try { dr = JSON.parse(localStorage.getItem(DRAFT) || '{}'); } catch (e) {}
+    $('editH').textContent = 'お知らせを書く';
+    $('title').value = dr.title || ''; $('text').value = dr.text || ''; $('date').value = today();
+    drawPhotos(); show('edit');
+  }
+  function openEdit(id) {
+    msg($('homeMsg'));
+    api('post/' + id).then(function (p) {
+      editing = p; msg($('editMsg'));
+      $('editH').textContent = 'お知らせを直す';
+      $('title').value = p.title; $('text').value = p.text || ''; $('date').value = (p.date || '').slice(0, 10);
+      photos = (p.photos || []).map(function (n) { var dm = (p.dims || {})[n] || []; return { name: n, url: '/news/img/' + n, w: dm[0], h: dm[1] }; });
+      drawPhotos(); show('edit');
+    }).catch(function (e) { msg($('homeMsg'), 'ng', e.message); });
+  }
+  $('pick').onclick = function () { $('file').click(); };
+  $('file').onchange = function () {
+    var fs = [].slice.call(this.files || []);
+    fs.slice(0, 10 - photos.length).forEach(function (f) { photos.push({ file: f, url: URL.createObjectURL(f) }); });
+    this.value = ''; drawPhotos();
+  };
+  // スマホの写真を長い辺1600pxのJPEGにして送る（位置情報などは消える）
+  function shrink(f) {
+    return new Promise(function (ok, ng) {
+      var img = new Image();
+      img.onload = function () {
+        var s = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight));
+        var w = Math.round(img.naturalWidth * s), h = Math.round(img.naturalHeight * s);
+        var c = document.createElement('canvas'); c.width = w; c.height = h;
+        c.getContext('2d').drawImage(img, 0, 0, w, h);
+        c.toBlob(function (b) { b ? ok({ blob: b, w: w, h: h }) : ng(new Error('写真を変換できませんでした')); }, 'image/jpeg', 0.82);
+      };
+      img.onerror = function () { ng(new Error('この写真は読めませんでした。別の写真を選んでください')); };
+      img.src = URL.createObjectURL(f);
+    });
+  }
+  $('send').onclick = function () {
+    if (busy) return;
+    var title = $('title').value.trim(), text = $('text').value.trim();
+    if (!title) { msg($('editMsg'), 'ng', '題名を入れてください。'); $('title').focus(); return; }
+    if (!text && !photos.length) { msg($('editMsg'), 'ng', '本文か写真を入れてください。'); return; }
+    busy = true; $('send').disabled = true;
+    var names = [], dims = {}, i = 0, todo = photos.filter(function (p) { return !p.name; }).length, done = 0;
+    function next() {
+      if (i >= photos.length) return Promise.resolve();
+      var p = photos[i++];
+      if (p.name) { names.push(p.name); if (p.w) dims[p.name] = [p.w, p.h]; return next(); }
+      msg($('editMsg'), 'wait', '写真を送っています（' + (++done) + '／' + todo + '）…');
+      return shrink(p.file).then(function (r) {
+        return api('photo', { method: 'PUT', headers: { 'content-type': 'image/jpeg' }, body: r.blob }).then(function (j) {
+          p.name = j.name; p.w = r.w; p.h = r.h; names.push(j.name); dims[j.name] = [r.w, r.h];
+        });
+      }).then(next);
+    }
+    next().then(function () {
+      msg($('editMsg'), 'wait', '出しています…');
+      return api('post', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id: editing ? editing.id : undefined, title: title, text: text, photos: names, dims: dims, date: $('date').value }) });
+    }).then(function (j) {
+      if (!editing) { try { localStorage.removeItem(DRAFT); } catch (e) {} }
+      show('home');
+      var box = $('homeMsg'); box.innerHTML = '';
+      var p = document.createElement('p'); p.className = 'msg ok';
+      p.appendChild(document.createTextNode((editing ? '直しました。' : 'ホームページに出しました。') + '数分で一覧にも出ます。 '));
+      var a = document.createElement('a'); a.href = j.url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = '見てみる'; p.appendChild(a);
+      box.appendChild(p);
+      editing = null; photos = [];
+      return loadList();
+    }).catch(function (e) {
+      msg($('editMsg'), 'ng', e.message + '（もう一度「この内容で出す」を押してください）');
+    }).then(function () { busy = false; $('send').disabled = false; });
+  };
+  $('btnNew').onclick = function (e) { e.preventDefault(); openNew(); };
+  $('back').onclick = function (e) { e.preventDefault(); if (busy) return; editing = null; show('home'); };
+
+  if (!key) { show('nokey'); return; }
+  api('check').then(function () { show('home'); loadList(); }).catch(function (e) { show('nokey'); msg($('nokey'), 'ng', e.message); });
+})();
+</script>
+</body>
+</html>

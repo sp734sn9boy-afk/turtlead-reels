@@ -1,8 +1,10 @@
 // SEIKO不動産 本番サイト Worker（2026-12-15 合同会社turtle ad）
 // - 本番の住所は https://seiko-fudousan.jp/（www は本番へ転送）
 // - 本番以外（workers.dev の確認用URL）は検索に出さない
+// - /news/（お知らせ・ブログ）と /kanri/（社長の投稿画面）は news.js
 // - GA_ID（wrangler.toml の vars）が入っていれば、全ページにGA4のタグを自動で入れる
 import FILES, { IMG_MAP } from './files.js';
+import { handleNews, oldWpRedirect, newsSitemapUrls } from './news.js';
 const PROD = 'seiko-fudousan.jp';
 const TYPES = { html: 'text/html; charset=utf-8', css: 'text/css; charset=utf-8', js: 'application/javascript; charset=utf-8', xml: 'application/xml; charset=utf-8', txt: 'text/plain; charset=utf-8', jpg: 'image/jpeg', png: 'image/png', ico: 'image/x-icon' };
 // 旧WordPressのURL → 新しいページ（検索や名刺・チラシから来た人が迷わないように）
@@ -28,12 +30,27 @@ export default {
     if (p === '/' || p === '/index.html') p = '/index.html';
     const key = p.replace(/\/?$/, '/');
     if (OLD[key]) return Response.redirect(new URL(OLD[key], url).toString(), 301);
-    // 旧ブログ（/news/...）は切り替え後の扱いが未決定。決まるまでは「お役立ち」へ一時転送
-    if (p === '/news' || p.startsWith('/news/')) return Response.redirect(new URL(env.NEWS_REDIRECT || '/guide.html', url).toString(), 302);
+    // 旧WordPress の記事・写真・分類のURL → 新しいページへ
+    const old = oldWpRedirect(url);
+    if (old) return old;
+    // お知らせ・ブログ（/news/）と社長の投稿画面（/kanri/）
+    let nres = await handleNews(req, env, url);
+    if (nres) {
+      const h = new Headers(nres.headers);
+      for (const [k, v] of Object.entries(SEC)) h.set(k, v);
+      if (!isProd) h.set('x-robots-tag', 'noindex, nofollow');
+      nres = new Response(nres.body, { status: nres.status, headers: h });
+      if (isProd && env.GA_ID && /^G-[A-Z0-9]+$/.test(env.GA_ID) && p.startsWith('/news/') && (h.get('content-type') || '').startsWith('text/html')) {
+        nres = new HTMLRewriter().on('head', { element(e) { e.prepend(gaTag(env.GA_ID), { html: true }); } }).transform(nres);
+      }
+      return nres;
+    }
     if (req.method !== 'GET' && req.method !== 'HEAD') return new Response('Method Not Allowed', { status: 405, headers: { allow: 'GET, HEAD' } });
     const ext = p.split('.').pop().toLowerCase();
     let res;
-    if (FILES[p] !== undefined) {
+    if (p === '/sitemap.xml' && FILES[p] !== undefined && env.NEWS) {
+      res = new Response(FILES[p].replace('</urlset>', await newsSitemapUrls(env) + '</urlset>'), { headers: { 'content-type': TYPES.xml } });
+    } else if (FILES[p] !== undefined) {
       res = new Response(FILES[p], { headers: { 'content-type': TYPES[ext] || 'application/octet-stream' } });
     } else if (IMG_MAP[p] && env[IMG_MAP[p]]) {
       const r = await env[IMG_MAP[p]].fetch(new Request('https://img' + p));
@@ -43,7 +60,7 @@ export default {
     }
     const h = new Headers(res.headers);
     for (const [k, v] of Object.entries(SEC)) h.set(k, v);
-    if (res.status === 200) h.set('cache-control', ext === 'html' || p === '/index.html' ? 'public, max-age=300' : /^(jpg|png|ico)$/.test(ext) ? 'public, max-age=604800' : 'public, max-age=86400');
+    if (res.status === 200) h.set('cache-control', ext === 'html' || p === '/index.html' || p === '/sitemap.xml' ? 'public, max-age=300' : /^(jpg|png|ico)$/.test(ext) ? 'public, max-age=604800' : 'public, max-age=86400');
     if (!isProd) h.set('x-robots-tag', 'noindex, nofollow');
     res = new Response(res.body, { status: res.status, headers: h });
     if (ext === 'html' && isProd && env.GA_ID && /^G-[A-Z0-9]+$/.test(env.GA_ID)) {
