@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>泉公益社様 ホームページ案内 A案</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+@page { size: A4; margin: 0; }
+:root{
+  --g:#1f3f37;      /* 深緑（強調はこの1色だけ） */
+  --g2:#e6ece7;     /* 深緑のごく薄い地 */
+  --ink:#1b1f1d;    /* 墨 */
+  --ink2:#4a504d;   /* 薄墨 */
+  --ink3:#7a807c;
+  --kin:#f6f3ec;    /* 生成り */
+  --line:#d9d3c5;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:210mm;height:297mm;background:#fff}
+body{font-family:"Zen Kaku Gothic New",sans-serif;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact;font-feature-settings:"palt";}
+.page{width:210mm;height:297mm;position:relative;overflow:hidden;display:flex;flex-direction:column}
+.min{font-family:"Shippori Mincho",serif}
+
+/* ===== 上半分 ===== */
+.top{background:var(--kin);padding:14px 30px 12px;position:relative}
+.head{display:flex;align-items:flex-end;justify-content:space-between}
+.atena{display:flex;align-items:flex-end;gap:10px}
+.atena .box{background:#fff;border:1px solid var(--line);padding:6px 16px 5px;font-family:"Shippori Mincho",serif;font-weight:800;font-size:27px;letter-spacing:.06em;color:var(--ink);line-height:1.2}
+.atena .sama{font-family:"Shippori Mincho",serif;font-weight:700;font-size:21px;padding-bottom:6px}
+.date{background:#fff;border:1px solid var(--line);font-family:"Shippori Mincho",serif;font-weight:600;font-size:14px;padding:5px 12px;margin-left:16px;margin-bottom:4px}
+.logo{display:flex;align-items:center;gap:7px;padding-bottom:6px}
+.logo .mk{width:15px;height:15px;border:2px solid var(--ink);transform:rotate(45deg);border-radius:3px}
+.logo .nm{font-weight:900;font-size:17px;letter-spacing:.02em}
+.logo .nm b{color:var(--g)}
+.logo .sub{font-size:10px;color:var(--ink2);margin-left:4px}
+
+.hl{margin-top:6px;display:flex;align-items:baseline;gap:12px}
+.hl h1{font-family:"Shippori Mincho",serif;font-weight:800;font-size:39.5px;letter-spacing:.02em;color:var(--ink);line-height:1.15}
+.hl h1 em{font-style:normal;color:var(--g)}
+.lead{font-size:12px;color:var(--ink2);margin-top:3px;letter-spacing:0}
+.lead b{color:var(--ink)}
+
+.hero{display:flex;gap:18px;margin-top:10px;align-items:stretch}
+.stage{flex:1;position:relative;height:246px}
+.laptop{position:absolute;left:30px;top:4px;width:372px}
+.laptop .bez{background:#191c1b;border-radius:12px 12px 0 0;padding:10px 10px 12px;box-shadow:0 14px 26px rgba(30,40,35,.22)}
+.laptop .bez img{display:block;width:100%;border-radius:2px}
+.laptop .base{height:12px;background:linear-gradient(#cfcfcb,#a9a9a4);margin:0 -26px;border-radius:0 0 12px 12px;position:relative}
+.laptop .base:after{content:"";position:absolute;left:50%;top:0;width:70px;height:5px;margin-left:-35px;background:#9a9a95;border-radius:0 0 6px 6px}
+.phone{position:absolute;right:4px;top:36px;width:110px;background:#191c1b;border-radius:20px;padding:7px;box-shadow:0 16px 28px rgba(30,40,35,.3)}
+.phone img{display:block;width:100%;border-radius:14px;height:208px;object-fit:cover;object-position:top}
+.cap{position:absolute;left:0;bottom:0;font-size:10.5px;color:var(--ink2);letter-spacing:.06em}
+.cap b{color:var(--g);font-weight:700}
+
+.qrcard{width:212px;background:var(--g);color:#fff;border-radius:6px;padding:13px 14px 12px;display:flex;justify-content:center;flex-direction:column;align-items:center;text-align:center}
+.qrcard .t1{font-family:"Shippori Mincho",serif;font-weight:700;font-size:14px;letter-spacing:.08em;opacity:.92}
+.qrcard .t2{font-family:"Shippori Mincho",serif;font-weight:800;font-size:18px;line-height:1.3;margin-top:2px;letter-spacing:0}
+.qrcard .qr{background:#fff;padding:10px;border-radius:4px;margin-top:8px}
+.qrcard .qr img{display:block;width:128px;height:128px}
+.qrcard .t3{font-size:12px;font-weight:700;margin-top:9px;letter-spacing:.04em}
+.qrcard .t4{font-size:10.5px;opacity:.85;margin-top:2px}
+
+/* ===== 下半分 ===== */
+.body{padding:8px 30px 0;flex:1;display:flex;flex-direction:column}
+.sec-t{font-family:"Shippori Mincho",serif;font-weight:800;font-size:15.5px;letter-spacing:0;line-height:1.3}
+.sec-t em{font-style:normal;color:var(--g)}
+.tag{display:inline-block;border:1px solid var(--g);color:var(--g);font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:2px;vertical-align:3px;margin-left:6px;font-family:"Zen Kaku Gothic New",sans-serif}
+
+.why{display:flex;gap:16px;border-bottom:1px solid var(--line);padding-bottom:6px}
+.why .stat{width:268px;flex:none}
+.why .stat .n{font-family:"Shippori Mincho",serif;font-weight:800;font-size:15px;line-height:1.4;letter-spacing:0}
+.why .stat .n em{font-style:normal;color:var(--g);font-size:24px}
+.why .stat .src{font-size:9.5px;color:var(--ink3);line-height:1.4;margin-top:3px;letter-spacing:0}
+.why .seo{flex:1;border-left:1px solid var(--line);padding-left:16px}
+.three{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:10px;margin-top:5px}
+.three .k{font-family:"Shippori Mincho",serif;font-weight:800;font-size:14px;color:var(--g);letter-spacing:.06em;border-bottom:1px solid var(--g);padding-bottom:2px}
+.three .k small{font-family:"Zen Kaku Gothic New",sans-serif;font-size:9.5px;color:var(--ink2);font-weight:500;margin-left:4px;letter-spacing:0}
+.three p{font-size:10px;line-height:1.45;letter-spacing:0;margin-top:3px;color:var(--ink)}
+.three p b{font-weight:700}
+
+.price{margin-top:6px}
+.price .row{display:flex;gap:10px;margin-top:6px}
+.pc{border:1px solid var(--line);background:#fff;border-radius:4px;padding:7px 12px 6px;flex:1;position:relative}
+.pc.rec{border:2px solid var(--g);flex:1.1}
+.pc .ribbon{display:inline-block;background:var(--g);color:#fff;font-family:"Zen Kaku Gothic New",sans-serif;font-size:10px;font-weight:700;padding:2px 7px;border-radius:2px;letter-spacing:0}
+.pc .nm{font-family:"Shippori Mincho",serif;font-weight:800;font-size:15px;letter-spacing:0}
+.pc .old{font-size:10px;color:var(--ink3);margin-left:0;font-weight:500;font-family:"Zen Kaku Gothic New",sans-serif}
+.pc .old s{text-decoration-thickness:1px}
+.pc .yen{font-family:"Shippori Mincho",serif;font-weight:800;font-size:30px;line-height:1.05;letter-spacing:0;margin-top:0}
+.pc.rec .yen{color:var(--g)}
+.pc .yen small{font-size:15px;margin-left:1px}
+.pc .yen .tax{font-family:"Zen Kaku Gothic New",sans-serif;font-size:10px;font-weight:500;color:var(--ink2);margin-left:4px}
+.pc .t1{display:flex;align-items:center;gap:8px;height:20px}
+.pc .hd{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-top:-4px}
+.pc .spec{font-size:10px;line-height:1.4;letter-spacing:0;margin-top:2px;border-top:1px dotted var(--line);padding-top:4px}
+.pc .spec b{font-weight:700}
+.common{font-size:10px;letter-spacing:0;color:var(--ink2);margin-top:4px;text-align:center}
+.common b{color:var(--ink);font-weight:700}
+
+.monthly{margin-top:7px;background:var(--g2);border-radius:4px;display:flex;align-items:center;padding:6px 14px;gap:14px}
+.monthly .l{flex:none;border-right:1px solid #b9c7bf;padding-right:16px}
+.monthly .l .s{font-size:10.5px;font-weight:700;color:var(--g)}
+.monthly .l .v{font-family:"Shippori Mincho",serif;font-weight:800;font-size:25px;letter-spacing:0;line-height:1.1;color:var(--ink)}
+.monthly .l .v small{font-size:13px}
+.monthly .l .v .tax{font-family:"Zen Kaku Gothic New",sans-serif;font-size:10px;font-weight:500;color:var(--ink2);margin-left:3px}
+.monthly .r{font-size:10.5px;line-height:1.55;letter-spacing:0}
+.monthly .r .items{font-weight:700}
+.monthly .r .items span{white-space:nowrap}
+.monthly .r .items span+span:before{content:"／";color:var(--ink3);font-weight:400}
+
+.duo{display:flex;gap:16px;margin-top:6px}
+.anshin{flex:1;border-top:2px solid var(--g);padding-top:4px}
+.anshin ul,.mihon ul{list-style:none;margin-top:2px}
+.anshin li,.mihon li{font-size:10px;line-height:1.45;letter-spacing:0;padding-left:10px;position:relative;margin-top:1px}
+.anshin li:before,.mihon li:before{content:"";position:absolute;left:0;top:6px;width:5px;height:5px;background:var(--g);border-radius:50%}
+.mihon{flex:1.45;border-top:2px solid var(--g);padding-top:4px}
+.steps{display:flex;align-items:center;justify-content:space-between;margin-top:7px;letter-spacing:0;border:1px solid var(--line);background:var(--kin);border-radius:4px;padding:5px 12px}
+.steps .st{display:flex;align-items:center;gap:5px;font-size:11px;white-space:nowrap;font-weight:700}
+.steps .st i{font-style:normal;width:19px;height:19px;border-radius:50%;background:var(--g);color:#fff;font-size:11px;display:flex;align-items:center;justify-content:center;font-family:"Shippori Mincho",serif}
+.steps .sep{width:12px;height:1px;background:var(--ink3)}
+.steps .lim{font-size:10.5px;font-weight:700;border-left:1px solid var(--line);padding-left:10px;white-space:nowrap}
+.steps .lim b{font-family:"Shippori Mincho",serif;font-size:14.5px;font-weight:800;color:var(--g);margin-left:4px}
+
+/* ===== 申込み ===== */
+.apply{margin-top:auto;background:var(--ink);color:#fff;padding:9px 30px 8px;letter-spacing:0;display:flex;gap:18px;align-items:center}
+.apply .main{flex:1}
+.apply .t{font-family:"Shippori Mincho",serif;font-weight:800;font-size:15px;letter-spacing:0;line-height:1.35}
+.apply .t2{font-size:10px;opacity:.85;margin-top:0}
+.apply .tel{display:flex;align-items:center;gap:10px;margin-top:2px}
+.apply .tel .ic{font-size:11px;font-weight:700;border:1px solid rgba(255,255,255,.6);padding:2px 6px;border-radius:2px}
+.apply .tel .num{font-family:"Shippori Mincho",serif;font-weight:800;font-size:31px;letter-spacing:.03em;line-height:1.1}
+.apply .info{font-size:10px;line-height:1.5;border-left:1px solid rgba(255,255,255,.3);padding-left:14px;opacity:.95;width:178px;flex:none}
+.apply .info .co{font-weight:700;font-size:12px}
+.line{flex:none;background:#fff;border:4px solid #06c755;border-radius:8px;padding:5px 7px 7px;text-align:center;color:var(--ink)}
+.line .lt{background:#06c755;color:#fff;font-weight:900;font-size:11px;margin:-5px -7px 5px;padding:3px 0 4px;letter-spacing:.04em}
+.line img{display:block;width:86px;height:86px;margin:0 auto}
+.alt{background:#2f3734;color:#fff;font-size:10px;padding:3px 8px;letter-spacing:0;margin-top:3px;border-radius:2px;display:inline-block}
+.alt b{font-weight:700}
+.notes{padding:6px 30px 6px;background:#fff}
+.notes .in{border:1px solid var(--line);border-radius:3px;padding:5px 10px;font-size:9.5px;line-height:1.55;letter-spacing:0;color:var(--ink2)}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <section class="top">
+    <div class="head">
+      <div class="atena">
+        <div class="box">株式会社泉公益社</div><div class="sama">様</div>
+        <div class="date">令和8年12月15日</div>
+      </div>
+      <div class="logo"><div class="mk"></div><div class="nm">turtle <b>ad</b></div><div class="sub">合同会社turtle ad（タートルアド）</div></div>
+    </div>
+
+    <div class="hl"><h1>御社のホームページの<em>見本</em>を作りました</h1></div>
+    <div class="lead">御社の雰囲気に合わせて、<b>白い菊と明朝体の落ち着いたデザイン</b>でお作りしました。パソコンでもスマホでもきれいに見えます。</div>
+
+    <div class="hero">
+      <div class="stage">
+        <div class="laptop">
+          <div class="bez"><img src="demo_pc.jpg" alt="見本サイト パソコン画面"></div>
+          <div class="base"></div>
+        </div>
+        <div class="phone"><img src="demo_sp.jpg" alt="見本サイト スマホ画面"></div>
+              </div>
+      <div class="qrcard">
+        <div class="t1">御社の見本</div>
+        <div class="t2">こちらから<br>ご覧いただけます</div>
+        <div class="qr"><img src="qr_mihon.png" alt="見本サイトのQRコード"></div>
+        <div class="t3">スマホのカメラで読み取り</div>
+        <div class="t4">見るだけでもかまいません</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="body">
+    <div class="why">
+      <div class="stat">
+        <div class="n"><em>約6割</em>の人が、頼む前に<br>ホームページを見ています。</div>
+        <div class="src">※NEXER Group調査（2026年2月・ネット調査500人）：購入や利用の前に、会社・店のホームページを確認する人 58.6%</div>
+      </div>
+      <div class="seo">
+        <div class="sec-t" style="font-size:14.5px;white-space:nowrap">見つけてもらうための基本設定もお任せ<span class="tag">制作費に込み</span></div>
+        <div class="three">
+          <div><div class="k">SEO<small>検索</small></div><p>「出水 葬儀」と調べた人に<b>見つかりやすく</b></p></div>
+          <div><div class="k">MEO<small>地図</small></div><p>Googleマップで「近くの葬儀社」と探す人に<b>見つかりやすく</b></p></div>
+          <div><div class="k">AIO<small>AI検索</small></div><p>ChatGPTやGoogleのAIで探す人に<b>見つかりやすく</b></p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="price">
+      <div class="sec-t">泉公益社 様の特別価格<span class="tag">掲載企業さま価格</span><span style="font-family:'Zen Kaku Gothic New';font-size:11px;font-weight:500;color:var(--ink2);margin-left:8px">（すべて税込）</span></div>
+      <div class="row">
+        <div class="pc rec">
+          <div class="t1"><span class="nm">スタンダード</span><span class="ribbon">おすすめ・見本はこのプラン</span></div>
+          <div class="hd"><span class="old">通常 <s>88,000円〜</s></span><span class="yen">55,000<small>円〜</small><span class="tax">税込</span></span></div>
+          <div class="spec"><b>TOP＋基本4〜5ページ</b>／SNS連携／SEO・MEO・AIO（基本）込み</div>
+        </div>
+        <div class="pc">
+          <div class="t1"><span class="nm">しっかり</span></div>
+          <div class="hd"><span class="old">通常 <s>132,000円〜</s></span><span class="yen">88,000<small>円〜</small><span class="tax">税込</span></span></div>
+          <div class="spec"><b>TOP＋6〜8ページ</b>／ブログ機能／SNS連携／SEO・MEO・AIO（基本）</div>
+        </div>
+      </div>
+      <div class="common">どのプランも<b>スマホ対応・問い合わせフォーム・SEO・MEO・AIOの基本設定込み</b>。原稿づくり・写真撮影はオプションです。</div>
+    </div>
+
+    <div class="monthly">
+      <div class="l"><div class="s">制作費とは別に</div><div class="v">月々 5,500<small>円</small><span class="tax">税込</span></div></div>
+      <div class="r">
+        <div class="items"><span>サーバー・ドメイン代</span><span>サイトの保守</span><span>セキュリティ対策・バックアップ</span><span>写真の差し替え・文章の変更</span><span>Googleマップの情報更新</span></div>
+        <div>ドメインは御社名義。変更は<b>LINEで送るだけ</b>です。</div>
+      </div>
+    </div>
+
+    <div class="duo">
+      <div class="anshin">
+        <div class="sec-t" style="font-size:15px">地元の会社だから、作ったあとも安心</div>
+        <ul>
+          <li>マイタウンガイドでおなじみのturtle adが担当します。</li>
+          <li>ちょっとした相談も、LINE・メール・電話でどうぞ。</li>
+          <li>マイタウンガイドの更新でお伺いした際にもご相談いただけます。必要であれば日程を調整してお伺いします。</li>
+        </ul>
+      </div>
+      <div class="mihon">
+        <div class="sec-t" style="font-size:15px">見本について</div>
+        <ul>
+          <li>見るだけ・お断りでも費用はかかりません。</li>
+          <li>文章や写真は仮のもので、打ち合わせで直してから公開します。</li>
+          <li>見本は御社にご覧いただくためだけのもので、お申込み期限を過ぎたら削除します。</li>
+          <li>「こんなホームページにしたい」などのご要望があれば、ご契約後の打ち合わせでデザインや内容を変更できます。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="steps">
+      <div class="st"><i>1</i>上のQRで見本を見る</div><div class="sep"></div>
+      <div class="st"><i>2</i>気に入ったらお電話かLINE</div><div class="sep"></div>
+      <div class="st"><i>3</i>打ち合わせで直して公開</div>
+      <div class="lim">お申込み期限<b>令和9年1月15日まで</b></div>
+    </div>
+    <div style="height:6px"></div>
+  </section>
+
+  <section class="apply">
+    <div class="main">
+      <div class="t">お申込みは、お電話かLINEで。<br>「御社名＋見本を見た」とお伝えください。</div>
+      <div class="t2">こちらからお電話することはありません。見るだけでもかまいません。</div>
+      <div class="tel"><span class="ic">お電話</span><span class="num">099-210-3511</span></div>
+      <div class="alt">見本のQRが読めない方は、お電話で<b>「見本を見たい」</b>とお伝えください。見本のアドレスをお送りします。</div>
+    </div>
+    <div class="info">
+      受付 9:00〜18:00　土日祝休み<br>info@turtle-ad.com<br>
+      <span class="co">合同会社turtle ad</span><br>代表 見立 大作<br>〒891-0109 鹿児島市清和3-25-15
+    </div>
+    <div class="line"><div class="lt">LINEでお申込み</div><img src="qr_line.png" alt="LINEお申込みのQRコード"></div>
+  </section>
+  <div class="notes"><div class="in">※24か月以上のご利用で、サイトのデータ（ZIP）とドメインの移管手続きを無償でお渡しします。※ご解約は毎月25日までのご連絡で翌月分から停止します。※ページの追加・デザイン変更は別途お見積もりです。※特別価格はマイタウンガイド掲載企業さま限定です。詳しい条件は契約書に明記します。※SEO・MEO・AIOは基本設定までで、表示順位のお約束はできません。</div></div>
+</div>
+</body>
+</html>
