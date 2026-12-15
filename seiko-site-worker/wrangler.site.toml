@@ -1,0 +1,18 @@
+# SEIKO不動産 本番サイト（Worker 本体）
+name = "seiko-fudousan-site"
+main = "index.js"
+compatibility_date = "2026-11-30"
+workers_dev = true
+preview_urls = false
+
+# ★切り替え当日：下の routes の # を外して seiko-fudousan.jp に向ける（ゾーンがCloudflareに入ってから）
+# routes = [
+#   { pattern = "seiko-fudousan.jp", custom_domain = true },
+#   { pattern = "www.seiko-fudousan.jp", custom_domain = true },
+# ]
+
+[vars]
+# ★GA4の測定ID（G-から始まる）を作ったらここに入れる。空のあいだはタグを入れない
+GA_ID = ""
+# 旧ブログ /news/ の一時的な転送先（ブログの扱いが決まったら変える）
+NEWS_REDIRECT = "/guide.html"
