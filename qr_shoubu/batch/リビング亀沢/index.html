@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ホームページの見本のご案内（有限会社リビング亀沢 様）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
+<style>
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root{
+  --paper:#fbfaf6; --kinari:#f3f0e7; --sumi:#1f2421; --sumi2:#4a4f4b; --sumi3:#6f736f;
+  --green:#7d4320; --rule:#cfc9bb; --line:#06c755;
+}
+html,body{ background:#fff; }
+body{ font-feature-settings:"palt"; font-family:"Zen Kaku Gothic New",sans-serif; color:var(--sumi); -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+.page{ width:210mm; height:297mm; overflow:hidden; position:relative; background:var(--paper); display:flex; flex-direction:column; padding-top:96px; }
+.mincho{ font-family:"Shippori Mincho",serif; }
+
+/* ---------- 宛名・日付・ロゴ ---------- */
+.head{ position:absolute; left:34px; top:22px; right:34px; height:62px; display:flex; align-items:flex-end; }
+.atena{ font-family:"Shippori Mincho",serif; font-weight:700; font-size:29px; letter-spacing:.06em; border-bottom:1.2px solid var(--sumi); padding:0 6px 4px 2px; line-height:1.2; }
+.atena small{ font-size:19px; margin-left:10px; font-weight:600; }
+.date{ margin-left:16px; margin-bottom:2px; background:#fff; border:1px solid var(--sumi3); padding:5px 12px; font-family:"Shippori Mincho",serif; font-size:13px; font-weight:600; letter-spacing:.06em; }
+.logo{ margin-left:auto; text-align:right; margin-bottom:4px; }
+.logo .mk{ display:flex; align-items:center; justify-content:flex-end; gap:7px; font-family:"Zen Kaku Gothic New"; font-weight:900; font-size:17px; letter-spacing:.02em; }
+.logo .mk i{ width:11px; height:11px; border:1.6px solid var(--green); transform:rotate(45deg); display:inline-block; }
+.logo .mk b{ color:var(--green); }
+.logo .sub{ font-size:9.5px; color:var(--sumi2); margin-top:2px; }
+
+/* ---------- ヒーロー ---------- */
+.hero{ position:relative; height:372px; flex:none; }
+.photo{ position:absolute; right:0; top:0; width:218px; height:372px; background:url(photo.jpg) center 30%/cover; }
+.vtitle{ position:absolute; right:234px; top:0; height:372px; writing-mode:vertical-rl; font-family:"Shippori Mincho",serif; font-weight:700; font-size:33px; line-height:1.45; letter-spacing:.06em; font-feature-settings:normal; color:var(--sumi); }
+.vtitle .s{ display:block; }
+.vtitle .s2{ padding-top:40px; }
+.letter{ position:absolute; left:34px; top:2px; width:318px; }
+.letter .kicker{ font-size:10.5px; letter-spacing:.24em; color:var(--green); font-weight:700; display:flex; align-items:center; gap:8px; }
+.letter .kicker:before{ content:""; width:24px; height:1px; background:var(--green); }
+.letter p.lead{ font-family:"Shippori Mincho",serif; font-size:13.2px; line-height:1.9; margin-top:8px; font-weight:600; }
+
+.qrset{ position:absolute; left:34px; top:104px; width:410px; height:268px; display:flex; gap:18px; }
+.phone{ width:122px; height:264px; border-radius:18px; background:#1d201e; padding:6px; box-shadow:0 6px 16px rgba(0,0,0,.16); flex:none; }
+.phone div{ width:100%; height:100%; border-radius:13px; background:url(demo_sp.png) top center/100% auto no-repeat #fff; }
+.qrbox{ flex:1; display:flex; flex-direction:column; }
+.qrbox .go{ font-family:"Shippori Mincho",serif; font-weight:800; font-size:22.5px; line-height:1.3; letter-spacing:.04em; }
+.qrbox .go em{ font-style:normal; color:var(--green); }
+.qrrow{ display:flex; gap:14px; margin-top:10px; align-items:flex-start; }
+.qrframe{ border:1.5px solid var(--green); background:#fff; padding:5px 5px 3px; text-align:center; flex:none; }
+.qrframe .t{ font-size:11px; font-weight:700; color:#fff; background:var(--green); padding:2px 0; letter-spacing:.12em; margin:-5px -5px 4px; }
+.qrframe img{ width:128px; height:128px; display:block; }
+.qrside{ font-size:11.3px; line-height:1.65; color:var(--sumi); padding-top:2px; }
+.qrside b{ font-weight:700; }
+.qrside .open{ display:block; font-size:12px; font-weight:700; color:var(--green); border-left:2px solid var(--green); padding-left:7px; margin-bottom:8px; line-height:1.5; }
+.qrnote{ margin-top:10px; font-size:10.4px; line-height:1.6; color:var(--sumi2); border-top:1px solid var(--rule); padding-top:7px; }
+
+/* ---------- 約6割 / SEO ---------- */
+.why{ margin:12px 34px 0; }
+.stat{ display:flex; align-items:center; gap:16px; border-top:1px solid var(--sumi); border-bottom:1px solid var(--rule); padding:9px 2px 8px; }
+.stat .num{ font-family:"Shippori Mincho",serif; font-weight:800; font-size:42px; color:var(--green); line-height:1; letter-spacing:.02em; }
+.stat .txt{ font-family:"Shippori Mincho",serif; font-weight:700; font-size:19px; line-height:1.3; }
+.stat .src{ font-family:"Zen Kaku Gothic New"; font-weight:400; font-size:9.6px; color:var(--sumi3); margin-top:4px; letter-spacing:0; }
+.seo-h{ display:flex; align-items:baseline; gap:10px; margin-top:10px; }
+.seo-h h3{ font-family:"Shippori Mincho",serif; font-size:15px; font-weight:700; }
+.seo-h span{ font-size:10.5px; font-weight:700; color:var(--green); border:1px solid var(--green); padding:1px 8px; }
+.seo{ display:flex; margin-top:7px; }
+.seo > div{ flex:1; padding:0 12px; border-left:1px solid var(--rule); }
+.seo > div:first-child{ border-left:0; padding-left:2px; }
+.seo .k{ font-family:"Shippori Mincho",serif; font-weight:800; font-size:16px; color:var(--green); letter-spacing:.06em; }
+.seo .k small{ font-family:"Zen Kaku Gothic New"; font-size:9.6px; color:var(--sumi3); font-weight:500; margin-left:6px; letter-spacing:0; }
+.seo p{ font-size:11.3px; line-height:1.55; font-weight:500; margin-top:2px; }
+
+/* ---------- 料金 ---------- */
+.price{ margin:10px 34px 0; }
+.price-h{ display:flex; align-items:baseline; border-top:1px solid var(--sumi); padding-top:9px; }
+.price-h h3{ font-family:"Shippori Mincho",serif; font-size:17px; font-weight:800; letter-spacing:.04em; }
+.price-h .tax{ font-size:10.5px; color:var(--sumi2); margin-left:10px; }
+.price-h .note{ margin-left:auto; font-size:11px; font-weight:700; color:var(--green); }
+.plans{ display:flex; gap:12px; margin-top:8px; }
+.plan{ background:#fff; border:1px solid var(--rule); padding:8px 14px 8px; }
+.plan.std{ flex:1.25; border:1.8px solid var(--green); position:relative; }
+.plan.big{ flex:1; }
+.plan .tag{ position:absolute; top:-1px; right:-1px; background:var(--green); color:#fff; font-size:10.5px; font-weight:700; padding:3px 10px; letter-spacing:.06em; }
+.plan .nm{ font-family:"Shippori Mincho",serif; font-weight:800; font-size:16px; letter-spacing:.08em; }
+.plan .row{ display:flex; align-items:baseline; gap:8px; margin-top:1px; }
+.plan .was{ font-size:10.5px; color:var(--sumi3); }
+.plan .was s{ text-decoration-thickness:1px; }
+.plan .yen{ font-family:"Shippori Mincho",serif; font-weight:800; font-size:33px; line-height:1.15; letter-spacing:.01em; }
+.plan.std .yen{ color:var(--green); }
+.plan .yen small{ font-size:14px; margin-left:1px; }
+.plan .spec{ font-size:10.8px; line-height:1.5; border-top:1px dotted var(--rule); padding-top:4px; margin-top:3px; font-weight:500; }
+.allplan{ font-size:10.4px; color:var(--sumi2); margin-top:6px; }
+.monthly{ display:flex; margin-top:8px; background:var(--kinari); border-left:3px solid var(--green); padding:8px 14px; align-items:center; gap:16px; }
+.monthly .m1{ flex:none; }
+.monthly .m1 .l{ font-size:10.5px; font-weight:700; color:var(--green); }
+.monthly .m1 .v{ font-family:"Shippori Mincho",serif; font-weight:800; font-size:25px; line-height:1.1; }
+.monthly .m1 .v small{ font-size:12px; }
+.monthly .m1 .v span{ font-family:"Zen Kaku Gothic New"; font-size:10px; font-weight:500; color:var(--sumi2); margin-left:4px; }
+.monthly .m2{ font-size:10.8px; line-height:1.6; border-left:1px solid var(--rule); padding-left:14px; }
+.monthly .m2 b{ font-weight:700; }
+
+/* ---------- 安心・見本・手順 ---------- */
+.trust{ margin:10px 34px 0; display:flex; gap:18px; }
+.trust > div{ flex:1; }
+.trust h4{ font-family:"Shippori Mincho",serif; font-weight:800; font-size:13.5px; border-bottom:1px solid var(--sumi); padding-bottom:3px; margin-bottom:4px; letter-spacing:.03em; }
+.trust ul{ list-style:none; font-size:10.4px; line-height:1.55; }
+.trust li{ padding-left:10px; position:relative; }
+.trust li:before{ content:""; position:absolute; left:0; top:.68em; width:4px; height:4px; background:var(--green); }
+.trust p{ font-size:10.4px; line-height:1.55; }
+.trust p b{ font-weight:700; }
+
+/* ---------- 申込み ---------- */
+.apply{ position:absolute; top:0; left:0; right:0; }
+.foot{ margin-top:auto; flex:none; height:112px; background:var(--green); color:#fff; display:flex; padding:12px 26px 0 34px; gap:16px; }
+.foot .a1{ flex:1; }
+.foot .xsteps{ font-size:10.4px; display:flex; gap:12px; color:#e3ebe7; border-bottom:1px solid rgba(255,255,255,.25); padding-bottom:5px; }
+.foot .xsteps b{ font-weight:700; color:#fff; }
+.foot .xsteps .lim{ margin-left:auto; color:#fff; font-weight:700; }
+.foot .xsteps .lim strong{ font-size:12.5px; font-weight:900; }
+.foot .call{ font-family:"Shippori Mincho",serif; font-weight:700; font-size:13.6px; margin-top:6px; }
+.foot .call2{ font-size:10px; color:#dbe5e0; margin-top:1px; }
+.foot .tel{ display:flex; align-items:baseline; gap:12px; margin-top:2px; }
+.foot .tel .n{ font-family:"Shippori Mincho",serif; font-weight:800; font-size:32px; letter-spacing:.03em; line-height:1.1; }
+.foot .tel .n small{ font-family:"Zen Kaku Gothic New"; font-size:11px; font-weight:700; margin-right:6px; letter-spacing:.1em; }
+.foot .tel .h{ font-size:10px; color:#e3ebe7; line-height:1.4; }
+.foot .a2{ width:148px; font-size:10px; line-height:1.5; color:#e3ebe7; border-left:1px solid rgba(255,255,255,.3); padding-left:12px; padding-top:2px; }
+.foot .a2 b{ color:#fff; font-size:11.5px; font-weight:700; }
+.foot .a3{ flex:none; width:102px; height:118px; background:#fff; border:3px solid var(--line); border-radius:6px; margin-top:-2px; text-align:center; overflow:hidden; }
+.foot .a3 .t{ background:var(--line); color:#fff; font-size:11px; font-weight:900; padding:2px 0 3px; letter-spacing:.04em; }
+.foot .a3 img{ width:88px; height:88px; margin-top:3px; }
+.notes{ margin:8px 34px 10px; flex:none; border:1px solid var(--rule); background:#fff; padding:4px 10px; font-size:9.4px; line-height:1.5; color:var(--sumi2); }
+.notes .nq{ color:var(--sumi); font-weight:700; }
+.steps{ margin:10px 34px 10px; display:flex; align-items:center; gap:8px; border-top:1px solid var(--sumi); border-bottom:1px solid var(--sumi); padding:7px 2px; font-size:11.5px; font-weight:700; flex:none; }
+.steps .st b{ display:inline-block; width:18px; height:18px; line-height:18px; text-align:center; border-radius:50%; background:var(--green); color:#fff; font-size:10.5px; margin-right:5px; font-feature-settings:normal; }
+.steps .ar{ width:14px; height:1px; background:var(--sumi3); }
+.steps .lim{ margin-left:auto; font-size:11px; }
+.steps .lim strong{ font-family:"Shippori Mincho",serif; font-size:15px; font-weight:800; color:var(--green); margin-left:4px; }
+.foot .call{ margin-top:2px !important; }
+
+body{ letter-spacing:-.02em; }
+.hero{ height:356px !important; }
+.photo{ height:356px !important; }
+.vtitle{ height:356px !important; font-size:32px !important; }
+.qrset{ top:96px !important; }
+.letter p.lead{ line-height:1.75 !important; }
+.why{ margin-top:8px !important; }
+.seo-h{ margin-top:7px !important; }
+.seo p{ line-height:1.45 !important; }
+.price{ margin-top:8px !important; }
+.plan{ padding:5px 14px 6px !important; }
+.plan .yen{ font-size:30px !important; }
+.monthly{ padding:6px 14px !important; margin-top:6px !important; }
+.trust{ margin-top:8px !important; }
+.trust ul,.trust p{ line-height:1.5 !important; }
+.steps{ margin:8px 34px 8px !important; white-space:nowrap; font-size:11px !important; }
+.foot .call{ font-size:12.6px !important; white-space:nowrap; }
+.foot{ padding-top:10px !important; height:108px !important; }
+
+.hero{ height:344px !important; } .photo{ height:344px !important; } .vtitle{ height:344px !important; font-size:31px !important; }
+.qrset{ top:90px !important; height:254px !important; }
+.phone{ width:116px !important; height:251px !important; }
+.seo > div{ display:flex; gap:8px; align-items:flex-start; }
+.seo .k{ flex:none; width:44px; line-height:1.1; padding-top:2px; }
+.seo .k small{ display:block; margin:2px 0 0 !important; font-size:9.5px !important; }
+.seo p{ margin-top:0 !important; }
+.plan .row{ gap:16px !important; align-items:center !important; }
+.plan .yen{ margin-left:auto; }
+.plan.std .yen{ margin-right:6px; }
+.plan .tag{ font-size:10px !important; }
+.plan.std .row{ padding-top:12px; }
+.plan.big .row{ padding-top:12px; }
+.steps{ padding:5px 2px !important; }
+.foot{ height:100px !important; }
+
+.page{ padding-top:90px !important; }
+.plan.std .row,.plan.big .row{ padding-top:8px !important; }
+.notes{ line-height:1.45 !important; padding:4px 10px !important; margin-bottom:8px !important; }
+.allplan{ margin-top:4px !important; }
+
+.letter{ top:-4px !important; }
+.qrset{ top:94px !important; }
+.stat{ padding:6px 2px 5px !important; }
+.stat .num{ font-size:38px !important; }
+.seo .k small{ font-size:9.5px !important; }
+.foot{ height:116px !important; }
+.foot .a2{ padding-top:4px !important; line-height:1.6 !important; }
+.foot .a3{ height:110px !important; width:100px !important; margin-top:-1px !important; }
+.foot .a3 img{ width:86px !important; height:86px !important; margin-top:1px !important; }
+.foot .tel{ margin-top:6px !important; }
+.notes{ margin-top:6px !important; margin-bottom:6px !important; }
+.trust{ margin-top:6px !important; }
+.price-h{ padding-top:7px !important; }
+
+.foot .a3{ height:106px !important; }
+.foot .a3 img{ width:84px !important; height:84px !important; }
+.phone div{ background-size:cover !important; background-position:top center !important; }
+.foot .a3{ height:auto !important; padding-bottom:3px; margin-top:-3px !important; }
+.foot .a3 img{ display:block; margin:2px auto 0 !important; }
+
+/* ---- 仕上げ v2 ---- */
+:root{ --paper:#f7f4ec; }
+.date{ background:#fff !important; border:1px solid var(--sumi2) !important; padding:7px 14px !important; }
+.letter{ left:212px !important; top:-2px !important; width:250px !important; }
+.letter .kicker{ font-size:10px !important; letter-spacing:.18em !important; }
+.letter p.lead{ font-size:12.4px !important; line-height:1.7 !important; margin-top:5px !important; }
+.qrset{ left:34px !important; top:0 !important; width:430px !important; height:344px !important; gap:20px !important; }
+.phone{ width:158px !important; height:342px !important; border-radius:22px !important; padding:7px !important; }
+.phone div{ border-radius:16px !important; }
+.qrbox{ padding-top:104px; }
+.qrbox .go{ font-size:20px !important; }
+.qrrow{ margin-top:8px !important; gap:12px !important; }
+.qrframe img{ width:124px !important; height:124px !important; }
+.qrside{ font-size:10.8px !important; }
+.foot{ height:136px !important; padding-top:12px !important; }
+.foot .a3{ width:auto !important; height:auto !important; margin-top:-2px !important; padding:0 0 4px !important; }
+.foot .a3 .t{ font-size:10.5px !important; padding:2px 6px 3px !important; }
+.foot .a3 img{ width:106px !important; height:106px !important; margin:1px 4px 0 !important; }
+.foot .tel{ margin-top:10px !important; }
+.foot .a2{ padding-top:8px !important; }
+.page{ padding-top:86px !important; }
+.head{ top:18px !important; }
+.seo-h{ margin-top:5px !important; }
+.price{ margin-top:6px !important; }
+.allplan{ margin-top:3px !important; }
+.steps{ margin:6px 34px 6px !important; }
+.notes{ margin-top:5px !important; margin-bottom:5px !important; }
+.foot .a3{ align-self:flex-start; }
+.foot .a3{ display:flex !important; align-items:center; padding:0 !important; margin-top:0 !important; align-self:center; }
+.foot .a3 .t{ writing-mode:vertical-rl; margin:0 !important; padding:6px 4px !important; font-size:12px !important; letter-spacing:.12em !important; align-self:stretch; display:flex; align-items:center; justify-content:center; text-orientation:upright; }
+.foot .a3 img{ margin:5px !important; }
+.foot{ padding-top:8px !important; padding-bottom:8px !important; align-items:flex-start; }
+.foot .a3 .t{ font-size:10.5px !important; letter-spacing:0 !important; padding:2px 3px !important; text-orientation:mixed; }
+
+/* ---- 会社ごと ---- */
+.date .sp{ display:inline-block; width:2.4em; }
+.steps .lim strong .bl{ display:inline-block; width:3.2em; border-bottom:1.2px solid var(--sumi); height:1.05em; vertical-align:-2px; margin:0 3px; }
+.seo > div{ flex:1 1 auto !important; } .seo p{ white-space:nowrap; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="head">
+    <div class="atena">有限会社リビング亀沢<small>様</small></div>
+    <div class="date">令和<span class="sp"></span>年<span class="sp"></span>月<span class="sp"></span>日</div>
+    <div class="logo">
+      <div class="mk"><i></i><span>turtle <b>ad</b></span></div>
+      <div class="sub">合同会社turtle ad（タートルアド）</div>
+    </div>
+  </div>
+
+  <div class="hero">
+    <div class="photo"></div>
+    <h1 class="vtitle"><span class="s">御社のホームページの</span><span class="s s2">見本を作りました。</span></h1>
+
+    <div class="letter">
+      <div class="kicker">ホームページの見本のご案内</div>
+      <p class="lead">どんな仕事を、どんな思いでしているか。<br>誰がいつ見に来ても伝わるように、<br>御社の見本を、先にお作りしました。</p>
+    </div>
+
+    <div class="qrset">
+      <div class="phone"><div></div></div>
+      <div class="qrbox">
+        <div class="go"><em>こちらから</em><br>ご覧いただけます</div>
+        <div class="qrrow">
+          <div class="qrframe"><div class="t">御社の見本</div><img src="qr_demo.png" alt="見本のQR"></div>
+          <div class="qrside">
+            <span class="open">読み取ると、<br>左の画面が<br>開きます</span>
+            スマホのカメラで<br>読み取って<br>ください。<br><b>見るだけでも<br>かまいません。</b>
+          </div>
+        </div>
+        
+      </div>
+    </div>
+  </div>
+
+  <div class="why">
+    <div class="stat">
+      <div class="num">約6割</div>
+      <div class="txt">の人が、頼む前にホームページを見ています。
+        <div class="src">※NEXER Group調査（2026年2月・ネット調査500人）：購入や利用の前に、会社・店のホームページを確認する人 58.6%</div>
+      </div>
+    </div>
+    <div class="seo-h"><h3>SEO・MEO・AIOの基本設定もお任せ</h3><span>制作費に込み</span></div>
+    <div class="seo">
+      <div><div class="k">SEO<small>検索</small></div><p>「湧水町 リフォーム」と<br>調べた人に見つかりやすく</p></div>
+      <div><div class="k">MEO<small>地図</small></div><p>Googleマップで「近くのリフォーム屋さん」<br>と探す人に見つかりやすく</p></div>
+      <div><div class="k">AIO<small>AI検索</small></div><p>ChatGPTやGoogleのAIで<br>探す人に見つかりやすく</p></div>
+    </div>
+  </div>
+
+  <div class="price">
+    <div class="price-h"><h3>リビング亀沢 様への特別価格</h3><span class="tax">すべて税込・掲載企業さま価格</span></div>
+    <div class="plans">
+      <div class="plan std">
+        <div class="tag">おすすめ｜見本はこのプラン</div>
+        <div class="row"><div><div class="nm">スタンダード</div><div class="was">通常 <s>88,000円〜</s></div></div><div class="yen">55,000<small>円〜</small></div></div>
+        <div class="spec">TOP＋基本4〜5ページ／SNS連携／SEO・MEO・AIO基本込み</div>
+      </div>
+      <div class="plan big">
+        <div class="row"><div><div class="nm">しっかり</div><div class="was">通常 <s>132,000円〜</s></div></div><div class="yen">88,000<small>円〜</small></div></div>
+        <div class="spec">TOP＋6〜8ページ／ブログ機能</div>
+      </div>
+    </div>
+    <div class="allplan">どのプランもスマホ対応・問い合わせフォーム・SEO・MEO・AIOの基本設定込み。原稿づくり・写真撮影はオプションです。</div>
+    <div class="monthly">
+      <div class="m1"><div class="l">制作費とは別に</div><div class="v">月々5,500<small>円</small><span>税込</span></div></div>
+      <div class="m2">サーバー・ドメイン代／サイトの保守／セキュリティ対策・バックアップ／写真の差し替え・文章の変更／Googleマップの情報更新 <b>ドメインは御社名義。変更はLINEで送るだけ。</b></div>
+    </div>
+  </div>
+
+  <div class="trust">
+    <div>
+      <h4>地元の会社だから、作ったあとも安心</h4>
+      <ul>
+        <li>マイタウンガイドでおなじみのturtle adが担当します</li>
+        <li>ちょっとした相談もLINE・メール・電話で</li>
+        <li>マイタウンガイドの更新でお伺いした際にもご相談いただけます。必要であれば日程を調整してお伺いします。</li>
+      </ul>
+    </div>
+    <div>
+      <h4>見本について</h4>
+      <p><b>見るだけ・お断りでも費用はかかりません。</b>文章や写真は仮のもので、打ち合わせで直してから公開します。見本は御社にご覧いただくためだけのもので、お申込み期限を過ぎたら削除します。<b>「こんなホームページにしたい」などのご要望があれば、ご契約後の打ち合わせでデザインや内容を変更できます。</b></p>
+    </div>
+  </div>
+
+  <div class="steps"><span class="st"><b>1</b>上のQRで見本を見る</span><span class="ar"></span><span class="st"><b>2</b>気に入ったらお電話かLINE</span><span class="ar"></span><span class="st"><b>3</b>打ち合わせで直して公開</span><span class="lim">お申込み期限 <strong><span class="bl"></span>月<span class="bl"></span>日まで</strong></span></div>
+  <div class="foot">
+    <div class="a1">
+      <div class="call">お申込みは、お電話かLINEで。「御社名＋見本を見た」とお伝えください。</div>
+      <div class="call2">こちらからお電話することはありません。見るだけでもかまいません。</div>
+      <div class="tel"><div class="n"><small>TEL</small>099-210-3511</div><div class="h">受付 9:00〜18:00<br>土日祝休み</div></div>
+    </div>
+    <div class="a2"><b>info@turtle-ad.com</b><br>合同会社turtle ad<br>代表 見立 大作<br>〒891-0109<br>鹿児島市清和3-25-15</div>
+    <div class="a3"><div class="t">LINEでお申込み</div><img src="qr_line.png" alt="LINEでお申込みのQR"></div>
+  </div>
+
+  <div class="notes"><span class="nq">見本のQRが読めない方は、お電話で「見本を見たい」とお伝えください。見本のアドレスをお送りします。</span><br>※24か月以上のご利用で、サイトのデータ（ZIP）とドメインの移管手続きを無償でお渡しします。※ご解約は毎月25日までのご連絡で翌月分から停止します。※ページの追加・デザイン変更は別途お見積もりです。※特別価格はマイタウンガイド掲載企業さま限定です。詳しい条件は契約書に明記します。※SEO・MEO・AIOは基本設定までで、表示順位のお約束はできません。</div>
+</div>
+</body>
+</html>
