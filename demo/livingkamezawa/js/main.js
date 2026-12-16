@@ -89,7 +89,7 @@
   gsap.registerPlugin(ScrollTrigger);
 
   /* なめらかスクロール */
-  if(window.Lenis){
+  if(window.Lenis && !window.matchMedia('(pointer:coarse)').matches){
     lenis=new Lenis({lerp:0.09,smoothWheel:true});
     lenis.on('scroll',ScrollTrigger.update);
     gsap.ticker.add(function(t){lenis.raf(t*1000);});
