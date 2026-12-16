@@ -6,10 +6,10 @@ workers_dev = true
 preview_urls = false
 
 # ★切り替え当日：下の routes の # を外して seiko-fudousan.jp に向ける（ゾーンがCloudflareに入ってから）
-# routes = [
-#   { pattern = "seiko-fudousan.jp", custom_domain = true },
-#   { pattern = "www.seiko-fudousan.jp", custom_domain = true },
-# ]
+routes = [
+  { pattern = "seiko-fudousan.jp", custom_domain = true },
+  { pattern = "www.seiko-fudousan.jp", custom_domain = true },
+]
 
 [vars]
 # ★GA4の測定ID（G-から始まる）を作ったらここに入れる。空のあいだはタグを入れない
