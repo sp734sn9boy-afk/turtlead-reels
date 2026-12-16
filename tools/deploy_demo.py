@@ -29,7 +29,7 @@ def deploy(root, script, base, exclude):
     export default{async fetch(req){const u=new URL(req.url);let p=u.pathname;
     if(p===B)return Response.redirect(u.origin+B+'/',301);
     p=p.slice(B.length+1);if(p===''||p.endsWith('/'))p+='index.html';
-    let f=F[p];if(!f&&F[p+'/index.html']){return Response.redirect(u.origin+u.pathname+'/',301)}
+    let f=F[p]||F[p+'.html'];if(!f&&F[p+'/index.html']){return Response.redirect(u.origin+u.pathname+'/',301)}
     const h={'X-Robots-Tag':'noindex, nofollow','Cache-Control':'public, max-age=300'};
     if(!f){return new Response('Not Found',{status:404,headers:h})}
     h['Content-Type']=f[0];return new Response(f[1]==='t'?f[2]:dec(f[2]),{headers:h})}}''';
