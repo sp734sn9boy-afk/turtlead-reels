@@ -4,12 +4,22 @@ compatibility_date = "2024-11-01"
 account_id = "f454f40c78bac034334c7e50a82f6302"
 workers_dev = false
 routes = [
+  { pattern = "www.turtle-ad.com/demo/isamu/", zone_id = "fe88d28485d01025fc168501ac8ca04b" },
+  { pattern = "www.turtle-ad.com/demo/isamu/index*", zone_id = "fe88d28485d01025fc168501ac8ca04b" },
+  { pattern = "www.turtle-ad.com/demo/isamu/service*", zone_id = "fe88d28485d01025fc168501ac8ca04b" },
+  { pattern = "www.turtle-ad.com/demo/isamu/company*", zone_id = "fe88d28485d01025fc168501ac8ca04b" },
+  { pattern = "www.turtle-ad.com/demo/isamu/faq*", zone_id = "fe88d28485d01025fc168501ac8ca04b" },
   { pattern = "www.turtle-ad.com/demo/isamu/shop*", zone_id = "fe88d28485d01025fc168501ac8ca04b" },
   { pattern = "www.turtle-ad.com/demo/isamu/img/web/r-tenjijo-new.jpg*", zone_id = "fe88d28485d01025fc168501ac8ca04b" },
   { pattern = "www.turtle-ad.com/demo/isamu/img/web/r-tenji-cars.jpg*", zone_id = "fe88d28485d01025fc168501ac8ca04b" },
-  { pattern = "www.turtle-ad.com/demo/isamu/img/web/r-kanban-road.jpg*", zone_id = "fe88d28485d01025fc168501ac8ca04b" },
+  { pattern = "www.turtle-ad.com/demo/isamu/img/web/r-tenji-front.jpg*", zone_id = "fe88d28485d01025fc168501ac8ca04b" },
+  { pattern = "turtle-ad.com/demo/isamu/", zone_id = "fe88d28485d01025fc168501ac8ca04b" },
+  { pattern = "turtle-ad.com/demo/isamu/index*", zone_id = "fe88d28485d01025fc168501ac8ca04b" },
+  { pattern = "turtle-ad.com/demo/isamu/service*", zone_id = "fe88d28485d01025fc168501ac8ca04b" },
+  { pattern = "turtle-ad.com/demo/isamu/company*", zone_id = "fe88d28485d01025fc168501ac8ca04b" },
+  { pattern = "turtle-ad.com/demo/isamu/faq*", zone_id = "fe88d28485d01025fc168501ac8ca04b" },
   { pattern = "turtle-ad.com/demo/isamu/shop*", zone_id = "fe88d28485d01025fc168501ac8ca04b" },
   { pattern = "turtle-ad.com/demo/isamu/img/web/r-tenjijo-new.jpg*", zone_id = "fe88d28485d01025fc168501ac8ca04b" },
   { pattern = "turtle-ad.com/demo/isamu/img/web/r-tenji-cars.jpg*", zone_id = "fe88d28485d01025fc168501ac8ca04b" },
-  { pattern = "turtle-ad.com/demo/isamu/img/web/r-kanban-road.jpg*", zone_id = "fe88d28485d01025fc168501ac8ca04b" }
+  { pattern = "turtle-ad.com/demo/isamu/img/web/r-tenji-front.jpg*", zone_id = "fe88d28485d01025fc168501ac8ca04b" }
 ]
