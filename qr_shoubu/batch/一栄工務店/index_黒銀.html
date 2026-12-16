@@ -21,7 +21,7 @@ body{ font-family:"Noto Sans JP",sans-serif; color:var(--white); -webkit-print-c
 
 /* 背景の巨大アウトライン文字 */
 .ghost{ position:absolute; font-family:"Anton",sans-serif; color:transparent; -webkit-text-stroke:1px rgba(255,255,255,.13); line-height:.86; letter-spacing:.01em; pointer-events:none; white-space:nowrap; }
-.ghost.g1{ right:150px; bottom:-26px; font-size:150px; -webkit-text-stroke:1px rgba(255,255,255,.10); }
+.ghost.g1{ left:20px; top:12px; font-size:92px; -webkit-text-stroke:1px rgba(255,255,255,.6); z-index:2; }
 
 /* ---------- 宛名・日付・ロゴ ---------- */
 .head{ position:absolute; left:34px; top:18px; right:34px; height:56px; display:flex; align-items:flex-end; z-index:2; }
@@ -42,7 +42,7 @@ body{ font-family:"Noto Sans JP",sans-serif; color:var(--white); -webkit-print-c
 .photo .cap{ position:absolute; left:22px; bottom:16px; right:12px; z-index:2; }
 .photo .cap .h{ font-family:"Anton",sans-serif; font-size:31px; line-height:1.02; letter-spacing:.015em; }
 .photo .cap .bar{ margin-top:8px; height:1px; background:linear-gradient(90deg,var(--yellow) 0 34%,rgba(255,255,255,.45) 34% 100%); }
-.photo .cap .s{ font-family:"Oswald"; font-size:9.6px; letter-spacing:.22em; color:var(--silver); margin-top:6px; }
+.photo .cap .s{ font-family:"Oswald"; font-size:9.6px; line-height:1.5; letter-spacing:.18em; color:var(--silver); margin-top:6px; }
 
 .vtitle{ position:absolute; right:244px; top:2px; height:346px; writing-mode:vertical-rl; font-weight:900; font-size:30px; line-height:1.5; letter-spacing:.08em; font-feature-settings:normal; }
 .vtitle .s{ display:block; background:linear-gradient(90deg,#fff 0%,#e3e5e8 45%,#aab0b7 100%); -webkit-background-clip:text; background-clip:text; color:transparent; }
@@ -55,9 +55,9 @@ body{ font-family:"Noto Sans JP",sans-serif; color:var(--white); -webkit-print-c
 .tags{ display:flex; gap:6px; }
 .tags span{ font-size:10px; font-weight:500; letter-spacing:.14em; border:1px solid rgba(255,255,255,.55); padding:2px 8px; color:var(--white); }
 .kicker{ font-family:"Oswald"; font-weight:500; font-size:10px; letter-spacing:.2em; color:var(--silver); margin-top:7px; }
-.lead{ font-size:11.6px; line-height:1.62; margin-top:4px; font-weight:500; color:#e6e8eb; }
+.lead{ font-size:11.6px; line-height:1.66; margin-top:9px; font-weight:500; color:#e6e8eb; }
 .lead .t{ display:block; font-size:10px; letter-spacing:.2em; color:var(--silver2); font-weight:700; margin-bottom:2px; }
-.go{ font-weight:900; font-size:18.5px; line-height:1.28; letter-spacing:.04em; margin-top:8px; }
+.go{ font-weight:900; font-size:18.5px; line-height:1.28; letter-spacing:.04em; margin-top:9px; }
 .go em{ font-style:normal; }
 .qrrow{ display:flex; gap:10px; margin-top:7px; align-items:flex-start; }
 .qrframe{ background:#fff; border:1px solid #fff; flex:none; }
@@ -85,7 +85,7 @@ body{ font-family:"Noto Sans JP",sans-serif; color:var(--white); -webkit-print-c
 .seo p{ font-size:11px; line-height:1.45; font-weight:500; white-space:nowrap; color:#e6e8eb; }
 
 /* ---------- 料金 ---------- */
-.price{ margin:8px 34px 0; }
+.price{ margin:7px 34px 0; }
 .price-h{ display:flex; align-items:baseline; border-top:1px solid rgba(255,255,255,.5); padding-top:7px; }
 .price-h h3{ font-size:16px; font-weight:900; letter-spacing:.04em; }
 .price-h .tax{ font-size:10.4px; color:var(--silver2); margin-left:10px; }
@@ -93,8 +93,8 @@ body{ font-family:"Noto Sans JP",sans-serif; color:var(--white); -webkit-print-c
 .plan{ background:var(--bg2); border:1px solid #3b3e44; padding:5px 14px 6px; position:relative; }
 .plan.std{ flex:1.25; border:1.5px solid var(--silver); }
 .plan.big{ flex:1; }
-.plan .tag{ position:absolute; top:-1px; right:-1px; background:var(--silver); color:#141518; font-size:10px; font-weight:900; padding:3px 10px; letter-spacing:.06em; }
-.plan .row{ display:flex; align-items:center; gap:16px; padding-top:8px; }
+.plan .tag{ position:absolute; top:-1px; right:-1px; background:var(--silver); color:#141518; font-size:10px; font-weight:900; padding:2px 10px; letter-spacing:.06em; }
+.plan .row{ display:flex; align-items:center; gap:16px; padding-top:13px; }
 .plan .nm{ font-weight:900; font-size:15.5px; letter-spacing:.08em; }
 .plan .was{ font-size:10.4px; color:#b4b8be; }
 .plan .was s{ text-decoration-thickness:1px; }
@@ -163,8 +163,8 @@ body{ font-family:"Noto Sans JP",sans-serif; color:var(--white); -webkit-print-c
   </div>
 
   <div class="hero">
-    <div class="photo"><div class="img"></div>
-      <div class="cap"><div class="h metal">FORMWORK<br>&amp; CIVIL<br>ENGINEERING</div><div class="bar"></div><div class="s">ICHIEI</div></div>
+    <div class="photo"><div class="img"></div><div class="ghost g1">ICHIEI</div>
+      <div class="cap"><div class="h metal">FORMWORK<br>&amp; CIVIL<br>ENGINEERING</div><div class="bar"></div><div class="s">LET'S CREATE A BRIGHT FUTURE<br>TOGETHER</div></div>
     </div>
     <h1 class="vtitle"><span class="s">御社のホームページの</span><span class="s s2">見本を作りました。</span></h1>
 
@@ -172,7 +172,6 @@ body{ font-family:"Noto Sans JP",sans-serif; color:var(--white); -webkit-print-c
 
     <div class="mid">
       <div class="tags"><span>型枠工事</span><span>土木工事</span></div>
-      <div class="kicker">LET'S CREATE A BRIGHT FUTURE TOGETHER</div>
       <p class="lead"><span class="t">ホームページの見本のご案内</span>どんな仕事を、どんな思いでしているか。<br>誰がいつ見に来ても伝わるように、<br>御社の見本を、先にお作りしました。</p>
       <div class="go"><em class="metal">こちらから</em><br>ご覧いただけます</div>
       <div class="qrrow">
@@ -237,7 +236,6 @@ body{ font-family:"Noto Sans JP",sans-serif; color:var(--white); -webkit-print-c
 
   <div class="steps"><span class="st"><b>1</b>上のQRで見本を見る</span><span class="ar"></span><span class="st"><b>2</b>気に入ったらお電話かLINE</span><span class="ar"></span><span class="st"><b>3</b>打ち合わせで直して公開</span><span class="lim">お申込み期限 <strong><span class="uline"></span>月<span class="uline"></span>日まで</strong></span></div>
   <div class="foot">
-    <div class="ghost g1">ICHIEI</div>
     <div class="a1">
       <div class="call">お申込みは、お電話かLINEで。「御社名＋見本を見た」とお伝えください。</div>
       <div class="call2">こちらからお電話することはありません。見るだけでもかまいません。</div>
