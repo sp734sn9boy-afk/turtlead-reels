@@ -1,0 +1,21 @@
+PowerPointでClaudeがスライドを何枚も同時に作る｜今日のAIニュース 12/17 #Shorts
+
+▼ お問い合わせ・ご相談はこちら
+LINE公式：https://line.me/R/ti/p/@486zunqz
+お問い合わせフォーム：https://www.turtle-ad.com/contact/
+ホームページ：https://www.turtle-ad.com/
+キャラクターAI動画・リール動画：https://www.turtle-ad.com/reel/
+AI活用サポート・AI顧問：https://www.turtle-ad.com/ai/
+ホームページ制作：https://www.turtle-ad.com/hp/
+電話：099-210-3511（受付 9:00〜18:00、土日祝休み）
+
+Anthropicの「Claude for PowerPoint」（PowerPoint用のアドイン）が、スライドを何枚も同時に作れるようになりました（2026年12月16日・米国時間）。今の資料やテンプレートの色・フォント・レイアウトに合わせることを目指して作り、データに合うグラフの種類も選びます（グラフはPowerPointで編集できます）。使えるのはClaudeの有料プラン（Pro・Max・Team・Enterprise）で、今の利用上限の中で使えます。対応しているPowerPoint（Web版・Windows版・Mac版）が必要で、古い買い切り版（2016・2019）やiPad・スマホでは使えません。数字と中身は、必ず自分で確かめてから使ってください。
+
+■ 出典
+・Claude for PowerPoint（Anthropic公式）
+  https://claude.com/changelog/claude-for-powerpoint-parallel-slides
+
+この動画は、タートルアドのAIチームが情報収集から台本・音声・映像まで作っています。
+音声：VOICEVOX:猫使ビィ
+
+#AIニュース #生成AI #中小企業 #タートルアド
