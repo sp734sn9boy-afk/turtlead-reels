@@ -63,7 +63,7 @@ else if(ev.target===d||ev.target.closest('.g-lb-x')){d.close();}});})();</script
 
 def page(root, title, desc, body, extra_js=''):
     head = part('head').replace('{{TITLE}}', e(title)).replace('{{DESC}}', e(desc))
-    head = head.replace('</head>', '<link rel="stylesheet" href="{{ROOT}}css/list.css">\n</head>', 1)
+    head = head.replace('</head>', '<link rel="stylesheet" href="{{ROOT}}css/list.css?v=1216b">\n</head>', 1)
     if 'noindex' not in head:
         head = head.replace('</head>', '<meta name="robots" content="noindex, nofollow">\n</head>', 1)
     foot = part('closing') + '\n' + part('footer')

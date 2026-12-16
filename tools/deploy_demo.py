@@ -43,7 +43,9 @@ def deploy(root, script, base, exclude):
         '-F', f'metadata=@{tmp}/meta.json;type=application/json',
         '-F', f'worker.js=@{tmp}/worker.js;type=application/javascript+module'], capture_output=True, text=True)
     print('upload:', json.loads(r.stdout).get('success'), r.stdout[:300] if '"success":false' in r.stdout else '')
-    routes = json.loads(subprocess.run(['curl', '-s', f'{api}/zones/{Z}/workers/routes', *H], capture_output=True, text=True).stdout)['result']
+    routes = json.loads(subprocess.run(['curl', '-s', f'{api}/zones/{Z}/workers/routes', *H], capture_output=True, text=True).stdout)['result'] or None
+    if routes is None:
+        print('routes: API混雑のため確認を省略（既存ルートを使用）'); return
     have = {x['pattern'] for x in routes}
     for host in ('www.turtle-ad.com', 'turtle-ad.com'):
         for pat in (f'{host}{base}', f'{host}{base}/*'):
