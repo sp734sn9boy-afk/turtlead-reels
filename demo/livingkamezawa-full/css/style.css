@@ -630,3 +630,15 @@ a[data-zoom]{cursor:zoom-in}
 .step.num .step-ph{line-height:1}
 .faq summary .q{min-width:2em}
 .faq .a p{margin:0 0 .9em}
+/* トップ：補助金のお知らせ帯 */
+.notice{border-bottom:1px solid var(--sand);background:var(--paper)}
+.notice-in{display:flex;align-items:center;gap:14px 18px;flex-wrap:wrap;padding-top:16px;padding-bottom:16px;text-decoration:none}
+.notice .now{margin:0}
+.notice-t{flex:1 1 20em;font-size:16px;letter-spacing:.04em;line-height:1.7}
+.notice-go{font-size:14.5px;letter-spacing:.1em;display:inline-flex;align-items:center;gap:10px}
+.notice-go::after{content:"";width:26px;height:1px;background:var(--brass);transition:width .5s var(--ease)}
+.notice-in:hover .notice-go::after{width:44px}
+.news a{text-decoration:none}
+.news a:hover{text-decoration:underline}
+/* 本文は17px以上 */
+.reasons p,.faq .a,.flow p,.menu td,table.spec,.way p,.entry p,.case-list p{font-size:17px}

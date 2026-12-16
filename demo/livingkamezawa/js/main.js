@@ -68,8 +68,21 @@
   });
 
   /* フォーム（見本なので送らない） */
-  var form=document.querySelector('form.form');
-  if(form){form.addEventListener('submit',function(e){e.preventDefault();var m=form.querySelector('.form-msg');if(m){m.classList.add('on');m.focus();}});}
+  document.querySelectorAll('form.form').forEach(function(form){form.addEventListener('submit',function(e){e.preventDefault();var m=form.querySelector('.form-msg');if(m){m.classList.add('on');m.focus();}});});
+
+  /* チラシなど：タップで大きく（a[data-zoom]） */
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[data-zoom]');if(!a)return;
+    e.preventDefault();
+    var lay=document.createElement('div');lay.className='zoom-layer';lay.setAttribute('role','dialog');lay.setAttribute('aria-label','拡大表示');
+    var img=document.createElement('img');img.src=a.getAttribute('href');var inner=a.querySelector('img');img.alt=inner?inner.alt:'';
+    var btn=document.createElement('button');btn.type='button';btn.textContent='閉じる';
+    lay.appendChild(btn);lay.appendChild(img);document.body.appendChild(lay);document.body.style.overflow='hidden';if(lenis)lenis.stop();
+    function close(){lay.remove();document.body.style.overflow='';if(lenis)lenis.start();a.focus();document.removeEventListener('keydown',esc);}
+    function esc(ev){if(ev.key==='Escape')close();}
+    lay.addEventListener('click',function(ev){if(ev.target!==img)close();});
+    document.addEventListener('keydown',esc);btn.focus();
+  });
 
   if(!hasGsap||reduce)return;
 

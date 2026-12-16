@@ -117,6 +117,7 @@ class Cleaner(HTMLParser):
     def handle_data(self, d):
         if self.skip:
             return
+        d = re.sub(r'\s*\n\s*', '', d) if d.strip() else ' '
         self.out.append(H.escape(d, quote=False))
 
 
