@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<title>一栄工務店 マイタウンガイド1P B案（校正用・A4仕上がり・塗り足しなし）</title>
+<!-- B案：黒銀の採用ポスター型。英字 Archivo Black／見出し Dela Gothic One／情報 Noto Sans JP・Oswald -->
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Dela+Gothic+One&family=Oswald:wght@500;700&family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+@page{size:210mm 297mm;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:210mm;height:297mm;background:#0a0b0d}
+body{font-family:"Noto Sans JP",sans-serif;color:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{position:relative;width:210mm;height:297mm;overflow:hidden;background:#0a0b0d}
+.abs{position:absolute}
+.gin{background:linear-gradient(180deg,#ffffff 0%,#eef0f2 35%,#a9b0b8 60%,#dfe3e7 80%,#8c939b 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.note{position:absolute;font:500 2.6mm/1 "Noto Sans JP";color:#e8eaed;background:rgba(0,0,0,.55);padding:.8mm 1.4mm;letter-spacing:.05em}
+/* 1 ヒーロー */
+.hero-ph{left:88mm;top:0;width:122mm;height:122mm;object-fit:cover;object-position:50% 30%;filter:grayscale(1) contrast(1.25) brightness(.82)}
+.hero-fade{left:0;top:0;width:210mm;height:122mm;background:linear-gradient(180deg,rgba(10,11,13,.7) 0%,rgba(10,11,13,0) 45%),linear-gradient(90deg,#0a0b0d 0%,#0a0b0d 40%,rgba(10,11,13,.55) 62%,rgba(10,11,13,0) 85%),linear-gradient(0deg,#0a0b0d 0%,rgba(10,11,13,0) 30%)}
+.tag{left:10mm;top:9mm;font:700 4.2mm/1 "Noto Sans JP";letter-spacing:.12em;color:#0a0b0d;background:linear-gradient(120deg,#9aa2ab,#f4f6f8 45%,#b3bac2);padding:2.2mm 3.4mm}
+.rec{left:8mm;top:17mm;font-family:"Archivo Black";font-size:41mm;line-height:1;letter-spacing:-.01em;white-space:nowrap}
+.joinus{left:10.5mm;top:60.5mm;font:700 5mm/1 Oswald;letter-spacing:.55em;color:#c9ced4}
+.joinus b{display:inline-block;width:26mm;height:.6mm;background:#6fa4d6;vertical-align:middle;margin-right:4mm}
+.catch{left:10mm;top:72mm;font-family:"Dela Gothic One";font-size:12.6mm;line-height:1.32;color:#fff;text-shadow:0 .6mm 2mm rgba(0,0,0,.6)}
+.catch-en{left:10.5mm;top:107mm;font:500 3.2mm/1 Oswald;letter-spacing:.42em;color:#aeb5bd}
+.hero-note{right:3mm;top:3mm}
+/* 2 求人帯（銀） */
+.band{left:0;top:118mm;width:210mm;height:43mm;background:linear-gradient(115deg,#8d959e 0%,#eef1f4 26%,#b9c0c7 48%,#f8f9fb 68%,#9aa2ab 100%)}
+.band::before{content:"";position:absolute;left:0;top:0;width:100%;height:1.4mm;background:#0a0b0d}
+.kyujin{left:10mm;top:125mm;display:flex;align-items:center;gap:3mm;color:#0a0b0d}
+.kyujin i{font-style:normal;font-family:"Dela Gothic One";font-size:9mm;line-height:1;background:#0a0b0d;color:#fff;padding:2mm 2.6mm 2.4mm}
+.kyujin span{font-family:"Dela Gothic One";font-size:11.6mm;line-height:1;letter-spacing:-.02em}
+.boshu{left:10mm;top:148.5mm;font-family:"Dela Gothic One";font-size:12mm;line-height:1;color:#0a0b0d;letter-spacing:.02em}
+.kyoryoku{left:10mm;top:144mm;font:900 7.2mm/1 "Noto Sans JP";color:#0a0b0d;letter-spacing:.04em}
+.kyoryoku b{display:inline-block;background:#0a0b0d;color:#fff;padding:1.3mm 2.6mm;margin-right:2.5mm;font-weight:900}
+.ok{left:153mm;top:70mm;width:48mm;height:48mm;border-radius:50%;background:#0a0b0d;border:1.6mm solid #e9ecef;box-shadow:0 0 0 .8mm #0a0b0d;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-8deg);text-align:center}
+.ok small{font:700 4.4mm/1 "Noto Sans JP";color:#c9ced4;letter-spacing:.1em}
+.ok b{font-family:"Noto Sans JP";font-weight:900;font-size:9.6mm;letter-spacing:.02em;line-height:1.05;color:#fff;margin-top:1.6mm}
+.ok em{font-style:normal;font-family:"Archivo Black";font-size:9mm;line-height:1;margin-top:1mm}
+/* 3 写真3枚 */
+.row{left:10mm;top:166mm;width:190mm;height:36mm;display:grid;grid-template-columns:1fr 1fr 1fr;gap:2.5mm}
+.row figure{position:relative;overflow:hidden;border:.35mm solid #3a4048}
+.row img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.2) brightness(.9)}
+.row figcaption{position:absolute;left:0;bottom:0;width:100%;padding:5mm 2.6mm 2mm;background:linear-gradient(0deg,rgba(0,0,0,.85),rgba(0,0,0,0));font:900 4.4mm/1.1 "Noto Sans JP";letter-spacing:.04em}
+.row figcaption small{display:block;font:500 2.6mm/1 Oswald;letter-spacing:.2em;color:#aeb5bd;margin-top:1mm}
+.row .note{right:0;top:0}
+.welcome{left:10mm;top:205.5mm;font:700 4.3mm/1 "Noto Sans JP";color:#e6e9ec;letter-spacing:.06em}
+.welcome b{color:#6fa4d6;font:700 3.4mm/1 Oswald;letter-spacing:.3em;margin-right:3mm}
+/* 4 ロゴ・連絡先 */
+.line{left:10mm;top:214mm;width:190mm;height:.5mm;background:linear-gradient(90deg,#6fa4d6 0 30mm,#5b6169 30mm 100%)}
+.logo{left:9mm;top:219.5mm;width:102mm;filter:brightness(0) invert(1)}
+.qrs{left:131mm;top:219mm;display:flex;gap:5mm}
+.qr{width:32mm;text-align:center}
+.qr .w{background:#fff;padding:2.4mm;width:32mm;height:32mm}
+.qr img{width:100%;height:100%;display:block;image-rendering:pixelated}
+.qr p{font:900 3.6mm/1 "Noto Sans JP";margin-top:1.8mm;letter-spacing:.06em}
+.tel{left:10mm;top:278.5mm;display:flex;align-items:baseline;gap:2.5mm;white-space:nowrap}
+.tel small{font:700 5mm/1 Oswald;color:#aeb5bd;letter-spacing:.06em}
+.tel b{font:700 11mm/1 Oswald;letter-spacing:.02em}
+.tel .fax{font:500 6mm/1 Oswald;color:#d5d9de;margin-left:2mm}
+.addr{left:10mm;top:263mm;width:190mm;display:grid;grid-template-columns:57mm 50mm 83mm;gap:0;font:700 3.5mm/1.35 "Noto Sans JP";color:#e6e9ec}
+.addr span{display:inline-block;font:700 2.9mm/1 "Noto Sans JP";color:#0a0b0d;background:#c9ced4;padding:.9mm 1.6mm;margin-bottom:1.1mm;letter-spacing:.08em}
+.kyoka{right:10mm;top:281.5mm;font:500 2.7mm/1 "Noto Sans JP";color:#aeb5bd;letter-spacing:.04em;text-align:right}
+</style></head>
+<body><div class="page">
+
+  <!-- 1 ヒーロー：採用ポスター -->
+  <img class="abs hero-ph" src="img/px-helmet-back.jpg" alt="">
+  <div class="abs hero-fade"></div>
+  <span class="note hero-note">※イメージ</span>
+  <div class="abs tag">事業拡大につき 従業員募集中！</div>
+  <svg class="abs" style="left:8mm;top:17mm;width:196mm;height:42mm;overflow:visible" viewBox="0 0 196 42"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="#eef0f2"/><stop offset=".6" stop-color="#a9b0b8"/><stop offset=".8" stop-color="#dfe3e7"/><stop offset="1" stop-color="#8c939b"/></linearGradient></defs><text x="0" y="36.2" font-family="Archivo Black" font-size="41" textLength="192" lengthAdjust="spacingAndGlyphs" fill="url(#g)">RECRUIT</text></svg>
+  <div class="abs joinus"><b></b>JOIN US</div>
+  <div class="abs catch">最高の仲間たちと共に、<br>未来を作ろう。</div>
+  <div class="abs catch-en">LET'S CREATE A BRIGHT FUTURE TOGETHER</div>
+
+  <!-- 2 求人帯 -->
+  <div class="abs band"></div>
+  <div class="abs kyujin"><i>求人</i><span>型枠・土木・作業員募集中！</span></div>
+    <div class="abs kyoryoku"><b>協力業者様も募集中！</b>女性・若者 大歓迎</div>
+  <div class="abs ok"><small>経験は問いません</small><b>未経験者</b><svg style="width:20mm;height:9mm;margin-top:1mm;overflow:visible" viewBox="0 0 20 9"><defs><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#b3bac2"/><stop offset="1" stop-color="#eef0f2"/></linearGradient></defs><text x="10" y="7.9" text-anchor="middle" font-family="Archivo Black" font-size="9" fill="url(#g2)">OK!</text></svg></div>
+
+  <!-- 3 写真 -->
+  <div class="abs row">
+    <figure><img src="img/katawaku-curve.jpg" alt="" style="object-position:30% 50%"><figcaption>型枠大工<small>FORMWORK</small></figcaption></figure>
+    <figure><img src="img/dam-scaffold.jpg" alt="" style="object-position:50% 40%"><figcaption>土木作業員<small>CIVIL WORK</small></figcaption></figure>
+    <figure><img src="img/px-frame-building.jpg" alt="" style="object-position:50% 60%"><span class="note">※イメージ</span><figcaption>現場監督<small>SITE MANAGER</small></figcaption></figure>
+  </div>
+  <div class="abs welcome"><b>WELCOME</b>ものづくりが好きな人・手に職をつけたい人、歓迎です。</div>
+
+  <!-- 4 ロゴ・連絡先 -->
+  <div class="abs line"></div>
+  <img class="abs logo" src="img/logo-full-ink.png" alt="株式会社一栄工務店">
+  <div class="abs qrs">
+    <div class="qr"><div class="w"><img src="img/qr_hp.png" alt=""></div><p>ホームページ</p></div>
+    <div class="qr"><div class="w"><img src="img/qr_ig.png" alt=""></div><p>Instagram</p></div>
+  </div>
+  <div class="abs addr">
+    <div><span>伊佐市加工場</span><br>伊佐市菱刈前目3268-4</div>
+    <div><span>事務所</span><br>伊佐市菱刈前目2800-2</div>
+    <div><span>霧島営業所</span><br>霧島市国分清水3丁目1026-1</div>
+  </div>
+  <div class="abs tel"><small>TEL</small><b>0995-26-2154</b><span class="fax">FAX 0995-26-2157</span></div>
+  <div class="abs kyoka">株式会社一栄工務店｜型枠工事・土木工事<br><span style="display:inline-block;margin-top:1mm">鹿児島県知事許可（般）第015825号</span></div>
+</div></body></html>

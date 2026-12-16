@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<title>株式会社一栄工務店 マイタウンガイド1P A案（校正用・A4 210×297mm 塗り足しなし）</title>
+<!-- 写真・ロゴ：一栄工務店 見本HP /demo/ichiei/img/ のもの（katawaku-curve.jpg・dam-scaffold.jpg＝実際の現場写真、logo-en-ink.png）
+     フォント：Google Fonts（Dela Gothic One＝社名、Anton＝英字、Noto Sans JP＝本文・キャッチ、Oswald＝電話番号） -->
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@500;600;700&family=Noto+Sans+JP:wght@500;700;900&family=Dela+Gothic+One&display=swap" rel="stylesheet">
+<style>
+@page{size:210mm 297mm;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:210mm;height:297mm;background:#0a0b0d}
+body{font-family:"Noto Sans JP",sans-serif;color:#e6e9ec;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{position:relative;width:210mm;height:297mm;overflow:hidden;background:#0a0b0d}
+:root{
+  --gin:linear-gradient(120deg,#7d858e 0%,#eef1f4 28%,#a7afb8 50%,#f7f9fb 70%,#7d858e 100%);
+  --gin-moji:linear-gradient(180deg,#ffffff 0%,#eef0f2 36%,#a3aab3 60%,#dfe3e7 80%,#9aa1a9 100%);
+  --ao:#6fa4d6;
+}
+.gin{background:var(--gin-moji) center/calc(100% - 1.2mm) calc(100% - 1.2mm) no-repeat;-webkit-background-clip:text;background-clip:text;color:transparent;padding:.6mm}
+/* ↑ PDFで文字の箱のふちに細い線が出るのを防ぐため、銀のグラデーションを箱より少し内側だけに敷く */
+
+/* ---- ヒーロー（上半分） ---- */
+.hero{position:absolute;left:0;top:0;width:210mm;height:162mm}
+.hero{background:#0a0b0d}
+.hero .bg{position:absolute;left:0;top:0;width:100%;height:calc(100% - 5mm);object-fit:cover;object-position:58% 50%;filter:grayscale(1) contrast(1.35) brightness(.78)}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;
+  background:linear-gradient(180deg,rgba(10,11,13,.85) 0%,rgba(10,11,13,.25) 22%,rgba(10,11,13,.35) 55%,rgba(10,11,13,.94) 84%,#0a0b0d 94%),
+             linear-gradient(90deg,rgba(10,11,13,.6),transparent 70%)}
+.hero::after{content:"";position:absolute;inset:0;z-index:1;opacity:.6;-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 88%);mask-image:linear-gradient(180deg,#000 55%,transparent 88%);
+  background:linear-gradient(rgba(220,226,232,.08) .25mm,transparent .25mm) 0 0/14mm 14mm,linear-gradient(90deg,rgba(220,226,232,.08) .25mm,transparent .25mm) 0 0/14mm 14mm}
+.hero > *:not(.bg){position:absolute;z-index:2}
+.logo{left:10mm;top:11mm;width:90mm;filter:invert(1) brightness(1.05)}
+.chips{right:10mm;top:11mm;display:flex;flex-direction:column;align-items:flex-end;gap:2mm}
+.chips span{font-weight:700;font-size:4.2mm;letter-spacing:.12em;padding:1.6mm 3.6mm;border:.4mm solid rgba(230,233,236,.75);background:rgba(10,11,13,.55);color:#fff}
+.en{left:9mm;top:41mm;font-family:Anton,sans-serif;font-size:41mm;line-height:.9;letter-spacing:.005em;white-space:nowrap;
+  filter:drop-shadow(0 .8mm 1.6mm rgba(0,0,0,.7))}
+.rule{left:10mm;top:117mm;width:150mm;height:.8mm;background:linear-gradient(90deg,var(--ao) 0 24%,#e4e8ec 24.3%,rgba(228,232,236,.12) 100%)}
+.lets{left:10mm;top:120.5mm;font-family:Oswald,sans-serif;font-weight:600;font-size:4.4mm;letter-spacing:.32em;color:#c9ced4}
+
+/* ---- キャッチ ---- */
+.catch{position:absolute;z-index:3;left:10mm;top:128mm;font-weight:900;font-size:12mm;line-height:1.2;letter-spacing:.01em;color:#fff}
+.catch .l2{color:#d6dade}
+
+/* ---- 社名 ---- */
+.name{position:absolute;z-index:3;left:10mm;right:10mm;top:163mm;display:flex;align-items:flex-end;gap:2mm}
+.name .kk{font-family:"Dela Gothic One";font-size:9.6mm;line-height:1;padding-bottom:1.2mm;letter-spacing:0;white-space:nowrap;flex-shrink:0}
+.name .nm{font-family:"Dela Gothic One";font-size:29mm;line-height:1;letter-spacing:0;white-space:nowrap}
+
+/* ---- 求人 ---- */
+.rec{position:absolute;left:0;top:202mm;width:210mm;height:50mm;overflow:hidden}
+.rec .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%;filter:grayscale(1) contrast(1.2) brightness(.55)}
+.rec::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,11,13,.75),rgba(10,11,13,.35))}
+.rec > *:not(.bg){position:absolute;z-index:2}
+.plate{left:10mm;top:5mm;right:10mm;height:15.5mm;background:var(--gin);display:flex;align-items:center;padding-left:4mm;box-shadow:0 1mm 3mm rgba(0,0,0,.5)}
+.plate b{font-weight:900;font-size:10.6mm;color:#0a0b0d;letter-spacing:.01em;white-space:nowrap}
+.plate b i{font-style:normal}
+.kyo{left:10mm;top:27mm;font-weight:900;font-size:10.2mm;color:#fff;letter-spacing:.03em;white-space:nowrap;text-shadow:0 .6mm 1.5mm rgba(0,0,0,.8)}
+.tags{right:10mm;top:24.5mm;display:flex;flex-direction:column;gap:1.8mm;align-items:stretch}
+.tags span{background:var(--ao);color:#fff;font-weight:900;font-size:5.2mm;padding:1.3mm 3.4mm;text-align:center;letter-spacing:.04em;border-radius:.8mm}
+
+/* ---- 会社情報 ---- */
+.info{position:absolute;left:10mm;right:10mm;top:259mm;height:30mm;display:flex;gap:5mm}
+.left{flex:1;display:flex;flex-direction:column;justify-content:space-between}
+.addr{display:flex;gap:3mm}
+.addr div{font-size:3.5mm;line-height:1.35;font-weight:500;color:#e6e9ec;white-space:nowrap}
+.addr em{display:inline-block;font-style:normal;font-weight:700;font-size:3.1mm;background:#e6e9ec;color:#0a0b0d;padding:.2mm 1.4mm;margin-bottom:.6mm}
+.tel{display:flex;align-items:baseline;gap:4mm;font-family:Oswald,sans-serif;white-space:nowrap}
+.tel .t{font-weight:700;font-size:12.8mm;line-height:1;letter-spacing:.02em}
+.tel small{font-size:4.6mm;font-weight:600;margin-right:1.2mm;color:#c9ced4}
+.tel .f{font-weight:600;font-size:6.2mm;color:#c9ced4}
+.qrs{display:flex;gap:3mm}
+.qr{width:21mm;text-align:center}
+.qr img{display:block;width:21mm;height:21mm;background:#fff}
+.qr p{font-size:3mm;font-weight:700;margin-top:.6mm;color:#e6e9ec;white-space:nowrap}
+.lic{position:absolute;left:10mm;top:195.5mm;font-size:3.2mm;font-weight:500;color:#aab1b9;letter-spacing:.06em}
+</style></head>
+<body><div class="page">
+
+<section class="hero">
+  <img class="bg" src="katawaku-curve.jpg" alt="">
+  <img class="logo" src="logo-en-ink.png" alt="sougoukensetugyou ICHIEI">
+  <div class="chips"><span>鹿児島県伊佐市</span><span>型枠工事・土木工事</span></div>
+  <div class="en gin">FORMWORK<br>&amp; CIVIL</div>
+  <div class="rule"></div>
+  <div class="lets">LET'S CREATE A BRIGHT FUTURE TOGETHER</div>
+</section>
+
+<h1 class="catch">最高の仲間たちと共に、<br><span class="l2">未来を作ろう。</span></h1>
+
+<div class="name"><span class="kk gin">株式会社</span><span class="nm gin">一栄工務店</span></div>
+<p class="lic">鹿児島県知事許可（般）第015825号</p>
+
+<section class="rec">
+  <img class="bg" src="dam-scaffold.jpg" alt="">
+  <div class="plate"><b><i>【求人】</i>型枠・土木・作業員募集中</b></div>
+  <div class="kyo">協力業者様も募集中！</div>
+  <div class="tags"><span>未経験者OK！</span><span>女性・若者大歓迎</span></div>
+</section>
+
+<section class="info">
+  <div class="left">
+    <div class="addr">
+      <div><em>伊佐市加工場</em><br>伊佐市菱刈前目3268-4</div>
+      <div><em>事務所</em><br>伊佐市菱刈前目2800-2</div>
+      <div><em>霧島営業所</em><br>霧島市国分清水3丁目1026-1</div>
+    </div>
+    <div class="tel"><span class="t"><small>TEL</small>0995-26-2154</span><span class="f"><small>FAX</small>0995-26-2157</span></div>
+  </div>
+  <div class="qrs">
+    <div class="qr"><img src="qr_hp.png" alt=""><p>ホームページ</p></div>
+    <div class="qr"><img src="qr_insta.png" alt=""><p>Instagram</p></div>
+  </div>
+</section>
+
+</div></body></html>
