@@ -122,7 +122,8 @@ Cloudflare のゾーンが「アクティブ」になってから行う。
 ### 3-E. サーチコンソール・Bing（Claude と代表・約10分）
 1. https://search.google.com/search-console →「プロパティを追加」→ 左の「ドメイン」に `seiko-fudousan.jp` → 出てきた TXT（google-site-verification=…）を Cloudflare の DNS に足す（3-A の表）→「確認」
 2. 「サイトマップ」に `https://seiko-fudousan.jp/sitemap.xml` を送信
-3. https://www.bing.com/webmasters →「Google Search Console からインポート」
+3. https://www.bing.com/webmasters →「Google Search Console からインポート」（レポートを見るため。ログインが要るので後日でよい）
+4. **12/16 済**：IndexNow で Bing（と Yandex など）に全58ページを通知済み（ログイン不要）。キーのファイルは `seiko-demo-20261211/a1d5dee5865f4fc86039d10f252aac24.txt`（消さない）。ページを増やしたら同じキーで https://api.indexnow.org/indexnow に URL を POST すればよい
 
 ### 3-F. メールの受け取りを確かめる（代表・SEIKOさん・約15分）
 1. 自分のメールから info@seiko-fudousan.jp に送る → さくらのウェブメールに届く
