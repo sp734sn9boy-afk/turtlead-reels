@@ -1,0 +1,21 @@
+Claudeの新機能、話した言葉がカーソルの場所に文字で入る｜今日のAIニュース 12/18 #Shorts
+
+▼ お問い合わせ・ご相談はこちら
+LINE公式：https://line.me/R/ti/p/@486zunqz
+お問い合わせフォーム：https://www.turtle-ad.com/contact/
+ホームページ：https://www.turtle-ad.com/
+キャラクターAI動画・リール動画：https://www.turtle-ad.com/reel/
+AI活用サポート・AI顧問：https://www.turtle-ad.com/ai/
+ホームページ制作：https://www.turtle-ad.com/hp/
+電話：099-210-3511（受付 9:00〜18:00、土日祝休み）
+
+Claudeのパソコン用アプリ（Mac・Windows・Linux）に「quick write」が登場しました（2026年12月17日・米国時間）。キー（Macは右Command、Windows・Linuxは右Ctrl）を押したまま話すと、話した言葉がカーソルのある場所に文字で入ります。ほかのアプリのメールの下書きにもそのまま入れられます。設定の「Dictate anywhere」をオンにして使います（Macはマイクとアクセシビリティの許可が必要）。言い直しを整える「Clean up dictation」は最初からオン。無料・Pro・Max・Ultraのプランでベータ版として順次提供中で、会社の管理がある端末は管理者がオンにするまで使えません。送る前は必ず読み直してください。
+
+■ 出典
+・Claudeの「quick write」（Anthropic公式）
+  https://claude.com/changelog/dictate-with-quick-write
+
+この動画は、タートルアドのAIチームが情報収集から台本・音声・映像まで作っています。
+音声：VOICEVOX:猫使ビィ
+
+#AIニュース #生成AI #中小企業 #タートルアド
