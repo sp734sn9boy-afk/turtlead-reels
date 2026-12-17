@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>間取り図から3Dの家（試作）</title>
+<meta name="claude:search" content="架空の間取り図（LDK・洋室2つ・主寝室・水回り）を3Dの家にした試作ページ。上から見回したり、家の中を歩いて部屋を見て回れる。スマホはスティックで移動、指でなぞって見回す。3D内覧、ウォークスルー、住宅パースのような見本。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1716);--ink:light-dark(#14211f,#e8f0ee);--teal:#0f6b63;--soft:light-dark(#eaf3f1,#13302c);--line:light-dark(#d5e3e0,#24423d);--wood:#c8955a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip}
+header{background:var(--teal);color:#fff;padding:14px 16px}
+header h1{margin:0;font-size:clamp(22px,5vw,34px);line-height:1.15}
+header p{margin:4px 0 0;font-size:14px;opacity:.9}
+#wrap{position:relative;height:min(72vh,680px);background:#cfe6f2;touch-action:none;user-select:none;-webkit-user-select:none}
+#wrap canvas{display:block}
+.bar{position:absolute;left:10px;top:10px;display:flex;gap:6px;flex-wrap:wrap;max-width:calc(100% - 170px)}
+.bar button,.rooms button{font:inherit;font-size:14px;min-height:40px;padding:0 14px;border-radius:20px;border:0;background:#fff;color:#14211f;box-shadow:0 1px 4px #0003;cursor:pointer}
+.bar button.on{background:var(--teal);color:#fff}
+button:focus-visible{outline:3px solid #f0b429;outline-offset:2px}
+#mini{position:absolute;right:10px;top:10px;width:150px;height:129px;background:#fff;border-radius:8px;box-shadow:0 1px 6px #0003}
+#hint{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);background:#000a;color:#fff;font-size:13px;padding:6px 12px;border-radius:14px;white-space:nowrap;pointer-events:none}
+#stick{position:absolute;left:18px;bottom:46px;width:112px;height:112px;border-radius:50%;background:#ffffff55;border:2px solid #fffc;display:none;touch-action:none}
+#knob{position:absolute;left:36px;top:36px;width:40px;height:40px;border-radius:50%;background:#fff;box-shadow:0 1px 4px #0005}
+.walk #stick{display:block}
+#load{position:absolute;inset:0;display:grid;place-items:center;font-size:15px;color:#14211f}
+.rooms{display:flex;gap:8px;overflow-x:auto;padding:10px 16px;background:var(--soft)}
+.rooms button{flex:none;background:var(--bg);color:var(--ink);box-shadow:none;border:1px solid var(--line)}
+main{max-width:1000px;margin:0 auto;padding:20px 16px 40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+@media(max-width:720px){main{grid-template-columns:minmax(0,1fr)}}
+h2{font-size:22px;line-height:1.2;margin:0 0 10px}
+.plan{border:1px solid var(--line);border-radius:10px;padding:10px;background:#fff}
+.plan svg{width:100%;height:auto;display:block}
+ol{margin:0;padding-left:1.4em}li{margin:4px 0}
+.ok{color:var(--teal);font-weight:700}
+small{display:block;font-size:13px;opacity:.75;margin-top:8px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+<h1>間取り図から作った3Dの家</h1>
+<p>架空の間取り図で作った試作です。上から見回す・中を歩く、の2通りで見られます。</p>
+</header>
+<div id="wrap">
+<div id="load">3Dを読み込み中…</div>
+<div class="bar"><button id="bBird" class="on">上から見る</button><button id="bWalk">中を歩く</button></div>
+<canvas id="mini" width="300" height="258"></canvas>
+<div id="stick"><div id="knob"></div></div>
+<div id="hint">指でなぞると回転・2本指で拡大</div>
+</div>
+<div class="rooms" id="rooms"></div>
+<main>
+<section>
+<h2>元の間取り図（架空）</h2>
+<div class="plan" id="plan"></div>
+<small>説明用に作った架空の図面です。実在の家ではありません。</small>
+</section>
+<section>
+<h2>元の図面と比べた結果</h2>
+<ol>
+<li>部屋の数：LDK・洋室1・洋室2・主寝室・廊下・玄関・洗面浴室・トイレの8区画 <span class="ok">一致</span></li>
+<li>部屋の位置：左にLDK、右に洋室1・洋室2・主寝室 <span class="ok">一致</span></li>
+<li>ドアの向き：各部屋のドアは廊下側、玄関は南 <span class="ok">一致</span></li>
+<li>家具の配置：図面にない家具は見本として置いたもの（ソファ・食卓・ベッドなど）</li>
+</ol>
+<small>3D表示は完成イメージの確認用で、設計図の代わりにはなりません。</small>
+</section>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const W=10.5,D=9,H=2.4,T=0.12;
+const ROOMS=[
+ {n:'LDK',x:0,z:0,w:6,d:6,f:'wood',c:[4.6,3.2],y:1.57},
+ {n:'廊下',x:6,z:0,w:1,d:9,f:'wood',c:[6.5,4.5],y:0},
+ {n:'洋室1',x:7,z:0,w:3.5,d:3,f:'wood',c:[8.4,1.6],y:-1.57},
+ {n:'洋室2',x:7,z:3,w:3.5,d:3,f:'wood',c:[8.4,4.5],y:-1.57},
+ {n:'主寝室',x:7,z:6,w:3.5,d:3,f:'wood',c:[7.7,7.5],y:-1.57},
+ {n:'トイレ',x:0,z:6,w:1.8,d:3,f:'tile',c:[0.9,7.3],y:3.14},
+ {n:'洗面・浴室',x:1.8,z:6,w:2.2,d:3,f:'tile',c:[2.6,7.3],y:3.14},
+ {n:'玄関',x:4,z:6,w:2,d:3,f:'stone',c:[5.2,7.3],y:3.14}
+];
+// [axis, fixed, from, to, openings[a,b,type]]  axis x = wall runs along x at z=fixed
+const WALLS=[
+ ['x',0,0,W,[[1,2.8,'big'],[3.5,5.5,'win'],[8,9.6,'win']]],
+ ['x',D,0,W,[[0.6,1.2,'win'],[2.6,3.4,'win'],[4.6,5.5,'door'],[8,9.6,'win']]],
+ ['z',0,0,D,[[1.5,4.5,'big']]],
+ ['z',W,0,D,[[1,2,'win'],[4,5,'win'],[6.8,8.2,'win']]],
+ ['z',6,0,D,[[4,4.85,'door'],[6.8,7.9,'open']]],
+ ['z',7,0,D,[[1,1.8,'door'],[4.1,4.9,'door'],[7,7.8,'door']]],
+ ['x',3,7,W,[]],['x',6,7,W,[]],
+ ['x',6,0,6,[[0.5,1.2,'door'],[2.6,3.4,'door']]],
+ ['z',1.8,6,D,[]],['z',4,6,D,[]]
+];
+const wrap=document.getElementById('wrap'),load=document.getElementById('load');
+// plan svg
+{
+ const s=40;let g='';
+ for(const r of ROOMS){g+=`<rect x="${r.x*s}" y="${r.z*s}" width="${r.w*s}" height="${r.d*s}" fill="${r.f=='wood'?'#fbf6ee':'#eef1f3'}" stroke="#333" stroke-width="2"/><text x="${(r.x+r.w/2)*s}" y="${(r.z+r.d/2)*s}" font-size="${r.n.length>3?13:15}" text-anchor="middle" dominant-baseline="middle" fill="#222">${r.n}</text>`}
+ for(const [ax,c,a,b,op] of WALLS)for(const [p,q,t] of op){const col=t=='door'||t=='open'?'#fff':'#7cc4e4',sw=t=='door'||t=='open'?5:4;g+=ax=='x'?`<line x1="${p*s}" y1="${c*s}" x2="${q*s}" y2="${c*s}" stroke="${col}" stroke-width="${sw}"/>`:`<line x1="${c*s}" y1="${p*s}" x2="${c*s}" y2="${q*s}" stroke="${col}" stroke-width="${sw}"/>`}
+ g+=`<text x="${5.05*s}" y="${D*s+18}" font-size="12" text-anchor="middle" fill="#0f6b63">入口</text><text x="${W*s/2}" y="-8" font-size="12" text-anchor="middle" fill="#666">北</text>`;
+ document.getElementById('plan').innerHTML=`<svg viewBox="-10 -22 ${W*s+20} ${D*s+46}">${g}</svg>`;
+}
+if(!window.THREE){load.textContent='3Dの部品が読み込めませんでした。ページを開き直してください。'}else{
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.outputEncoding=THREE.sRGBEncoding;
+wrap.prepend(renderer.domElement);load.remove();
+const scene=new THREE.Scene();scene.background=new THREE.Color(0xcfe6f2);
+const cam=new THREE.PerspectiveCamera(55,1,0.05,200);cam.rotation.order='YXZ';
+scene.add(new THREE.HemisphereLight(0xffffff,0xb59a7a,0.6));
+const sun=new THREE.DirectionalLight(0xfff3e0,0.85);sun.position.set(-8,14,-6);sun.target.position.set(5,0,4.5);
+sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-10,right:10,top:10,bottom:-10,near:1,far:40});sun.shadow.bias=-0.0005;
+scene.add(sun,sun.target);scene.add(new THREE.AmbientLight(0xffffff,0.25));
+const M=c=>new THREE.MeshStandardMaterial({color:c,roughness:.85});
+function tex(kind){const cv=document.createElement('canvas');cv.width=cv.height=256;const x=cv.getContext('2d');
+ if(kind=='wood'){for(let r=0;r<8;r++){let o=(r*97)%256;for(let k=-1;k<2;k++){const l=62+((r*13+k*7)%9);x.fillStyle=`hsl(30,45%,${l}%)`;x.fillRect(o+k*256,r*32,256,32)}x.fillStyle='#0002';x.fillRect(0,r*32,256,1);x.fillRect(o,r*32,1,32)}}
+ else{x.fillStyle=kind=='tile'?'#e9ecee':'#9aa0a3';x.fillRect(0,0,256,256);x.fillStyle='#0002';for(let i=0;i<256;i+=64){x.fillRect(i,0,2,256);x.fillRect(0,i,256,2)}}
+ const t=new THREE.CanvasTexture(cv);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.encoding=THREE.sRGBEncoding;return t}
+const blocks=[];
+function box(w,h,d,x,y,z,c,blk=true,shadow=true){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),typeof c=='number'?M(c):c);m.position.set(x+w/2,y+h/2,z+d/2);m.castShadow=shadow;m.receiveShadow=true;scene.add(m);if(blk)blocks.push([x,z,x+w,z+d]);return m}
+// ground
+{const g=new THREE.Mesh(new THREE.PlaneGeometry(80,80),M(0x8fb573));g.rotation.x=-Math.PI/2;g.position.set(W/2,-0.02,D/2);g.receiveShadow=true;scene.add(g)}
+// floors + ceilings + labels
+const labels=[],ceil=new THREE.Group();scene.add(ceil);
+for(const r of ROOMS){const t=tex(r.f);t.repeat.set(r.w/(r.f=='wood'?1.6:1.2),r.d/(r.f=='wood'?1.6:1.2));
+ const f=new THREE.Mesh(new THREE.PlaneGeometry(r.w,r.d),new THREE.MeshStandardMaterial({map:t,roughness:.7}));f.rotation.x=-Math.PI/2;f.position.set(r.x+r.w/2,0.005,r.z+r.d/2);f.receiveShadow=true;scene.add(f);
+ const c=new THREE.Mesh(new THREE.PlaneGeometry(r.w,r.d),M(0xfbfaf7));c.rotation.x=Math.PI/2;c.position.set(r.x+r.w/2,H,r.z+r.d/2);ceil.add(c);
+ const cv=document.createElement('canvas');cv.width=320;cv.height=96;const x=cv.getContext('2d');x.fillStyle='#0f6b63ee';x.beginPath();x.roundRect?x.roundRect(4,8,312,80,40):x.rect(4,8,312,80);x.fill();x.fillStyle='#fff';x.font='bold 44px "Zen Kaku Gothic New",sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(r.n,160,50);
+ const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cv),depthTest:false}));sp.scale.set(1.7,.51,1);sp.position.set(r.x+r.w/2,H+.6,r.z+r.d/2);sp.renderOrder=9;scene.add(sp);labels.push(sp)}
+// walls
+const wallM=M(0xf3efe7),glassM=new THREE.MeshStandardMaterial({color:0xbfe3f0,transparent:true,opacity:.28,roughness:.1}),frameM=M(0x3b3b3b);
+function part(ax,c,a,b,y0,y1,mat,blk){if(b-a<=0.001)return;const L=b-a,h=y1-y0,m=new THREE.Mesh(ax=='x'?new THREE.BoxGeometry(L,h,T):new THREE.BoxGeometry(T,h,L),mat);
+ if(ax=='x')m.position.set((a+b)/2,(y0+y1)/2,c);else m.position.set(c,(y0+y1)/2,(a+b)/2);m.castShadow=mat!==glassM;m.receiveShadow=true;scene.add(m);
+ if(blk)blocks.push(ax=='x'?[a,c-T/2,b,c+T/2]:[c-T/2,a,c+T/2,b])}
+for(const [ax,c,a,b,op] of WALLS){let p=a;for(const [s,e,t] of [...op].sort((u,v)=>u[0]-v[0])){part(ax,c,p,s,0,H,wallM,true);
+ if(t=='door'||t=='open')part(ax,c,s,e,2.05,H,wallM,false);
+ else if(t=='win'){part(ax,c,s,e,0,.9,wallM,true);part(ax,c,s,e,2.0,H,wallM,false);part(ax,c,s,e,.9,2.0,glassM,false);part(ax,c,s,e,.9,.93,frameM,false)}
+ else{part(ax,c,s,e,2.15,H,wallM,false);part(ax,c,s,e,0,2.15,glassM,true);part(ax,c,(s+e)/2-.02,(s+e)/2+.02,0,2.15,frameM,false)}
+ p=e}part(ax,c,p,b,0,H,wallM,true)}
+// furniture
+const WOOD=0xb07d4f,DARK=0x4a4440,WHITE=0xf7f7f5,FAB=0x8c99a0;
+// living
+box(.9,.42,1.9,3.0,0,.75,FAB);box(.9,.4,.22,3.0,.42,.75,FAB).position.x=3.45;box(.22,.38,1.9,3.0,.42,.75,FAB,false);
+box(.6,.35,.8,4.2,0,1.3,WOOD);box(.4,.45,1.8,5.55,0,.8,DARK);box(.06,.62,1.1,5.7,.62,1.15,0x111111,false);
+{const rug=new THREE.Mesh(new THREE.PlaneGeometry(2.2,2.4),M(0xd9d2c3));rug.rotation.x=-Math.PI/2;rug.position.set(4.1,.01,1.75);rug.receiveShadow=true;scene.add(rug)}
+// dining
+box(1.6,.04,.9,1.4,.7,3.2,WOOD);for(const [x,z] of [[1.5,3.25],[2.86,3.25],[1.5,4.06],[2.86,4.06]])box(.04,.7,.04,x,0,z,WOOD,false);blocks.push([1.4,3.2,3.0,4.1]);
+for(const [x,z,bz] of [[1.6,2.7,2.7],[2.4,2.7,2.7],[1.6,4.2,4.55],[2.4,4.2,4.55]]){box(.42,.45,.42,x,0,z,WOOD,false);box(.42,.45,.05,x,.45,bz,WOOD,false)}
+for(const x of [1.8,2.6]){const cone=new THREE.Mesh(new THREE.ConeGeometry(.2,.24,24,1,true),new THREE.MeshStandardMaterial({color:0x1d1d1d,side:THREE.DoubleSide}));cone.position.set(x,1.65,3.65);scene.add(cone);
+ const cord=new THREE.Mesh(new THREE.CylinderGeometry(.006,.006,.63),M(0x111111));cord.position.set(x,2.08,3.65);scene.add(cord);
+ const bulb=new THREE.Mesh(new THREE.SphereGeometry(.05,12,8),new THREE.MeshBasicMaterial({color:0xfff2c8}));bulb.position.set(x,1.55,3.65);scene.add(bulb);
+ const pl=new THREE.PointLight(0xffd9a0,.35,4);pl.position.set(x,1.45,3.65);scene.add(pl)}
+// kitchen
+box(1.8,.9,.9,3.6,0,4.0,WHITE);box(1.8,.04,.95,3.6,.9,3.98,0x2f2f2f,false);
+box(1.7,.9,.62,3.6,0,5.32,WHITE);box(.65,1.8,.65,5.3,0,5.3,0xdadada);
+// plants
+function plant(x,z){box(.34,.36,.34,x-.17,0,z-.17,0xe8e2d8);const s=new THREE.Mesh(new THREE.SphereGeometry(.38,12,10),M(0x4f8a3c));s.position.set(x,.85,z);s.castShadow=true;scene.add(s)}
+plant(.4,.45);plant(5.6,3.2);plant(10.05,8.55);
+// rooms
+box(.95,.45,2,9.45,0,.1,0xeae6df);box(.95,.08,2,9.45,.45,.1,0x9fb7c9,false);box(1.2,.72,.6,7.3,0,.15,WOOD);box(.45,.45,.45,7.6,0,.85,DARK,false);
+box(.95,.45,2,9.45,0,3.9,0xeae6df);box(.95,.08,2,9.45,.45,3.9,0xd8b9a6,false);box(1.2,.72,.6,7.4,0,3.15,WOOD);box(.45,.45,.45,7.7,0,3.85,DARK,false);
+box(2,.45,1.6,8.4,0,6.6,0xeae6df);box(2,.1,1.6,8.4,.45,6.6,0xc9d6cf,false);box(.12,.9,1.6,10.3,0,6.6,WOOD,false);box(1,2,.6,7.2,0,6.12,WOOD);
+// wet area / entrance
+box(.45,.4,.7,.65,0,8.15,WHITE);box(.4,.35,.2,.67,.4,8.72,WHITE,false);
+box(1.8,.55,.8,2.0,0,8.12,WHITE);box(.6,.85,.75,3.3,0,6.6,WHITE);box(.05,.7,.6,3.88,1.1,6.67,0x9fc7d8,false);
+box(.4,1.0,1.8,4.1,0,6.2,WOOD);box(1.9,.15,1.2,4.05,0,6.05,0xb9b2a6,false);
+// controls
+const minis=document.getElementById('mini'),mx=minis.getContext('2d'),hint=document.getElementById('hint');
+let mode='bird',th=0.55,ph=0.9,rad=15,tgt=new THREE.Vector3(W/2,0,D/2);
+let px=4.6,pz=3.2,yaw=Math.PI/2,pitch=-0.05;const keys={};let jx=0,jy=0;
+function setMode(m){mode=m;wrap.classList.toggle('walk',m=='walk');bBird.classList.toggle('on',m=='bird');bWalk.classList.toggle('on',m=='walk');
+ ceil.visible=m=='walk';labels.forEach(l=>l.visible=m=='bird');cam.fov=m=='walk'?70:50;cam.updateProjectionMatrix();
+ hint.textContent=m=='walk'?'左のスティックで歩く・画面をなぞって見回す':'指でなぞると回転・2本指で拡大';}
+const bBird=document.getElementById('bBird'),bWalk=document.getElementById('bWalk');
+bBird.onclick=()=>setMode('bird');bWalk.onclick=()=>setMode('walk');
+document.getElementById('rooms').innerHTML=ROOMS.map((r,i)=>`<button data-i="${i}">${r.n}</button>`).join('');
+document.getElementById('rooms').onclick=e=>{const b=e.target.closest('button');if(!b)return;const r=ROOMS[b.dataset.i];
+ if(mode=='walk'){px=r.c[0];pz=r.c[1];yaw=r.y;pitch=-0.05}else{tgt.set(r.x+r.w/2,0,r.z+r.d/2);rad=Math.max(6,Math.min(rad,9))}
+ wrap.scrollIntoView({behavior:'smooth',block:'nearest'})};
+const free=(x,z)=>!blocks.some(([a,b,c,d])=>x>a-.22&&x<c+.22&&z>b-.22&&z<d+.22);
+const ptr=new Map();let pinch=0;const cv=renderer.domElement;
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);ptr.set(e.pointerId,[e.clientX,e.clientY]);if(ptr.size==2){const [a,b]=[...ptr.values()];pinch=Math.hypot(a[0]-b[0],a[1]-b[1])}});
+cv.addEventListener('pointermove',e=>{const p=ptr.get(e.pointerId);if(!p)return;const dx=e.clientX-p[0],dy=e.clientY-p[1];p[0]=e.clientX;p[1]=e.clientY;
+ if(ptr.size==2){const [a,b]=[...ptr.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(mode=='bird'&&pinch)rad=Math.min(30,Math.max(4,rad*pinch/d));pinch=d;return}
+ if(mode=='bird'){th-=dx*.008;ph=Math.min(1.45,Math.max(.15,ph-dy*.006))}else{yaw-=dx*.005;pitch=Math.min(1.2,Math.max(-1.2,pitch-dy*.004))}});
+const up=e=>{ptr.delete(e.pointerId);pinch=0};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+cv.addEventListener('wheel',e=>{e.preventDefault();if(mode=='bird')rad=Math.min(30,Math.max(4,rad*(1+e.deltaY*.001)))},{passive:false});
+addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=1});addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=0});
+const stick=document.getElementById('stick'),knob=document.getElementById('knob');
+function stk(e){const r=stick.getBoundingClientRect();let x=(e.clientX-r.left-56)/46,y=(e.clientY-r.top-56)/46;const l=Math.hypot(x,y);if(l>1){x/=l;y/=l}jx=x;jy=y;knob.style.transform=`translate(${x*36}px,${y*36}px)`}
+stick.addEventListener('pointerdown',e=>{stick.setPointerCapture(e.pointerId);stk(e)});stick.addEventListener('pointermove',e=>{if(stick.hasPointerCapture(e.pointerId))stk(e)});
+const sr=()=>{jx=jy=0;knob.style.transform=''};stick.addEventListener('pointerup',sr);stick.addEventListener('pointercancel',sr);
+minis.addEventListener('pointerdown',e=>{const r=minis.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*(W+1)-.5,z=(e.clientY-r.top)/r.height*(D+1)-.5;
+ if(mode=='walk'){if(free(x,z)){px=x;pz=z}}else tgt.set(x,0,z)});
+function drawMini(){const s=minis.width/(W+1);mx.setTransform(s,0,0,s,.5*s,.5*s);mx.clearRect(-1,-1,W+2,D+2);
+ for(const r of ROOMS){mx.fillStyle=r.f=='wood'?'#fbf3e6':'#e6ebee';mx.fillRect(r.x,r.z,r.w,r.d)}
+ mx.fillStyle='#333';for(const [a,b,c,d] of blocks)if(c-a<.2||d-b<.2)mx.fillRect(a,b,c-a,d-b);
+ mx.fillStyle='#0f6b63';if(mode=='walk'){mx.beginPath();mx.arc(px,pz,.3,0,7);mx.fill();mx.strokeStyle='#0f6b63';mx.lineWidth=.12;mx.beginPath();mx.moveTo(px,pz);mx.lineTo(px-Math.sin(yaw)*.8,pz-Math.cos(yaw)*.8);mx.stroke()}
+ else{mx.beginPath();mx.arc(tgt.x,tgt.z,.22,0,7);mx.fill()}}
+function resize(){const w=wrap.clientWidth,h=wrap.clientHeight;renderer.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix()}
+const ro=new ResizeObserver(resize);ro.observe(wrap);
+let last=performance.now();
+function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;
+ if(mode=='walk'){let f=-jy+(keys.w||keys.arrowup?1:0)-(keys.s||keys.arrowdown?1:0),s=jx+(keys.d?1:0)-(keys.a?1:0);
+  if(keys.arrowleft)yaw+=dt*1.8;if(keys.arrowright)yaw-=dt*1.8;
+  const sp=1.6*dt,fx=-Math.sin(yaw),fz=-Math.cos(yaw),nx=px+(fx*f-fz*s)*sp,nz=pz+(fz*f+fx*s)*sp;
+  if(free(nx,pz))px=nx;if(free(px,nz))pz=nz;
+  cam.position.set(px,1.5,pz);cam.rotation.set(pitch,yaw,0)}
+ else{cam.position.set(tgt.x+rad*Math.sin(ph)*Math.sin(th),rad*Math.cos(ph),tgt.z+rad*Math.sin(ph)*Math.cos(th));cam.lookAt(tgt)}
+ drawMini();renderer.render(scene,cam);requestAnimationFrame(loop)}
+setMode('bird');resize();requestAnimationFrame(loop);
+}
+}
+</script>
+</body>
+</html>
