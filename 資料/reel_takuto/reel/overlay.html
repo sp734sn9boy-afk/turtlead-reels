@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@700;900&family=Noto+Serif+JP:wght@900&display=block" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:transparent}
+body{font-family:'Noto Sans JP',sans-serif;color:#fff}
+.o{position:absolute;left:0;right:0;text-align:center;opacity:0}
+/* 原稿の「迅速対応！」風：極太ゴシック・ピンク・白フチ・黒影 */
+.pk{font-weight:900;color:#ff2e9a;-webkit-text-stroke:14px #fff;paint-order:stroke fill;text-shadow:0 10px 0 rgba(0,0,0,.55);line-height:1.12;letter-spacing:2px}
+#ai{top:28px;left:auto;right:26px;text-align:right;font-size:22px;font-weight:700;color:rgba(255,255,255,.9);text-shadow:0 1px 3px #000}
+#h1{top:1290px;font-size:118px}
+#svc{top:96px;left:40px;right:40px;background:rgba(35,31,32,.9);border-top:12px solid #f589c0;border-bottom:12px solid #f589c0;padding:18px 0 22px}
+#svc .t{font-weight:900;font-size:58px;color:#ff2e9a;line-height:1.25}
+#svc .row{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 16px;margin-top:12px;padding:0 20px}
+#svc .row span{font-weight:900;font-size:46px;background:#fff;color:#231f20;padding:2px 20px;border-radius:10px}
+#q{top:1230px;font-size:150px}
+#cta{top:70px;left:40px;right:40px;background:#231f20;border-radius:28px;padding:22px 0 26px;box-shadow:0 14px 0 rgba(0,0,0,.35)}
+#cta .bar{height:16px;background:#f589c0;margin:0 40px}
+#cta .mm{display:flex;align-items:center;justify-content:center;gap:22px;margin:16px 0 6px}
+#cta .mm b{font-weight:900;font-size:128px;color:#ff1493;line-height:1.05}
+#cta .mm i{display:block;width:170px;height:96px;background:#ff1493;transform:skewX(-8deg)}
+#cta .ta{font-weight:900;font-size:40px;color:#f9a8d4;margin-bottom:14px}
+#cta img{width:860px;display:block;margin:14px auto 4px}
+#cta .sd{display:inline-block;font-weight:900;font-size:34px;background:#ff1493;color:#231f20;padding:4px 30px;border-radius:30px;transform:skewX(-6deg)}
+#cta .tl{font-family:'Noto Serif JP',serif;font-weight:900;font-size:120px;line-height:1.15;margin-top:8px}
+.cap{position:absolute;left:30px;right:30px;top:1700px;text-align:center;opacity:0}
+.cap span{display:inline-block;white-space:nowrap;background:rgba(35,31,32,.85);border:4px solid #ff2e9a;font-weight:900;font-size:52px;line-height:1.3;padding:8px 30px;border-radius:18px}
+.cap span b{color:#ff6cb8}
+</style></head><body>
+<div class="o" id="ai" style="opacity:1">イメージ映像（AIで作成）</div>
+<div class="o pk" id="h1">その外壁、<br>色あせてない？</div>
+<div class="o" id="svc"><div class="t">外壁も屋根も、匠塗におまかせ！</div>
+ <div class="row"><span>外壁塗装</span><span>屋根塗装</span><span>雨樋取り替え</span><span>コーキング</span><span>防水工事</span></div></div>
+<div class="o pk" id="q">迅速対応！<br>綺麗！</div>
+<div class="o" id="cta"><div class="bar"></div>
+ <div class="mm"><b>見積無料</b><i></i></div>
+ <div class="ta">他社の見積もりをお持ち頂いても大歓迎です！</div>
+ <div class="bar"></div>
+ <img src="logo.png">
+ <div class="sd">どんな小さな事でもお気軽にご相談ください！</div>
+ <div class="tl">090-8839-2538</div></div>
+<div class="cap" id="c1"><span>その外壁、<b>色あせてない？</b></span></div>
+<div class="cap" id="c2"><span>外壁も屋根も、<b>匠塗</b>におまかせ！</span></div>
+<div class="cap" id="c3"><span><b>迅速対応</b>で、きれいに仕上げるよ！</span></div>
+<div class="cap" id="c4"><span><b>見積無料！</b>気軽に電話してね！</span></div>
+<script>
+const pop=[{opacity:0,transform:'scale(1.5)'},{opacity:1,transform:'scale(1)',offset:.08},{opacity:1,transform:'scale(1)',offset:.94},{opacity:0,transform:'scale(1)'}];
+const fade=[{opacity:0,transform:'translateY(-40px)'},{opacity:1,transform:'none',offset:.08},{opacity:1,transform:'none',offset:.95},{opacity:0,transform:'none'}];
+function A(id,kf,s,e){document.getElementById(id).animate(kf,{duration:(e-s)*1000,delay:s*1000,fill:'forwards',easing:'linear'})}
+A('h1',pop,0.25,2.95); A('svc',fade,3.1,7.95); A('q',pop,8.2,11.45);
+document.querySelectorAll('#svc .row span').forEach((el,k)=>el.animate([{transform:'scale(0)'},{transform:'scale(1.15)',offset:.6},{transform:'scale(1)'}],{duration:350,delay:3500+k*300,fill:'both'}));
+document.getElementById('cta').animate([{opacity:0,transform:'translateY(-80px)'},{opacity:1,transform:'none'}],{duration:450,delay:11600,fill:'forwards',easing:'cubic-bezier(.2,1.4,.4,1)'});
+[['c1',0.3,2.9],['c2',3.4,7.9],['c3',8.25,11.45],['c4',11.85,15.6]].forEach(([i,s,e])=>A(i,[{opacity:0},{opacity:1,offset:.05},{opacity:1,offset:.95},{opacity:0}],s,e));
+window.seek=t=>{document.getAnimations().forEach(a=>{a.pause();a.currentTime=t*1000});};
+</script></body></html>
