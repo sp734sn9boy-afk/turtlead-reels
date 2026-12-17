@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>間取り図から3Dの家（試作）</title>
-<meta name="claude:search" content="架空の間取り図（LDK・洋室2つ・主寝室・水回り）を3Dの家にした試作ページ。上から見回したり、家の中を歩いて部屋を見て回れる。スマホはスティックで移動、指でなぞって見回す。3D内覧、ウォークスルー、住宅パースのような見本。">
+<meta name="claude:search" content="架空の間取り図（LDK・洋室2つ・主寝室・水回り）を3Dの家にした試作ページ。上から見回したり、家の中を歩いて部屋を見て回れる。リビングを写真のようにした完成イメージ画像も載っている。スマホはスティックで移動、指でなぞって見回す。3D内覧、ウォークスルー、住宅パースのような見本。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -37,6 +37,7 @@ h2{font-size:22px;line-height:1.2;margin:0 0 10px}
 ol{margin:0;padding-left:1.4em}li{margin:4px 0}
 .ok{color:var(--teal);font-weight:700}
 small{display:block;font-size:13px;opacity:.75;margin-top:8px}
+.photo{max-width:1000px;margin:0 auto;padding:24px 16px 0}.photo figure{margin:0}.photo img{width:100%;height:auto;display:block;border-radius:10px}.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:16px;align-items:center;margin-top:14px}.pair figcaption{font-size:13px;opacity:.75;margin-top:4px}@media(max-width:600px){.pair{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -53,6 +54,13 @@ small{display:block;font-size:13px;opacity:.75;margin-top:8px}
 <div id="hint">指でなぞると回転・2本指で拡大</div>
 </div>
 <div class="rooms" id="rooms"></div>
+<section class="photo">
+<h2>写真のような完成イメージ（リビング）</h2>
+<figure><img src="photo.jpg" alt="リビング・ダイニングの完成イメージ。木の床、食卓と椅子4脚、黒い照明2つ、庭が見える大きな窓"></figure>
+<div class="pair"><figure><img src="render3d.jpg" alt="元の3D画面"><figcaption>元の3D画面</figcaption></figure>
+<p>3D画面の配置（窓・ドア・食卓と椅子4脚・照明2つ・キッチンカウンター）を保ったまま、写真のような見た目にしました。右下の観葉植物は消えています。</p></div>
+<small>AIで作ったイメージ画像です。実在の家ではありません。</small>
+</section>
 <main>
 <section>
 <h2>元の間取り図（架空）</h2>
