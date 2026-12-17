@@ -56,7 +56,7 @@ AI活用サポート・AI顧問：https://www.turtle-ad.com/ai/
 
 TYPES = {
     # min/max は本編（宣伝カードの前まで）の秒数。最後の部分（宣伝・問い合わせ・しめ 約12〜14秒）は別
-    "weekday":  {"program": "今日のAIニュース",          "icon": "AI", "min": 30, "max": 45},
+    "weekday":  {"program": "今日のAIニュース",          "icon": "AI", "min": 15, "max": 25},   # 2026-12-18 オーナー「伸びない対策」：掛け合い（約25秒・約10倍見られる）に合わせて短く（前は30〜45）
     "saturday": {"program": "AIで仕事が楽になった実例",  "icon": "例", "min": 30, "max": 45},
     "sunday":   {"program": "今週のまとめ",              "icon": "週", "min": 30, "max": 90},
     "greeting": {"program": "チャンネル開設のごあいさつ", "icon": "初", "min": 30, "max": 45},  # 全体の長さ
@@ -991,12 +991,13 @@ def _build(sc, OUT, variant, PROJ, V):
               "    .wbar { position:absolute; left:0; top:-400px; width:900px; height:2720px; }")
 
     # --- つかみ（hook.punch）：AIニュースの表紙にもなる場面
+    # 2026-12-18 オーナー「冒頭がちゃんとしてないと伸びない」：1コマ目から文字・顔・吹き出しが全部見える形にする（YouTubeが1コマ目を一覧の絵に使うことがあり、前は背景だけだった）。飛び込みは小さな弾みだけ
     # 2026-12-06 決定「答えを先に、ドーンと」／2026-12-09 オーナー要望「掛け合い動画（黄色の放射線）と区別がつくように色を変える。
     #   AIの方はもう少しおふざけでいい。サムネに変化を」→ 曜日ごとに色を変えた斜めのしま模様＋「AIニュース」のシール＋タートルのつっこみ吹き出し
     PUNCH_END = 0
     if punch:
         pc = scenes[0]["beats"][0]["chunks"][0]
-        PUNCH_END = round(max(pc["e"] + 0.3, 2.2), 3)
+        PUNCH_END = round(max(pc["e"] + 0.3, 3.5), 3)   # 2026-12-18：つかみの大きな文字を長く残す（前は2.2秒。掛け合い動画は約5秒残っていて約10倍見られている）
         THEMES = [  # 曜日（月〜日）ごと。黄色（掛け合い動画の色）は使わない
             ("#1ec8e8", "#12a6c9", "#ffe14d"), ("#ff6fae", "#ff4b95", "#fff35c"), ("#3ed98a", "#1fbd70", "#fff35c"),
             ("#9b7bff", "#7b58f2", "#ffe14d"), ("#ff7a52", "#f45a32", "#fff35c"), ("#2fd1c0", "#16b2a2", "#ffe14d"),
@@ -1026,16 +1027,16 @@ def _build(sc, OUT, variant, PROJ, V):
       {f'<div id="p-bub" data-layout-allow-overlap style="font-size:{bsz}px;">{bubble}</div>' if bubble else ''}
     </div>""",
             "\n".join([f'    tl.fromTo("#p-rays", {{x:0}}, {{x:-170, duration:{PUNCH_END:.3f}, ease:"none"}}, 0);',
-                       '    tl.fromTo("#p-kick", {scale:2.4, rotation:-30, opacity:0}, {scale:1, rotation:-7, opacity:1, duration:0.3, ease:"back.out(2.2)"}, 0.05);',
-                       '    tl.fromTo("#p-head", {scale:0.2, rotation:40, y:300}, {scale:1, rotation:-10, y:0, duration:0.32, ease:"back.out(2.2)"}, 0.12);',
+                       '    tl.fromTo("#p-kick", {scale:1.15, rotation:-7, opacity:1}, {scale:1, rotation:-7, opacity:1, duration:0.3, ease:"back.out(2.2)"}, 0);',
+                       '    tl.fromTo("#p-head", {scale:0.85, rotation:-4, y:40}, {scale:1, rotation:-10, y:0, duration:0.32, ease:"back.out(2.2)"}, 0);',
                        f'    tl.to("#p-head", {{x:14, duration:0.05, yoyo:true, repeat:{max(1, int((PUNCH_END - 0.7) / 0.05) - 1)}, ease:"none"}}, 0.5);',
-                       f'    tl.fromTo("#p-burst", {{scale:0.3, opacity:0}}, {{scale:1, opacity:1, duration:0.3, ease:"power3.out"}}, 0.12);',
+                       f'    tl.fromTo("#p-burst", {{scale:0.8, opacity:1}}, {{scale:1, opacity:1, duration:0.3, ease:"power3.out"}}, 0);',
                        f'    tl.fromTo("#p-burst", {{rotation:0}}, {{rotation:30, duration:{PUNCH_END:.3f}, ease:"none"}}, 0);',
-                       '    tl.fromTo("#p-mark", {scale:0, rotation:-40}, {scale:1, rotation:12, duration:0.25, ease:"back.out(3)"}, 0.38);']
-                      + [f'    tl.fromTo("#pl{k}", {{scale:2.6, opacity:0}}, {{scale:1, opacity:1, duration:0.28, ease:"back.out(1.6)"}}, {0.02 + 0.12 * k:.3f});' for k in range(len(plines))]
-                      + ([f'    tl.fromTo("#p-bub", {{scale:0, rotation:-20}}, {{scale:1, rotation:-4, duration:0.3, ease:"back.out(2.5)"}}, {0.35 + 0.12 * len(plines):.3f});'] if bubble else [])
-                      + (['    tl.fromTo("#p-pre", {x:-300, opacity:0}, {x:0, opacity:1, duration:0.25, ease:"back.out(2)"}, 0.0);'] if pre else [])
-                      + [f'    tl.to("#p-text", {{scale:1.04, duration:0.12, yoyo:true, repeat:1, ease:"power1.inOut"}}, {0.4 + 0.12 * len(plines):.3f});',
+                       '    tl.fromTo("#p-mark", {scale:0.7, rotation:0}, {scale:1, rotation:12, duration:0.25, ease:"back.out(3)"}, 0);']
+                      + [f'    tl.fromTo("#pl{k}", {{scale:1.18, opacity:1}}, {{scale:1, opacity:1, duration:0.28, ease:"back.out(1.6)"}}, {0.04 * k:.3f});' for k in range(len(plines))]
+                      + ([f'    tl.fromTo("#p-bub", {{scale:0.85, rotation:-4}}, {{scale:1, rotation:-4, duration:0.3, ease:"back.out(2.5)"}}, 0);'] if bubble else [])
+                      + (['    tl.fromTo("#p-pre", {x:-30, opacity:1}, {x:0, opacity:1, duration:0.25, ease:"back.out(2)"}, 0.0);'] if pre else [])
+                      + [f'    tl.to("#p-text", {{scale:1.04, duration:0.12, yoyo:true, repeat:1, ease:"power1.inOut"}}, 0.35);',
                          f'    tl.to("#p-bg", {{opacity:0, scale:1.08, duration:0.22, ease:"power2.in"}}, {PUNCH_END - 0.22:.3f});']),
             f"""    #p-bg {{ background:{c1}; overflow:hidden; }}
     #p-rays {{ position:absolute; left:-400px; top:-400px; width:2100px; height:2800px;
