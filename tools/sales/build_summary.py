@@ -195,7 +195,9 @@ def build(src_dir, out_path, fy_start, today):
     recs = []
     books = []
     contracts_found = False
-    for p in sorted(glob.glob(os.path.join(src_dir, "*.xlsx"))):
+    # 日報のフォルダはいくつでも（「:」でつなぐ）。2027年の号の日報も、契約日で今期に入るものは数える。
+    paths = sorted(p for d in src_dir.split(os.pathsep) if d for p in glob.glob(os.path.join(d, "*.xlsx")))
+    for p in paths:
         base = os.path.basename(p)
         if base.startswith("~$") or "売上まとめ" in base or os.path.splitext(base)[0] in SKIP_BOOKS:
             continue

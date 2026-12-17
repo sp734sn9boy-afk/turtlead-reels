@@ -73,9 +73,10 @@ def main(shuukei, folder, out):
     a = read_shuukei(shuukei)
     issues = []
     b = []
-    for f in sorted(os.listdir(folder)):
+    files = sorted((f, d) for d in folder.split(os.pathsep) if d for f in os.listdir(d))
+    for f, d in files:
         if f.endswith(".xlsx") and "売上まとめ" not in f and "契約一覧" not in f and not f.startswith("★") and f[:-5] not in SKIP_BOOKS:
-            rows = read_nippo(os.path.join(folder, f), issues, FY_START)
+            rows = read_nippo(os.path.join(d, f), issues, FY_START)
             if rows:
                 b += [x for x in rows if x["amount"]]
     lo = min(x["date"] for x in a)
