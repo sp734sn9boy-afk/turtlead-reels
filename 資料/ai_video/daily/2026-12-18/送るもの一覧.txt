@@ -1,7 +1,7 @@
 # 2026-12-18 送るもの一覧（AI動画編集部）
 
-- turtle_ai_2026-12-18_youtube.mp4 18.8MB … 動画（YouTube用）
-- turtle_ai_2026-12-18_insta_tiktok.mp4 18.8MB … 動画（Instagramリール用）
+- turtle_ai_2026-12-18_youtube.mp4 18.5MB … 動画（YouTube用）
+- turtle_ai_2026-12-18_insta_tiktok.mp4 18.5MB … 動画（Instagramリール用）
 - 概要欄_youtube.txt  … YouTube：1行目がタイトル、3行目からが概要欄
 - キャプション_instagram.txt  … Instagramリール：そのまま貼る（リンクは貼らない。プロフィールのリンクへ案内）
 - 表紙.jpg  … 表紙（YouTubeのサムネ・Instagramのカバーと同じ1.5秒の場面）
