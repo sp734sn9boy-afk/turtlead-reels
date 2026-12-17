@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&family=Shippori+Mincho+B1:wght@700;800&display=block" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:transparent}
+body{font-family:'Noto Sans JP',sans-serif;color:#fff}
+.o{position:absolute;left:0;right:0;text-align:center;opacity:0}
+.big{font-family:'Shippori Mincho B1';font-weight:800;line-height:1.1;text-shadow:0 0 18px rgba(0,0,0,.55),0 6px 0 rgba(0,0,0,.45)}
+#h1{top:150px;font-size:120px}
+#h2{top:290px;font-size:180px;color:#e6f2ff}
+#t1{top:120px;font-size:96px}
+#t1 em{font-style:normal;color:#f3d58a}
+.pills{top:370px;display:flex;justify-content:center;gap:28px}
+.pill{background:rgba(255,250,240,.94);border:3px solid #c79a3a;color:#3a2a10;border-radius:26px;padding:8px 10px 12px;text-align:center;box-shadow:0 10px 0 rgba(0,0,0,.25)}
+.pill .v{font-family:'Shippori Mincho B1';font-weight:800;font-size:78px;line-height:1.05;color:#a8823a}
+.pill .k{font-weight:900;font-size:34px;color:#3a2a10}
+.pill .s{font-weight:700;font-size:24px;color:#6b5a3a}
+#fn{top:1590px;font-size:24px;font-weight:700;text-shadow:0 2px 4px #000}
+#brand{top:110px}
+#brand .k{font-weight:900;font-size:54px;text-shadow:0 3px 8px rgba(0,0,0,.7)}
+#brand .e{font-family:'Shippori Mincho B1';font-weight:800;font-size:150px;letter-spacing:22px;line-height:1.1;text-shadow:0 4px 14px rgba(0,0,0,.6)}
+#brand .j{display:inline-block;margin-top:10px;font-weight:900;font-size:40px;background:rgba(0,0,0,.55);padding:6px 24px;border-radius:12px}
+#brand .j b{color:#ffd23f}
+#cta{top:56px;left:60px;right:60px;background:rgba(31,42,68,.92);border:4px solid #c79a3a;border-radius:36px;padding:16px 0 18px}
+#cta .a{font-family:'Shippori Mincho B1';font-weight:800;font-size:36px;letter-spacing:8px;color:#e8c07a}
+#cta .b{font-family:'Shippori Mincho B1';font-weight:800;font-size:64px;line-height:1.2}
+#cta .c{display:inline-block;font-family:'Shippori Mincho B1';font-weight:800;font-size:42px;background:#b8924a;color:#fff;padding:2px 24px;border-radius:12px;margin:6px 0}
+#cta .d{font-weight:700;font-size:30px;color:#dfe7f2}
+#cta .f{margin-top:10px;font-weight:900;font-size:30px;color:#e8c07a}
+#cta .n{font-family:'Shippori Mincho B1';font-weight:800;font-size:88px;line-height:1.05}
+#ai{top:28px;left:auto;right:26px;text-align:right;font-size:22px;font-weight:700;color:rgba(255,255,255,.85);text-shadow:0 1px 3px #000}
+.cap{position:absolute;left:30px;right:30px;top:1690px;text-align:center;opacity:0}
+.cap span{display:inline-block;white-space:nowrap;background:rgba(20,24,36,.72);font-weight:700;font-size:50px;line-height:1.3;padding:10px 28px;border-radius:18px}
+.cap span b{color:#f3d58a}
+.cap.her span{background:rgba(255,255,255,.92);color:#8a3b12}
+#h0{top:110px}#h0 .er{font-family:'Shippori Mincho B1';font-weight:800;font-size:64px;letter-spacing:18px;color:#f3d58a;text-shadow:0 2px 10px rgba(0,0,0,.6)}#h0 .sub{font-weight:700;font-size:30px;text-shadow:0 2px 6px #000}
+#h1{top:250px;font-size:112px}#h1 em,#t1 em,#t2 em{font-style:normal;color:#f3d58a}
+#t1{top:110px;font-size:80px}#t2{top:100px;left:70px;right:70px;font-size:72px;background:rgba(20,24,36,.62);border-radius:24px;padding:14px 0 18px}
+#jw{top:330px}#jw span{display:inline-block;font-weight:900;font-size:44px;background:rgba(20,24,36,.7);padding:8px 26px;border-radius:14px}#jw b{color:#f3d58a}
+#fn1{top:1610px;font-size:24px;font-weight:700;text-shadow:0 2px 4px #000}
+.pills{top:1120px;display:grid;grid-template-columns:1fr 1fr;gap:18px;left:110px;right:110px}
+.pill .v small{font-size:30px}
+#grad{position:absolute;left:0;right:0;top:0;height:720px;background:linear-gradient(rgba(10,14,24,.62),rgba(10,14,24,.38) 60%,rgba(10,14,24,0));opacity:1}
+#t1{background:rgba(20,24,36,.55);left:60px;right:60px;border-radius:24px;padding:10px 0 16px}
+.pills{top:260px;display:flex;justify-content:center;gap:14px;left:30px;right:30px;grid-template-columns:none}
+.pill{padding:6px 6px 10px;min-width:232px}
+.pill .v{font-size:60px}.pill .k{font-size:30px}.pill .s{font-size:22px}.pill .v small{font-size:22px}
+</style></head><body>
+<div class="o" id="grad"></div>
+<div class="o" id="ai" style="opacity:1">イメージ映像（AIで作成）</div>
+<div class="o" id="h0"><div class="er">ERBEN</div><div class="sub">鹿児島の注文住宅</div></div>
+<div class="o big" id="h1">品質と性能の<br><em>新基準。</em></div>
+<div class="o big" id="t1">見えないところに、<br><em>本当の価値がある。</em></div>
+<div class="o" id="jw"><span>家の「骨格」に <b>JWOOD</b> を標準採用</span></div>
+<div class="o" id="fn1">JWOOD（構造用LVL）は株式会社ウッドワンの商標です。</div>
+<div class="o big" id="t2">冬も、家じゅうが<em>暖かい</em></div>
+<div class="o pills" id="pl">
+ <div class="pill" id="p1"><div class="k">断熱</div><div class="v">等級7</div><div class="s">最高等級</div></div>
+ <div class="pill" id="p2"><div class="k">すき間</div><div class="v">0.17<small>cm²/m²</small></div><div class="s">C値（実測）</div></div>
+ <div class="pill" id="p3"><div class="k">耐震</div><div class="v">等級3</div><div class="s">最高等級</div></div>
+ <div class="pill" id="p4"><div class="k">省エネ</div><div class="v">等級8</div><div class="s">最高等級</div></div>
+</div>
+<div class="o" id="fn">2026年 ERBEN実物件の値。数値は建物・プランにより異なります。</div>
+<div class="o" id="cta"><div class="a">OPEN HOUSE</div><div class="b">桜ケ丘モデルハウス</div><div class="c">見学 受付中</div><div class="d">10:00〜16:00（水曜定休）</div><div class="f">見学のご予約　フリーダイヤル</div><div class="n">0120-888-194</div></div>
+<div class="cap her" id="c1"><span>ようこそ、ERBENへ。</span></div>
+<div class="cap" id="c2"><span>見えないところに、<b>本当の価値</b>がある。</span></div>
+<div class="cap" id="c3"><span>骨格に、<b>JWOOD</b>を標準採用。</span></div>
+<div class="cap" id="c4"><span>冬も、<b>家じゅうが暖かい</b>。</span></div>
+<div class="cap her" id="c5"><span>桜ケ丘モデルハウスで、待ってます！</span></div>
+<script>
+const pop=[{opacity:0,transform:'scale(1.4)'},{opacity:1,transform:'scale(1)',offset:.1},{opacity:1,transform:'scale(1)',offset:.93},{opacity:0,transform:'scale(1)'}];
+const fade=[{opacity:0,transform:'translateY(30px)'},{opacity:1,transform:'none',offset:.1},{opacity:1,transform:'none',offset:.94},{opacity:0,transform:'none'}];
+function A(id,kf,s,e){document.getElementById(id).animate(kf,{duration:(e-s)*1000,delay:s*1000,fill:'both',easing:'linear'})}
+A('h0',fade,0.1,3.0); A('h1',pop,0.4,3.0);
+A('t1',fade,3.1,8.0); A('jw',fade,5.5,8.0); A('fn1',fade,5.5,8.0);
+A('t2',fade,8.1,11.5); A('pl',fade,8.4,11.5); A('fn',fade,8.4,11.5);
+['p1','p2','p3','p4'].forEach((id,k)=>document.getElementById(id).animate([{transform:'scale(0)'},{transform:'scale(1.12)',offset:.6},{transform:'scale(1)'}],{duration:400,delay:8500+k*280,fill:'both'}));
+document.getElementById('cta').animate([{opacity:0,transform:'translateY(-60px)'},{opacity:1,transform:'none'}],{duration:450,delay:11700,fill:'both',easing:'cubic-bezier(.2,1.4,.4,1)'});
+[['c1',0.55,2.95],['c2',3.15,5.4],['c3',5.45,8.0],['c4',8.35,11.4],['c5',12.35,15.6]].forEach(([i,s,e])=>A(i,[{opacity:0},{opacity:1,offset:.05},{opacity:1,offset:.95},{opacity:0}],s,e));
+window.seek=t=>{document.getAnimations().forEach(a=>{a.pause();a.currentTime=t*1000});};
+</script></body></html>
