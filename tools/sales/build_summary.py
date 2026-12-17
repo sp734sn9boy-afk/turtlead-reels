@@ -222,8 +222,13 @@ def build(src_dir, out_path, fy_start, today):
     for r in recs:
         if r["date"] and r["book"] != "月額・顧問の契約一覧" and r["amount"]:
             seen[(r["company"], r["amount"], r["date"])].append(r["book"])
+    # 代表が「両方とも正しい」と確かめたものは、外のJSON（OK_DUPLICATES_JSON：[[会社, 金額, "YYYY-MM-DD"], ...]）に置いて出さない
+    ok = set()
+    if os.environ.get("OK_DUPLICATES_JSON") and os.path.exists(os.environ["OK_DUPLICATES_JSON"]):
+        import json
+        ok = {(c, float(a), str(d)) for c, a, d in json.load(open(os.environ["OK_DUPLICATES_JSON"], encoding="utf-8"))}
     for (co, am, d), bk in seen.items():
-        if len(set(bk)) > 1:
+        if len(set(bk)) > 1 and (co, float(am), d.isoformat()) not in ok:
             issues.append(("、".join(sorted(set(bk))), f"{co} {am:,.0f}円（契約日{d:%Y/%m/%d}）が両方に入っています。二重に数えていないか確認してください"))
     for r in recs:
         if r["date"] and r["book"] != "月額・顧問の契約一覧" and r["date"] > today + dt.timedelta(days=31):
