@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<title>株式会社一栄工務店 マイタウンガイド1P D案（校正用・A4 210×297mm 塗り足しなし）</title>
+<!-- 写真・ロゴ：一栄工務店 見本HP /demo/ichiei/img/ のもの（katawaku-curve.jpg・dam-scaffold.jpg＝一栄の実際の現場写真、logo-full-ink.png・logo-en-ink.png＝お客さまのロゴ）
+     フォント：Google Fonts（Anton＝巨大数字、Oswald＝電話・英字、Noto Sans JP＝本文、Dela Gothic One＝見出し） / QR：python qrcode で作成 -->
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@500;600;700&family=Noto+Sans+JP:wght@500;700;900&family=Dela+Gothic+One&display=swap" rel="stylesheet">
+<style>
+@page{size:210mm 297mm;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:210mm;height:297mm;background:#0b0c0e}
+body{font-family:"Noto Sans JP",sans-serif;color:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+:root{--ki:#ffd400;--kuro:#0b0c0e}
+.page{position:relative;width:210mm;height:297mm;overflow:hidden;background:var(--kuro)}
+.abs{position:absolute}
+.gin{background:linear-gradient(175deg,#ffffff 0%,#f1f3f5 30%,#9ea6af 52%,#e9ecef 70%,#aab1b9 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.anton{font-family:Anton,sans-serif;line-height:.82;white-space:nowrap}
+
+/* ===== 上の数字ゾーン（全体を斜めに） ===== */
+.tilt{position:absolute;left:-20mm;top:-6mm;width:250mm;height:190mm;transform:rotate(-8deg);transform-origin:50% 50%}
+/* 写真の窓（斜めの帯） */
+.win{position:absolute;overflow:hidden}
+.win img{width:100%;height:100%;object-fit:cover;filter:contrast(1.08) saturate(1.05)}
+.w1{left:0;top:62mm;width:250mm;height:56mm}
+.w1 img{object-position:40% 55%}
+.w2{left:0;top:124mm;width:150mm;height:52mm}
+.w2 img{object-position:50% 40%}
+.w1::after,.w2::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,12,14,.0) 60%,rgba(11,12,14,.35))}
+
+.n2014{left:24mm;top:9mm;font-size:62mm}
+.n2014 .lab{position:absolute;left:100%;top:3mm;margin-left:4mm;font-family:"Noto Sans JP";font-weight:900;font-size:11mm;line-height:1.05;color:var(--kuro);background:var(--ki);padding:2mm 3mm;letter-spacing:.04em}
+.n2014 .lab small{display:block;font-size:4.2mm;font-weight:700;letter-spacing:.05em}
+
+.n21{right:44mm;top:50mm;font-size:96mm;text-align:right;filter:drop-shadow(0 1.2mm 2.4mm rgba(0,0,0,.55))}
+.n21 .pre,.n21 .suf{font-family:"Dela Gothic One";font-size:17mm;line-height:1;color:#fff;-webkit-text-fill-color:#fff}
+.n21 .pre{position:absolute;left:-17mm;bottom:7mm}
+.n21 .suf{position:absolute;right:-19mm;bottom:7mm}
+.n21 .cap{position:absolute;right:-17mm;top:2mm;font-family:"Noto Sans JP";font-weight:900;font-size:6mm;letter-spacing:.1em;color:var(--kuro);background:var(--ki);padding:.8mm 2.4mm;-webkit-text-fill-color:var(--kuro)}
+
+.n3{left:156mm;top:110mm;font-size:100mm;color:transparent;-webkit-text-stroke:1.1mm #fff}
+.n3 .suf{position:absolute;left:100%;bottom:6mm;margin-left:2mm;writing-mode:vertical-rl;font-family:"Dela Gothic One";font-size:16mm;line-height:1;-webkit-text-stroke:0;color:#fff;white-space:nowrap}
+.n3 .det{position:absolute;right:100%;bottom:8mm;margin-right:3mm;background:rgba(11,12,14,.82);padding:1.6mm 3mm;border-left:1.2mm solid var(--ki);font-family:"Noto Sans JP";font-weight:700;font-size:4.2mm;line-height:1.5;-webkit-text-stroke:0;color:#fff;white-space:nowrap}
+
+
+.three{left:141mm;top:115mm;width:76mm;height:84mm;transform:rotate(-8deg);transform-origin:0 0;z-index:5}
+.three .num{position:absolute;left:0;top:0;font-size:90mm;color:#fff;-webkit-text-stroke:.6mm var(--kuro);paint-order:stroke fill;filter:drop-shadow(0 1.4mm 2.4mm rgba(0,0,0,.6))}
+.three .kyo{position:absolute;left:40mm;top:28mm;font-family:"Dela Gothic One";font-size:14mm;line-height:1;writing-mode:vertical-rl;color:#fff;background:var(--kuro);padding:2mm 1.4mm}
+.three .det{position:absolute;left:-14mm;top:82mm;font-weight:700;font-size:3.6mm;white-space:nowrap;color:var(--kuro);background:#fff;padding:.6mm 2mm}
+/* 左上のロゴ */
+.logo{left:9mm;top:8mm;width:54mm;filter:invert(1)}
+.area{right:9mm;top:9mm;text-align:right;font-weight:900;font-size:4.4mm;letter-spacing:.12em;line-height:1.55}
+.area b{color:var(--ki)}
+
+/* ===== 黄色の斜め帯（求人） ===== */
+.band{left:-12mm;top:166mm;width:236mm;height:27mm;background:var(--ki);transform:rotate(-8deg);transform-origin:0 0;display:flex;align-items:center;padding-left:16mm;box-shadow:0 1.5mm 3mm rgba(0,0,0,.5)}
+.band .t{font-family:"Dela Gothic One";font-size:11mm;color:var(--kuro);letter-spacing:.01em;white-space:nowrap}
+.band .t small{font-size:8mm}
+
+/* ===== 求人の中身 ===== */
+.recruit{left:9mm;top:197mm;width:192mm}
+.jobs{display:flex;gap:2.4mm}
+.jobs span{flex:1;text-align:center;font-weight:900;font-size:8.4mm;letter-spacing:.02em;border:.5mm solid #fff;padding:1.4mm 0;white-space:nowrap}
+.ok{display:flex;gap:3mm;margin-top:3.2mm;align-items:stretch}
+.ok .big{background:#fff;color:var(--kuro);font-weight:900;font-size:9.4mm;padding:1.2mm 4mm;white-space:nowrap;transform:skewX(-10deg)}
+.ok .big em{font-style:normal;color:var(--kuro);border-bottom:1.4mm solid var(--ki)}
+.ok .big > span{display:inline-block;transform:skewX(10deg)}
+.ok .side{font-weight:900;font-size:5.4mm;line-height:1.45;white-space:nowrap}
+.ok .side .y{color:var(--ki)}
+
+/* キャッチ */
+.catch{left:9mm;top:236mm;font-family:"Dela Gothic One";font-size:6.6mm;line-height:1.25;white-space:nowrap}
+.catch .en{display:block;font-family:Oswald;font-weight:600;font-size:3.4mm;letter-spacing:.28em;color:#aeb5bd;margin-top:1.2mm}
+
+/* ===== 連絡先 ===== */
+.foot{left:0;top:251mm;width:210mm;height:46mm;background:#16181b;border-top:.9mm solid var(--ki)}
+.flogo{left:9mm;top:4mm;width:52mm;filter:invert(1)}
+.tel{left:66mm;top:3.6mm;font-family:Oswald;font-weight:700;font-size:11.4mm;line-height:1;letter-spacing:.01em;white-space:nowrap}
+.tel small{font-size:5.4mm;margin-right:1.2mm;color:var(--ki)}
+.fax{left:67mm;top:17.4mm;font-family:Oswald;font-weight:500;font-size:5.4mm;white-space:nowrap;color:#d9dde1}
+.fax small{font-size:3.6mm;margin-right:1mm}
+.addr{left:9mm;top:27.6mm;font-size:3.3mm;line-height:1.55;font-weight:500;color:#e3e6e9}
+.addr dl{display:grid;grid-template-columns:auto auto;column-gap:2mm}
+.addr dt{font-weight:700;color:var(--kuro);background:#d7dbe0;padding:0 1.4mm;font-size:2.9mm;align-self:center;text-align:center}
+.lic{left:9mm;top:41.6mm;font-size:2.7mm;color:#aab1b8}
+.addr2{left:106mm;top:27.6mm}
+.addrs{left:9mm;top:28.2mm;width:140mm;display:grid;grid-template-columns:1fr 1fr 1.15fr;column-gap:3mm;font-size:3.05mm;font-weight:500;color:#e3e6e9;line-height:1.35;white-space:nowrap}
+.addrs b{display:inline-block;font-weight:700;color:var(--kuro);background:#d7dbe0;padding:0 1.4mm;font-size:2.8mm;margin-bottom:.8mm}
+.addrs div{display:flex;flex-direction:column;align-items:flex-start}
+.qr{top:4mm;text-align:center;font-size:2.8mm;font-weight:700;color:#e3e6e9}
+.qr img{display:block;width:22mm;height:22mm;background:#fff;margin-bottom:.8mm}
+.qr1{left:154mm}.qr2{left:179mm}
+</style></head>
+<body><div class="page">
+
+<div class="tilt">
+  <div class="win w1"><img src="katawaku-curve.jpg" alt=""></div>
+  <div class="win w2"><img src="dam-scaffold.jpg" alt=""></div>
+  <div class="abs anton gin n2014">2014<div class="lab">創業<small>平成26年</small></div></div>
+  <div class="abs anton gin n21"><span class="pre">約</span>21<span class="suf">名</span><span class="cap">従業員</span></div>
+  
+</div>
+
+<div class="abs area">鹿児島県伊佐市<br><b>型枠工事・土木工事</b></div>
+
+<div class="abs band"><div class="t"><small>【求人】</small>型枠・土木・作業員募集中</div></div>
+<div class="abs three"><span class="anton num">3</span><span class="kyo">拠点</span></div>
+
+<div class="abs recruit">
+  <div class="jobs"><span>型枠大工</span><span>土木作業員</span><span>現場監督</span></div>
+  <div class="ok">
+    <div class="big"><span><em>未経験者OK！</em></span></div>
+    <div class="big"><span>女性・若者<em>大歓迎</em></span></div>
+  </div>
+</div>
+
+<div class="abs catch">最高の仲間たちと共に、未来を作ろう。<span class="en">LET'S CREATE A BRIGHT FUTURE TOGETHER</span></div>
+<div class="abs" style="right:9mm;top:236mm;text-align:right;font-weight:900;font-size:4.2mm;line-height:1.5;white-space:nowrap">事業拡大につき<span style="color:var(--ki)">従業員募集中！</span><br><span style="color:var(--ki)">協力業者様も募集中！</span></div>
+
+<div class="abs foot">
+  <img class="abs flogo" src="logo-full-ink.png" alt="株式会社一栄工務店">
+  <div class="abs tel"><small>TEL</small>0995-26-2154</div>
+  <div class="abs fax"><small>FAX</small>0995-26-2157</div>
+  <div class="abs addrs"><div><b>伊佐市加工場</b>伊佐市菱刈前目3268-4</div><div><b>事務所</b>伊佐市菱刈前目2800-2</div><div><b>霧島営業所</b>霧島市国分清水3丁目1026-1</div></div>
+  <div class="abs lic">鹿児島県知事許可（般）第015825号</div>
+  <div class="abs qr qr1"><img src="qr_hp.png" alt="">ホームページ</div>
+  <div class="abs qr qr2"><img src="qr_ig.png" alt="">Instagram</div>
+</div>
+
+</div></body></html>

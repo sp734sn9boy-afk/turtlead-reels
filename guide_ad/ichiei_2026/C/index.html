@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<title>株式会社一栄工務店 マイタウンガイド1P C案（校正用・A4 210×297mm 塗り足しなし）</title>
+<!-- 写真：一栄工務店 見本HP /demo/ichiei/img/katawaku-curve.jpg（実際の現場写真）を2倍に拡大＋粒子・コントラスト処理（katawaku_c.jpg）
+     ロゴ：同 logo-full-ink.png / logo-en-ink.png を白に反転
+     フォント：Google Fonts（Dela Gothic One＝キャッチ、Anton＝巨大英字、Noto Sans JP＝本文・帯、Oswald＝数字・電話） -->
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@500;600;700&family=Noto+Sans+JP:wght@500;700;900&family=Dela+Gothic+One&display=swap" rel="stylesheet">
+<style>
+@page{size:210mm 297mm;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:210mm;height:297mm;background:#0a0b0d}
+body{font-family:"Noto Sans JP",sans-serif;color:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+:root{--y:#FFD400;--ink:#0a0b0d;--ang:-11deg}
+.page{position:relative;width:210mm;height:297mm;overflow:hidden;background:var(--ink)}
+.page>*{position:absolute}
+
+/* ===== 写真（上半分・斜めに切る） ===== */
+.photo{left:0;top:0;width:210mm;height:175mm;overflow:hidden;clip-path:polygon(0 0,100% 0,100% 127.2mm,0 168mm);z-index:1}
+.photo img{position:absolute;left:-58mm;top:-30mm;height:212mm;transform:rotate(-7deg);transform-origin:50% 50%}
+.photo::before{content:"";position:absolute;inset:0;z-index:2;
+  background:linear-gradient(180deg,rgba(10,11,13,.82) 0%,rgba(10,11,13,.45) 24%,rgba(10,11,13,0) 42%,rgba(10,11,13,0) 70%,rgba(10,11,13,.35) 100%)}
+.photo::after{content:"";position:absolute;inset:0;z-index:3;opacity:.16;
+  background:radial-gradient(circle,#000 32%,transparent 36%) 0 0/1.1mm 1.1mm}
+
+/* ===== 巨大英字 ===== */
+.big{z-index:3;left:-4mm;top:84mm;transform:rotate(var(--ang));transform-origin:0 100%;
+  font-family:Anton,sans-serif;font-size:58mm;line-height:.86;letter-spacing:-.005em;white-space:nowrap;
+  background:linear-gradient(180deg,#ffffff 0%,#f2f4f6 40%,#b9c0c7 62%,#eef1f3 82%,#a7aeb6 100%) center/calc(100% - 1.2mm) calc(100% - 1.2mm) no-repeat;
+  -webkit-background-clip:text;background-clip:text;color:transparent;padding:.6mm;
+  filter:drop-shadow(0 1.2mm 2.2mm rgba(0,0,0,.75))}
+.big2{z-index:2;left:138mm;top:34mm;transform:rotate(var(--ang));transform-origin:0 100%;
+  font-family:Anton,sans-serif;font-size:30mm;line-height:.9;white-space:nowrap;color:transparent;
+  -webkit-text-stroke:.4mm rgba(255,255,255,.42)}
+
+/* ===== キャッチ ===== */
+.catch{z-index:4;left:10mm;top:10mm;font-family:"Dela Gothic One";font-size:15.5mm;line-height:1.18;letter-spacing:-.01em;color:#fff;
+  text-shadow:0 .8mm 2.5mm rgba(0,0,0,.85),0 0 .5mm rgba(0,0,0,.6)}
+.catch em{font-style:normal;color:var(--y)}
+.sub{z-index:4;left:10mm;top:49mm;font-weight:900;font-size:6.2mm;letter-spacing:.02em;color:#fff;text-shadow:0 .5mm 1.8mm rgba(0,0,0,.9)}
+.lets{z-index:4;left:10.4mm;top:57.5mm;font-family:Oswald;font-weight:600;font-size:3.6mm;letter-spacing:.26em;color:#e9ecef;text-shadow:0 .4mm 1.4mm rgba(0,0,0,.9)}
+
+/* ===== 未経験OKスタンプ ===== */
+.stamp{z-index:6;right:7mm;top:60mm;width:43mm;height:43mm;border-radius:50%;background:var(--y);color:var(--ink);
+  transform:rotate(-12deg);display:flex;flex-direction:column;align-items:center;justify-content:center;
+  box-shadow:0 1.2mm 3mm rgba(0,0,0,.55);outline:.7mm solid var(--ink);outline-offset:-2.6mm}
+.stamp .a{font-weight:900;font-size:8.6mm;line-height:1}
+.stamp .b{font-family:Anton;font-size:13.5mm;line-height:1;margin-top:.6mm}
+
+/* ===== 斜めの帯 ===== */
+.bands{z-index:5;left:-12mm;top:170.3mm;width:250mm;transform:rotate(var(--ang));transform-origin:0 0}
+.band1{height:19mm;background:var(--y);color:var(--ink);display:flex;align-items:center;padding-left:18mm;box-shadow:0 1.5mm 3mm rgba(0,0,0,.5)}
+.band1 b{font-weight:900;font-size:11.2mm;letter-spacing:.01em;white-space:nowrap}
+.band2{height:10mm;background:#f4f5f6;color:var(--ink);display:flex;align-items:center;padding-left:18mm;gap:3mm}
+.band2 b{font-weight:900;font-size:5.8mm;white-space:nowrap}
+.band2 i{display:inline-block;width:1.6mm;height:5.4mm;background:var(--y);transform:skewX(-18deg);border:.15mm solid var(--ink)}
+
+/* ===== 強み（数字） ===== */
+.stats{z-index:4;right:10mm;top:178mm;display:flex;gap:4.2mm;align-items:flex-end}
+.stat{text-align:center;border-left:.5mm solid var(--y);padding-left:3mm;text-align:left}
+.stat .n{font-family:Oswald;font-weight:700;font-size:12mm;line-height:1;color:#fff}
+.stat .n small{font-family:"Noto Sans JP";font-weight:900;font-size:4.4mm;margin-left:.6mm}
+.stat .l{font-weight:700;font-size:3.4mm;color:#c9ced4;margin-top:1mm;white-space:nowrap}
+
+/* ===== 社名ロゴ＋呼びかけ ===== */
+.logo{z-index:4;left:10mm;top:203mm;width:96mm}
+.calls{z-index:4;right:10mm;top:206mm;display:flex;flex-direction:column;gap:2mm;align-items:flex-end}
+.calls span{font-weight:900;font-size:5.6mm;white-space:nowrap;padding:1mm 3mm;line-height:1.3}
+.calls .y{background:var(--y);color:var(--ink)}
+.calls .w{border:.45mm solid #fff;color:#fff}
+.calls .p{color:#fff;padding-right:0}
+
+/* ===== 連絡先 ===== */
+.info{z-index:4;left:0;top:247mm;width:210mm;height:50mm;background:#15171a;border-top:.8mm solid var(--y);padding:4.5mm 10mm 0 10mm;display:flex;gap:5mm}
+.info .l{flex:1}
+.tel{display:flex;align-items:baseline;gap:3.6mm;font-family:Oswald;white-space:nowrap}
+.tel .t{font-weight:700;font-size:14mm;line-height:1;letter-spacing:.01em}
+.tel small{font-size:5mm;font-weight:600;margin-right:1.2mm;color:var(--y)}
+.tel .f{font-weight:600;font-size:6.2mm;color:#d5d9dd}
+.addr{display:flex;gap:3.4mm;margin-top:3.6mm}
+.addr div{font-size:3.4mm;line-height:1.4;font-weight:500;white-space:nowrap;color:#e6e9ec}
+.addr em{display:inline-block;font-style:normal;font-weight:700;font-size:3mm;background:#e6e9ec;color:var(--ink);padding:.1mm 1.4mm;margin-bottom:.5mm}
+.lic{font-size:3mm;color:#aab1b9;margin-top:2.4mm;letter-spacing:.04em}
+.qrs{display:flex;gap:3mm}
+.qr{width:24mm;text-align:center}
+.qr img{display:block;width:24mm;height:24mm;background:#fff}
+.qr p{font-size:3mm;font-weight:700;margin-top:.8mm;white-space:nowrap}
+</style></head>
+<body><div class="page">
+
+<div class="photo"><img src="katawaku_c.jpg" alt=""></div>
+<div class="big2">CIVIL</div>
+<div class="big">FORMWORK</div>
+
+<h1 class="catch">この<em>曲線</em>を、<br>つくる人になれ。</h1>
+<p class="sub">最高の仲間たちと共に、未来を作ろう。</p>
+<p class="lets">LET'S CREATE A BRIGHT FUTURE TOGETHER</p>
+
+<div class="stamp"><span class="a">未経験者</span><span class="b">OK!</span></div>
+
+<div class="bands">
+  <div class="band1"><b>【求人】型枠・土木・作業員募集中</b></div>
+  <div class="band2"><b>型枠大工</b><i></i><b>土木作業員</b><i></i><b>現場監督</b></div>
+</div>
+
+<div class="stats">
+  <div class="stat"><div class="n">2014</div><div class="l">創業（平成26年）</div></div>
+  <div class="stat"><div class="n">約21<small>名</small></div><div class="l">従業員</div></div>
+  <div class="stat"><div class="n">3<small>拠点</small></div><div class="l">伊佐・霧島</div></div>
+</div>
+
+<img class="logo" src="logo-full-white.png" alt="sougoukensetugyou ICHIEI 株式会社一栄工務店">
+<div class="calls">
+  <span class="y">女性・若者大歓迎</span>
+  <span class="w">事業拡大につき従業員募集中！</span>
+  <span class="p">協力業者様も募集中！</span>
+</div>
+
+<section class="info">
+  <div class="l">
+    <div class="tel"><span class="t"><small>TEL</small>0995-26-2154</span><span class="f"><small>FAX</small>0995-26-2157</span></div>
+    <div class="addr">
+      <div><em>伊佐市加工場</em><br>伊佐市菱刈前目3268-4</div>
+      <div><em>事務所</em><br>伊佐市菱刈前目2800-2</div>
+      <div><em>霧島営業所</em><br>霧島市国分清水3丁目1026-1</div>
+    </div>
+    <p class="lic">株式会社一栄工務店｜鹿児島県知事許可（般）第015825号</p>
+  </div>
+  <div class="qrs">
+    <div class="qr"><img src="qr_hp.png" alt=""><p>ホームページ</p></div>
+    <div class="qr"><img src="qr_ig.png" alt=""><p>Instagram</p></div>
+  </div>
+</section>
+
+</div></body></html>
