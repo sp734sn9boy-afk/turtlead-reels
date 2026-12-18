@@ -150,3 +150,10 @@
  .ah-stick button{height:50px;border:0;border-radius:8px;background:#2361c6;color:#fff;font:inherit;font-weight:700;font-size:17px;cursor:pointer}
 }
 @media (max-width:860px){.ah-filtering .spbar{display:none!important}}
+
+.ah-tiles--t{grid-template-columns:repeat(3,1fr)}
+.ah-tiles--t label{flex-direction:column;justify-content:center;gap:6px;padding:12px 4px;font-size:14px;text-align:center}
+.ah-slider--one .ah-slider__val{text-align:center;color:#333;margin-bottom:2px}
+.ah-slider--one .ah-slider__bar::before{background:#c9c9c9}
+.ah-ticks{display:flex;justify-content:space-between;padding:0 12px;margin-top:2px}
+.ah-ticks i{width:2px;height:8px;background:#ccc}
