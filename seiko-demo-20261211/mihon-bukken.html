@@ -23,7 +23,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Outfit:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css?v=s3">
 <script>document.documentElement.classList.add('js')</script>
-<link rel="stylesheet" href="css/mihon.css?v=2">
+<link rel="stylesheet" href="css/mihon.css?v=3">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
 </head>
 <body class="" style="--acc:var(--c-rent)">
 <a class="sr" href="#main">本文へ</a>
@@ -64,7 +65,8 @@
         </form>
       </aside>
       <div class="ah-main">
-        <div class="ah-sort"><span>並び替え</span><select id="ahSort"><option value="new">新着順</option><option value="low">賃料が安い順</option><option value="high">賃料が高い順</option><option value="area">広い順</option></select></div>
+        <div class="ah-sort"><div class="ah-view" role="tablist"><button type="button" class="is-on" data-v="list">リストで見る</button><button type="button" data-v="map">地図で見る</button></div><span>並び替え</span><select id="ahSort"><option value="new">新着順</option><option value="low">賃料が安い順</option><option value="high">賃料が高い順</option><option value="area">広い順</option></select></div>
+        <div id="ahMapWrap" hidden><div id="ahMap"></div><p class="ah-mapnote">※ピンは「〇丁目のあたり」に出しています（正確な位置ではありません）。ピンを押すと物件が見られます。</p></div>
         <div id="ahList"></div>
         <p class="ah-none" id="ahNone" hidden>条件に合う物件がありません。条件を変えてみてください。<br>ご希望をお送りいただければ、合う物件が出たときにLINEでお知らせします。</p>
       </div>
@@ -73,7 +75,7 @@
 </section>
 <script>
 (function(){
-var B=[{"n": "サンプルハイツ宇宿", "t": "賃貸マンション", "a": "鹿児島市宇宿〇丁目", "tr": ["JR指宿枕崎線「宇宿」駅 徒歩8分", "市電「脇田」電停 徒歩12分"], "age": "築11年", "fl": "5階建", "img": "images/mansion.jpg", "rooms": [{"f": "3階", "r": 58000, "k": 3000, "s": "0", "re": "1か月", "m": "2LDK", "ar": 55.2, "pet": 1, "new": 1, "no": "100-5856"}, {"f": "5階", "r": 61000, "k": 3000, "s": "0", "re": "1か月", "m": "2LDK", "ar": 55.2, "pet": 1, "new": 0, "no": "100-5857"}]}, {"n": "サンプルコート小松原", "t": "賃貸アパート", "a": "鹿児島市小松原〇丁目", "tr": ["市電「笹貫」電停 徒歩5分", "JR指宿枕崎線「宇宿」駅 徒歩15分"], "age": "築6年", "fl": "3階建", "img": "images/stock-apart.jpg", "rooms": [{"f": "1階", "r": 46000, "k": 2000, "s": "0", "re": "0", "m": "1LDK", "ar": 38.4, "pet": 0, "new": 1, "no": "100-5812"}, {"f": "2階", "r": 47000, "k": 2000, "s": "0", "re": "0", "m": "1LDK", "ar": 38.4, "pet": 0, "new": 0, "no": "100-5813"}, {"f": "3階", "r": 39000, "k": 2000, "s": "0", "re": "0", "m": "1K", "ar": 26.5, "pet": 0, "new": 0, "no": "100-5814"}]}, {"n": "サンプルレジデンス谷山", "t": "賃貸マンション", "a": "鹿児島市谷山中央〇丁目", "tr": ["JR指宿枕崎線「谷山」駅 徒歩6分", "市電「谷山」電停 徒歩9分"], "age": "新築", "fl": "10階建", "img": "images/slope.jpg", "rooms": [{"f": "8階", "r": 72000, "k": 5000, "s": "1か月", "re": "1か月", "m": "3LDK", "ar": 68.1, "pet": 1, "new": 1, "no": "100-5901"}, {"f": "4階", "r": 68000, "k": 5000, "s": "1か月", "re": "1か月", "m": "3LDK", "ar": 66.3, "pet": 1, "new": 1, "no": "100-5902"}]}, {"n": "サンプルメゾン真砂", "t": "賃貸アパート", "a": "鹿児島市真砂町〇〇", "tr": ["市電「騎射場」電停 徒歩7分"], "age": "築18年", "fl": "2階建", "img": "images/street.jpg", "rooms": [{"f": "2階", "r": 35000, "k": 1500, "s": "0", "re": "0", "m": "1DK", "ar": 29.8, "pet": 1, "new": 0, "no": "100-5733"}]}];
+var B=[{"n": "サンプルハイツ宇宿", "t": "賃貸マンション", "a": "鹿児島市宇宿〇丁目", "tr": ["JR指宿枕崎線「宇宿」駅 徒歩8分", "市電「脇田」電停 徒歩12分"], "age": "築11年", "fl": "5階建", "img": "images/mansion.jpg", "rooms": [{"f": "3階", "r": 58000, "k": 3000, "s": "0", "re": "1か月", "m": "2LDK", "ar": 55.2, "pet": 1, "new": 1, "no": "100-5856"}, {"f": "5階", "r": 61000, "k": 3000, "s": "0", "re": "1か月", "m": "2LDK", "ar": 55.2, "pet": 1, "new": 0, "no": "100-5857"}], "ll": [31.5565, 130.5345]}, {"n": "サンプルコート小松原", "t": "賃貸アパート", "a": "鹿児島市小松原〇丁目", "tr": ["市電「笹貫」電停 徒歩5分", "JR指宿枕崎線「宇宿」駅 徒歩15分"], "age": "築6年", "fl": "3階建", "img": "images/stock-apart.jpg", "rooms": [{"f": "1階", "r": 46000, "k": 2000, "s": "0", "re": "0", "m": "1LDK", "ar": 38.4, "pet": 0, "new": 1, "no": "100-5812"}, {"f": "2階", "r": 47000, "k": 2000, "s": "0", "re": "0", "m": "1LDK", "ar": 38.4, "pet": 0, "new": 0, "no": "100-5813"}, {"f": "3階", "r": 39000, "k": 2000, "s": "0", "re": "0", "m": "1K", "ar": 26.5, "pet": 0, "new": 0, "no": "100-5814"}], "ll": [31.5428, 130.5302]}, {"n": "サンプルレジデンス谷山", "t": "賃貸マンション", "a": "鹿児島市谷山中央〇丁目", "tr": ["JR指宿枕崎線「谷山」駅 徒歩6分", "市電「谷山」電停 徒歩9分"], "age": "新築", "fl": "10階建", "img": "images/slope.jpg", "rooms": [{"f": "8階", "r": 72000, "k": 5000, "s": "1か月", "re": "1か月", "m": "3LDK", "ar": 68.1, "pet": 1, "new": 1, "no": "100-5901"}, {"f": "4階", "r": 68000, "k": 5000, "s": "1か月", "re": "1か月", "m": "3LDK", "ar": 66.3, "pet": 1, "new": 1, "no": "100-5902"}], "ll": [31.524, 130.518]}, {"n": "サンプルメゾン真砂", "t": "賃貸アパート", "a": "鹿児島市真砂町〇〇", "tr": ["市電「騎射場」電停 徒歩7分"], "age": "築18年", "fl": "2階建", "img": "images/street.jpg", "rooms": [{"f": "2階", "r": 35000, "k": 1500, "s": "0", "re": "0", "m": "1DK", "ar": 29.8, "pet": 1, "new": 0, "no": "100-5733"}], "ll": [31.565, 130.5448]}];
 var f=document.getElementById('ahForm'),list=document.getElementById('ahList');
 function yen(n){return (n/10000).toFixed(n%1000?2:1).replace(/\.?0+$/,'')+'万円'}
 function sl(){var a=f.elements.min,b=f.elements.max;if(+a.value>+b.value){if(document.activeElement===a)a.value=b.value;else b.value=a.value}var lo=(a.value-20000)/130000*100,hi=(b.value-20000)/130000*100;document.getElementById('ahFill').style.cssText='left:'+lo+'%;right:'+(100-hi)+'%';document.getElementById('ahMinV').textContent=+a.value<=20000?'下限なし':yen(+a.value);document.getElementById('ahMaxV').textContent=+b.value>=150000?'上限なし':yen(+b.value)}
@@ -86,7 +88,7 @@ function draw(){sl();
     rs.sort(function(a,c){return sort==='low'?a.r-c.r:sort==='high'?c.r-a.r:sort==='area'?c.ar-a.ar:c.new-a.new});
     cnt+=rs.length;out.push({b:b,rs:rs,key:sort==='low'?rs[0].r:sort==='high'?-rs[0].r:sort==='area'?-rs[0].ar:-rs[0].new});
   });
-  out.sort(function(a,c){return a.key-c.key});
+  out.sort(function(a,c){return a.key-c.key});window.__ahOut=out;if(window.__ahMapDraw)window.__ahMapDraw();
   list.innerHTML=out.map(function(o){var b=o.b;return '<article class="ah-b"><div class="ah-b__hd"><span class="ah-b__type">'+b.t+'</span><h2>'+b.n+'</h2></div><div class="ah-b__info"><div class="ah-b__img"><img src="'+b.img+'" alt="" loading="lazy"><span>※写真はイメージ</span></div><ul><li><b>所在地</b>'+b.a+'</li><li><b>交通</b>'+b.tr.join('<br>')+'</li><li><b>築年数</b>'+b.age+'／'+b.fl+'</li></ul></div><table class="ah-t"><thead><tr><th>階</th><th>賃料／管理費</th><th>敷金／礼金</th><th>間取り／面積</th><th></th></tr></thead><tbody>'+o.rs.map(function(r){return '<tr><td data-l="階"><span class="ah-no">No.'+r.no+'</span>'+r.f+(r.new?'<em>新着</em>':'')+'</td><td data-l="賃料"><strong>'+yen(r.r)+'</strong><small>'+r.k.toLocaleString()+'円</small></td><td data-l="敷金／礼金">'+(r.s==='0'?'なし':r.s)+'／'+(r.re==='0'?'なし':r.re)+'</td><td data-l="間取り">'+r.m+'<small>'+r.ar.toFixed(2)+'㎡</small>'+(r.pet?'<i>ペット相談</i>':'')+'</td><td><a class="ah-go" href="mihon-bukken-detail.html?no='+r.no+'">詳細を見る</a></td></tr>'}).join('')+'</tbody></table></article>'}).join('');
   document.getElementById('ahCount').textContent=cnt;document.getElementById('ahBld').textContent=out.length;
   document.getElementById('ahNone').hidden=cnt>0;
@@ -94,6 +96,31 @@ function draw(){sl();
 f.addEventListener('change',draw);f.addEventListener('input',draw);f.addEventListener('reset',function(){setTimeout(draw)});document.getElementById('ahSort').addEventListener('change',draw);
 var tg=document.querySelector('.ah-side__toggle');tg.addEventListener('click',function(){var o=tg.getAttribute('aria-expanded')==='true';tg.setAttribute('aria-expanded',!o);f.classList.toggle('is-open',!o)});
 draw();
+})();
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+(function(){
+var map,layer,wrap=document.getElementById('ahMapWrap'),list=document.getElementById('ahList');
+function yen(n){return (n/10000).toFixed(n%1000?2:1).replace(/\.?0+$/,'')+'万'}
+function drawMap(){
+  if(!map)return;layer.clearLayers();var bs=[];
+  (window.__ahOut||[]).forEach(function(o){
+    var b=o.b,lo=Math.min.apply(null,o.rs.map(function(r){return r.r}));
+    var ic=L.divIcon({className:'ah-pin',html:'<span>'+yen(lo)+(o.rs.length>1?'〜':'')+'</span>',iconSize:null});
+    var pop='<div class="ah-pop"><img src="'+b.img+'" alt=""><p class="ah-pop__t">'+b.t+'</p><b>'+b.n+'</b><small>'+b.tr[0]+'</small>'+o.rs.map(function(r){return '<a href="mihon-bukken-detail.html?no='+r.no+'"><span>'+r.f+'・'+r.m+'</span><strong>'+yen(r.r)+'円</strong><em>詳細 ›</em></a>'}).join('')+'</div>';
+    L.marker(b.ll,{icon:ic}).bindPopup(pop,{maxWidth:260,minWidth:230}).addTo(layer);bs.push(b.ll);
+  });
+  if(bs.length)map.fitBounds(bs,{padding:[50,50],maxZoom:15});
+}
+window.__ahMapDraw=drawMap;
+[].forEach.call(document.querySelectorAll('.ah-view button'),function(bt){bt.addEventListener('click',function(){
+  [].forEach.call(document.querySelectorAll('.ah-view button'),function(x){x.classList.toggle('is-on',x===bt)});
+  var isMap=bt.getAttribute('data-v')==='map';wrap.hidden=!isMap;list.hidden=isMap;
+  if(isMap&&!map){map=L.map('ahMap',{scrollWheelZoom:false});L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/std/{z}/{x}/{y}.png',{attribution:'<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank">国土地理院</a>',maxZoom:18}).addTo(map);layer=L.layerGroup().addTo(map);}
+  if(isMap){setTimeout(function(){map.invalidateSize();drawMap()},50)}
+})});
 })();
 </script>
 </main>
