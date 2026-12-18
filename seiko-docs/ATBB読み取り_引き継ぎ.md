@@ -23,3 +23,12 @@
 ## 見本
 - 一覧 https://seiko-fudousan.jp/mihon-bukken.html ／ 詳細 mihon-bukken-detail.html ／ 条件登録 kibou.html
 - 管理表見本 seiko-docs/SEIKO_掲載物件管理表_見本.xlsx
+
+## パソコン側の進み具合（2026-12-18 21:15）
+- 作業フォルダ：代表のパソコン `C:\AI\seiko-atbb`（本体 `atbb読み取り.mjs`、説明 `はじめに読む.md`）
+- 方法：ふだんのEdgeとは別の「作業用Edge」（`edge-profile`）を Playwright で動かす。ふだんのEdgeは開いたままでよい
+- 分かったこと：ログイン済みのトップは `https://members.athome.jp/portal`。ログインが切れていると `https://atbb.athome.jp/`（ID・パスワードの画面）に戻される → これでログイン切れを判定
+- できた：ログイン切れの判定、同じ部屋のまとめ（住所・階・部屋番号／更新日が新しい方）、物件番号（100-/200-/300-、台帳で固定）、前日との比べ合わせ（新着・変更・終了）、件数が半分以下なら止める安全装置、報告文「新着〇件・変更〇件・終了〇件」
+- 出力（予定の形）：`出力\最新.json` = `{date, bukken:[{bukkenNo, atbbId, shubetsu, tensai, motozuke, name, address, floor, room, price, madori, menseki, koushinbi, photos, zumen}], sabun:{shinchaku, henkou:[{before,after}], shuryo}, mayou}`
+- まだ：ATBBのログイン後の画面（一覧・詳細・転載区分・写真）を見ていない。ふだんのEdgeのログイン情報を作業用に写す操作が、パソコン側の安全確認で止まったため。代表の許可（1回）か、作業用Edgeで1回ログインしてもらえば続けられる
+- 毎朝8:30のタスクは `毎朝のタスクを登録.ps1` を用意済み。読み取りが完成してから登録する
