@@ -5,8 +5,10 @@
 //       ファイルをWorkerのコードに埋め込む。無料プランは1つのWorkerが3MBまでなので、写真は3つに分ける。
 import fs from 'node:fs';
 import path from 'node:path';
-const SRC = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../seiko-demo-20261211');
-const OUT = path.resolve(path.dirname(new URL(import.meta.url).pathname), 'dist');
+import { fileURLToPath } from 'node:url';
+const BASE = path.dirname(fileURLToPath(import.meta.url)); // Windowsでも動くように
+const SRC = path.resolve(BASE, '../seiko-demo-20261211');
+const OUT = path.resolve(BASE, 'dist');
 const IMG_WORKERS = 3, IMG_LIMIT = 2_600_000;
 fs.rmSync(OUT, { recursive: true, force: true });
 const textExt = new Set(['.html', '.css', '.js', '.xml', '.txt']);
@@ -22,7 +24,7 @@ const big = imgs.filter(f => !small.includes(f)).sort((a, b) => fs.statSync(path
 const groups = Array.from({ length: IMG_WORKERS }, () => ({ files: [], size: 0 }));
 for (const f of big) { const g = groups.reduce((a, b) => (a.size <= b.size ? a : b)); g.files.push(f); g.size += fs.statSync(path.join(SRC, f)).size; }
 for (const g of groups) if (g.size > IMG_LIMIT) throw new Error('写真が多すぎます。IMG_WORKERS を増やしてください');
-function copy(list, dir) { for (const f of list) { const d = path.join(OUT, dir, 'files', f + (textExt.has(path.extname(f)) ? '.txt' : '')); fs.mkdirSync(path.dirname(d), { recursive: true }); fs.copyFileSync(path.join(SRC, f), d); } }
+function copy(list, dir) { for (const f of list) { const d = path.join(OUT, dir, 'files', f + (textExt.has(path.extname(f)) ? '.txt' : '')); fs.mkdirSync(path.dirname(d), { recursive: true }); if (textExt.has(path.extname(f))) fs.writeFileSync(d, fs.readFileSync(path.join(SRC, f), 'utf8').replace(/\r\n/g, '\n')); else fs.copyFileSync(path.join(SRC, f), d); } } // Windowsの改行(CRLF)はLFにそろえる
 function manifest(list) { return list.map((f, i) => `import f${i} from './files/${f}${textExt.has(path.extname(f)) ? '.txt' : ''}';`).join('\n') + '\nexport default {\n' + list.map((f, i) => `  '/${f}': f${i},`).join('\n') + '\n};\n'; }
 const rules = `[[rules]]\ntype = "Text"\nglobs = ["**/*.txt"]\nfallthrough = true\n\n[[rules]]\ntype = "Data"\nglobs = ["**/*.jpg", "**/*.png", "**/*.ico"]\nfallthrough = true\n`;
 // 写真の Worker
@@ -46,9 +48,10 @@ fs.copyFileSync(path.join(path.dirname(OUT), 'wrangler.site.toml'), path.join(OU
 const HERE = path.dirname(OUT);
 fs.copyFileSync(path.join(HERE, 'src/news.js'), path.join(OUT, 'site', 'news.js'));
 fs.copyFileSync(path.join(HERE, 'src/bukken.js'), path.join(OUT, 'site', 'bukken.js'));
+fs.copyFileSync(path.join(HERE, 'src/infosheet.js'), path.join(OUT, 'site', 'infosheet.js')); // 物件ごとのインフォシート（2026-12-18）
 fs.copyFileSync(path.join(HERE, 'src/admin.html'), path.join(OUT, 'site', 'admin.html.txt'));
 // 記事ページのひな形：お役立ちページの頭・ヘッダー・フッターをそのまま使う（サイトを直すと記事ページも一緒に変わる）
-let tpl = fs.readFileSync(path.join(SRC, 'guide.html'), 'utf8');
+let tpl = fs.readFileSync(path.join(SRC, 'guide.html'), 'utf8').replace(/\r\n/g, '\n');
 const swap = (re, to) => { if (!re.test(tpl)) throw new Error('ひな形が作れません: ' + re); tpl = tpl.replace(re, to); };
 swap(/<title>[^<]*<\/title>/, '<title>{{TITLE}}</title>');
 swap(/(<meta name="description" content=")[^"]*/, '$1{{DESC}}');

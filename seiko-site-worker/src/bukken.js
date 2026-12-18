@@ -5,6 +5,7 @@
 // - 転載不可・載せない会社・状態「載せない」は受け取り時に外す。他社名はどこにも出さない
 // - 公開前は noindex（env.BUKKEN_PUBLIC が "1" になったら検索に出す）
 import FILES from './files.js';
+import { SHEET_CSS, sheetHtml, sheetPage } from './infosheet.js';
 
 const KV_DATA = 'bk:data', KV_EXCLUDE = 'bk:exclude', KV_LOG = 'bk:log';
 const J = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { 'content-type': 'application/json; charset=utf-8' } });
@@ -134,9 +135,13 @@ const imgUrl = u => u ? '/bukken/img?u=' + encodeURIComponent(u) : '';
 
 // 他社のデータに < > などが入っていてもページが壊れないように
 const clean = v => typeof v === 'string' ? esc(v) : Array.isArray(v) ? v.map(clean) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, clean(x)])) : v;
+// 一覧の一番上の「種類」ボタン（2026-12-18 代表の要望）。売買は読み取りを作ったら足す
+const CATS = [['', 'すべて'], ['sumai', '住まい'], ['jimusho', '事務所・店舗'], ['chusha', '駐車場'], ['tochi', '土地']];
+const catOf = t => /駐車場/.test(t) ? 'chusha' : /土地/.test(t) ? 'tochi' : /事務所|店舗|倉庫/.test(t) ? 'jimusho' : 'sumai';
+const CAT_CSS = '<style>.ah-cat{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}.ah-cat button,.ah-cat a{font:inherit;font-size:15px;font-weight:700;border:2px solid #0f2350;background:#fff;color:#0f2350;border-radius:999px;padding:9px 18px;cursor:pointer;text-decoration:none;line-height:1.2}.ah-cat button small{font-size:12px;font-weight:500;margin-left:4px}.ah-cat button.is-on{background:#0f2350;color:#fff}.ah-cat a{border-style:dashed}@media(max-width:600px){.ah-cat{gap:6px}.ah-cat button,.ah-cat a{font-size:14px;padding:8px 13px}}</style>';
 async function listPage(env) {
   const d = await env.NEWS.get(KV_DATA, 'json');
-  const B = (d?.B || []).map(b0 => ({ b0, b: clean(b0) })).map(({ b0, b }) => ({ ...b, img: imgUrl(b0.img) || 'images/stock-apart.jpg', ll: b.ll || [31.5966, 130.5571], rooms: b.rooms.map(r => ({ f: r.f, r: r.r, k: r.k, s: r.s, re: r.re, m: r.m, ar: r.ar, pet: r.pet, new: r.new, no: r.no })) }));
+  const B = (d?.B || []).map(b0 => ({ b0, b: clean(b0) })).map(({ b0, b }) => ({ ...b, img: imgUrl(b0.img) || 'images/stock-apart.jpg', ll: b.ll || [31.5966, 130.5571], c: catOf(b.t), rooms: b.rooms.map(r => ({ f: r.f, r: r.r, k: r.k, s: r.s, re: r.re, m: r.m, ar: r.ar, pet: r.pet, new: r.new, no: r.no })) }));
   let html = FILES['/mihon-bukken.html'];
   html = headFix(html, env, '鹿児島市の賃貸物件', '/bukken/');
   html = html.replace(/var B=window\.__ahB=\[[\s\S]*?\];\n/, () => 'var B=window.__ahB=' + JSON.stringify(B).replace(/</g, '\\u003c') + ';\n');
@@ -146,6 +151,11 @@ async function listPage(env) {
   html = html.replace("document.getElementById('ahCount').textContent=cnt;", "if(out.length>window.__ahN)list.insertAdjacentHTML('beforeend','<p style=\"text-align:center;margin:20px 0\"><button type=\"button\" class=\"btn\" onclick=\"window.__ahMore=1;window.__ahN+=30;window.__ahDraw()\"><span>もっと見る（残り'+(out.length-window.__ahN)+'棟）</span></button></p>');document.getElementById('ahCount').textContent=cnt;");
   html = html.replace('鹿児島市の賃貸物件（見本）', '鹿児島市の賃貸物件');
   html = html.replace('<span>※写真はイメージ</span>', '');
+  html = html.replace('if(tps.length&&!tps', 'if(window.__ahCat&&b.c!==window.__ahCat)return;if(tps.length&&!tps');
+  const cnt = k => B.reduce((n, b) => n + (!k || b.c === k ? b.rooms.length : 0), 0);
+  const catBar = '<div class="ah-cat" role="tablist" aria-label="物件の種類">' + CATS.filter(([k]) => !k || cnt(k)).map(([k, n]) => `<button type="button" role="tab" data-c="${k}"${k ? '' : ' class="is-on" aria-selected="true"'}>${n}<small>${cnt(k)}件</small></button>`).join('') + '<a href="baibai.html">売り物件を探す →</a></div>'
+    + '<script>(function(){var bar=document.currentScript.previousElementSibling;function go(c){window.__ahCat=c;bar.querySelectorAll("button").forEach(function(x){var on=x.dataset.c===c;x.classList.toggle("is-on",on);x.setAttribute("aria-selected",on)});var f=document.getElementById("ahForm");if(f)f.dispatchEvent(new Event("change"));try{history.replaceState(null,"",location.pathname+(c?"?c="+c:""))}catch(e){}}bar.addEventListener("click",function(e){var b=e.target.closest("button");if(b)go(b.dataset.c)});var q=new URLSearchParams(location.search).get("c");if(q)addEventListener("DOMContentLoaded",function(){go(q)})})();<\/script>';
+  html = html.replace('</head>', () => CAT_CSS + '\n</head>');
   // 町名：今ある物件の町名だけを五十音のタブに（読みが分からない町名は「他」）
   const towns = [...new Set(B.map(b => b.town).filter(Boolean))];
   html = html.replace(/var T=\[[\s\S]*?\],sel=\[\]/, m => {
@@ -156,18 +166,20 @@ async function listPage(env) {
     if (other.length) G.push(['他', other]);
     return 'var T=' + JSON.stringify(G) + ',sel=[]';
   });
-  if (d?.updated) html = html.replace('<div class="ah-top">', `<p style="font-size:12px;color:#666;margin:0 0 6px">情報更新：${esc(d.date)}（毎朝更新）</p><div class="ah-top">`);
+  html = html.replace('<div class="ah-top">', () => (d?.updated ? `<p style="font-size:12px;color:#666;margin:0 0 6px">情報更新：${esc(d.date)}（毎朝更新）</p>` : '') + catBar + '<div class="ah-top">');
   return new Response(html, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=300' } });
 }
 
-async function detailPage(env, no) {
+async function detailPage(env, no, sheetOnly) {
   const d = await env.NEWS.get(KV_DATA, 'json');
   let b, r;
   for (const x of d?.B || []) { const y = x.rooms.find(z => z.no === no); if (y) { b = x; r = y; break; } }
   if (!r) return null;
-  const title = `${b.n}${r.room ? ' ' + r.room + '号室' : ''}`;
+  const title = `${b.n}${r.room && !/^[-－ー\s]+$/.test(r.room) ? ' ' + r.room + (/^[0-9０-９A-Za-zＡ-Ｚａ-ｚ\-－]+$/.test(r.room) ? '号室' : '') : ''}`; // 「3階」「2番区画」には号室を付けない
+  if (sheetOnly) return new Response(sheetPage(b, r, no, title), { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=300' } });
   let html = FILES['/mihon-bukken-detail.html'];
   html = headFix(html, env, title, '/bukken/' + no);
+  html = html.replace('</head>', () => `<style>${SHEET_CSS}</style>\n</head>`);
   const rows = [['物件番号', `<b>${esc(no)}</b>`], ['賃料', yen(r.r)], ['管理費・共益費', r.k ? r.k.toLocaleString() + '円' : 'なし'],
     ['敷金／礼金', `${r.s === '0' ? 'なし' : esc(r.s)}／${r.re === '0' ? 'なし' : esc(r.re)}`], ['保証金', esc(r.hosho) || 'なし'], ['所在地', esc(b.a)],
     ['交通', b.tr.map(esc).join('<br>')], ['間取り', esc(r.m)], ['専有面積', r.ar ? r.ar.toFixed(2) + '㎡' : ''], ['建物構造', esc(r.kozo)],
@@ -179,6 +191,8 @@ async function detailPage(env, no) {
 ${BANNER(env.BUKKEN_PUBLIC === '1')}<section class="sec bg-w mh">
   <div class="wrap">
     <p class="crumb"><a href="index.html">トップ</a><a href="bukken/">物件一覧</a>${esc(title)}</p>
+    ${sheetHtml(b, r, no, title)}
+    <div class="is-act"><a href="bukken/${esc(no)}/sheet" target="_blank" rel="noopener">大きく見る・印刷する</a></div>
     <div class="mh-head"><span class="mh-head__type">${esc(b.t)}</span><span class="mh-no">物件番号 <b>${esc(no)}</b></span><h1>${esc(title)}</h1><p class="mh-head__price">${yen(r.r).replace('万円', '')}<small>万円</small><span>管理費 ${r.k ? r.k.toLocaleString() + '円' : 'なし'}／${esc(r.m)}／${r.ar ? r.ar.toFixed(2) + '㎡' : ''}</span></p></div>
     ${gal}
     <h2 class="mh-h">詳しい情報</h2>
@@ -215,7 +229,7 @@ export async function handleBukken(req, env, url) {
   if (p === '/bukken') return Response.redirect(new URL('/bukken/', url).toString(), 301);
   if (p === '/bukken/img') return imgProxy(url);
   if (p === '/bukken/') return listPage(env);
-  const m = p.match(/^\/bukken\/(\d{3}-\d{3,6})\/?$/);
-  if (m) return detailPage(env, m[1]);
+  const m = p.match(/^\/bukken\/(\d{3}-\d{3,6})(\/sheet)?\/?$/);
+  if (m) return detailPage(env, m[1], !!m[2]);
   return null;
 }
