@@ -32,3 +32,14 @@
 - 出力（予定の形）：`出力\最新.json` = `{date, bukken:[{bukkenNo, atbbId, shubetsu, tensai, motozuke, name, address, floor, room, price, madori, menseki, koushinbi, photos, zumen}], sabun:{shinchaku, henkou:[{before,after}], shuryo}, mayou}`
 - まだ：ATBBのログイン後の画面（一覧・詳細・転載区分・写真）を見ていない。ふだんのEdgeのログイン情報を作業用に写す操作が、パソコン側の安全確認で止まったため。代表の許可（1回）か、作業用Edgeで1回ログインしてもらえば続けられる
 - 毎朝8:30のタスクは `毎朝のタスクを登録.ps1` を用意済み。読み取りが完成してから登録する
+
+## 調べた結果（2026-12-18 22時ごろ・作業用Edgeでログインして確認）
+- ログインは「窓を閉じると消える」Cookie（members / connect.sid）。窓を閉じたらログインし直しが要る → 毎朝の自動実行はスクリプトが自分でログインする必要あり（ID・パスワードの置き場所は代表に確認中）
+- 賃貸は `https://atbb-r.athome.jp/`（Vueの画面）。中身は JSON の API から来ている：
+  - 他社物件BOX：`POST https://api.atbb-r.athome.jp/api/bukken-list/sakimono-heya-list`（50件ずつ・`PaginationMetaData.TotalItems`）。12/18時点 44件（貸マンション32・貸アパート12）
+  - 1件は `{Tateya:{Name, Address, Kotsu[], TatemonoKozo, ChikuNengetsu, ShukkoSeigenXxx…}, Heya:{HeyaId, HeyaNo, HeyaShubetsu, Chinryo, KyoekihiKanrihiZappi, Shikikin, Reikin, Madori, SenyuMenseki, Shozaikai, NyukyoKanobi, ChukaiMotozukeName/Tel, TorihikiTaiyoName, HeyaImagePath, SonotaImagePath[], TotalImageCount, BoshuComment[], UpdatedAt, RyutsuDate…}}`
+  - 転載の制限は建物ごとの `ShukkoSeigenHpService`（自社HP）・`ShukkoSeigenOtherPortal` などの true/false。44件とも制限なし（false）
+  - 写真は img4.athome.jp の画像URLで取れる
+- 物件検索（`/bukken-search/heya-list`）には「転載可物件のみ」の絞り込みがある（ATBB全体から探す画面）
+- 売買（200-/300-）の画面はまだ見ていない
+- 未決定：HPに載せる範囲を「他社物件BOX（SEIKOが取り込んだもの）」にするか「物件検索で出る転載可を全部」にするか（代表に確認中）
