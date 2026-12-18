@@ -188,3 +188,7 @@
 .kb-note{font-size:12px;color:#555;max-width:380px;margin:12px auto}
 .kb-back{display:block;margin:10px auto 0;padding:12px 20px;border:2px solid var(--navy);border-radius:8px;background:#fff;font:inherit;font-weight:700;color:var(--navy);cursor:pointer}
 .kb-form[hidden]{display:none!important}
+
+.pv__wrap{max-width:820px}.pv__h1{font-size:28px;margin:10px 0 16px}.pv__h1 small{display:block;font-size:14px;color:#777;font-weight:500}
+.pv h2{font-size:18px;border-left:4px solid var(--navy);padding-left:10px;margin:28px 0 10px}.pv__b{font-size:15px;line-height:1.9}.pv__b ul{margin:6px 0 0;padding-left:1.4em}.pv__date{text-align:right;color:#666;margin-top:30px}
+.ft__pv{margin-left:16px;color:inherit;font-size:12px;text-decoration:underline}
