@@ -46,20 +46,28 @@ function ageOf(c) { const m = String(c || '').match(/(\d{4})\D+(\d{1,2})?/); if 
 function walkOf(tr) { const ns = [].concat(tr || []).map(t => (String(t).match(/徒歩\s*(\d+)\s*分/) || [])[1]).filter(Boolean).map(Number); return ns.length ? Math.min(...ns) : 99; }
 function shumoku(x) { const s = String(x.shubetsu || x.shumoku || ''); return /一戸建|貸家/.test(s) ? '賃貸一戸建て' : /アパート/.test(s) ? '賃貸アパート' : /マンション/.test(s) ? '賃貸マンション' : '賃貸' + (s.replace(/^貸/, '') || '物件'); }
 
-// 国土地理院の住所検索で、地図のピンの位置を出す（同じ住所は覚えておく）
-async function geocode(env, addr) {
-  if (!addr) return null;
-  const key = 'geo:' + addr;
-  const c = await env.NEWS.get(key, 'json');
-  if (c) return c.ll || null;
-  let ll = null;
-  try {
-    const r = await fetch('https://msearch.gsi.go.jp/address-search/AddressSearch?q=' + encodeURIComponent(addr.replace(/[〇○].*$/, '')));
-    const a = await r.json();
-    if (a && a[0] && a[0].geometry) ll = [a[0].geometry.coordinates[1], a[0].geometry.coordinates[0]];
-  } catch (e) { /* 取れなければ地図に出さないだけ */ }
-  await env.NEWS.put(key, JSON.stringify({ ll }), { expirationTtl: 60 * 60 * 24 * 180 });
-  return ll;
+// 国土地理院の住所検索で、地図のピンの位置を出す。覚えた住所は1つの箱（geo:all）にまとめる
+// 1回の受け取りで新しく調べるのは40件まで（Cloudflare無料の上限のため）。残りは次の日に続きを調べる
+const GEO_MAX = 40;
+async function geocodeAll(env, B) {
+  const cache = (await env.NEWS.get('geo:all', 'json')) || {};
+  let asked = 0, changed = false, left = 0;
+  for (const b of B) {
+    if (b.ll) continue;
+    const addr = '鹿児島県' + b.a;
+    if (addr in cache) { b.ll = cache[addr]; continue; }
+    if (asked >= GEO_MAX) { left++; continue; }
+    asked++;
+    let ll = null;
+    try {
+      const r = await fetch('https://msearch.gsi.go.jp/address-search/AddressSearch?q=' + encodeURIComponent(addr.replace(/[〇○].*$/, '')));
+      const a = await r.json();
+      if (a && a[0] && a[0].geometry) ll = [a[0].geometry.coordinates[1], a[0].geometry.coordinates[0]];
+    } catch (e) { continue; } // 取れなければ次の日にもう一度
+    cache[addr] = ll; b.ll = ll; changed = true;
+  }
+  if (changed) await env.NEWS.put('geo:all', JSON.stringify(cache));
+  return { asked, left };
 }
 
 async function importData(req, env) {
@@ -92,8 +100,8 @@ async function importData(req, env) {
     b.eq = [...new Set([...b.eq, ...r.eq])];
   }
   const B = [...bld.values()];
+  const geo = await geocodeAll(env, B);
   for (const b of B) {
-    if (!b.ll) b.ll = await geocode(env, '鹿児島県' + b.a);
     b.img = b.rooms.find(r => r.photos.length)?.photos[0] || '';
     b.rooms.sort((a, c) => a.r - c.r);
   }
@@ -105,9 +113,9 @@ async function importData(req, env) {
   const out = { updated: new Date().toISOString(), date: today, B };
   await env.NEWS.put(KV_DATA, JSON.stringify(out));
   const log = ((await env.NEWS.get(KV_LOG, 'json')) || []).slice(-59);
-  log.push({ at: out.updated, rooms, buildings: B.length, skip, sabun: { shinchaku: newSet.size, henkou: (d.sabun?.henkou || []).length, shuryo: (d.sabun?.shuryo || []).length } });
+  log.push({ at: out.updated, rooms, buildings: B.length, skip, geo, sabun: { shinchaku: newSet.size, henkou: (d.sabun?.henkou || []).length, shuryo: (d.sabun?.shuryo || []).length } });
   await env.NEWS.put(KV_LOG, JSON.stringify(log));
-  return J({ ok: true, rooms, buildings: B.length, skip, url: 'https://seiko-fudousan.jp/bukken/' });
+  return J({ ok: true, rooms, buildings: B.length, skip, geo, url: 'https://seiko-fudousan.jp/bukken/' });
 }
 
 // 見出しの下の帯（公開前は「準備中」の帯、公開後はヘッダーの高さ分の空きだけ）
@@ -124,13 +132,18 @@ function headFix(html, env, title, canon) {
 }
 const imgUrl = u => u ? '/bukken/img?u=' + encodeURIComponent(u) : '';
 
+// 他社のデータに < > などが入っていてもページが壊れないように
+const clean = v => typeof v === 'string' ? esc(v) : Array.isArray(v) ? v.map(clean) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, clean(x)])) : v;
 async function listPage(env) {
   const d = await env.NEWS.get(KV_DATA, 'json');
-  const B = (d?.B || []).map(b => ({ ...b, img: imgUrl(b.img) || 'images/stock-apart.jpg', ll: b.ll || [31.5966, 130.5571], rooms: b.rooms.map(r => ({ f: r.f, r: r.r, k: r.k, s: r.s, re: r.re, m: r.m, ar: r.ar, pet: r.pet, new: r.new, no: r.no })) }));
+  const B = (d?.B || []).map(b0 => ({ b0, b: clean(b0) })).map(({ b0, b }) => ({ ...b, img: imgUrl(b0.img) || 'images/stock-apart.jpg', ll: b.ll || [31.5966, 130.5571], rooms: b.rooms.map(r => ({ f: r.f, r: r.r, k: r.k, s: r.s, re: r.re, m: r.m, ar: r.ar, pet: r.pet, new: r.new, no: r.no })) }));
   let html = FILES['/mihon-bukken.html'];
   html = headFix(html, env, '鹿児島市の賃貸物件', '/bukken/');
   html = html.replace(/var B=window\.__ahB=\[[\s\S]*?\];\n/, () => 'var B=window.__ahB=' + JSON.stringify(B).replace(/</g, '\\u003c') + ';\n');
   html = html.split('mihon-bukken-detail.html?no=').join('bukken/');
+  // 件数が多いので、一覧は30棟ずつ表示して「もっと見る」で続きを出す
+  html = html.replace('list.innerHTML=out.map(', 'if(!window.__ahMore)window.__ahN=30;window.__ahMore=0;list.innerHTML=out.slice(0,window.__ahN).map(');
+  html = html.replace("document.getElementById('ahCount').textContent=cnt;", "if(out.length>window.__ahN)list.insertAdjacentHTML('beforeend','<p style=\"text-align:center;margin:20px 0\"><button type=\"button\" class=\"btn\" onclick=\"window.__ahMore=1;window.__ahN+=30;window.__ahDraw()\"><span>もっと見る（残り'+(out.length-window.__ahN)+'棟）</span></button></p>');document.getElementById('ahCount').textContent=cnt;");
   html = html.replace('鹿児島市の賃貸物件（見本）', '鹿児島市の賃貸物件');
   html = html.replace('<span>※写真はイメージ</span>', '');
   // 町名：今ある物件の町名だけを五十音のタブに（読みが分からない町名は「他」）
