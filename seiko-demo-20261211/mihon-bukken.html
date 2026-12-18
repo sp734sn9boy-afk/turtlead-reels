@@ -23,7 +23,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Outfit:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css?v=s3">
 <script>document.documentElement.classList.add('js')</script>
-<link rel="stylesheet" href="css/mihon.css?v=1">
+<link rel="stylesheet" href="css/mihon.css?v=2">
 </head>
 <body class="" style="--acc:var(--c-rent)">
 <a class="sr" href="#main">本文へ</a>
@@ -42,26 +42,59 @@
 <div class="spbar"><a class="spbar__tel" href="tel:0992981345"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg>電話</a><a class="spbar__res" href="yoyaku.html">来店予約</a></div>
 <main id="main">
 <div class="mh-banner">これは見本のページです（物件はすべて架空です）。検索には出ません。</div>
-<section class="sec bg-w mh">
+<section class="sec bg-w mh ah">
   <div class="wrap">
-    <p class="crumb"><a href="index.html">トップ</a>物件一覧（見本）</p>
-    <div class="sh"><p class="kicker">PROPERTY</p><h1 class="h2">物件一覧</h1><p class="lead">物件を押すと、物件資料（インフォシート）と詳しい情報が見られます。</p></div>
-    <div class="mh-grid">
-<a class="mh-card" href="mihon-bukken-detail.html">
-  <div class="mh-card__img"><img src="images/room-white.jpg" alt="" loading="lazy"><span class="mh-card__type">賃貸マンション</span></div>
-  <div class="mh-card__body"><p class="mh-card__price">5.8万円</p><h3>サンプルハイツ宇宿 302号室</h3><p class="mh-card__meta">2LDK／55.20㎡<br>鹿児島市宇宿〇丁目<br>JR「宇宿」駅 徒歩8分</p><p class="mh-tags"><span>ペット相談</span><span>インターネット無料</span></p><span class="mh-card__more">詳しく見る</span></div>
-</a>
-<a class="mh-card" href="mihon-bukken-detail.html">
-  <div class="mh-card__img"><img src="images/room-white2.jpg" alt="" loading="lazy"><span class="mh-card__type">賃貸マンション</span></div>
-  <div class="mh-card__body"><p class="mh-card__price">4.6万円</p><h3>サンプルコート小松原 105号室</h3><p class="mh-card__meta">1LDK／38.40㎡<br>鹿児島市小松原〇丁目<br>市電「笹貫」電停 徒歩5分</p><p class="mh-tags"><span>敷金0円</span><span>オートロック</span></p><span class="mh-card__more">詳しく見る</span></div>
-</a>
-<a class="mh-card" href="mihon-bukken-detail.html">
-  <div class="mh-card__img"><img src="images/lounge.jpg" alt="" loading="lazy"><span class="mh-card__type">賃貸マンション</span></div>
-  <div class="mh-card__body"><p class="mh-card__price">7.2万円</p><h3>サンプルレジデンス谷山 801号室</h3><p class="mh-card__meta">3LDK／68.10㎡<br>鹿児島市谷山中央〇丁目<br>JR「谷山」駅 徒歩6分</p><p class="mh-tags"><span>駐車場2台</span><span>宅配ボックス</span></p><span class="mh-card__more">詳しく見る</span></div>
-</a>
+    <p class="crumb"><a href="index.html">トップ</a><a href="chintai.html">借りる</a>鹿児島市の賃貸物件（見本）</p>
+    <div class="ah-top"><h1>鹿児島市の賃貸物件</h1><p class="ah-count"><b id="ahCount">0</b>件（<span id="ahBld">0</span>棟）</p></div>
+    <div class="ah-layout">
+      <aside class="ah-side" id="ahSide">
+        <button class="ah-side__toggle" type="button" aria-expanded="false" aria-controls="ahForm">条件で絞り込む</button>
+        <form class="ah-form" id="ahForm">
+          <fieldset><legend>賃料</legend>
+            <div class="ah-range"><select name="min"><option value="0">下限なし</option><option>30000</option><option>40000</option><option>50000</option><option>60000</option></select><span>〜</span><select name="max"><option value="999999">上限なし</option><option>40000</option><option>50000</option><option>60000</option><option>70000</option><option>80000</option></select></div>
+            <label><input type="checkbox" name="kanri"> 管理費・共益費込み</label>
+          </fieldset>
+          <fieldset><legend>間取り</legend>
+            <div class="ah-chk"><label><input type="checkbox" name="m" value="1K">1K</label><label><input type="checkbox" name="m" value="1DK">1DK</label><label><input type="checkbox" name="m" value="1LDK">1LDK</label><label><input type="checkbox" name="m" value="2LDK">2LDK</label><label><input type="checkbox" name="m" value="3LDK">3LDK</label></div>
+          </fieldset>
+          <fieldset><legend>こだわり条件</legend>
+            <div class="ah-chk"><label><input type="checkbox" name="pet">ペット相談</label><label><input type="checkbox" name="zero">敷金・礼金0円</label><label><input type="checkbox" name="new">新着</label></div>
+          </fieldset>
+          <button class="ah-reset" type="reset">条件をクリア</button>
+        </form>
+      </aside>
+      <div class="ah-main">
+        <div class="ah-sort"><span>並び替え</span><select id="ahSort"><option value="new">新着順</option><option value="low">賃料が安い順</option><option value="high">賃料が高い順</option><option value="area">広い順</option></select></div>
+        <div id="ahList"></div>
+        <p class="ah-none" id="ahNone" hidden>条件に合う物件がありません。条件を変えてみてください。<br>ご希望をお送りいただければ、合う物件が出たときにLINEでお知らせします。</p>
+      </div>
     </div>
   </div>
 </section>
+<script>
+(function(){
+var B=[{"n": "サンプルハイツ宇宿", "t": "賃貸マンション", "a": "鹿児島市宇宿〇丁目", "tr": ["JR指宿枕崎線「宇宿」駅 徒歩8分", "市電「脇田」電停 徒歩12分"], "age": "築11年", "fl": "5階建", "img": "images/mansion.jpg", "rooms": [{"f": "3階", "r": 58000, "k": 3000, "s": "0", "re": "1か月", "m": "2LDK", "ar": 55.2, "pet": 1, "new": 1}, {"f": "5階", "r": 61000, "k": 3000, "s": "0", "re": "1か月", "m": "2LDK", "ar": 55.2, "pet": 1, "new": 0}]}, {"n": "サンプルコート小松原", "t": "賃貸アパート", "a": "鹿児島市小松原〇丁目", "tr": ["市電「笹貫」電停 徒歩5分", "JR指宿枕崎線「宇宿」駅 徒歩15分"], "age": "築6年", "fl": "3階建", "img": "images/stock-apart.jpg", "rooms": [{"f": "1階", "r": 46000, "k": 2000, "s": "0", "re": "0", "m": "1LDK", "ar": 38.4, "pet": 0, "new": 1}, {"f": "2階", "r": 47000, "k": 2000, "s": "0", "re": "0", "m": "1LDK", "ar": 38.4, "pet": 0, "new": 0}, {"f": "3階", "r": 39000, "k": 2000, "s": "0", "re": "0", "m": "1K", "ar": 26.5, "pet": 0, "new": 0}]}, {"n": "サンプルレジデンス谷山", "t": "賃貸マンション", "a": "鹿児島市谷山中央〇丁目", "tr": ["JR指宿枕崎線「谷山」駅 徒歩6分", "市電「谷山」電停 徒歩9分"], "age": "新築", "fl": "10階建", "img": "images/slope.jpg", "rooms": [{"f": "8階", "r": 72000, "k": 5000, "s": "1か月", "re": "1か月", "m": "3LDK", "ar": 68.1, "pet": 1, "new": 1}, {"f": "4階", "r": 68000, "k": 5000, "s": "1か月", "re": "1か月", "m": "3LDK", "ar": 66.3, "pet": 1, "new": 1}]}, {"n": "サンプルメゾン真砂", "t": "賃貸アパート", "a": "鹿児島市真砂町〇〇", "tr": ["市電「騎射場」電停 徒歩7分"], "age": "築18年", "fl": "2階建", "img": "images/street.jpg", "rooms": [{"f": "2階", "r": 35000, "k": 1500, "s": "0", "re": "0", "m": "1DK", "ar": 29.8, "pet": 1, "new": 0}]}];
+var f=document.getElementById('ahForm'),list=document.getElementById('ahList');
+function yen(n){return (n/10000).toFixed(n%1000?2:1).replace(/\.?0+$/,'')+'万円'}
+function draw(){
+  var fd=new FormData(f),min=+fd.get('min'),max=+fd.get('max'),ms=fd.getAll('m'),kanri=fd.get('kanri'),pet=fd.get('pet'),zero=fd.get('zero'),nw=fd.get('new'),sort=document.getElementById('ahSort').value;
+  var out=[],cnt=0;
+  B.forEach(function(b){
+    var rs=b.rooms.filter(function(r){var p=r.r+(kanri?r.k:0);return p>=min&&p<=max&&(!ms.length||ms.indexOf(r.m)>=0)&&(!pet||r.pet)&&(!zero||(r.s==='0'&&r.re==='0'))&&(!nw||r.new)});
+    if(!rs.length)return;
+    rs.sort(function(a,c){return sort==='low'?a.r-c.r:sort==='high'?c.r-a.r:sort==='area'?c.ar-a.ar:c.new-a.new});
+    cnt+=rs.length;out.push({b:b,rs:rs,key:sort==='low'?rs[0].r:sort==='high'?-rs[0].r:sort==='area'?-rs[0].ar:-rs[0].new});
+  });
+  out.sort(function(a,c){return a.key-c.key});
+  list.innerHTML=out.map(function(o){var b=o.b;return '<article class="ah-b"><div class="ah-b__hd"><span class="ah-b__type">'+b.t+'</span><h2>'+b.n+'</h2></div><div class="ah-b__info"><div class="ah-b__img"><img src="'+b.img+'" alt="" loading="lazy"><span>※写真はイメージ</span></div><ul><li><b>所在地</b>'+b.a+'</li><li><b>交通</b>'+b.tr.join('<br>')+'</li><li><b>築年数</b>'+b.age+'／'+b.fl+'</li></ul></div><table class="ah-t"><thead><tr><th>階</th><th>賃料／管理費</th><th>敷金／礼金</th><th>間取り／面積</th><th></th></tr></thead><tbody>'+o.rs.map(function(r){return '<tr><td data-l="階">'+r.f+(r.new?'<em>新着</em>':'')+'</td><td data-l="賃料"><strong>'+yen(r.r)+'</strong><small>'+r.k.toLocaleString()+'円</small></td><td data-l="敷金／礼金">'+(r.s==='0'?'なし':r.s)+'／'+(r.re==='0'?'なし':r.re)+'</td><td data-l="間取り">'+r.m+'<small>'+r.ar.toFixed(2)+'㎡</small>'+(r.pet?'<i>ペット相談</i>':'')+'</td><td><a class="ah-go" href="mihon-bukken-detail.html">詳細を見る</a></td></tr>'}).join('')+'</tbody></table></article>'}).join('');
+  document.getElementById('ahCount').textContent=cnt;document.getElementById('ahBld').textContent=out.length;
+  document.getElementById('ahNone').hidden=cnt>0;
+}
+f.addEventListener('change',draw);f.addEventListener('reset',function(){setTimeout(draw)});document.getElementById('ahSort').addEventListener('change',draw);
+var tg=document.querySelector('.ah-side__toggle');tg.addEventListener('click',function(){var o=tg.getAttribute('aria-expanded')==='true';tg.setAttribute('aria-expanded',!o);f.classList.toggle('is-open',!o)});
+draw();
+})();
+</script>
 </main>
 <footer class="ft">
   <div class="wrap ft__grid">

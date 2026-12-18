@@ -32,3 +32,49 @@
 .mh-co{font-size:13px;opacity:.85;margin:16px 0 0!important}
 .mh-back{margin-top:24px}
 @media (max-width:600px){.mh-tbl th{width:34%}.mh-tbl{font-size:14px}.mh-head__price{font-size:34px}}
+/* 一覧（アットホーム風） */
+.ah-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;border-bottom:3px solid var(--navy);padding-bottom:10px;margin-bottom:20px}
+.ah-top h1{font-size:clamp(22px,3.4vw,30px);margin:0;line-height:1.4}
+.ah-count{margin:0;font-size:15px}.ah-count b{font-size:30px;color:#d7263d;font-weight:900;margin-right:2px}
+.ah-layout{display:grid;grid-template-columns:250px 1fr;gap:26px;align-items:start}
+.ah-side{background:#f4f7fb;border:1px solid #dbe3ef;border-radius:10px;padding:16px;position:sticky;top:calc(var(--hd,72px) + 14px)}
+.ah-side__toggle{display:none}
+.ah-form fieldset{border:0;padding:0;margin:0 0 18px}
+.ah-form legend{font-weight:700;font-size:15px;border-left:4px solid var(--c-rent);padding-left:8px;margin-bottom:8px}
+.ah-range{display:flex;align-items:center;gap:6px;margin-bottom:8px}
+.ah-range select,.ah-sort select{flex:1;padding:6px;border:1px solid #c5d0e0;border-radius:6px;background:#fff;font:inherit;font-size:14px}
+.ah-form label{font-size:14px;display:flex;align-items:center;gap:6px;cursor:pointer}
+.ah-chk{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.ah-reset{width:100%;padding:9px;border:1px solid #c5d0e0;border-radius:6px;background:#fff;font:inherit;font-size:14px;cursor:pointer}
+.ah-sort{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin-bottom:14px;font-size:14px}.ah-sort select{flex:0 0 auto}
+.ah-b{background:#fff;border:1px solid #d3deee;border-radius:10px;margin-bottom:22px;overflow:hidden}
+.ah-b__hd{display:flex;align-items:center;gap:10px;background:#eef4fc;padding:12px 16px;border-bottom:1px solid #d3deee}
+.ah-b__hd h2{font-size:19px;margin:0;line-height:1.4}
+.ah-b__type{background:var(--c-rent);color:#fff;font-size:12px;font-weight:700;padding:2px 10px;border-radius:99px;white-space:nowrap}
+.ah-b__info{display:grid;grid-template-columns:180px 1fr;gap:16px;padding:16px}
+.ah-b__img{position:relative;aspect-ratio:4/3;border-radius:6px;overflow:hidden}.ah-b__img img{width:100%;height:100%;object-fit:cover}
+.ah-b__img span{position:absolute;right:0;bottom:0;background:rgba(0,0,0,.55);color:#fff;font-size:10px;padding:1px 6px}
+.ah-b__info ul{list-style:none;margin:0;padding:0;font-size:14px;line-height:1.7}
+.ah-b__info li{display:grid;grid-template-columns:62px 1fr;padding:4px 0;border-bottom:1px dotted #d3deee}.ah-b__info li b{color:#555;font-weight:700}
+.ah-t{width:100%;border-collapse:collapse;font-size:14px}
+.ah-t th{background:#f7f9fc;font-weight:700;font-size:13px;padding:8px;border-top:1px solid #d3deee;text-align:left}
+.ah-t td{padding:10px 8px;border-top:1px solid #e3e9f2;vertical-align:middle}
+.ah-t strong{color:#d7263d;font-size:18px;font-weight:900;display:block;line-height:1.2}
+.ah-t small{display:block;color:#666;font-size:12px}
+.ah-t em{font-style:normal;background:#d7263d;color:#fff;font-size:11px;font-weight:700;padding:1px 6px;border-radius:3px;margin-left:6px}
+.ah-t i{font-style:normal;display:inline-block;background:var(--yellow);font-size:11px;font-weight:700;padding:1px 6px;border-radius:3px;margin-top:3px}
+.ah-go{display:inline-block;background:var(--navy);color:#fff!important;font-size:13px;font-weight:700;padding:8px 14px;border-radius:6px;text-decoration:none;white-space:nowrap}
+.ah-go:hover{background:var(--c-rent)}
+.ah-none{background:#fff8dd;border:1px solid #f0d78a;border-radius:8px;padding:16px;font-size:14px}
+@media (max-width:860px){
+ .ah-layout{grid-template-columns:1fr}
+ .ah-side{position:static;padding:0;background:none;border:0}
+ .ah-side__toggle{display:block;width:100%;padding:12px;border:2px solid var(--navy);border-radius:8px;background:#fff;font:inherit;font-weight:700;color:var(--navy);cursor:pointer}
+ .ah-form{display:none;background:#f4f7fb;border:1px solid #dbe3ef;border-radius:10px;padding:16px;margin-top:10px}.ah-form.is-open{display:block}
+ .ah-b__info{grid-template-columns:110px 1fr;gap:12px;padding:12px}
+ .ah-t thead{display:none}.ah-t,.ah-t tbody,.ah-t tr,.ah-t td{display:block;width:100%}
+ .ah-t tr{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;padding:12px;border-top:1px solid #d3deee}
+ .ah-t td{border:0;padding:0}
+ .ah-t td:last-child{grid-column:1/-1;margin-top:6px}.ah-go{display:block;text-align:center}
+}
+.sec.mh{padding-top:28px}
