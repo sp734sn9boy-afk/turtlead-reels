@@ -258,6 +258,8 @@
   var ENDPOINT='https://turtlead.app.n8n.cloud/webhook/seiko-contact';
   var p=new URLSearchParams(location.search).get('type');
   if(p){var r=document.querySelector('.fm input[name=type][value="'+p+'"]'); if(r) r.checked=true;}
+  var no=new URLSearchParams(location.search).get('no');
+  if(no&&/^[0-9-]{3,12}$/.test(no)){var t=document.querySelector('.fm textarea[name=msg]'); if(t&&!t.value) t.value='物件番号 '+no+' について問い合わせます。\n';}
   function label(f,name,value){
     var el=f.querySelector('[name="'+name+'"][value="'+value+'"]');
     if(el&&el.parentNode&&el.type==='radio') return el.parentNode.textContent.trim();

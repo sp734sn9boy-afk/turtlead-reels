@@ -51,7 +51,7 @@
         <button class="ah-side__toggle" type="button" aria-expanded="false" aria-controls="ahForm">条件で絞り込む</button>
         <form class="ah-form" id="ahForm">
           <fieldset><legend>賃料</legend>
-            <div class="ah-range"><select name="min"><option value="0">下限なし</option><option>30000</option><option>40000</option><option>50000</option><option>60000</option></select><span>〜</span><select name="max"><option value="999999">上限なし</option><option>40000</option><option>50000</option><option>60000</option><option>70000</option><option>80000</option></select></div>
+            <div class="ah-slider" id="ahSlider"><p class="ah-slider__val"><span id="ahMinV">下限なし</span> 〜 <span id="ahMaxV">上限なし</span></p><div class="ah-slider__bar"><i id="ahFill"></i><input type="range" name="min" min="20000" max="150000" step="5000" value="20000" aria-label="賃料の下限"><input type="range" name="max" min="20000" max="150000" step="5000" value="150000" aria-label="賃料の上限"></div><p class="ah-slider__lab"><span>2万円</span><span>15万円以上</span></p></div>
             <label><input type="checkbox" name="kanri"> 管理費・共益費込み</label>
           </fieldset>
           <fieldset><legend>間取り</legend>
@@ -73,11 +73,12 @@
 </section>
 <script>
 (function(){
-var B=[{"n": "サンプルハイツ宇宿", "t": "賃貸マンション", "a": "鹿児島市宇宿〇丁目", "tr": ["JR指宿枕崎線「宇宿」駅 徒歩8分", "市電「脇田」電停 徒歩12分"], "age": "築11年", "fl": "5階建", "img": "images/mansion.jpg", "rooms": [{"f": "3階", "r": 58000, "k": 3000, "s": "0", "re": "1か月", "m": "2LDK", "ar": 55.2, "pet": 1, "new": 1}, {"f": "5階", "r": 61000, "k": 3000, "s": "0", "re": "1か月", "m": "2LDK", "ar": 55.2, "pet": 1, "new": 0}]}, {"n": "サンプルコート小松原", "t": "賃貸アパート", "a": "鹿児島市小松原〇丁目", "tr": ["市電「笹貫」電停 徒歩5分", "JR指宿枕崎線「宇宿」駅 徒歩15分"], "age": "築6年", "fl": "3階建", "img": "images/stock-apart.jpg", "rooms": [{"f": "1階", "r": 46000, "k": 2000, "s": "0", "re": "0", "m": "1LDK", "ar": 38.4, "pet": 0, "new": 1}, {"f": "2階", "r": 47000, "k": 2000, "s": "0", "re": "0", "m": "1LDK", "ar": 38.4, "pet": 0, "new": 0}, {"f": "3階", "r": 39000, "k": 2000, "s": "0", "re": "0", "m": "1K", "ar": 26.5, "pet": 0, "new": 0}]}, {"n": "サンプルレジデンス谷山", "t": "賃貸マンション", "a": "鹿児島市谷山中央〇丁目", "tr": ["JR指宿枕崎線「谷山」駅 徒歩6分", "市電「谷山」電停 徒歩9分"], "age": "新築", "fl": "10階建", "img": "images/slope.jpg", "rooms": [{"f": "8階", "r": 72000, "k": 5000, "s": "1か月", "re": "1か月", "m": "3LDK", "ar": 68.1, "pet": 1, "new": 1}, {"f": "4階", "r": 68000, "k": 5000, "s": "1か月", "re": "1か月", "m": "3LDK", "ar": 66.3, "pet": 1, "new": 1}]}, {"n": "サンプルメゾン真砂", "t": "賃貸アパート", "a": "鹿児島市真砂町〇〇", "tr": ["市電「騎射場」電停 徒歩7分"], "age": "築18年", "fl": "2階建", "img": "images/street.jpg", "rooms": [{"f": "2階", "r": 35000, "k": 1500, "s": "0", "re": "0", "m": "1DK", "ar": 29.8, "pet": 1, "new": 0}]}];
+var B=[{"n": "サンプルハイツ宇宿", "t": "賃貸マンション", "a": "鹿児島市宇宿〇丁目", "tr": ["JR指宿枕崎線「宇宿」駅 徒歩8分", "市電「脇田」電停 徒歩12分"], "age": "築11年", "fl": "5階建", "img": "images/mansion.jpg", "rooms": [{"f": "3階", "r": 58000, "k": 3000, "s": "0", "re": "1か月", "m": "2LDK", "ar": 55.2, "pet": 1, "new": 1, "no": "100-5856"}, {"f": "5階", "r": 61000, "k": 3000, "s": "0", "re": "1か月", "m": "2LDK", "ar": 55.2, "pet": 1, "new": 0, "no": "100-5857"}]}, {"n": "サンプルコート小松原", "t": "賃貸アパート", "a": "鹿児島市小松原〇丁目", "tr": ["市電「笹貫」電停 徒歩5分", "JR指宿枕崎線「宇宿」駅 徒歩15分"], "age": "築6年", "fl": "3階建", "img": "images/stock-apart.jpg", "rooms": [{"f": "1階", "r": 46000, "k": 2000, "s": "0", "re": "0", "m": "1LDK", "ar": 38.4, "pet": 0, "new": 1, "no": "100-5812"}, {"f": "2階", "r": 47000, "k": 2000, "s": "0", "re": "0", "m": "1LDK", "ar": 38.4, "pet": 0, "new": 0, "no": "100-5813"}, {"f": "3階", "r": 39000, "k": 2000, "s": "0", "re": "0", "m": "1K", "ar": 26.5, "pet": 0, "new": 0, "no": "100-5814"}]}, {"n": "サンプルレジデンス谷山", "t": "賃貸マンション", "a": "鹿児島市谷山中央〇丁目", "tr": ["JR指宿枕崎線「谷山」駅 徒歩6分", "市電「谷山」電停 徒歩9分"], "age": "新築", "fl": "10階建", "img": "images/slope.jpg", "rooms": [{"f": "8階", "r": 72000, "k": 5000, "s": "1か月", "re": "1か月", "m": "3LDK", "ar": 68.1, "pet": 1, "new": 1, "no": "100-5901"}, {"f": "4階", "r": 68000, "k": 5000, "s": "1か月", "re": "1か月", "m": "3LDK", "ar": 66.3, "pet": 1, "new": 1, "no": "100-5902"}]}, {"n": "サンプルメゾン真砂", "t": "賃貸アパート", "a": "鹿児島市真砂町〇〇", "tr": ["市電「騎射場」電停 徒歩7分"], "age": "築18年", "fl": "2階建", "img": "images/street.jpg", "rooms": [{"f": "2階", "r": 35000, "k": 1500, "s": "0", "re": "0", "m": "1DK", "ar": 29.8, "pet": 1, "new": 0, "no": "100-5733"}]}];
 var f=document.getElementById('ahForm'),list=document.getElementById('ahList');
 function yen(n){return (n/10000).toFixed(n%1000?2:1).replace(/\.?0+$/,'')+'万円'}
-function draw(){
-  var fd=new FormData(f),min=+fd.get('min'),max=+fd.get('max'),ms=fd.getAll('m'),kanri=fd.get('kanri'),pet=fd.get('pet'),zero=fd.get('zero'),nw=fd.get('new'),sort=document.getElementById('ahSort').value;
+function sl(){var a=f.elements.min,b=f.elements.max;if(+a.value>+b.value){if(document.activeElement===a)a.value=b.value;else b.value=a.value}var lo=(a.value-20000)/130000*100,hi=(b.value-20000)/130000*100;document.getElementById('ahFill').style.cssText='left:'+lo+'%;right:'+(100-hi)+'%';document.getElementById('ahMinV').textContent=+a.value<=20000?'下限なし':yen(+a.value);document.getElementById('ahMaxV').textContent=+b.value>=150000?'上限なし':yen(+b.value)}
+function draw(){sl();
+  var fd=new FormData(f),min=+fd.get('min'),max=+fd.get('max');if(max>=150000)max=1e9;if(min<=20000)min=0;var ms=fd.getAll('m'),kanri=fd.get('kanri'),pet=fd.get('pet'),zero=fd.get('zero'),nw=fd.get('new'),sort=document.getElementById('ahSort').value;
   var out=[],cnt=0;
   B.forEach(function(b){
     var rs=b.rooms.filter(function(r){var p=r.r+(kanri?r.k:0);return p>=min&&p<=max&&(!ms.length||ms.indexOf(r.m)>=0)&&(!pet||r.pet)&&(!zero||(r.s==='0'&&r.re==='0'))&&(!nw||r.new)});
@@ -86,11 +87,11 @@ function draw(){
     cnt+=rs.length;out.push({b:b,rs:rs,key:sort==='low'?rs[0].r:sort==='high'?-rs[0].r:sort==='area'?-rs[0].ar:-rs[0].new});
   });
   out.sort(function(a,c){return a.key-c.key});
-  list.innerHTML=out.map(function(o){var b=o.b;return '<article class="ah-b"><div class="ah-b__hd"><span class="ah-b__type">'+b.t+'</span><h2>'+b.n+'</h2></div><div class="ah-b__info"><div class="ah-b__img"><img src="'+b.img+'" alt="" loading="lazy"><span>※写真はイメージ</span></div><ul><li><b>所在地</b>'+b.a+'</li><li><b>交通</b>'+b.tr.join('<br>')+'</li><li><b>築年数</b>'+b.age+'／'+b.fl+'</li></ul></div><table class="ah-t"><thead><tr><th>階</th><th>賃料／管理費</th><th>敷金／礼金</th><th>間取り／面積</th><th></th></tr></thead><tbody>'+o.rs.map(function(r){return '<tr><td data-l="階">'+r.f+(r.new?'<em>新着</em>':'')+'</td><td data-l="賃料"><strong>'+yen(r.r)+'</strong><small>'+r.k.toLocaleString()+'円</small></td><td data-l="敷金／礼金">'+(r.s==='0'?'なし':r.s)+'／'+(r.re==='0'?'なし':r.re)+'</td><td data-l="間取り">'+r.m+'<small>'+r.ar.toFixed(2)+'㎡</small>'+(r.pet?'<i>ペット相談</i>':'')+'</td><td><a class="ah-go" href="mihon-bukken-detail.html">詳細を見る</a></td></tr>'}).join('')+'</tbody></table></article>'}).join('');
+  list.innerHTML=out.map(function(o){var b=o.b;return '<article class="ah-b"><div class="ah-b__hd"><span class="ah-b__type">'+b.t+'</span><h2>'+b.n+'</h2></div><div class="ah-b__info"><div class="ah-b__img"><img src="'+b.img+'" alt="" loading="lazy"><span>※写真はイメージ</span></div><ul><li><b>所在地</b>'+b.a+'</li><li><b>交通</b>'+b.tr.join('<br>')+'</li><li><b>築年数</b>'+b.age+'／'+b.fl+'</li></ul></div><table class="ah-t"><thead><tr><th>階</th><th>賃料／管理費</th><th>敷金／礼金</th><th>間取り／面積</th><th></th></tr></thead><tbody>'+o.rs.map(function(r){return '<tr><td data-l="階"><span class="ah-no">No.'+r.no+'</span>'+r.f+(r.new?'<em>新着</em>':'')+'</td><td data-l="賃料"><strong>'+yen(r.r)+'</strong><small>'+r.k.toLocaleString()+'円</small></td><td data-l="敷金／礼金">'+(r.s==='0'?'なし':r.s)+'／'+(r.re==='0'?'なし':r.re)+'</td><td data-l="間取り">'+r.m+'<small>'+r.ar.toFixed(2)+'㎡</small>'+(r.pet?'<i>ペット相談</i>':'')+'</td><td><a class="ah-go" href="mihon-bukken-detail.html?no='+r.no+'">詳細を見る</a></td></tr>'}).join('')+'</tbody></table></article>'}).join('');
   document.getElementById('ahCount').textContent=cnt;document.getElementById('ahBld').textContent=out.length;
   document.getElementById('ahNone').hidden=cnt>0;
 }
-f.addEventListener('change',draw);f.addEventListener('reset',function(){setTimeout(draw)});document.getElementById('ahSort').addEventListener('change',draw);
+f.addEventListener('change',draw);f.addEventListener('input',draw);f.addEventListener('reset',function(){setTimeout(draw)});document.getElementById('ahSort').addEventListener('change',draw);
 var tg=document.querySelector('.ah-side__toggle');tg.addEventListener('click',function(){var o=tg.getAttribute('aria-expanded')==='true';tg.setAttribute('aria-expanded',!o);f.classList.toggle('is-open',!o)});
 draw();
 })();
@@ -119,6 +120,6 @@ draw();
 </footer>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-<script src="js/main.js?v=s2"></script>
+<script src="js/main.js?v=s3"></script>
 </body>
 </html>
