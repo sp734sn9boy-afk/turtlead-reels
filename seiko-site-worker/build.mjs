@@ -45,6 +45,7 @@ fs.copyFileSync(path.join(path.dirname(OUT), 'wrangler.site.toml'), path.join(OU
 // ---- お知らせ・ブログ（/news/）の部品 ----
 const HERE = path.dirname(OUT);
 fs.copyFileSync(path.join(HERE, 'src/news.js'), path.join(OUT, 'site', 'news.js'));
+fs.copyFileSync(path.join(HERE, 'src/bukken.js'), path.join(OUT, 'site', 'bukken.js'));
 fs.copyFileSync(path.join(HERE, 'src/admin.html'), path.join(OUT, 'site', 'admin.html.txt'));
 // 記事ページのひな形：お役立ちページの頭・ヘッダー・フッターをそのまま使う（サイトを直すと記事ページも一緒に変わる）
 let tpl = fs.readFileSync(path.join(SRC, 'guide.html'), 'utf8');

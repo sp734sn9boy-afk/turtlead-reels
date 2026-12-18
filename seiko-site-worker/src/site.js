@@ -5,6 +5,7 @@
 // - GA_ID（wrangler.toml の vars）が入っていれば、全ページにGA4のタグを自動で入れる
 import FILES, { IMG_MAP } from './files.js';
 import { handleNews, oldWpRedirect, newsSitemapUrls } from './news.js';
+import { handleBukken } from './bukken.js';
 const PROD = 'seiko-fudousan.jp';
 const TYPES = { html: 'text/html; charset=utf-8', css: 'text/css; charset=utf-8', js: 'application/javascript; charset=utf-8', xml: 'application/xml; charset=utf-8', txt: 'text/plain; charset=utf-8', jpg: 'image/jpeg', png: 'image/png', ico: 'image/x-icon' };
 // 旧WordPressのURL → 新しいページ（検索や名刺・チラシから来た人が迷わないように）
@@ -34,13 +35,14 @@ export default {
     const old = oldWpRedirect(url);
     if (old) return old;
     // お知らせ・ブログ（/news/）と社長の投稿画面（/kanri/）
-    let nres = await handleNews(req, env, url);
+    // 他社の転載可物件（/bukken/）と、パソコンからの受け取り口（/api/atbb-import）
+    let nres = await handleBukken(req, env, url) || await handleNews(req, env, url);
     if (nres) {
       const h = new Headers(nres.headers);
       for (const [k, v] of Object.entries(SEC)) h.set(k, v);
       if (!isProd) h.set('x-robots-tag', 'noindex, nofollow');
       nres = new Response(nres.body, { status: nres.status, headers: h });
-      if (isProd && env.GA_ID && /^G-[A-Z0-9]+$/.test(env.GA_ID) && p.startsWith('/news/') && (h.get('content-type') || '').startsWith('text/html')) {
+      if (isProd && env.GA_ID && /^G-[A-Z0-9]+$/.test(env.GA_ID) && (p.startsWith('/news/') || p.startsWith('/bukken/')) && (h.get('content-type') || '').startsWith('text/html')) {
         nres = new HTMLRewriter().on('head', { element(e) { e.prepend(gaTag(env.GA_ID), { html: true }); } }).transform(nres);
       }
       return nres;
