@@ -127,3 +127,26 @@
 .ah-cancel{border:2px solid var(--c-rent);background:#fff;color:var(--c-rent)}
 .ah-ok{border:0;background:var(--c-rent);color:#fff}.ah-ok:disabled{background:#e3e6eb;color:#999;cursor:default}
 @media (max-width:600px){.ah-modal__box{height:100%;border-radius:0}}
+.ah-tiles{display:grid;gap:8px}
+.ah-tiles--2{grid-template-columns:1fr 1fr}
+.ah-tiles--m{grid-template-columns:repeat(3,1fr)}
+.ah-tiles--w{grid-template-columns:repeat(3,1fr)}
+.ah-tiles label{position:relative;display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #d3deee;border-radius:8px;padding:10px 10px;font-size:13px;line-height:1.4;cursor:pointer;min-height:46px}
+.ah-tiles input{width:18px;height:18px;flex:0 0 auto;accent-color:var(--c-rent)}
+.ah-tiles--m label{flex-direction:column;justify-content:center;gap:4px;padding:8px 4px;font-size:14px;text-align:center}
+.ah-tiles--w label{justify-content:center;padding:8px 4px}
+.ah-tiles label:has(input:checked){border-color:var(--c-rent);background:#eaf3fd;font-weight:700}
+.ah-preset{background:#eef4fc;border-radius:8px;padding:10px;margin-bottom:10px}
+.ah-preset p{margin:0 0 8px;font-size:13px}
+.ah-preset div{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.ah-preset button{border:1px solid #c5d0e0;border-bottom-width:3px;border-radius:8px;background:#fff;font:inherit;font-weight:700;font-size:13px;padding:9px 2px;cursor:pointer}
+.ah-preset button.is-on{background:var(--c-rent);color:#fff;border-color:var(--c-rent)}
+.ah-stick{display:none}
+@media (max-width:860px){
+ .ah-tiles--m{grid-template-columns:repeat(4,1fr)}
+ .ah-form.is-open{padding-bottom:0}
+ .ah-stick{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;position:sticky;bottom:0;margin:16px -16px 0;padding:10px 16px;background:#fff;border-top:1px solid #d3deee;box-shadow:0 -4px 12px rgba(0,0,0,.08);z-index:3}
+ .ah-stick p{margin:0;font-size:13px;font-weight:700;line-height:1.2}.ah-stick b{color:#d7263d;font-size:26px}
+ .ah-stick button{height:50px;border:0;border-radius:8px;background:#2361c6;color:#fff;font:inherit;font-weight:700;font-size:17px;cursor:pointer}
+}
+@media (max-width:860px){.ah-filtering .spbar{display:none!important}}

@@ -23,7 +23,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Outfit:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css?v=s3">
 <script>document.documentElement.classList.add('js')</script>
-<link rel="stylesheet" href="css/mihon.css?v=4">
+<link rel="stylesheet" href="css/mihon.css?v=6">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
 </head>
 <body class="" style="--acc:var(--c-rent)">
@@ -54,15 +54,20 @@
           <fieldset><legend>エリア</legend><button type="button" class="ah-areabtn" id="ahAreaBtn">町名を選ぶ</button><div class="ah-chips" id="ahChips"></div></fieldset>
           <fieldset><legend>賃料</legend>
             <div class="ah-slider" id="ahSlider"><p class="ah-slider__val"><span id="ahMinV">下限なし</span> 〜 <span id="ahMaxV">上限なし</span></p><div class="ah-slider__bar"><i id="ahFill"></i><input type="range" name="min" min="20000" max="150000" step="5000" value="20000" aria-label="賃料の下限"><input type="range" name="max" min="20000" max="150000" step="5000" value="150000" aria-label="賃料の上限"></div><p class="ah-slider__lab"><span>2万円</span><span>15万円以上</span></p></div>
-            <label><input type="checkbox" name="kanri"> 管理費・共益費込み</label>
+            <div class="ah-tiles ah-tiles--2"><label><input type="checkbox" name="kanri"><span>管理費等含む</span></label><label><input type="checkbox" name="pkin"><span>駐車場料金含む</span></label><label><input type="checkbox" name="rei0"><span>礼金なし</span></label><label><input type="checkbox" name="shiki0"><span>敷金/保証金なし</span></label><label><input type="checkbox" name="ci"><span>初期費用カード決済可</span></label><label><input type="checkbox" name="cr"><span>家賃カード決済可</span></label></div>
           </fieldset>
           <fieldset><legend>間取り</legend>
-            <div class="ah-chk"><label><input type="checkbox" name="m" value="1K">1K</label><label><input type="checkbox" name="m" value="1DK">1DK</label><label><input type="checkbox" name="m" value="1LDK">1LDK</label><label><input type="checkbox" name="m" value="2LDK">2LDK</label><label><input type="checkbox" name="m" value="3LDK">3LDK</label></div>
+            <div class="ah-preset"><p>人数に合った間取りを絞り込む</p><div><button type="button" data-p="1R,1K,1DK,1LDK">一人暮らし</button><button type="button" data-p="1LDK,2K,2DK,2LDK">二人暮らし</button><button type="button" data-p="2LDK,3K,3DK,3LDK,4K,4DK,4LDK以上">ファミリー</button></div></div>
+            <div class="ah-tiles ah-tiles--m"><label><input type="checkbox" name="m" value="1R"><span>1R</span></label><label><input type="checkbox" name="m" value="1K"><span>1K</span></label><label><input type="checkbox" name="m" value="1DK"><span>1DK</span></label><label><input type="checkbox" name="m" value="1LDK"><span>1LDK</span></label><label><input type="checkbox" name="m" value="2K"><span>2K</span></label><label><input type="checkbox" name="m" value="2DK"><span>2DK</span></label><label><input type="checkbox" name="m" value="2LDK"><span>2LDK</span></label><label><input type="checkbox" name="m" value="3K"><span>3K</span></label><label><input type="checkbox" name="m" value="3DK"><span>3DK</span></label><label><input type="checkbox" name="m" value="3LDK"><span>3LDK</span></label><label><input type="checkbox" name="m" value="4K"><span>4K</span></label><label><input type="checkbox" name="m" value="4DK"><span>4DK</span></label><label><input type="checkbox" name="m" value="4LDK以上"><span>4LDK以上</span></label></div>
+          </fieldset>
+          <fieldset><legend>駅から徒歩</legend>
+            <div class="ah-tiles ah-tiles--w"><label><input type="radio" name="walk" value="99" checked><span>指定なし</span></label><label><input type="radio" name="walk" value="5"><span>5分以内</span></label><label><input type="radio" name="walk" value="10"><span>10分以内</span></label><label><input type="radio" name="walk" value="15"><span>15分以内</span></label><label><input type="radio" name="walk" value="20"><span>20分以内</span></label></div>
           </fieldset>
           <fieldset><legend>こだわり条件</legend>
-            <div class="ah-chk"><label><input type="checkbox" name="pet">ペット相談</label><label><input type="checkbox" name="zero">敷金・礼金0円</label><label><input type="checkbox" name="new">新着</label></div>
+            <div class="ah-tiles ah-tiles--2"><label><input type="checkbox" name="pet"><span>ペット相談</span></label><label><input type="checkbox" name="new"><span>新着</span></label></div>
           </fieldset>
           <button class="ah-reset" type="reset">条件をクリア</button>
+          <div class="ah-stick"><p>該当物件<br><b id="ahCount2">0</b>件</p><button type="button" id="ahGo">検索結果を見る</button></div>
         </form>
       </aside>
       <div class="ah-main">
@@ -76,27 +81,30 @@
 </section>
 <script>
 (function(){
-var B=window.__ahB=[{"n": "サンプルハイツ宇宿", "t": "賃貸マンション", "a": "鹿児島市宇宿〇丁目", "tr": ["JR指宿枕崎線「宇宿」駅 徒歩8分", "市電「脇田」電停 徒歩12分"], "age": "築11年", "fl": "5階建", "img": "images/mansion.jpg", "rooms": [{"f": "3階", "r": 58000, "k": 3000, "s": "0", "re": "1か月", "m": "2LDK", "ar": 55.2, "pet": 1, "new": 1, "no": "100-5856"}, {"f": "5階", "r": 61000, "k": 3000, "s": "0", "re": "1か月", "m": "2LDK", "ar": 55.2, "pet": 1, "new": 0, "no": "100-5857"}], "ll": [31.5565, 130.5345], "town": "宇宿"}, {"n": "サンプルコート小松原", "t": "賃貸アパート", "a": "鹿児島市小松原〇丁目", "tr": ["市電「笹貫」電停 徒歩5分", "JR指宿枕崎線「宇宿」駅 徒歩15分"], "age": "築6年", "fl": "3階建", "img": "images/stock-apart.jpg", "rooms": [{"f": "1階", "r": 46000, "k": 2000, "s": "0", "re": "0", "m": "1LDK", "ar": 38.4, "pet": 0, "new": 1, "no": "100-5812"}, {"f": "2階", "r": 47000, "k": 2000, "s": "0", "re": "0", "m": "1LDK", "ar": 38.4, "pet": 0, "new": 0, "no": "100-5813"}, {"f": "3階", "r": 39000, "k": 2000, "s": "0", "re": "0", "m": "1K", "ar": 26.5, "pet": 0, "new": 0, "no": "100-5814"}], "ll": [31.5428, 130.5302], "town": "小松原"}, {"n": "サンプルレジデンス谷山", "t": "賃貸マンション", "a": "鹿児島市谷山中央〇丁目", "tr": ["JR指宿枕崎線「谷山」駅 徒歩6分", "市電「谷山」電停 徒歩9分"], "age": "新築", "fl": "10階建", "img": "images/slope.jpg", "rooms": [{"f": "8階", "r": 72000, "k": 5000, "s": "1か月", "re": "1か月", "m": "3LDK", "ar": 68.1, "pet": 1, "new": 1, "no": "100-5901"}, {"f": "4階", "r": 68000, "k": 5000, "s": "1か月", "re": "1か月", "m": "3LDK", "ar": 66.3, "pet": 1, "new": 1, "no": "100-5902"}], "ll": [31.524, 130.518], "town": "谷山中央"}, {"n": "サンプルメゾン真砂", "t": "賃貸アパート", "a": "鹿児島市真砂町〇〇", "tr": ["市電「騎射場」電停 徒歩7分"], "age": "築18年", "fl": "2階建", "img": "images/street.jpg", "rooms": [{"f": "2階", "r": 35000, "k": 1500, "s": "0", "re": "0", "m": "1DK", "ar": 29.8, "pet": 1, "new": 0, "no": "100-5733"}], "ll": [31.565, 130.5448], "town": "真砂町"}];
+var B=window.__ahB=[{"n": "サンプルハイツ宇宿", "t": "賃貸マンション", "a": "鹿児島市宇宿〇丁目", "tr": ["JR指宿枕崎線「宇宿」駅 徒歩8分", "市電「脇田」電停 徒歩12分"], "age": "築11年", "fl": "5階建", "img": "images/mansion.jpg", "rooms": [{"f": "3階", "r": 58000, "k": 3000, "s": "0", "re": "1か月", "m": "2LDK", "ar": 55.2, "pet": 1, "new": 1, "no": "100-5856"}, {"f": "5階", "r": 61000, "k": 3000, "s": "0", "re": "1か月", "m": "2LDK", "ar": 55.2, "pet": 1, "new": 0, "no": "100-5857"}], "ll": [31.5565, 130.5345], "town": "宇宿", "walk": 8, "pk": 5000, "ci": 1, "cr": 0}, {"n": "サンプルコート小松原", "t": "賃貸アパート", "a": "鹿児島市小松原〇丁目", "tr": ["市電「笹貫」電停 徒歩5分", "JR指宿枕崎線「宇宿」駅 徒歩15分"], "age": "築6年", "fl": "3階建", "img": "images/stock-apart.jpg", "rooms": [{"f": "1階", "r": 46000, "k": 2000, "s": "0", "re": "0", "m": "1LDK", "ar": 38.4, "pet": 0, "new": 1, "no": "100-5812"}, {"f": "2階", "r": 47000, "k": 2000, "s": "0", "re": "0", "m": "1LDK", "ar": 38.4, "pet": 0, "new": 0, "no": "100-5813"}, {"f": "3階", "r": 39000, "k": 2000, "s": "0", "re": "0", "m": "1K", "ar": 26.5, "pet": 0, "new": 0, "no": "100-5814"}], "ll": [31.5428, 130.5302], "town": "小松原", "walk": 5, "pk": 3000, "ci": 0, "cr": 0}, {"n": "サンプルレジデンス谷山", "t": "賃貸マンション", "a": "鹿児島市谷山中央〇丁目", "tr": ["JR指宿枕崎線「谷山」駅 徒歩6分", "市電「谷山」電停 徒歩9分"], "age": "新築", "fl": "10階建", "img": "images/slope.jpg", "rooms": [{"f": "8階", "r": 72000, "k": 5000, "s": "1か月", "re": "1か月", "m": "3LDK", "ar": 68.1, "pet": 1, "new": 1, "no": "100-5901"}, {"f": "4階", "r": 68000, "k": 5000, "s": "1か月", "re": "1か月", "m": "3LDK", "ar": 66.3, "pet": 1, "new": 1, "no": "100-5902"}], "ll": [31.524, 130.518], "town": "谷山中央", "walk": 6, "pk": 8000, "ci": 1, "cr": 1}, {"n": "サンプルメゾン真砂", "t": "賃貸アパート", "a": "鹿児島市真砂町〇〇", "tr": ["市電「騎射場」電停 徒歩7分"], "age": "築18年", "fl": "2階建", "img": "images/street.jpg", "rooms": [{"f": "2階", "r": 35000, "k": 1500, "s": "0", "re": "0", "m": "1DK", "ar": 29.8, "pet": 1, "new": 0, "no": "100-5733"}], "ll": [31.565, 130.5448], "town": "真砂町", "walk": 7, "pk": 0, "ci": 0, "cr": 1}];
 var f=document.getElementById('ahForm'),list=document.getElementById('ahList');
 function yen(n){return (n/10000).toFixed(n%1000?2:1).replace(/\.?0+$/,'')+'万円'}
 function sl(){var a=f.elements.min,b=f.elements.max;if(+a.value>+b.value){if(document.activeElement===a)a.value=b.value;else b.value=a.value}var lo=(a.value-20000)/130000*100,hi=(b.value-20000)/130000*100;document.getElementById('ahFill').style.cssText='left:'+lo+'%;right:'+(100-hi)+'%';document.getElementById('ahMinV').textContent=+a.value<=20000?'下限なし':yen(+a.value);document.getElementById('ahMaxV').textContent=+b.value>=150000?'上限なし':yen(+b.value)}
 function draw(){sl();
-  var fd=new FormData(f),min=+fd.get('min'),max=+fd.get('max');if(max>=150000)max=1e9;if(min<=20000)min=0;var ms=fd.getAll('m'),kanri=fd.get('kanri'),pet=fd.get('pet'),zero=fd.get('zero'),nw=fd.get('new'),sort=document.getElementById('ahSort').value;
+  var fd=new FormData(f),min=+fd.get('min'),max=+fd.get('max');if(max>=150000)max=1e9;if(min<=20000)min=0;var ms=fd.getAll('m'),kanri=fd.get('kanri'),pkin=fd.get('pkin'),rei0=fd.get('rei0'),shiki0=fd.get('shiki0'),ci=fd.get('ci'),cr=fd.get('cr'),wk=+(fd.get('walk')||99),pet=fd.get('pet'),nw=fd.get('new'),sort=document.getElementById('ahSort').value;
   var out=[],cnt=0;
   B.forEach(function(b){
     var ts=window.__ahTowns?window.__ahTowns():[];if(ts.length&&ts.indexOf(b.town)<0)return;
-    var rs=b.rooms.filter(function(r){var p=r.r+(kanri?r.k:0);return p>=min&&p<=max&&(!ms.length||ms.indexOf(r.m)>=0)&&(!pet||r.pet)&&(!zero||(r.s==='0'&&r.re==='0'))&&(!nw||r.new)});
+    if(b.walk>wk||(ci&&!b.ci)||(cr&&!b.cr))return;
+    var rs=b.rooms.filter(function(r){var p=r.r+(kanri?r.k:0)+(pkin?b.pk:0);var mm=ms.indexOf('4LDK以上')>=0&&/^[4-9]/.test(r.m);return p>=min&&p<=max&&(!ms.length||ms.indexOf(r.m)>=0||mm)&&(!pet||r.pet)&&(!rei0||r.re==='0')&&(!shiki0||r.s==='0')&&(!nw||r.new)});
     if(!rs.length)return;
     rs.sort(function(a,c){return sort==='low'?a.r-c.r:sort==='high'?c.r-a.r:sort==='area'?c.ar-a.ar:c.new-a.new});
     cnt+=rs.length;out.push({b:b,rs:rs,key:sort==='low'?rs[0].r:sort==='high'?-rs[0].r:sort==='area'?-rs[0].ar:-rs[0].new});
   });
   out.sort(function(a,c){return a.key-c.key});window.__ahOut=out;if(window.__ahMapDraw)window.__ahMapDraw();
   list.innerHTML=out.map(function(o){var b=o.b;return '<article class="ah-b"><div class="ah-b__hd"><span class="ah-b__type">'+b.t+'</span><h2>'+b.n+'</h2></div><div class="ah-b__info"><div class="ah-b__img"><img src="'+b.img+'" alt="" loading="lazy"><span>※写真はイメージ</span></div><ul><li><b>所在地</b>'+b.a+'</li><li><b>交通</b>'+b.tr.join('<br>')+'</li><li><b>築年数</b>'+b.age+'／'+b.fl+'</li></ul></div><table class="ah-t"><thead><tr><th>階</th><th>賃料／管理費</th><th>敷金／礼金</th><th>間取り／面積</th><th></th></tr></thead><tbody>'+o.rs.map(function(r){return '<tr><td data-l="階"><span class="ah-no">No.'+r.no+'</span>'+r.f+(r.new?'<em>新着</em>':'')+'</td><td data-l="賃料"><strong>'+yen(r.r)+'</strong><small>'+r.k.toLocaleString()+'円</small></td><td data-l="敷金／礼金">'+(r.s==='0'?'なし':r.s)+'／'+(r.re==='0'?'なし':r.re)+'</td><td data-l="間取り">'+r.m+'<small>'+r.ar.toFixed(2)+'㎡</small>'+(r.pet?'<i>ペット相談</i>':'')+'</td><td><a class="ah-go" href="mihon-bukken-detail.html?no='+r.no+'">詳細を見る</a></td></tr>'}).join('')+'</tbody></table></article>'}).join('');
-  document.getElementById('ahCount').textContent=cnt;document.getElementById('ahBld').textContent=out.length;
+  document.getElementById('ahCount').textContent=cnt;document.getElementById('ahCount2').textContent=cnt;document.getElementById('ahBld').textContent=out.length;
   document.getElementById('ahNone').hidden=cnt>0;
 }
 window.__ahDraw=draw;f.addEventListener('change',draw);f.addEventListener('input',draw);f.addEventListener('reset',function(){setTimeout(draw)});document.getElementById('ahSort').addEventListener('change',draw);
-var tg=document.querySelector('.ah-side__toggle');tg.addEventListener('click',function(){var o=tg.getAttribute('aria-expanded')==='true';tg.setAttribute('aria-expanded',!o);f.classList.toggle('is-open',!o)});
+[].forEach.call(document.querySelectorAll('.ah-preset button'),function(bt){bt.addEventListener('click',function(){var on=!bt.classList.contains('is-on');[].forEach.call(document.querySelectorAll('.ah-preset button'),function(x){x.classList.remove('is-on')});var ps=on?bt.getAttribute('data-p').split(','):[];if(on)bt.classList.add('is-on');[].forEach.call(f.querySelectorAll('input[name=m]'),function(c){c.checked=ps.indexOf(c.value)>=0});draw()})});
+document.getElementById('ahGo').addEventListener('click',function(){tg.setAttribute('aria-expanded','false');f.classList.remove('is-open');document.body.classList.remove('ah-filtering');document.querySelector('.ah-main').scrollIntoView({behavior:'smooth'})});
+var tg=document.querySelector('.ah-side__toggle');tg.addEventListener('click',function(){var o=tg.getAttribute('aria-expanded')==='true';tg.setAttribute('aria-expanded',!o);f.classList.toggle('is-open',!o);document.body.classList.toggle('ah-filtering',!o)});
 draw();
 })();
 </script>
