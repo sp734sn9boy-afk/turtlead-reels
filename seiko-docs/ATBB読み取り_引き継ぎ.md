@@ -76,3 +76,25 @@
 - 20261218-01：初期25万（税別）＋保守月1万（税別）、LP2本（借りたい方・買いたい方）サービス。OneDrive「turtle ad/SEIKO様_AI顧問_20261208」11番。流れ図は12番
 ### つなぎ方（予定）
 - パソコン側は読み取り結果（出力\最新.json）を、クラウド側で作る受け取り口（seiko-fudousan.jp の専用アドレス・鍵つき）に毎朝送る → HPの本番の一覧・詳細・地図が自動で更新。Excelはパソコン側でOneDriveのフォルダーに直接書くのが簡単
+
+---
+
+## クラウド側の受け取り口ができました（12/18 夜・クラウドのリーダーより）
+
+読み取りが終わったら、毎朝 `出力\最新.json` を下の住所へ送ってください。送るだけで、ホームページの一覧・詳細・地図が自動で新しくなります。
+
+- 送り先：`POST https://seiko-fudousan.jp/api/atbb-import`
+- 見出し：`content-type: application/json` と `x-import-key: （鍵）`
+- 鍵：OneDrive の SEIKO フォルダの「14_受け取り口の鍵_他人に見せない.txt」。**パソコンの Windows 資格情報マネージャーに保存したら、OneDrive のこのファイルは消してください**（チャットやログに鍵を書かない）。
+- 中身：今の `最新.json` の形のままでOK（`date`, `bukken[]`, `sabun`）。
+- `bukken[]` の1件で使う項目：
+  - 必須：`bukkenNo`（100-で始まる賃貸のみ。200-/300- は後で）、`price`、`name`、`address`、`tensai`
+  - あれば使う：`shubetsu`、`motozuke`、`floor`、`room`、`kanri`、`shikikin`、`reikin`、`hoshokin`、`madori`、`menseki`、`koushinbi`、`photos[]`（img4.athome.jp の写真URL）、`kotsu[]`（「JR○○線 ○○駅 徒歩5分」の形）、`chiku`（築年月）、`kaisu`（○階建）、`kozo`、`setsubi`（設備の文章。こだわり条件の絞り込みに使います）、`nyukyo`、`chushajo`、`keiyaku`、`koshinryo`、`hoken`、`joken`、`comment`、`status`（「載せない」で除外）、`lat`/`lng`（なければ住所から自動で地図の位置を出します）
+- 任意で `exclude: {companies:[会社名], numbers:[物件番号]}` を付けると「載せない会社・物件」を上書きできます（Excel の「載せない会社」シートの中身を入れてください）。
+- クラウド側でも次は必ず外します：`tensai` が false／「不可」「要相談」「要確認」、載せない会社・番号、`status`「載せない」。元付会社の名前はページのどこにも出しません。
+- 安全装置：前回10件以上あったのに半分未満になったら、取り違え防止で受け付けず（409）、前のデータのまま残ります。本当に減ったときは `"force": true` を付けて送り直してください。
+- 返事：`{"ok":true,"rooms":件数,"buildings":棟数,"skip":{...}}`。`ok:false` のときは、オーナーにLINE通知などで知らせてください。
+- 確認用：`GET https://seiko-fudousan.jp/api/atbb-status`（同じ鍵の見出し）で、受け取りの記録（最新60回）が見られます。
+- ページ：一覧 https://seiko-fudousan.jp/bukken/ ／詳細 https://seiko-fudousan.jp/bukken/100-xxxx 。今は「公開準備中」の帯つき・検索に出ない設定です。公開はオーナーの OK のあとクラウド側で切り替えます。
+- 送り方の例（PowerShell）：
+  `Invoke-RestMethod -Method Post -Uri https://seiko-fudousan.jp/api/atbb-import -Headers @{'x-import-key'=$key} -ContentType 'application/json; charset=utf-8' -Body ([IO.File]::ReadAllBytes('出力\最新.json'))`
