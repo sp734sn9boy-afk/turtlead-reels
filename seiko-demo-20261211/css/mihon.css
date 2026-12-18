@@ -105,3 +105,25 @@
 .ah-pop small{display:block;font-size:11px;color:#666;margin-bottom:6px}
 .ah-pop a{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;padding:7px 4px;border-top:1px solid #e3e9f2;color:var(--ink)!important;text-decoration:none;font-size:13px}
 .ah-pop a strong{color:#d7263d}.ah-pop a em{font-style:normal;color:var(--navy);font-weight:700;font-size:12px}
+.ah-areabtn{width:100%;padding:10px;border:2px solid var(--c-rent);border-radius:8px;background:#fff;color:var(--c-rent);font:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.ah-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.ah-chips span{display:inline-flex;align-items:center;gap:4px;background:var(--c-rent);color:#fff;font-size:13px;font-weight:700;padding:2px 4px 2px 10px;border-radius:99px}
+.ah-chips button{border:0;background:rgba(255,255,255,.25);color:#fff;width:20px;height:20px;border-radius:50%;cursor:pointer;line-height:1;font-size:12px}
+.ah-modal{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center}
+.ah-modal[hidden]{display:none}
+.ah-modal__box{background:#fff;width:min(520px,100%);height:min(86vh,720px);display:flex;flex-direction:column;border-radius:10px;overflow:hidden}
+.ah-modal__hd{margin:0;background:#3c3c3c;color:#fff;font-weight:700;padding:12px 16px}
+.ah-kana{display:flex;overflow-x:auto;border-bottom:1px solid #ddd;flex:0 0 auto}
+.ah-kana button{flex:1 0 46px;height:44px;border:0;border-right:1px solid #e3e3e3;background:#f6f6f6;font:inherit;font-weight:700;font-size:16px;cursor:pointer}
+.ah-kana button:disabled{color:#bbb;cursor:default}
+.ah-towns{flex:1;overflow-y:auto;position:relative}
+.ah-towns__k{margin:0;background:#e3e6eb;font-weight:700;padding:6px 16px;font-size:14px}
+.ah-town{display:grid;grid-template-columns:28px 1fr auto auto;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid #eee;font-size:15px;cursor:pointer}
+.ah-town input{width:20px;height:20px}
+.ah-town b{color:#d7263d;font-weight:700}.ah-town b.z{color:#999;font-weight:400}
+.ah-town--all{grid-template-columns:28px 1fr}
+.ah-modal__ft{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px;border-top:1px solid #ddd;flex:0 0 auto}
+.ah-cancel,.ah-ok{height:48px;border-radius:6px;font:inherit;font-weight:700;font-size:15px;cursor:pointer}
+.ah-cancel{border:2px solid var(--c-rent);background:#fff;color:var(--c-rent)}
+.ah-ok{border:0;background:var(--c-rent);color:#fff}.ah-ok:disabled{background:#e3e6eb;color:#999;cursor:default}
+@media (max-width:600px){.ah-modal__box{height:100%;border-radius:0}}
