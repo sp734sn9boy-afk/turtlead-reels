@@ -1,0 +1,92 @@
+{
+  "date": "2026-12-20",
+  "type": "sunday",
+  "speed": 1.15,
+  "title": "今週のAIニュース3本まとめ（Gemini Live・ChatGPT dot・Claude）｜今週のまとめ 12/20",
+  "readings": {
+    "ChatGPT": "チャットジーピーティー",
+    "Google": "グーグル",
+    "Gemini Live": "ジェミニライブ",
+    "Gemini": "ジェミニ",
+    "dot": "ドット",
+    "Plus": "プラス",
+    "CC": "シーシー",
+    "Claude": "クロード",
+    "quick write": "クイックライト",
+    "AI": "エーアイ"
+  },
+  "hook": {
+    "headline": "今週のAIニュース 3本",
+    "punch": {
+      "pre": "知らないと損！",
+      "text": "映す・転送・話す/**だけ**で/仕事が進む!?",
+      "bubble": "ラクすぎ!?",
+      "face": "love",
+      "say": {"sub": "知らないと損！映す、転送、話すだけで、仕事が進む！？", "read": "知らないと損！映す、転送、話す、だけで、仕事が進む！？"}
+    },
+    "say": [
+      {"sub": "今週の社長に役立つ3本を、/**ぎゅっと**まとめました。"},
+      {"sub": "タートルアドのタートルです。", "read": "タートルアドの、タートルです。"}
+    ]
+  },
+  "items": [
+    {
+      "headline": "Gemini Liveが大きく更新",
+      "date_label": "発表 12月14日（米国）",
+      "source_label": "出典：Google公式",
+      "source_url": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-live-agent/",
+      "beats": [
+        {
+          "card": {"type": "title", "text": "カメラで映して/**一覧表に**", "chip": "Gemini Live"},
+          "say": [
+            {"sub": "ひとつめ。スマホのGemini Liveが、/大きく新しくなりました。", "read": "ひとつめ。スマホのジェミニライブが、大きく新しくなりました。"},
+            {"sub": "カメラで映した物を、/一覧表にまとめられます。"}
+          ]
+        }
+      ]
+    },
+    {
+      "headline": "ChatGPTのdotにメールアドレス",
+      "date_label": "発表 12月15日（米国）",
+      "source_label": "出典：OpenAI公式",
+      "source_url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+      "beats": [
+        {
+          "card": {"type": "title", "text": "転送するだけで/**仕事を頼める**", "chip": "ChatGPTのdot"},
+          "say": [
+            {"sub": "ふたつめ。ChatGPTのdotに、/専用のメールアドレス。", "read": "ふたつめ。チャットジーピーティーのドットに、専用のメールアドレス。"},
+            {"sub": "転送するだけで、/仕事を頼めます。"}
+          ]
+        }
+      ]
+    },
+    {
+      "headline": "Claudeのquick write",
+      "date_label": "発表 12月17日（米国）",
+      "source_label": "出典：Anthropic公式",
+      "source_url": "https://claude.com/changelog/dictate-with-quick-write",
+      "beats": [
+        {
+          "card": {"type": "title", "text": "話した言葉が/**カーソルの場所に**", "chip": "Claudeのパソコン用アプリ"},
+          "say": [
+            {"sub": "みっつめ。Claudeのパソコン用アプリで、/話した言葉が文字に。", "read": "みっつめ。クロードのパソコン用アプリで、話した言葉が文字に。"},
+            {"sub": "カーソルの場所に、/そのまま入ります。"}
+          ]
+        },
+        {
+          "card": {"type": "tip", "items": ["棚を映す・メールを転送・話して下書き", "最後は **自分で確認**"]},
+          "say": [
+            {"sub": "どれも、最後は/自分で確かめて使いましょう。"}
+          ]
+        }
+      ]
+    }
+  ],
+  "highlight": ["ぎゅっと", "一覧表", "仕事を頼めます", "カーソルの場所"],
+  "description_extra": "今週（12/14〜12/19）のAIニュースから、中小企業の社長に役立つ3本をまとめました。\n①Googleの「Gemini Live」が大きく更新（12/14・米国）。カメラで映した物を一覧表にまとめられます。\n②ChatGPTの「dot」に専用のメールアドレス（Plusには12/15から順次）。転送やCCで仕事を頼めます。最初は「下書きだけ、送らないで」と頼むのが安心です。\n③Claudeのパソコン用アプリの「quick write」（12/17・米国）。話した言葉がカーソルの場所に文字で入ります（ベータ・順次提供）。\nどれも順番に提供されている途中で、プランによって使える機能が違います。最後は自分で確かめて使いましょう。",
+  "sns": {
+    "headline": "今週のAIニュース3本まとめ",
+    "body": "今週のAIニュースから、社長に役立つ3本。\n①Gemini Live：カメラで映した物を一覧表に\n②ChatGPTのdot：転送するだけで仕事を頼める（有料プラン）\n③Claudeのquick write：話した言葉がカーソルの場所に文字で入る（ベータ）\nどれも最後は自分で確かめて使いましょう。",
+    "short": "今週のAIニュース3本まとめ：映す・転送・話すだけで仕事が進む。"
+  }
+}

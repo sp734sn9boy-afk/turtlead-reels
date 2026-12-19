@@ -1,0 +1,29 @@
+今週のAIニュース3本まとめ（Gemini Live・ChatGPT dot・Claude）｜今週のまとめ 12/20 #Shorts
+
+▼ お問い合わせ・ご相談はこちら
+LINE公式：https://line.me/R/ti/p/@486zunqz
+お問い合わせフォーム：https://www.turtle-ad.com/contact/
+ホームページ：https://www.turtle-ad.com/
+キャラクターAI動画・リール動画：https://www.turtle-ad.com/reel/
+AI活用サポート・AI顧問：https://www.turtle-ad.com/ai/
+ホームページ制作：https://www.turtle-ad.com/hp/
+電話：099-210-3511（受付 9:00〜18:00、土日祝休み）
+
+今週（12/14〜12/19）のAIニュースから、中小企業の社長に役立つ3本をまとめました。
+①Googleの「Gemini Live」が大きく更新（12/14・米国）。カメラで映した物を一覧表にまとめられます。
+②ChatGPTの「dot」に専用のメールアドレス（Plusには12/15から順次）。転送やCCで仕事を頼めます。最初は「下書きだけ、送らないで」と頼むのが安心です。
+③Claudeのパソコン用アプリの「quick write」（12/17・米国）。話した言葉がカーソルの場所に文字で入ります（ベータ・順次提供）。
+どれも順番に提供されている途中で、プランによって使える機能が違います。最後は自分で確かめて使いましょう。
+
+■ 出典
+・Gemini Liveが大きく更新（Google公式）
+  https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-live-agent/
+・ChatGPTのdotにメールアドレス（OpenAI公式）
+  https://help.openai.com/en/articles/6825453-chatgpt-release-notes
+・Claudeのquick write（Anthropic公式）
+  https://claude.com/changelog/dictate-with-quick-write
+
+この動画は、タートルアドのAIチームが情報収集から台本・音声・映像まで作っています。
+音声：VOICEVOX:猫使ビィ
+
+#AIニュース #生成AI #中小企業 #タートルアド
