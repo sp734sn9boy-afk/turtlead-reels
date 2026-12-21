@@ -1,0 +1,5 @@
+@font-face{font-family:N;font-weight:500;src:url(fonts/noto500.woff2)}
+@font-face{font-family:N;font-weight:700;src:url(fonts/noto700.woff2)}
+@font-face{font-family:N;font-weight:900;src:url(fonts/noto900.woff2)}
+html,body{margin:0;padding:0}
+body{width:1280px;height:670px;overflow:hidden;font-family:N,sans-serif;position:relative}
