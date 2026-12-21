@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<title>有限会社 高橋組 マイタウンガイド原稿（心栄風ブルー）</title>
+<style>
+@font-face{font-family:Potta;src:url(fonts/PottaOne.ttf)}
+@font-face{font-family:SerifJP;src:url(fonts/NotoSerifJP-900.ttf);font-weight:900}
+@font-face{font-family:SansJP;src:url(fonts/NotoSansJP-900.ttf);font-weight:900}
+@font-face{font-family:SansJP;src:url(fonts/NotoSansJP-700.ttf);font-weight:700}
+@font-face{font-family:Slab;src:url(fonts/RobotoSlab-800.ttf);font-weight:800}
+@page{size:210mm 297mm;margin:0}
+html,body{margin:0;padding:0}
+.page{position:relative;width:210mm;height:297mm;overflow:hidden;background:#0b0f18}
+.ph{position:absolute;background-size:cover;background-position:center}
+/* 写真6枚（すき間1.2mm） */
+#p1{left:0;top:0;width:68.4mm;height:142mm;background-image:url(img/01_paving.jpg)}
+#p2{left:69.6mm;top:0;width:70.8mm;height:56mm;background-image:url(img/02_sunrise.jpg)}
+#p3{left:69.6mm;top:57.2mm;width:70.8mm;height:84.8mm;background-image:url(img/03_excavator_sunset.jpg)}
+#p4{left:141.6mm;top:0;width:68.4mm;height:142mm;background-image:url(img/04_demolition_dusk.jpg)}
+#p5{left:0;top:143.2mm;width:104.4mm;height:94.8mm;background-image:url(img/05_riverside.jpg)}
+#p6{left:105.6mm;top:143.2mm;width:104.4mm;height:94.8mm;background-image:url(img/06_landgrading.jpg)}
+/* 文字の後ろを少しだけ暗く */
+.shade{position:absolute;left:0;top:78mm;width:210mm;height:92mm;
+  background:linear-gradient(180deg,rgba(0,10,30,0) 0%,rgba(0,10,30,.42) 30%,rgba(0,10,30,.5) 62%,rgba(0,10,30,0) 100%)}
+/* キャッチ */
+.catch{position:absolute;left:0;width:210mm;top:93mm;text-align:center;
+  font-family:Potta;font-size:13.2mm;line-height:1;letter-spacing:.2mm;color:#7fdcff;
+  -webkit-text-stroke:1.5mm #04204f;paint-order:stroke fill;
+  text-shadow:.9mm .9mm 0 #000,0 0 3mm rgba(0,0,0,.6)}
+/* 社名 */
+.name{position:absolute;left:0;width:210mm;top:110.5mm;text-align:center;white-space:nowrap;
+  font-family:Potta;color:#fff;line-height:1;
+  -webkit-text-stroke:2.2mm #000;paint-order:stroke fill;
+  text-shadow:1.6mm 1.6mm 0 #000,0 0 5mm rgba(0,0,0,.7)}
+.name .s{font-size:21mm;letter-spacing:.5mm;margin-right:4mm}
+.name .b{font-size:33mm;letter-spacing:2mm}
+.en{position:absolute;left:0;width:210mm;top:148.5mm;text-align:center;
+  font-family:Slab;font-weight:800;font-style:italic;font-size:8.6mm;letter-spacing:.9mm;color:#fff;
+  -webkit-text-stroke:.9mm #000;paint-order:stroke fill;text-shadow:.7mm .7mm 0 #000}
+/* 下の青い帯 */
+.band{position:absolute;left:0;top:239.2mm;width:210mm;height:57.8mm;background:#0a5fd8;color:#fff;
+  border-top:1.3mm solid #fff}
+.biz{position:absolute;left:5mm;top:3.5mm;width:76mm}
+.biz h3{margin:0 0 1.6mm 0;font-family:SerifJP;font-weight:900;font-size:5.4mm;letter-spacing:.3mm;line-height:1}
+.biz ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;column-gap:1.5mm;row-gap:1.7mm}
+.biz li{font-family:SansJP;font-weight:900;font-size:4.15mm;line-height:1.05;white-space:nowrap}
+.biz li:before{content:"・";margin-left:-.6mm}
+.info{position:absolute;left:83mm;right:4mm;top:3mm;line-height:1.15}
+.r1{display:flex;align-items:center;gap:2.5mm;white-space:nowrap}
+.tag{font-family:SansJP;font-weight:900;font-size:3.5mm;background:#fff;color:#0a4fb8;padding:.6mm 1.6mm;border-radius:.6mm}
+.co{font-family:SerifJP;font-weight:900;font-size:7.4mm;letter-spacing:.2mm}
+.rep{font-family:SerifJP;font-weight:900;font-size:5mm;margin-top:1.2mm;white-space:nowrap}
+.rep b{font-size:6mm;margin-left:2mm;letter-spacing:1.5mm}
+.tel{display:flex;align-items:center;margin-top:1.6mm;white-space:nowrap}
+.tel .k{font-family:SansJP;font-weight:900;font-size:4.6mm;line-height:1.05;background:#ffe600;color:#04204f;
+  padding:1.2mm 1mm;border-radius:.8mm;writing-mode:vertical-rl;letter-spacing:.6mm;margin-right:1.8mm}
+.tel .n{font-family:Slab;font-weight:800;font-size:16.4mm;line-height:1;letter-spacing:-.5mm;color:#fff;
+  -webkit-text-stroke:1.1mm #021a44;paint-order:stroke fill;text-shadow:.7mm .7mm 0 #021a44}
+.ad{font-family:SansJP;font-weight:700;font-size:4.3mm;margin-top:1.6mm;white-space:nowrap;letter-spacing:.1mm}
+.ad2{font-family:SansJP;font-weight:900;font-size:4.5mm;margin-top:1.1mm;white-space:nowrap;letter-spacing:.2mm}
+.ad2 span{font-family:Slab;font-weight:800}
+.lic{position:absolute;left:5mm;top:39mm;line-height:1.2;font-family:SansJP;font-weight:700;font-size:3.2mm;white-space:nowrap;opacity:.95}
+</style></head>
+<body><div class="page">
+  <div class="ph" id="p1"></div><div class="ph" id="p2"></div><div class="ph" id="p3"></div>
+  <div class="ph" id="p4"></div><div class="ph" id="p5"></div><div class="ph" id="p6"></div>
+  <div class="shade"></div>
+  <div class="catch">確かな技術で、地域の明日を築く</div>
+  <div class="name"><span class="s">有限会社</span><span class="b">高橋組</span></div>
+  <div class="en">TAKAHASHI-GUMI CO.,LTD.</div>
+  <div class="band">
+    <div class="biz"><h3>【事業内容】</h3>
+      <ul>
+        <li>土木工事一式</li><li>足場仮設工事</li>
+        <li>解体工事一式</li><li>建築塗装工事</li>
+        <li>舗装工事一式</li><li>太陽光設置工事</li>
+        <li>住宅外構工事</li><li>足場資材リース</li>
+      </ul>
+    </div>
+    <div class="lic">鹿児島県知事許可（般-7）第6199号</div>
+    <div class="info">
+      <div class="r1"><span class="tag">総合建設業</span><span class="co">有限会社 高橋組</span></div>
+      <div class="rep">代表取締役<b>中原 凌</b></div>
+      <div class="tel"><span class="k">携帯</span><span class="n">090-5385-4127</span></div>
+      <div class="ad">〒899-6103 姶良郡湧水町川添1436</div>
+      <div class="ad2">TEL <span>0995-75-3397</span>　FAX <span>0995-75-3344</span></div>
+    </div>
+  </div>
+</div></body></html>

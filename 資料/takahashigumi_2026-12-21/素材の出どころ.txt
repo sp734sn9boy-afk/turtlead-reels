@@ -1,0 +1,9 @@
+写真（すべて Pexels・Pexelsライセンス＝商用利用可・クレジット不要）2026-12-21 取得
+01_paving.jpg            https://www.pexels.com/photo/road-construction-at-dusk-with-heavy-machinery-33189476/  （人と家が入らない右側だけ切り抜き）
+02_sunrise.jpg           https://www.pexels.com/photo/silhouette-of-excavator-at-sunrise-11562423/
+03_excavator_sunset.jpg  https://www.pexels.com/photo/industrial-excavator-at-sunset-construction-site-31762067/
+04_demolition_dusk.jpg   https://www.pexels.com/photo/a-construction-site-early-in-the-morning-7900228/  （機械の会社名の文字を消した）
+05_riverside.jpg         https://www.pexels.com/photo/excavator-work-by-the-riverside-at-sunset-32047997/  （メーカー名・型番の文字を消した）
+06_landgrading.jpg       https://www.pexels.com/photo/sunlit-dirt-road-and-excavator-12247592/
+元画像は src/p<番号>.jpg、文字消し・色調整後は src/f_*.jpg、切り抜き済みは img/
+フォント（Google Fonts・SIL Open Font License）: Potta One / Noto Serif JP / Noto Sans JP / Roboto Slab
