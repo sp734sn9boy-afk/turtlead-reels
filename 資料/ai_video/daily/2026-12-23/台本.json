@@ -1,0 +1,102 @@
+{
+  "date": "2026-12-23",
+  "type": "weekday",
+  "speed": 1.15,
+  "title": "無料のGeminiが新しいAIに。Gemini Heliumが自動で使われる｜今日のAIニュース 12/23",
+  "readings": {
+    "Gemini Helium": "ジェミニ・ヘリウム",
+    "Gemini": "ジェミニ",
+    "Google": "グーグル",
+    "AI": "エーアイ"
+  },
+  "hook": {
+    "headline": "無料のGeminiが新しく",
+    "punch": {
+      "pre": "知らないと損！",
+      "text": "無料のGeminiが/**新しいAIに**/なった!",
+      "bubble": "しかもタダ!?",
+      "face": "laugh",
+      "say": {
+        "sub": "知らないと損！無料のGeminiが、新しいAIになりました！",
+        "read": "知らないと損！無料のジェミニが、新しいエーアイに、なりました！"
+      }
+    },
+    "say": [
+      {
+        "sub": "お金をかけずに、/**新しいAI**を試せます。"
+      },
+      {
+        "sub": "タートルアドのタートルです。",
+        "read": "タートルアドの、タートルです。"
+      }
+    ]
+  },
+  "items": [
+    {
+      "headline": "Googleの「Gemini Helium」",
+      "date_label": "発表 12月18日（米国）",
+      "source_label": "出典：Google公式",
+      "source_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+      "source_urls_extra": [
+        "https://support.google.com/googleone/answer/18648722?hl=ja"
+      ],
+      "beats": [
+        {
+          "card": {
+            "type": "title",
+            "text": "新モデル/**Gemini Helium**",
+            "chip": "Google"
+          },
+          "say": [
+            {
+              "sub": "Googleの新しいGemini Heliumが、/無料のアプリでも自動で使われます。",
+              "read": "グーグルの新しいジェミニ・ヘリウムが、無料のアプリでも、自動で使われます。"
+            }
+          ]
+        },
+        {
+          "card": {
+            "type": "points",
+            "items": [
+              "無料は **自動で選ばれる**",
+              "有料は **自分で選べる**",
+              "Googleによると **前より速い**"
+            ]
+          },
+          "say": [
+            {
+              "sub": "Googleによると前より速く、/順番に提供中です。",
+              "read": "グーグルによると前より速く、順番に提供中です。"
+            }
+          ]
+        },
+        {
+          "card": {
+            "type": "tip",
+            "items": [
+              "打ち合わせメモを **要点にまとめる**",
+              "中身は **自分で確認**"
+            ]
+          },
+          "say": [
+            {
+              "sub": "メモの整理などに。/中身は自分で確かめて。"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "highlight": [
+    "新しいAI",
+    "自動で使われます",
+    "前より速く",
+    "自分で確かめ"
+  ],
+  "description_extra": "Googleが新しいAIモデル「Gemini Helium」を発表しました（2026年12月18日・米国時間）。無料のGeminiアプリでも、質問に合うときに自動で使われます（無料は自動でモデルが選ばれ、有料プランなら自分で切り替えられます）。Googleによると、前のモデルより速く返事ができるとのことです。世界で順次提供中です。中身は自分で確かめて使ってください。",
+  "sns": {
+    "headline": "無料のGeminiが新しいAIに",
+    "body": "Googleが新しいAIモデル「Gemini Helium」を発表（12/18・米国）。無料のGeminiアプリでも、質問に合うときに自動で使われます。Googleによると前より速く、順次提供中。\n中小企業なら、打ち合わせのメモの整理などに。中身は自分で確かめましょう。",
+    "short": "無料のGeminiが新しいAIに。Gemini Heliumが自動で使われる（順次提供中）。"
+  }
+}
