@@ -97,18 +97,18 @@
     tl.from('.hero__sub', { y: 22, autoAlpha: 0, duration: .7 }, '-=.3')
       .from('.hero__btns > *', { y: 18, autoAlpha: 0, duration: .55, stagger: .1 }, '-=.4')
       .from('.hero__real, .hero__kazu', { autoAlpha: 0, duration: .6 }, '-=.3');
-    if (!sumaho) gsap.to('.hero__in', { yPercent: -24, autoAlpha: .25, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+    // 文字はスクロールで動かさない（「文字が揺れる」2026-12-23 代表）。動かすのは写真だけ（パソコンのみ）
     if (!sumaho) gsap.to('.hero__slides', { yPercent: 16, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
   }
 
   qa('[data-moji]').forEach(function (el) {
-    gsap.from(wakeru(el), { yPercent: 100, autoAlpha: 0, duration: .6, stagger: .03, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 86%', once: true } });
+    gsap.from(wakeru(el), { autoAlpha: 0, duration: .6, stagger: .03, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 86%', once: true } });
   });
   qa('[data-fuwa]').forEach(function (el) {
-    gsap.from(el, { y: 32, autoAlpha: 0, duration: .9, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 90%', once: true } });
+    gsap.from(el, { autoAlpha: 0, duration: .9, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 90%', once: true } });
   });
   qa('[data-jun]').forEach(function (el) {
-    gsap.from(el.children, { y: 40, autoAlpha: 0, duration: .8, stagger: .12, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 86%', once: true } });
+    gsap.from(el.children, { autoAlpha: 0, duration: .8, stagger: .12, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 86%', once: true } });
   });
 
   // 写真が幕のように開く
@@ -121,15 +121,7 @@
     if (!sumaho) gsap.fromTo(im, { yPercent: -12 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: im.closest('section'), start: 'top bottom', end: 'bottom top', scrub: true } });
   });
 
-  // 英字の帯：左右に流れる
-  if (!sumaho && q('.tetsu')) {
-    var st = { trigger: '.tetsu', start: 'top bottom', end: 'bottom top', scrub: .6 };
-    gsap.fromTo('.tetsu__ji:not(.tetsu__ji--2)', { xPercent: 4 }, { xPercent: -22, ease: 'none', scrollTrigger: st });
-    gsap.fromTo('.tetsu__ji--2', { xPercent: -6 }, { xPercent: 14, ease: 'none', scrollTrigger: st });
-  }
-  qa('.rec__ji, .join__ji').forEach(function (j) {
-    if (!sumaho) gsap.fromTo(j, { xPercent: 6 }, { xPercent: -8, ease: 'none', scrollTrigger: { trigger: j.parentNode, start: 'top bottom', end: 'bottom top', scrub: .6 } });
-  });
+  // 英字の帯（FORMWORK など）も、スクロールでは動かさない（2026-12-23）
 
   // 数字が増える
   qa('[data-count]').forEach(function (b) {

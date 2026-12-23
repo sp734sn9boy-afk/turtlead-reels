@@ -329,5 +329,8 @@ ul{list-style:none}
 /* 2026-12-23 スクロールのガクつき対策：白黒は画像に焼き込み済み（g-）・動く部分はGPUで描く */
 img[src*="img/g-"]{filter:none!important}
 .hero__slides,.hero__in,.hero__slides img,.maku img,.rec__bg img,.toi__bg img{will-change:transform;backface-visibility:hidden}
-.tetsu__ji{will-change:transform}
+
 .mq{contain:paint}
+
+/* 数字が増えるときに横の文字がずれないように（2026-12-23） */
+[data-count]{font-variant-numeric:tabular-nums}
