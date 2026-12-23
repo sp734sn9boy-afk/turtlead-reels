@@ -42,8 +42,8 @@ ul{list-style:none}
 @keyframes makuKesu{to{opacity:0;visibility:hidden}}
 
 /* 上の帯 */
-.hd{position:fixed;top:0;left:0;right:0;z-index:60;height:var(--hd);background:rgba(10,11,13,.92);color:#fff;transition:height .35s,background .35s,box-shadow .35s,transform .35s;box-shadow:0 6px 24px rgba(0,0,0,.25);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-.hd.is-top{height:calc(var(--hd) + 14px);background:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.hd{position:fixed;top:0;left:0;right:0;z-index:60;height:calc(var(--hd) + 14px);background:rgba(10,11,13,.94);color:#fff;transition:background-color .35s,box-shadow .35s,transform .35s;box-shadow:0 6px 24px rgba(0,0,0,.25);will-change:transform}
+.hd.is-top{background-color:transparent;box-shadow:none}
 .hd.is-hide{transform:translateY(-100%)}
 .hd__in{height:100%;width:min(1320px,94vw);margin-inline:auto;display:flex;align-items:center;gap:16px}
 .logo{display:block;margin-right:auto}
@@ -189,7 +189,7 @@ ul{list-style:none}
 
 /* 大きな英字の帯 */
 .tetsu{position:relative;background:var(--sumi);color:#fff;overflow:hidden;padding:clamp(70px,10vw,130px) 0 clamp(60px,8vw,110px);border-block:1px solid #22262b}
-.tetsu__ji{display:block;font-family:var(--en);font-weight:400;font-size:clamp(110px,21vw,340px);line-height:.9;white-space:nowrap;background-image:url(../img/katawaku-curve.jpg);background-size:cover;background-position:center 40%;-webkit-background-clip:text;background-clip:text;color:transparent;padding-left:4vw;filter:grayscale(1) contrast(1.15) brightness(1.15)}
+.tetsu__ji{display:block;font-family:var(--en);font-weight:400;font-size:clamp(110px,21vw,340px);line-height:.9;white-space:nowrap;background-image:url(../img/g2-katawaku-curve.jpg);background-size:cover;background-position:center 40%;-webkit-background-clip:text;background-clip:text;color:transparent;padding-left:4vw}
 .tetsu__ji--2{-webkit-text-stroke:1.5px rgba(215,220,226,.45);background:none;filter:none;padding-left:0;text-align:right;padding-right:2vw}
 .tetsu__jp{width:min(1200px,90vw);margin:clamp(20px,3vw,40px) auto 0;display:flex;gap:30px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap}
 .tetsu__jp p{font-weight:900;font-size:clamp(26px,3.4vw,46px);line-height:1.4;letter-spacing:.04em}
@@ -325,3 +325,8 @@ ul{list-style:none}
 .award__t{font-weight:900;font-size:clamp(22px,2.8vw,34px);line-height:1.45;margin:6px 0 10px;background:var(--gin-moji);-webkit-background-clip:text;background-clip:text;color:transparent}
 .award__d{color:#c3c8ce;font-size:15px}
 @media(max-width:900px){.award{grid-template-columns:1fr;justify-items:start}}
+
+/* 2026-12-23 スクロールのガクつき対策：白黒は画像に焼き込み済み（g-）・動く部分はGPUで描く */
+img[src*="img/g-"]{filter:none!important}
+.hero__slides,.hero__in,.hero__slides img,.maku img,.rec__bg img,.toi__bg img{will-change:transform;backface-visibility:hidden}
+.tetsu__ji{will-change:transform}
