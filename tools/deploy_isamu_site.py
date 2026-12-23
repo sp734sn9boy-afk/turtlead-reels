@@ -78,16 +78,10 @@ open(tmp + '/worker.js', 'w').write(js)
 open(tmp + '/meta.json', 'w').write(json.dumps({'main_module': 'worker.js', 'compatibility_date': '2025-01-01'}))
 r = cf('PUT', f'/accounts/{A}/workers/scripts/{SCRIPT}', files=[f'metadata=@{tmp}/meta.json;type=application/json', f'worker.js=@{tmp}/worker.js;type=application/javascript+module'])
 print(SCRIPT, 'upload', r.get('success'), '' if r.get('success') else r.get('errors'))
-have = {x['name'] for x in cf('GET', f'/zones/{Z}/dns_records')['result']}
+# ドメインのつなぎ込み（Workers のカスタムドメイン。鍵がこのゾーンのDNSを触れないため、この方法を使う）
 for h in HOSTS:
-    if h not in have:
-        r = cf('POST', f'/zones/{Z}/dns_records', {'type': 'AAAA', 'name': h, 'content': '100::', 'proxied': True, 'comment': 'Workerで公開（turtle ad）'})
-        print('dns', h, r.get('success'), '' if r.get('success') else r.get('errors'))
-routes = {x['pattern'] for x in cf('GET', f'/zones/{Z}/workers/routes')['result']}
-for h in HOSTS:
-    if f'{h}/*' not in routes:
-        r = cf('POST', f'/zones/{Z}/workers/routes', {'pattern': f'{h}/*', 'script': SCRIPT})
-        print('route', h, r.get('success'), '' if r.get('success') else r.get('errors'))
+    r = cf('PUT', f'/accounts/{A}/workers/domains', {'hostname': h, 'service': SCRIPT, 'zone_id': Z, 'environment': 'production'})
+    print('domain', h, r.get('success'), '' if r.get('success') else r.get('errors'))
 r = subprocess.run(['curl', '-s', '-o', '/dev/null', '-w', '%{http_code}', '-X', 'POST', 'https://api.indexnow.org/indexnow', '-H', 'Content-Type: application/json; charset=utf-8',
     '-d', json.dumps({'host': HOSTS[0], 'key': INDEXNOW, 'keyLocation': f'{BASE}{INDEXNOW}.txt', 'urlList': [BASE + p for p in PAGES]})], capture_output=True, text=True)
 print('indexnow', r.stdout, '(鍵ファイルがまだ届かないうちは 403 のことがある。少し待って再送)')
