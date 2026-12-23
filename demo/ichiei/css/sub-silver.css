@@ -298,8 +298,8 @@
 .ct-info b{font-size:12px;letter-spacing:.14em;color:#aab1b9;margin-right:8px}
 .ct-info a{color:#fff;word-break:break-all}
 /* グループ企業 */
-.nk-mark{display:inline-grid;place-items:center;flex:none;width:120px;aspect-ratio:1;background:#f2f4f6;color:#15171a;padding:0 16%}
-.nk-mark svg{width:100%;height:auto;display:block}
+.nk-mark{display:inline-flex;align-items:center;justify-content:center;flex:none;width:120px;aspect-ratio:1;background:#f2f4f6;color:#15171a;padding:0}
+.nk-mark svg,.nk-mark img{width:72%;height:auto;display:block}
 .nk-mark--l{width:clamp(180px,22vw,260px)}
 .grp-teaser__in{display:grid;grid-template-columns:.7fr 1.3fr;gap:clamp(24px,4vw,60px);align-items:center}
 .grp-card{display:flex;gap:24px;align-items:center;background:#fff;color:var(--moji);text-decoration:none;padding:clamp(20px,3vw,30px);border-top:4px solid #9aa2ab;transition:box-shadow .3s}
