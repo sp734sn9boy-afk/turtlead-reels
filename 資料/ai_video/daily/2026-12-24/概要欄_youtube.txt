@@ -1,0 +1,22 @@
+会議のメモ、AIが取ってくれる。ChatGPTのdotが会議メモとやることリスト｜今日のAIニュース 12/24 #Shorts
+
+▼ お問い合わせ・ご相談はこちら
+LINE公式：https://line.me/R/ti/p/@486zunqz
+お問い合わせフォーム：https://www.turtle-ad.com/contact/
+ホームページ：https://www.turtle-ad.com/
+キャラクターAI動画・リール動画：https://www.turtle-ad.com/reel/
+AI活用サポート・AI顧問：https://www.turtle-ad.com/ai/
+ホームページ制作：https://www.turtle-ad.com/hp/
+電話：099-210-3511（受付 9:00〜18:00、土日祝休み）
+
+OpenAIが12月22日、ChatGPTの「dot」が会議を聞いて、会議メモとやることリストを作れるようにしたと発表しました。パソコンの音声を使うので、会議に参加者として入ることはありません。使えるのは法人向けプラン（ChatGPT Business・Enterprise）の対象の方で、Macのデスクトップアプリから順次提供です。使う前に、参加者全員の許可をとることが条件です（ほかの参加者に自動で知らせる機能はありません）。メモを信じたり共有したりする前に、大事な点は自分で確かめてください。
+
+■ 出典
+・ChatGPTのdot（OpenAI公式）
+  https://help.openai.com/en/articles/6825453-chatgpt-release-notes
+  https://help.openai.com/en/articles/20001530
+
+この動画は、タートルアドのAIチームが情報収集から台本・音声・映像まで作っています。
+音声：VOICEVOX:猫使ビィ
+
+#AIニュース #生成AI #中小企業 #タートルアド
