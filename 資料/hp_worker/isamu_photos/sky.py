@@ -75,7 +75,7 @@ def process(src, dst, crop_top, crop_h, out_w, out_h, polys=None):
         sat = hsv[..., 1].astype(np.float32); val = hsv[..., 2].astype(np.float32)
         soft = np.clip((40 - sat)/15, 0, 1) * np.clip((val - 120)/40, 0, 1)
         soft = cv2.GaussianBlur(soft, (0, 0), 1.2)
-        pmf = cv2.GaussianBlur(pm.astype(np.float32), (0, 0), 18) * pm
+        pmf = cv2.GaussianBlur(pm.astype(np.float32), (0, 0), 40)
         extra = soft * pmf
     else:
         extra = None
@@ -89,17 +89,24 @@ def process(src, dst, crop_top, crop_h, out_w, out_h, polys=None):
     tex = cv2.GaussianBlur(g, (0, 0), 25)
     tex = (tex - tex[m > 0].mean())/40 if m.sum() else 0
     sky = np.clip(sky + (tex[..., None] * 18 if np.ndim(tex) else 0), 0, 255)
-    # keep thin dark things (wires, poles, lamps) by multiplying with relative darkness
-    gs = g.copy(); gs[m == 0] = np.nan if False else gs[m == 0]
-    local = cv2.dilate(g, np.ones((25, 25), np.uint8))  # local bright sky level
-    local = cv2.GaussianBlur(local, (0, 0), 8)
+    # local sky brightness from sky pixels only (no influence from bright/dark objects)
+    mf = m.astype(np.float32)
+    num = cv2.GaussianBlur(g*mf, (0, 0), 20); den = cv2.GaussianBlur(mf, (0, 0), 20)
+    local = num/np.maximum(den, 1e-3)
     rel = np.clip(g / np.maximum(local, 1), 0, 1) ** 1.3
-    md = cv2.dilate(m, np.ones((5, 5), np.uint8))
-    alpha = cv2.GaussianBlur(md.astype(np.float32), (0, 0), 1.5)
+    # edge band: pixels just outside the object that still look like sky
+    hsv0 = cv2.cvtColor(img, cv2.COLOR_BGR2HSV).astype(np.float32)
+    skylike = np.clip((40 - hsv0[..., 1])/15, 0, 1) * np.clip(1 - np.abs(g - local)/25, 0, 1)
+    band = (cv2.dilate(m, np.ones((5, 5), np.uint8)) > 0) & (m == 0)
+    alpha = cv2.GaussianBlur(mf, (0, 0), 0.7)
+    alpha = np.where(band, np.maximum(alpha, skylike), alpha)
     if extra is not None:
         alpha = np.maximum(alpha, extra)
     alpha = alpha[..., None]
     skyd = sky * rel[..., None]
+    # crisper building
+    bl = cv2.GaussianBlur(base, (0, 0), 1.2)
+    base = np.clip(base + 0.6*(base - bl), 0, 255)
     out = base*(1-alpha) + skyd*alpha
     # horizon haze blend
     out = cv2.resize(out.astype(np.uint8), (out_w, out_h), interpolation=cv2.INTER_AREA)
