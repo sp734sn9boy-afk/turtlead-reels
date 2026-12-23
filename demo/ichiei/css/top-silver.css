@@ -161,10 +161,10 @@ ul{list-style:none}
 
 /* 流れる文字の帯 */
 .mq{background:var(--sumi);color:#fff;overflow:hidden;padding:16px 0;border-block:1px solid #2a2f35}
-.mq__track{display:flex;width:max-content;animation:mq 36s linear infinite}
+.mq__track{display:flex;width:max-content;animation:mq 36s linear infinite;will-change:transform;backface-visibility:hidden}
 .mq span{font-weight:900;font-size:clamp(24px,4vw,50px);letter-spacing:.08em;white-space:nowrap;padding-right:.5em}
 .mq i{font-style:normal;color:#5c636b;padding:0 .45em}
-@keyframes mq{to{transform:translateX(-50%)}}
+@keyframes mq{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
 
 /* 見出し */
 .sec{padding:clamp(80px,11vw,150px) 0}
@@ -330,3 +330,4 @@ ul{list-style:none}
 img[src*="img/g-"]{filter:none!important}
 .hero__slides,.hero__in,.hero__slides img,.maku img,.rec__bg img,.toi__bg img{will-change:transform;backface-visibility:hidden}
 .tetsu__ji{will-change:transform}
+.mq{contain:paint}

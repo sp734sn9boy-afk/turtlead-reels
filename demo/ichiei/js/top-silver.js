@@ -56,6 +56,8 @@
 
   if (reduce || !window.gsap || !window.ScrollTrigger) return;
   gsap.registerPlugin(ScrollTrigger);
+  // スマホ（指で操作する画面・幅900px以下）では、スクロールに合わせて動かす演出はしない（iPhoneでガクつくため 2026-12-23）
+  var sumaho = window.matchMedia('(hover: none), (pointer: coarse), (max-width: 900px)').matches;
   ScrollTrigger.config({ ignoreMobileResize: true });
 
   // 1字ずつに分ける（読み上げ用に元の文は aria-label に残す）
@@ -95,8 +97,8 @@
     tl.from('.hero__sub', { y: 22, autoAlpha: 0, duration: .7 }, '-=.3')
       .from('.hero__btns > *', { y: 18, autoAlpha: 0, duration: .55, stagger: .1 }, '-=.4')
       .from('.hero__real, .hero__kazu', { autoAlpha: 0, duration: .6 }, '-=.3');
-    gsap.to('.hero__in', { yPercent: -24, autoAlpha: .25, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
-    gsap.to('.hero__slides', { yPercent: 16, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+    if (!sumaho) gsap.to('.hero__in', { yPercent: -24, autoAlpha: .25, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+    if (!sumaho) gsap.to('.hero__slides', { yPercent: 16, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
   }
 
   qa('[data-moji]').forEach(function (el) {
@@ -113,20 +115,20 @@
   qa('.maku').forEach(function (el) {
     gsap.fromTo(el, { clipPath: 'polygon(0 0,18% 0,0 100%,0 100%)' }, { clipPath: 'polygon(0 0,100% 0,100% 100%,0 100%)', duration: 1.3, ease: 'power4.inOut', clearProps: 'clipPath', scrollTrigger: { trigger: el, start: 'top 85%', once: true } });
     var im = el.querySelector('img');
-    if (im) gsap.fromTo(im, { scale: 1.2, yPercent: -5 }, { scale: 1.06, yPercent: 5, ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: true } });
+    if (!sumaho) if (im) gsap.fromTo(im, { scale: 1.2, yPercent: -5 }, { scale: 1.06, yPercent: 5, ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: true } });
   });
   qa('.rec__bg img, .toi__bg img').forEach(function (im) {
-    gsap.fromTo(im, { yPercent: -12 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: im.closest('section'), start: 'top bottom', end: 'bottom top', scrub: true } });
+    if (!sumaho) gsap.fromTo(im, { yPercent: -12 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: im.closest('section'), start: 'top bottom', end: 'bottom top', scrub: true } });
   });
 
   // 英字の帯：左右に流れる
-  if (q('.tetsu')) {
+  if (!sumaho && q('.tetsu')) {
     var st = { trigger: '.tetsu', start: 'top bottom', end: 'bottom top', scrub: .6 };
     gsap.fromTo('.tetsu__ji:not(.tetsu__ji--2)', { xPercent: 4 }, { xPercent: -22, ease: 'none', scrollTrigger: st });
     gsap.fromTo('.tetsu__ji--2', { xPercent: -6 }, { xPercent: 14, ease: 'none', scrollTrigger: st });
   }
   qa('.rec__ji, .join__ji').forEach(function (j) {
-    gsap.fromTo(j, { xPercent: 6 }, { xPercent: -8, ease: 'none', scrollTrigger: { trigger: j.parentNode, start: 'top bottom', end: 'bottom top', scrub: .6 } });
+    if (!sumaho) gsap.fromTo(j, { xPercent: 6 }, { xPercent: -8, ease: 'none', scrollTrigger: { trigger: j.parentNode, start: 'top bottom', end: 'bottom top', scrub: .6 } });
   });
 
   // 数字が増える

@@ -59,6 +59,7 @@
   }
 
   if (reduce || !window.gsap || !window.ScrollTrigger) return;
+  var sumaho = window.matchMedia('(hover: none), (pointer: coarse), (max-width: 900px)').matches; // スマホではスクロール連動の演出をしない（2026-12-23）
 
   // ページの最初の画面：銀の英字がせり上がり、線が伸びる
   if (d.querySelector('.ph')) {
@@ -70,11 +71,11 @@
       .from('.ph__ttl .gyo', { yPercent: 60, autoAlpha: 0, duration: .6, stagger: .1 }, '-=.45')
       .from('.ph__lead, .ph__job, .ph__btns > *', { y: 18, autoAlpha: 0, duration: .55, stagger: .08 }, '-=.35')
       .from('.ph__real, .ph__no', { autoAlpha: 0, duration: .8 }, '-=.4');
-    gsap.to('.ph__in', { yPercent: -18, autoAlpha: .3, ease: 'none', scrollTrigger: { trigger: '.ph', start: 'top top', end: 'bottom top', scrub: true } });
-    gsap.to('.ph__bg', { yPercent: 14, ease: 'none', scrollTrigger: { trigger: '.ph', start: 'top top', end: 'bottom top', scrub: true } });
+    if (!sumaho) gsap.to('.ph__in', { yPercent: -18, autoAlpha: .3, ease: 'none', scrollTrigger: { trigger: '.ph', start: 'top top', end: 'bottom top', scrub: true } });
+    if (!sumaho) gsap.to('.ph__bg', { yPercent: 14, ease: 'none', scrollTrigger: { trigger: '.ph', start: 'top top', end: 'bottom top', scrub: true } });
   }
 
   qa('.band__ji').forEach(function (j) {
-    gsap.fromTo(j, { xPercent: 6 }, { xPercent: -8, ease: 'none', scrollTrigger: { trigger: j.parentNode, start: 'top bottom', end: 'bottom top', scrub: .6 } });
+    if (!sumaho) gsap.fromTo(j, { xPercent: 6 }, { xPercent: -8, ease: 'none', scrollTrigger: { trigger: j.parentNode, start: 'top bottom', end: 'bottom top', scrub: .6 } });
   });
 })();
