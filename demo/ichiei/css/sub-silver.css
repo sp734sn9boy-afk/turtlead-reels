@@ -248,3 +248,69 @@
 /* 動きを減らす設定の人 */
 @media (prefers-reduced-motion: reduce){.faq__a{transition:none}}
 .lead a[href^="tel"],.tbl a[href^="tel"]{white-space:nowrap}
+
+/* 2026-12 パンフレット反映 */
+.license{margin-right:12px}
+.pts{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:10px}
+.pts li{position:relative;padding-left:26px;font-weight:700;line-height:1.6}
+.pts li::before{content:"";position:absolute;left:0;top:.5em;width:12px;height:12px;background:var(--gin);transform:rotate(45deg)}
+.scope{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:24px;padding:14px 16px;border:1px solid #3a4048;background:rgba(255,255,255,.03)}
+.scope b{font-size:13px;letter-spacing:.14em;color:#aab1b9;margin-right:6px}
+.scope span{font-weight:700;font-size:15px;padding:3px 12px;border:1px solid #6b727a}
+.gyomu{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:#2f343a;border:1px solid #2f343a}
+.gyomu li{background:var(--hai);padding:22px 16px;font-weight:900;font-size:clamp(15px,1.4vw,17px);text-align:center;line-height:1.5}
+@media(max-width:900px){.gyomu{grid-template-columns:repeat(2,1fr)}.gyomu li{padding:18px 10px}}
+/* 年別施工実績 */
+.nen-award{display:flex;align-items:center;gap:18px;margin:26px 0 30px;padding:18px 22px;background:var(--moji);color:#fff;border-left:6px solid #c8a24a}
+.nen-award__b{flex:none;font-weight:900;font-size:15px;letter-spacing:.12em;padding:6px 14px;background:#c8a24a;color:var(--moji)}
+.nen-award p{font-weight:900;font-size:clamp(17px,2vw,22px);line-height:1.5}
+.nen-award small{display:block;font-size:12px;letter-spacing:.14em;color:#aab1b9;font-weight:700}
+.nen{display:grid;grid-template-columns:repeat(2,1fr);gap:26px 40px}
+.nen__y{font-family:var(--en2);font-weight:600;font-size:18px;letter-spacing:.08em;background:var(--moji);color:#fff;padding:8px 16px}
+.nen__ul{list-style:none;margin:0;padding:0}
+.nen__ul li{position:relative;padding:12px 4px 12px 20px;border-bottom:1px solid #c4c9cf;line-height:1.6;font-size:15.5px}
+.nen__ul li::before{content:"";position:absolute;left:4px;top:1.25em;width:6px;height:6px;background:#7d858e}
+.nen__ul li.nen__hoka{color:var(--usui);font-size:14px;border-bottom:0}
+.nen__ul li.nen__hoka::before{display:none}
+.nen__ul li.is-award{background:#f6ecd2;font-weight:900;padding-left:30px}
+.nen__ul li.is-award::before{display:none}
+.nen__star{position:absolute;left:8px;top:12px;color:#b8892a}
+.nen__badge{display:inline-block;margin-left:8px;font-size:12px;padding:1px 8px;background:#c8a24a;color:var(--moji);vertical-align:2px}
+@media(max-width:760px){.nen{grid-template-columns:1fr}.nen-award{align-items:flex-start;flex-direction:column;gap:10px}}
+/* 保有資格・車両重機 */
+.qual{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:10px}
+.qual__box{background:var(--hai);border-top:2px solid #8a929b;padding:clamp(22px,3vw,34px)}
+.qual__t{font-weight:900;font-size:21px;margin-bottom:14px}
+.qual__s{font-family:var(--en2);font-size:14px;letter-spacing:.14em;color:#aab1b9;margin:16px 0 4px;font-weight:700}
+.qual__ul{list-style:none;margin:0;padding:0}
+.qual__ul li{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #2f343a;line-height:1.5}
+.qual__ul li b{font-family:var(--en2);font-size:18px;font-weight:600;white-space:nowrap;background:var(--gin-moji);-webkit-background-clip:text;background-clip:text;color:transparent}
+.qual__ul--2{display:grid;grid-template-columns:1fr 1fr;column-gap:26px}
+.qual__note{font-size:13px;color:#aab1b9;margin-top:14px}
+@media(max-width:900px){.qual{grid-template-columns:1fr}}
+@media(max-width:420px){.qual__ul--2{grid-template-columns:1fr}}
+.office__pic{position:relative;margin:0;aspect-ratio:16/9;overflow:hidden;background:#202428}
+.office__pic img{width:100%;height:100%;object-fit:cover;display:block}
+.office__d{color:#c3c8ce;font-size:14px;line-height:1.7;margin-top:8px}
+.office__d a{color:#fff}
+.ct-info{list-style:none;margin:18px 0 26px;padding:0;display:flex;flex-wrap:wrap;gap:10px 28px}
+.ct-info li{color:#dde1e5;font-size:15px}
+.ct-info b{font-size:12px;letter-spacing:.14em;color:#aab1b9;margin-right:8px}
+.ct-info a{color:#fff;word-break:break-all}
+/* グループ企業 */
+.nk-mark{display:inline-grid;place-items:center;flex:none;width:120px;aspect-ratio:1;background:#f2f4f6;color:#15171a;padding:0 16%}
+.nk-mark svg{width:100%;height:auto;display:block}
+.nk-mark--l{width:clamp(180px,22vw,260px)}
+.grp-teaser__in{display:grid;grid-template-columns:.7fr 1.3fr;gap:clamp(24px,4vw,60px);align-items:center}
+.grp-card{display:flex;gap:24px;align-items:center;background:#fff;color:var(--moji);text-decoration:none;padding:clamp(20px,3vw,30px);border-top:4px solid #9aa2ab;transition:box-shadow .3s}
+.grp-card:hover{box-shadow:0 10px 30px rgba(0,0,0,.12)}
+.grp-card__body{display:block}
+.grp-card__tag,.grp__tag{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.1em;padding:3px 12px;background:#5b6169;color:#fff}
+.grp-card__name{display:block;font-weight:900;font-size:clamp(20px,2.2vw,26px);margin:8px 0 6px}
+.grp-card__d{display:block;color:var(--usui);font-size:14.5px;line-height:1.7}
+.grp-card__more{display:inline-flex;align-items:center;gap:8px;margin-top:12px;font-weight:700;font-size:14px;border-bottom:1px solid currentColor}
+.grp{display:grid;grid-template-columns:auto 1fr;gap:clamp(30px,5vw,70px);align-items:center}
+.grp__tag{margin:6px 0 4px}
+.grp__d{font-size:clamp(16px,1.6vw,19px);color:#dde1e5;line-height:1.9;margin-top:6px}
+@media(max-width:900px){.grp-teaser__in,.grp{grid-template-columns:1fr}}
+@media(max-width:560px){.grp-card{flex-direction:column;align-items:flex-start}.nk-mark{width:96px}}

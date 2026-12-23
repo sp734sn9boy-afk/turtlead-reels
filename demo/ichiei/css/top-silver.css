@@ -309,3 +309,19 @@ ul{list-style:none}
 }
 /* メニューを開いている間は、上の帯の効果を外す（重なりの基準が帯の中にならないように） */
 .menu-open .hd{transform:none;background:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+
+/* 2026-12 パンフレット反映：受付時間・メール・表彰 */
+.toi__hour{font-size:14px;color:var(--usui);margin:-12px 0 4px}
+.toi__mail{font-size:14px;color:var(--usui);margin-bottom:20px;word-break:break-all}
+.toi__mail a{color:var(--moji);text-underline-offset:3px}
+.ft__fax{margin:0}
+.ft__hour{font-size:13px;margin-top:4px}
+.ft__mail{display:block;font-size:13px;text-decoration:none;word-break:break-all;margin-top:2px}
+.ft__mail:hover{color:#fff}
+.award-sec{border-top:1px solid #1d2125;border-bottom:1px solid #1d2125}
+.award{display:grid;grid-template-columns:auto 1fr auto;gap:clamp(20px,4vw,48px);align-items:center}
+.award__badge{display:grid;place-items:center;width:clamp(96px,11vw,132px);aspect-ratio:1;border-radius:50%;background:var(--gin);color:var(--sumi);font-family:var(--en2);font-size:12px;letter-spacing:.24em;text-align:center;line-height:1.2;box-shadow:0 0 0 6px rgba(215,220,226,.12)}
+.award__badge span{display:block;font-family:"Noto Sans JP",sans-serif;font-weight:900;font-size:clamp(24px,2.6vw,32px);letter-spacing:.08em}
+.award__t{font-weight:900;font-size:clamp(22px,2.8vw,34px);line-height:1.45;margin:6px 0 10px;background:var(--gin-moji);-webkit-background-clip:text;background-clip:text;color:transparent}
+.award__d{color:#c3c8ce;font-size:15px}
+@media(max-width:900px){.award{grid-template-columns:1fr;justify-items:start}}
