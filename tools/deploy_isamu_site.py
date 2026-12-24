@@ -63,7 +63,7 @@ files[INDEXNOW + '.txt'] = ('text/plain; charset=utf-8', 't', INDEXNOW)
 js = 'const F=' + json.dumps(files) + r''';
 function dec(b){const s=atob(b);const u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u}
 export default{async fetch(req){const u=new URL(req.url);
-if(u.hostname.startsWith('www.'))return Response.redirect('https://'+u.hostname.slice(4)+u.pathname+u.search,301);
+if(u.protocol==='http:'||u.hostname.startsWith('www.'))return Response.redirect('https://'+u.hostname.replace(/^www\./,'')+u.pathname+u.search,301);
 let p=u.pathname.slice(1);if(p===''||p.endsWith('/'))p+='index.html';
 if(p.endsWith('.html')&&F[p]){const c=p==='index.html'?'/':'/'+p.slice(0,-5);if(c!==u.pathname)return Response.redirect(u.origin+c,301)}
 let f=F[p]||F[p+'.html'];

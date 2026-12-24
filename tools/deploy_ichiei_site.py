@@ -63,7 +63,7 @@ def upload(script, files, prefix):
     js = 'const F=' + json.dumps(files) + ';const P=' + json.dumps(prefix) + r''';
 function dec(b){const s=atob(b);const u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u}
 export default{async fetch(req){const u=new URL(req.url);
-if(u.hostname.startsWith('www.'))return Response.redirect('https://'+u.hostname.slice(4)+u.pathname+u.search,301);
+if(u.protocol==='http:'||u.hostname.startsWith('www.'))return Response.redirect('https://'+u.hostname.replace(/^www\./,'')+u.pathname+u.search,301);
 let p=u.pathname.slice(1+P.length);if(p===''||p.endsWith('/'))p+='index.html';
 let f=F[p]||F[p+'.html'];if(!f&&F[p+'/index.html'])return Response.redirect(u.origin+u.pathname+'/',301);
 const h={'Cache-Control':'public, max-age=300'};
