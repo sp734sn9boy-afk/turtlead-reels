@@ -1,0 +1,88 @@
+{
+  "date": "2026-12-27",
+  "type": "sunday",
+  "speed": 1.15,
+  "title": "今週のAIニュース3本まとめ（Gemini Helium・Claude Sonnet 5.6・ChatGPTの音づくり）｜今週のまとめ 12/27",
+  "readings": {
+    "Gemini Helium": "ジェミニ・ヘリウム",
+    "Gemini": "ジェミニ",
+    "Google": "グーグル",
+    "Claude": "クロード",
+    "Sonnet 5.6": "ソネット5.6",
+    "ChatGPT": "チャットジーピーティー",
+    "BGM": "ビージーエム",
+    "Web": "ウェブ",
+    "AI": "エーアイ"
+  },
+  "hook": {
+    "headline": "今週のAIニュース 3本",
+    "punch": {
+      "pre": "知らないと損！",
+      "text": "無料のAIが/**どんどん**/新しく!",
+      "bubble": "使わなきゃ損!?",
+      "face": "love",
+      "say": {"sub": "知らないと損！無料のAIが、どんどん新しく！", "read": "知らないと損！無料のエーアイが、どんどん新しく！"}
+    },
+    "say": [
+      {"sub": "今週の社長に役立つ3本を、/**ぎゅっと**まとめました。"},
+      {"sub": "タートルアドのタートルです。", "read": "タートルアドの、タートルです。"}
+    ]
+  },
+  "items": [
+    {
+      "headline": "Gemini Helium",
+      "date_label": "発表 12月18日（米国）",
+      "source_label": "出典：Google公式",
+      "source_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+      "beats": [
+        {
+          "card": {"type": "title", "text": "無料のGeminiでも/**新しいAI**", "chip": "Google"},
+          "say": [
+            {"sub": "ひとつめ。新しいGemini Heliumが、/無料のアプリでも自動で使われます。", "read": "ひとつめ。新しいジェミニ・ヘリウムが、無料のアプリでも、自動で使われます。"}
+          ]
+        }
+      ]
+    },
+    {
+      "headline": "Claude Sonnet 5.6",
+      "date_label": "発表 12月21日（米国）",
+      "source_label": "出典：Anthropic公式",
+      "source_url": "https://www.anthropic.com/news/claude-opus-5-6-and-sonnet-5-6",
+      "beats": [
+        {
+          "card": {"type": "title", "text": "無料の標準が/**Sonnet 5.6に**", "chip": "Claude"},
+          "say": [
+            {"sub": "ふたつめ。無料のClaudeの標準が、/新しいSonnet 5.6に。", "read": "ふたつめ。無料のクロードの標準が、新しいソネット5.6に。"}
+          ]
+        }
+      ]
+    },
+    {
+      "headline": "ChatGPTで音づくり",
+      "date_label": "発表 12月23日",
+      "source_label": "出典：OpenAI公式",
+      "source_url": "https://help.openai.com/en/articles/20001764-generating-sound-in-chatgpt-and-codex",
+      "beats": [
+        {
+          "card": {"type": "title", "text": "効果音・BGMを/**文字で作れる**", "chip": "ChatGPT（有料プラン）"},
+          "say": [
+            {"sub": "みっつめ。ChatGPTで、効果音やBGMを/文字で作れます。有料プランです。", "read": "みっつめ。チャットジーピーティーで、効果音やビージーエムを、文字で作れます。有料プランです。"}
+          ]
+        },
+        {
+          "card": {"type": "tip", "items": ["まずは **無料のAIで試す**", "最後は **自分で確認**"]},
+          "say": [
+            {"sub": "まずは無料で試して、/最後は自分で確かめましょう。"}
+          ]
+        }
+      ]
+    }
+  ],
+  "highlight": ["ぎゅっと", "自動で使われます", "Sonnet 5.6", "文字で作れます"],
+  "description_extra": "今週（12/21〜12/26）のAIニュースから、中小企業の社長に役立つ3本をまとめました。\n①Googleの新しいAIモデル「Gemini Helium」（12/18・米国）。無料のGeminiアプリでも、質問に合うときに自動で使われます。\n②Claudeの無料プランの標準が、新しい「Sonnet 5.6」に（12/21・米国）。\n③ChatGPTで、文字で頼むだけで効果音やBGMを作れるように（12/23発表）。有料プランのWeb版とパソコンのアプリで順次。歌や歌詞は作れません。\nどれも、最後は自分で確かめて使いましょう。",
+  "sns": {
+    "headline": "今週のAIニュース3本まとめ",
+    "body": "今週のAIニュースから、社長に役立つ3本。\n①Gemini Helium：無料のGeminiアプリでも自動で使われる\n②Claude：無料の標準が新しいSonnet 5.6に\n③ChatGPT：効果音やBGMを文字で作れる（有料プラン）\nまずは無料で試して、最後は自分で確かめましょう。",
+    "short": "今週のAIニュース3本まとめ：無料のAIがどんどん新しく。"
+  }
+}

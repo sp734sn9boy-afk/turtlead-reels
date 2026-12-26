@@ -1,0 +1,29 @@
+今週のAIニュース3本まとめ（Gemini Helium・Claude Sonnet 5.6・ChatGPTの音づくり）｜今週のまとめ 12/27 #Shorts
+
+▼ お問い合わせ・ご相談はこちら
+LINE公式：https://line.me/R/ti/p/@486zunqz
+お問い合わせフォーム：https://www.turtle-ad.com/contact/
+ホームページ：https://www.turtle-ad.com/
+キャラクターAI動画・リール動画：https://www.turtle-ad.com/reel/
+AI活用サポート・AI顧問：https://www.turtle-ad.com/ai/
+ホームページ制作：https://www.turtle-ad.com/hp/
+電話：099-210-3511（受付 9:00〜18:00、土日祝休み）
+
+今週（12/21〜12/26）のAIニュースから、中小企業の社長に役立つ3本をまとめました。
+①Googleの新しいAIモデル「Gemini Helium」（12/18・米国）。無料のGeminiアプリでも、質問に合うときに自動で使われます。
+②Claudeの無料プランの標準が、新しい「Sonnet 5.6」に（12/21・米国）。
+③ChatGPTで、文字で頼むだけで効果音やBGMを作れるように（12/23発表）。有料プランのWeb版とパソコンのアプリで順次。歌や歌詞は作れません。
+どれも、最後は自分で確かめて使いましょう。
+
+■ 出典
+・Gemini Helium（Google公式）
+  https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/
+・Claude Sonnet 5.6（Anthropic公式）
+  https://www.anthropic.com/news/claude-opus-5-6-and-sonnet-5-6
+・ChatGPTで音づくり（OpenAI公式）
+  https://help.openai.com/en/articles/20001764-generating-sound-in-chatgpt-and-codex
+
+この動画は、タートルアドのAIチームが情報収集から台本・音声・映像まで作っています。
+音声：VOICEVOX:猫使ビィ
+
+#AIニュース #生成AI #中小企業 #タートルアド
