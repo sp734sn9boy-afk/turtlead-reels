@@ -1,0 +1,100 @@
+{
+  "date": "2026-12-28",
+  "type": "weekday",
+  "speed": 1.15,
+  "title": "AI動画、1月31日まで最大25本無料。Googleの「Vids」｜今日のAIニュース 12/28",
+  "readings": {
+    "Google": "グーグル",
+    "Vids": "ビッズ",
+    "AI": "エーアイ"
+  },
+  "hook": {
+    "headline": "AI動画が無料で",
+    "punch": {
+      "pre": "知らないと損！",
+      "text": "AI動画が/**無料で**/作れる!",
+      "bubble": "1月31日まで!?",
+      "face": "surprise",
+      "say": {
+        "sub": "知らないと損！AI動画が、無料で作れる！",
+        "read": "知らないと損！エーアイ動画が、無料で、作れる！"
+      }
+    },
+    "say": [
+      {
+        "sub": "年始のあいさつ動画が、/**お金をかけずに**試せます。"
+      },
+      {
+        "sub": "タートルアドのタートルです。",
+        "read": "タートルアドの、タートルです。"
+      }
+    ]
+  },
+  "items": [
+    {
+      "headline": "Google Vidsで無料",
+      "date_label": "発表 12月16日",
+      "source_label": "出典：Google公式",
+      "source_url": "https://blog.google/products-and-platforms/products/workspace/vids-25-videos-offer/",
+      "source_urls_extra": [
+        "https://support.google.com/docs/answer/15609411?hl=ja"
+      ],
+      "beats": [
+        {
+          "card": {
+            "type": "title",
+            "text": "1月31日まで/**最大25本**",
+            "chip": "Google Vids"
+          },
+          "say": [
+            {
+              "sub": "GoogleのVidsなら、/1月31日まで最大25本。",
+              "read": "グーグルのビッズなら、1月31日まで、最大25本。"
+            }
+          ]
+        },
+        {
+          "card": {
+            "type": "points",
+            "items": [
+              "**個人のGoogleアカウント**でOK",
+              "多くのAI機能は **英語が中心**"
+            ]
+          },
+          "say": [
+            {
+              "sub": "個人のアカウントでもOK。/AI機能は英語が中心。",
+              "read": "個人のアカウントでもオーケー。エーアイ機能は、英語が中心。"
+            }
+          ]
+        },
+        {
+          "card": {
+            "type": "tip",
+            "items": [
+              "年始のあいさつ動画を **まず1本**",
+              "使う前に **条件を確認**"
+            ]
+          },
+          "say": [
+            {
+              "sub": "まず年始のあいさつ動画を1本。/条件は確かめて。"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "highlight": [
+    "お金をかけずに",
+    "最大25本",
+    "個人のGoogleアカウント",
+    "まず1本"
+  ],
+  "description_extra": "Googleが12月16日、動画づくりのサービス「Google Vids」で、2027年1月31日まで、AIで動画を最大25本作れる（無料）と発表しました。個人のGoogleアカウントとGoogle Workspaceのアカウントが対象で、vids.new から始められます。ヘルプには「多くのAI機能は英語にのみ対応」とあり、日本語で使えるのはAIナレーションなど一部です。本数の数え方などの条件は、使う前に公式ページで確かめてください。",
+  "sns": {
+    "headline": "AI動画が無料で作れる",
+    "body": "GoogleのVidsで、2027年1月31日まで、AI動画を最大25本作れます（12/16発表）。個人のGoogleアカウントでもOK。多くのAI機能は英語が中心です。\n中小企業なら、年始のあいさつ動画をまず無料で1本。言語や本数の条件は確かめましょう。",
+    "short": "GoogleのVidsで、1月31日までAI動画を最大25本無料で作れる。"
+  }
+}
