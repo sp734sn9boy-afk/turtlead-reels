@@ -1,0 +1,15 @@
+import ambitious from "./img/ambitious.webp";
+import atuchi from "./img/atuchi.webp";
+import crane from "./img/crane.webp";
+import henta from "./img/henta.webp";
+import hokka from "./img/hokka.webp";
+import ichiei from "./img/ichiei.webp";
+import isamu from "./img/isamu.webp";
+import kanda from "./img/kanda.webp";
+import lumiere from "./img/lumiere.webp";
+import minesaki from "./img/minesaki.webp";
+import ozodo from "./img/ozodo.webp";
+import shikine from "./img/shikine.webp";
+import shotoku from "./img/shotoku.webp";
+import wadasuido from "./img/wadasuido.webp";
+export const IMAGES = { ambitious, atuchi, crane, henta, hokka, ichiei, isamu, kanda, lumiere, minesaki, ozodo, shikine, shotoku, wadasuido };
