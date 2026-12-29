@@ -1,0 +1,22 @@
+年明けのChatGPT、ここが変わる。1月5日と1月15日｜今日のAIニュース 12/30 #Shorts
+
+▼ お問い合わせ・ご相談はこちら
+LINE公式：https://line.me/R/ti/p/@486zunqz
+お問い合わせフォーム：https://www.turtle-ad.com/contact/
+ホームページ：https://www.turtle-ad.com/
+キャラクターAI動画・リール動画：https://www.turtle-ad.com/reel/
+AI活用サポート・AI顧問：https://www.turtle-ad.com/ai/
+ホームページ制作：https://www.turtle-ad.com/hp/
+電話：099-210-3511（受付 9:00〜18:00、土日祝休み）
+
+OpenAIの公式リリースノートによると、ChatGPTで年明けに2つの変更があります。①2027年1月5日：読み上げ（Read Aloud）の旧い声（Legacy）と声を選ぶ設定がなくなり、旧い声を使っている人は自動で新しい声に切りかわります（12/15発表。音声会話の声の話ではありません）。②2027年1月15日：Intel製MacのChatGPTデスクトップアプリ（とCodexの道具）の公式サポートが終わります（12/18発表）。入っているアプリが止められるわけではありませんが、動くことや不具合の修正は保証されなくなります。ふつうのチャットはWeb版で使えます。Apple製チップのMacでも、Intel版のアプリを入れている場合は入れ直しが必要です。お使いのMacがIntel製かは「このMacについて」で確かめられます。
+
+■ 出典
+・ChatGPT 年明けの変更（OpenAI公式）
+  https://help.openai.com/en/articles/6825453-chatgpt-release-notes
+  https://help.openai.com/articles/20001756
+
+この動画は、タートルアドのAIチームが情報収集から台本・音声・映像まで作っています。
+音声：VOICEVOX:猫使ビィ
+
+#AIニュース #生成AI #中小企業 #タートルアド
