@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
 """伊佐・湧水 5社のホームページ案内（B案・見本はいかがでしたでしょうか版）。
 写真(photo.jpg)・スマホ画面(demo_sp.*)は各社フォルダに置いてから実行。HTMLとQRを作る。"""
-import os, qrcode
+import os, re, qrcode
 from qrcode.constants import ERROR_CORRECT_M
 D=os.path.dirname(os.path.abspath(__file__))
-LEAD_OLD='どんな仕事を、どんな思いでしているか。<br>誰がいつ見に来ても伝わるように、<br>御社の見本を、先にお作りしました。'
-LEAD='先日ご案内したホームページの見本、<br>いかがでしたでしょうか。<br>マイタウンガイドのお届けにあわせて、<br>あらためてご案内いたします。'
+LEAD='以前お届けしたホームページの見本、<br>いかがでしたでしょうか。<br>得意のSEO・MEO・AIO対策はもちろん、<br>多くの方に見ていただけるよう、<br>質の高いホームページをお作りします。<br>これを機会に、ぜひホームページを<br>お作りいただけますと幸いです。'
 base=open(f'{D}/杉優鹿児島/index.html',encoding='utf-8').read()
 NEW={
  '正徳林業':dict(full='株式会社正徳林業',slug='shotoku',kw='さつま町 林業',meo='近くの林業会社',color='#22382b',pos='88% center'),
@@ -25,11 +24,12 @@ for n,c in NEW.items():
     qr(f"https://www.turtle-ad.com/demo/{c['slug']}/line/",f'{D}/{n}/qr_line.png')
 for n in ['正徳林業','嘉和山業','杉優鹿児島','リビング亀沢','髙山自動車板金塗装']:
     p=f'{D}/{n}/index.html';t=open(p,encoding='utf-8').read()
-    t=t.replace(LEAD_OLD,LEAD);assert LEAD in t
+    t=re.sub(r'(<p class="lead">).*?(</p>)',lambda m:m[1]+LEAD+m[2],t,flags=re.S);assert LEAD in t
+    t=t.replace('<em>こちらから</em><br>','<em>こちらから</em>')
     if n=='リビング亀沢':   # 代表決定：しっかりプランでご案内済み → 札を「しっかり」に
         tag='        <div class="tag">おすすめ｜見本はこのプラン</div>\n'
         if t.index(tag)<t.index('しっかり</div>') and t.index(tag)<t.index('スタンダード</div>'):
             t=t.replace(tag,'').replace('class="plan std"','class="plan TMP"').replace('class="plan big">\n','class="plan std">\n'+tag).replace('class="plan TMP"','class="plan big"')
-    css='.letter p.lead{ line-height:1.52 !important; }\n</style>'
-    if css not in t: t=t.replace('</style>',css,1)
+    css='/* 文章7行版 */ .letter p.lead{ line-height:1.46 !important; } .qrbox{ padding-top:156px !important; } .qrbox .go{ font-size:18px !important; white-space:nowrap; letter-spacing:.02em !important; }\n</style>'
+    t=re.sub(r'/\* 文章7行版 \*/[^\n]*\n','',t); t=t.replace('</style>',css,1) if '</style>' in t else t.replace('</head>',css+'\n</head>',1)
     open(p,'w',encoding='utf-8').write(t)
