@@ -1,4 +1,4 @@
-const D='2026-12-30';
+const D='2026-12-29';
 function dec(b){return Uint8Array.from(atob(b),c=>c.charCodeAt(0))}
 async function video(req,env){
  const buf=await env.KV.get('mihon-kitchen.mp4',{type:'arrayBuffer',cacheTtl:86400});if(!buf)return new Response('Not Found',{status:404});

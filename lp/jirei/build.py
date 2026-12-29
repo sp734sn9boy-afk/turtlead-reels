@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """例文ページを原稿(資料/ai_shueki/解説ページ_原稿_2026-12-29.md)から作る"""
 import re,html,os,sys
-R=os.path.dirname(os.path.abspath(__file__)); DATE='2026-12-30'
+R=os.path.dirname(os.path.abspath(__file__)); DATE='2026-12-29'
 src=open(os.path.join(R,'../../資料/ai_shueki/解説ページ_原稿_2026-12-29.md'),encoding='utf-8').read()
 body=src.split('---（ここから本文）---')[1].split('---（ここまで本文）---')[0]
 def inl(s):
@@ -35,7 +35,7 @@ while i<len(lines):
         o='ol' if l[0].isdigit() else 'ul';h=''
         while i<len(lines) and re.match(r'(\d\.|-) ',lines[i]): h+='<li>'+inl(re.sub(r'^(\d\.|-) ','',lines[i]))+'</li>';i+=1
         out.append(f'<{o}>{h}</{o}>');continue
-    l=l.replace('【公開日を入れる】','2026年12月30日')
+    l=l.replace('【公開日を入れる】','2026年12月29日')
     cls=' class="look"' if l.startswith('**まねする所') else ''
     out.append(f'<p{cls}>{inl(l)}</p>');i+=1
 art='\n'.join(out)
