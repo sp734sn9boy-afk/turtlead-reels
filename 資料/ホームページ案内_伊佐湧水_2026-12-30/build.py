@@ -30,6 +30,7 @@ for n in ['正徳林業','嘉和山業','杉優鹿児島','リビング亀沢','
         tag='        <div class="tag">おすすめ｜見本はこのプラン</div>\n'
         if t.index(tag)<t.index('しっかり</div>') and t.index(tag)<t.index('スタンダード</div>'):
             t=t.replace(tag,'').replace('class="plan std"','class="plan TMP"').replace('class="plan big">\n','class="plan std">\n'+tag).replace('class="plan TMP"','class="plan big"')
+    t=re.sub(r'(お申込み期限 <strong>).*?(</strong>)',r'\g<1>1月31日まで\2',t);assert '1月31日まで' in t   # 2026-12-30 代表決定
     css='/* 文章7行版 */ .letter p.lead{ line-height:1.46 !important; } .qrbox{ padding-top:156px !important; } .qrbox .go{ font-size:18px !important; white-space:nowrap; letter-spacing:.02em !important; }\n</style>'
     t=re.sub(r'/\* 文章7行版 \*/[^\n]*\n','',t); t=t.replace('</style>',css,1) if '</style>' in t else t.replace('</head>',css+'\n</head>',1)
     open(p,'w',encoding='utf-8').write(t)
