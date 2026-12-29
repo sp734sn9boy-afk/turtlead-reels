@@ -3,17 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<!-- 入力内容を外へ出さないため、通信をブラウザ側でも止めています -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
-<title>施工事例の文章づくり（無料）｜工務店・リフォーム会社向け｜turtle ad</title>
-<meta name="description" content="写真が少ない、金額を出せない、お客様の声がない時でも、わかっている事実だけで施工事例の文章を作れる無料ツールです。ホームページ用の紹介文、短い投稿文、AIに渡す指示文ができます。入力内容は送信も保存もしません。">
+<!-- 外のサイトへの通信は、ブラウザ側でも止めています。自社サイトへ送るのは「作った・コピーした」の回数だけです -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; form-action 'none'; base-uri 'none'">
+<title>施工事例の文章作成ツール（無料）｜工務店・リフォーム会社向け｜turtle ad</title>
+<meta name="description" content="わかっている事実を選んで入れるだけで、施工事例の文章を作れる無料ツールです。ホームページ用の紹介文、短い投稿文、AIに渡す指示文ができます。写真が少ない、金額を出せない時も使えます。登録不要。入力した内容は送信も保存もしません。">
 <link rel="canonical" href="https://www.turtle-ad.com/jirei/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:title" content="施工事例の文章づくり（無料）">
 <meta property="og:description" content="わかっている事実だけで、施工事例の文章を作れます。工務店・リフォーム会社向け。">
+<meta property="og:image" content="https://www.turtle-ad.com/jirei/media/ogp.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:url" content="https://www.turtle-ad.com/jirei/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231f3a5f'/%3E%3Cpath d='M8 10h16M8 16h16M8 22h10' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://www.turtle-ad.com/jirei/#app","name":"施工事例の文章づくり","url":"https://www.turtle-ad.com/jirei/","description":"工務店・リフォーム会社向けの、施工事例の文章作成ツール","applicationCategory":"BusinessApplication","operatingSystem":"Any","browserRequirements":"JavaScriptが必要","inLanguage":"ja","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"provider":{"@type":"Organization","name":"合同会社turtle ad","url":"https://www.turtle-ad.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップ","item":"https://www.turtle-ad.com/"},{"@type":"ListItem","position":2,"name":"施工事例の文章づくり","item":"https://www.turtle-ad.com/jirei/"}]}]}</script>
 <style>
 :root{--navy:#1f3a5f;--ink:#23272e;--sub:#4b5260;--line:#c9cdd3;--edge:#7b828d;--bg:#f3f4f6;--warn:#7a3e00}
 *{box-sizing:border-box}
@@ -74,6 +77,8 @@ footer a{color:var(--navy);display:inline-block;padding:8px 0}
  #result{position:sticky;top:0;max-height:100vh;overflow:auto;padding:4px 4px 16px}
  .go{display:none}footer{padding-bottom:28px}
 }
+.douga{display:grid;grid-template-columns:104px 1fr;gap:16px;align-items:start;background:#fff;border:1px solid var(--navy);border-radius:6px;padding:16px;margin:0 0 14px}.douga img{display:block;width:100%;height:auto;border-radius:4px}.douga p{margin:4px 0 10px}.douga a{display:inline-block;background:var(--navy);color:#fff;font-weight:700;text-decoration:none;padding:9px 16px;border-radius:4px}
+.info{max-width:46em;padding-top:28px}.info h2{margin:1.6em 0 .4em}.info h3{margin:1.2em 0 .2em}.info p{margin:0 0 .6em}.info ul,.info ol{margin:0;padding-left:1.4em}.info a{color:var(--navy)}
 </style>
 </head>
 <body>
@@ -81,7 +86,7 @@ footer a{color:var(--navy);display:inline-block;padding:8px 0}
 <p class="op">合同会社turtle ad</p>
 <h1><span>施工事例の</span><span>文章づくり</span></h1>
 <p class="lead">写真が少ない。金額を出せない。お客様の声がない。そんな時でも、わかっている事実だけで文章を作れます。工務店・リフォーム会社向けの無料ツールです。</p>
-<p class="safe">入力した内容は、このページの中だけで使います。送信も保存もしません。ページを閉じると消えます。</p>
+<p class="safe">入力した内容は、このページの中だけで使います。送信も保存もしません。ページを閉じると消えます。数えているのは、使われた回数だけです。</p>
 </div></header>
 <main><div class="wrap">
 <noscript><p class="note">文章を作るには、ブラウザの設定でJavaScriptを有効にしてください。</p></noscript>
@@ -172,14 +177,28 @@ footer a{color:var(--navy);display:inline-block;padding:8px 0}
 <li>名前や番地が入っていないか</li>
 <li>写真に表札・車のナンバー・人の顔が写っていないか</li>
 </ul></div>
+<aside class="douga"><img src="/jirei/media/poster.jpg" width="720" height="1280" alt="キッチンの施工事例をアニメにした動画の一場面" loading="lazy"><div><h3>この事例を、15秒の動画に</h3><p>できた文章と写真をもとに、AIでアニメ動画を作ります。1本9,800円（税込）。</p><a href="/jirei/douga/">見本の動画を見る</a></div></aside>
 </section>
+</div>
+<div class="info">
+<h2>このツールでできること</h2>
+<ul><li>ホームページの施工事例ページに載せる紹介文</li><li>Instagramなどに使う短い投稿文</li><li>ChatGPTなどの文章AIに渡す指示文</li></ul>
+<p>外壁塗装、浴室、トイレ、キッチンは、よくある困りごとと工事を選べます。ほかの工事は、自分で書いて使えます。</p>
+<h2>書き方に迷ったら</h2>
+<p>工事別の見本を6つ載せています。<a href="/jirei/reibun/">施工事例の例文を見る</a></p>
+<h2>よくある質問</h2>
+<h3>無料ですか。登録は要りますか。</h3><p>無料で使えます。登録もログインも要りません。</p>
+<h3>入力した内容は、どこかに送られますか。</h3><p>送られません。文章はお使いの画面の中で作り、ページを閉じると消えます。残したい時は、コピーして保存してください。当社に届くのは、文章が作られた、コピーされた、という回数だけです。</p>
+<h3>AIが文章を考えるのですか。</h3><p>いいえ。入れた言葉を、決まった順番に並べて文章にします。入れていない工期や感想は足しません。</p>
+<h3>金額や写真がなくても使えますか。</h3><p>使えます。空けた項目は文章に出ません。</p>
+<h3>できた文章は、自社のホームページに使えますか。</h3><p>使えます。公開する前に、内容が事実と合っているか、お客様の了承があるかを確かめてください。</p>
 </div>
 </div></main>
 <div class="go" id="go"><a class="main" href="#result">できた文章を見る</a></div>
 <footer><div class="wrap">
 <p>このツールは、入れた言葉を並べて文章にします。内容が正しいかは判断しません。公開する前に、必ず読み直してください。</p>
 <p>運営：合同会社turtle ad</p>
-<p><a href="https://www.turtle-ad.com/">turtle adのホームページ</a></p>
+<p><a href="/jirei/reibun/">施工事例の例文</a>　<a href="/jirei/douga/">アニメ動画</a>　<a href="https://www.turtle-ad.com/">turtle adのホームページ</a></p>
 </div></footer>
 <script>
 (function(){
@@ -558,6 +577,12 @@ document.querySelectorAll('[data-copy]').forEach(function(b){
   });
 });
 if('IntersectionObserver' in window)new IntersectionObserver(function(e){$('go').hidden=e[0].isIntersecting}).observe($('result'));
+/* 使われた回数だけを数える。入力した文字は送らない */
+var sent={},touched=0;
+function count(k){if(sent[k])return;sent[k]=1;try{fetch('/jirei/count?e='+k,{method:'POST',keepalive:true}).catch(function(){})}catch(e){}}
+function real(){return !isSample&&hasInput()&&!$('hpText').classList.contains('none')}
+$('form').addEventListener('change',function(){if(real()&&++touched>=3)count('made')});
+document.addEventListener('click',function(e){if(e.target.closest('[data-copy]')&&real())count('copy')});
 reset();render();
 window.addEventListener('pageshow',function(e){if(!e.persisted){reset();render()}});
 })();
