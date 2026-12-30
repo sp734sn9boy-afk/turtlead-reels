@@ -12,7 +12,7 @@ async function sitemap(req,env){
  const r=await env.SITE.fetch(req);if(req.method!=='GET'||r.status!==200)return r;
  const c=r.clone();
  try{const x=await r.text();if(!x.includes('</urlset>')||x.includes('/jirei/'))return c;
-  const add=[['','2026-12-30'],['reibun/','2026-12-30'],['gaiheki/','2026-12-30'],['douga/','2026-12-29']].map(([k,D])=>`  <url><loc>https://www.turtle-ad.com/jirei/${k}</loc><lastmod>${D}</lastmod></url>\n`).join('');
+  const add=[['','2026-12-30'],['reibun/','2026-12-30'],['gaiheki/','2026-12-30'],['kitchen/','2026-12-30'],['douga/','2026-12-29']].map(([k,D])=>`  <url><loc>https://www.turtle-ad.com/jirei/${k}</loc><lastmod>${D}</lastmod></url>\n`).join('');
   const h=new Headers(c.headers);['content-length','etag','content-encoding'].forEach(k=>h.delete(k));
   return new Response(x.replace('</urlset>',add+'</urlset>'),{headers:h})}catch(e){return c}}
 // 2026-12-30 オーナー指示：/hp/ と /seo/ に無料ツールへのリンクを1本ずつ。/hp/ の「同業の方はご遠慮ください」（12/15 オーナー承認）もここで入れる。
@@ -37,15 +37,15 @@ export default{async fetch(req,env){
  if(p==='/sitemap.xml')return sitemap(req,env);
  if(p==='/jirei/count'){ // 使われた回数だけ。入力した文字・IPは保存しない
   if(req.method!=='POST'||req.headers.get('Origin')!==u.origin)return new Response(null,{status:404});
-  const e=u.searchParams.get('e');if(!['view_tool','view_reibun','view_gaiheki','view_douga','play','order','made','copy','test'].includes(e))return new Response(null,{status:400});
+  const e=u.searchParams.get('e');if(!['view_tool','view_reibun','view_gaiheki','view_kitchen','view_douga','play','order','made','copy','test'].includes(e))return new Response(null,{status:400});
   const d=new Date(Date.now()+324e5).toISOString().slice(0,10);
   try{await env.KV.put(`c/${d}/${e}/${crypto.randomUUID()}`,'1',{expirationTtl:34560000})}catch(x){}
   return new Response(null,{status:204})}
  if(req.method!=='GET'&&req.method!=='HEAD')return new Response('Method Not Allowed',{status:405});
  if(p==='/jirei/'+KEY+'.txt')return new Response(KEY,{headers:{'Content-Type':'text/plain'}});
  if(p==='/jirei/media/mihon-kitchen.mp4')return video(req,env);
- for(const k of ['','/reibun','/gaiheki','/douga'])if(p==='/jirei'+k||p==='/jirei'+k+'/index.html')return Response.redirect(u.origin+'/jirei'+k+'/'+u.search,301);
- let k=p.slice(7);if(k===''||k==='reibun/'||k==='gaiheki/'||k==='douga/')k+='index.html';
+ for(const k of ['','/reibun','/gaiheki','/kitchen','/douga'])if(p==='/jirei'+k||p==='/jirei'+k+'/index.html')return Response.redirect(u.origin+'/jirei'+k+'/'+u.search,301);
+ let k=p.slice(7);if(k===''||k==='reibun/'||k==='gaiheki/'||k==='kitchen/'||k==='douga/')k+='index.html';
  const f=Object.hasOwn(F,k)&&F[k];
  if(!f)return new Response('<!DOCTYPE html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>ページが見つかりません</title><p>ページが見つかりません。<a href="/jirei/">施工事例の文章づくりへ</a></p>',{status:404,headers:{'Content-Type':'text/html; charset=utf-8'}});
  return new Response(req.method==='HEAD'?null:dec(f[1]),{headers:{'Content-Type':f[0],'Cache-Control':k.endsWith('.html')?'public, max-age=300':'public, max-age=86400','X-Content-Type-Options':'nosniff'}})}}

@@ -11,7 +11,7 @@ A='f454f40c78bac034334c7e50a82f6302';Z='fe88d28485d01025fc168501ac8ca04b';W='tur
 api='https://api.cloudflare.com/client/v4';KEY='a7c19e5d42f84b0c9d3e6f1b8072c4aa'  # IndexNowの公開鍵（秘密ではない）
 def build():
     F={}
-    for f in ('index.html','reibun/index.html','gaiheki/index.html','douga/index.html','media/poster.jpg','media/ogp.jpg'):
+    for f in ('index.html','reibun/index.html','gaiheki/index.html','kitchen/index.html','douga/index.html','media/poster.jpg','media/ogp.jpg'):
         t=mimetypes.guess_type(f)[0]
         F[f]=(t+('; charset=utf-8' if t.startswith('text') else ''),base64.b64encode(open(os.path.join(B,f),'rb').read()).decode())
     src=open(os.path.join(B,'worker.src.js'),encoding='utf-8').read()
