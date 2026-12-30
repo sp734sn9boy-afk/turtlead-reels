@@ -78,11 +78,12 @@ footer{margin-top:52px}
 <div id="done" tabindex="-1" hidden><h2>お申し込みを受け付けました</h2><p>内容を確かめて、2営業日以内を目安にメールでご連絡します。届かない時は、迷惑メールのフォルダを見ていただくか、<a href="mailto:info@turtle-ad.com">info@turtle-ad.com</a> へお知らせください。</p></div>
 </section></div></main>
 <footer><div class="wrap"><p>このページでは、見られた回数などを知るためにGoogleアナリティクス（Cookieを使います）を使っています。</p><p>合同会社turtle ad　鹿児島県鹿児島市清和3-25-15　<a href="mailto:info@turtle-ad.com">info@turtle-ad.com</a></p><p><a href="/jirei/">文章づくり（無料）</a><a href="/jirei/reibun/">施工事例の例文</a><a href="/reel/tokushoho.html">特定商取引法に基づく表記</a><a href="/reel/privacy.html">プライバシーポリシー</a><a href="/">turtle adのホームページ</a></p></div></footer>
+<script>function jc(k){try{fetch('/jirei/count?e='+k,{method:'POST',keepalive:true}).catch(function(){})}catch(e){}}if(!navigator.webdriver)jc('view_douga');</script>
 <script>
 (function(){'use strict';
 var $=function(i){return document.getElementById(i)},T0=Date.now(),files=[],busy=false,MB=1048576;
 function ev(n,p){try{window.gtag&&gtag('event',n,p||{})}catch(e){}}
-var v=document.querySelector('video'),pl=false;v.addEventListener('play',function(){if(!pl){pl=true;ev('play_jirei_sample')}});
+var v=document.querySelector('video'),pl=false;v.addEventListener('play',function(){if(!pl){pl=true;ev('play_jirei_sample');jc('play')}});
 function shrink(f){return new Promise(function(ok){if(f.size<1.2*MB&&/\.(jpe?g|png|webp)$/i.test(f.name)||!window.createImageBitmap)return ok(f);
  createImageBitmap(f).then(function(b){var s=Math.min(1,1920/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=Math.round(b.width*s);c.height=Math.round(b.height*s);var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(b,0,0,c.width,c.height);c.toBlob(function(o){ok(o?new File([o],f.name.replace(/\.[^.]+$/,'')+'.jpg',{type:'image/jpeg'}):f)},'image/jpeg',.85)}).catch(function(){ok(f)})})}
 $('files').addEventListener('change',function(){var inp=this,l=Array.from(inp.files),bad=[];files=[];$('e-files').textContent='';
@@ -105,7 +106,7 @@ $('of').addEventListener('submit',function(e){e.preventDefault();if(sending)retu
  var d=new FormData(),o={plan:document.querySelector('input[name=plan]:checked').value,company:val('company'),name:val('name'),email:val('email'),phone:'',industry:val('industry'),places:places.join(','),place_other:'',point1:val('point1'),point2:val('point2'),point3:val('point3'),mood:'おまかせ',mood_other:'',source:'その他',source_other:'施工事例のアニメ動画ページ',message:val('message'),website:$('website').value,elapsed:String(el),page:location.origin+location.pathname};
  Object.keys(o).forEach(function(k){d.append(k,o[k])});files.forEach(function(f){d.append('files',f,f.name)});
  fetch('https://turtlead.app.n8n.cloud/webhook/turtlead-reel-order',{method:'POST',body:d}).then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!r.ok||j.ok!==true)throw new Error(j.error||'')})})
- .then(function(){$('of').hidden=true;$('done').hidden=false;$('done').focus();ev('generate_lead',{method:'jirei_douga'})})
+ .then(function(){$('of').hidden=true;$('done').hidden=false;$('done').focus();ev('generate_lead',{method:'jirei_douga'});jc('order')})
  .catch(function(x){sending=false;$('send').disabled=false;$('send').textContent='この内容で申し込む';st.className='ng';st.textContent='送信できませんでした。'+(x.message&&/[ぁ-ん]/.test(x.message)?x.message+'。':'')+'入力は残っています。もう一度押すか、info@turtle-ad.com へメールでお送りください。'})});
 })();
 </script></body></html>

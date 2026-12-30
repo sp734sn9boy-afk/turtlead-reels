@@ -21,7 +21,7 @@ export default{async fetch(req,env){
  if(p==='/sitemap.xml')return sitemap(req,env);
  if(p==='/jirei/count'){ // 使われた回数だけ。入力した文字・IPは保存しない
   if(req.method!=='POST'||req.headers.get('Origin')!==u.origin)return new Response(null,{status:404});
-  const e=u.searchParams.get('e');if(!['made','copy','test'].includes(e))return new Response(null,{status:400});
+  const e=u.searchParams.get('e');if(!['view_tool','view_reibun','view_douga','play','order','made','copy','test'].includes(e))return new Response(null,{status:400});
   const d=new Date(Date.now()+324e5).toISOString().slice(0,10);
   try{await env.KV.put(`c/${d}/${e}/${crypto.randomUUID()}`,'1',{expirationTtl:34560000})}catch(x){}
   return new Response(null,{status:204})}
