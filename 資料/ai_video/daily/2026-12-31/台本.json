@@ -1,0 +1,100 @@
+{
+  "date": "2026-12-31",
+  "type": "weekday",
+  "speed": 1.15,
+  "title": "来年の予算表、AIに頼める。Claudeで数式入りの表づくり｜今日のAIニュース 12/31",
+  "readings": {
+    "Claude": "クロード",
+    "Sheets": "シーツ",
+    "Excel": "エクセル",
+    "AI": "エーアイ"
+  },
+  "hook": {
+    "headline": "予算表をAIに",
+    "punch": {
+      "pre": "知らないと損！",
+      "text": "来年の予算表/**AIに**/頼める!",
+      "bubble": "表計算が苦手でも!?",
+      "face": "love",
+      "say": {
+        "sub": "知らないと損！来年の予算表、AIに頼める！",
+        "read": "知らないと損！来年の予算表、エーアイに頼める！"
+      }
+    },
+    "say": [
+      {
+        "sub": "頼むだけで、/**表のたたき台**ができます。"
+      },
+      {
+        "sub": "タートルアドのタートルです。",
+        "read": "タートルアドの、タートルです。"
+      }
+    ]
+  },
+  "items": [
+    {
+      "headline": "Claude Sheets",
+      "date_label": "正式提供 12月17日",
+      "source_label": "出典：Anthropic公式",
+      "source_url": "https://claude.com/changelog/claude-sheets-is-generally-available",
+      "source_urls_extra": [
+        "https://support.claude.com/en/articles/18324300-get-started-with-claude-sheets"
+      ],
+      "beats": [
+        {
+          "card": {
+            "type": "title",
+            "text": "頼むだけで/**数式入りの表**",
+            "chip": "Claude Sheets"
+          },
+          "say": [
+            {
+              "sub": "Claudeに頼むと、/数式入りの表を作ってくれます。",
+              "read": "クロードに頼むと、数式入りの表を作ってくれます。"
+            }
+          ]
+        },
+        {
+          "card": {
+            "type": "points",
+            "items": [
+              "**無料プランも** 順次",
+              "**Excel形式**で保存できる"
+            ]
+          },
+          "say": [
+            {
+              "sub": "無料プランも順次。/Excel形式で保存できます。",
+              "read": "無料プランも順次。エクセル形式で保存できます。"
+            }
+          ]
+        },
+        {
+          "card": {
+            "type": "tip",
+            "items": [
+              "お正月に **来年の予算表**"
+            ]
+          },
+          "say": [
+            {
+              "sub": "お正月に、来年の予算表を頼んでみて。/数字は自分で確かめて。"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "highlight": [
+    "表のたたき台",
+    "数式入りの表",
+    "無料プランも",
+    "来年の予算表"
+  ],
+  "description_extra": "Anthropicは12月17日、Claudeで表計算の表を作れる「Claude Sheets」の正式提供を始めました。チャットで「予算表を作って」などと頼むと、タブと数式の入った表ができます。グラフも言葉で頼めます。Excel形式（.xlsx）かCSVで保存できます。無料を含むすべてのプランで順次提供中で、Web・デスクトップ・スマホのアプリで使えます（無料プランは使える回数に限りがあります）。数式が表に残るので、計算は自分で確かめてから使いましょう。",
+  "sns": {
+    "headline": "来年の予算表、AIに頼める",
+    "body": "Claudeに頼むと、数式入りの表を作ってくれます（Claude Sheets・12/17正式提供）。無料プランも順次。Excel形式で保存できます。\n中小企業なら、お正月に「2027年の月ごとの売上目標と経費の表」を頼んでみましょう。数字は自分で確かめて。",
+    "short": "Claudeに頼むと数式入りの表ができる「Claude Sheets」。無料プランも順次。"
+  }
+}
