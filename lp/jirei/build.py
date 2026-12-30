@@ -43,6 +43,8 @@ toc='<nav class="toc" aria-label="例文の一覧"><b>例文の一覧</b><ul>'+'
 art=art.replace('<h2>例文の形は',toc+'\n<h2>例文の形は',1)
 douga='''<aside class="douga"><img src="/jirei/media/poster.jpg" width="720" height="1280" alt="キッチンの施工事例をアニメにした動画の一場面" loading="lazy"><div><h2>書いた事例は、15秒の動画にもできます</h2><p>工事の写真と、困りごと・工事の中身をもとに、AIでアニメ動画を作ります。1本9,800円（税込）。やり取りはメールだけです。</p><p><a class="btn" href="/jirei/douga/">見本の動画を見る</a></p></div></aside>'''
 art=art.replace('<h2>よくある質問',douga+'\n<h2>よくある質問',1)
+g='\n<p>外壁塗装だけの例文は、<a href="/jirei/gaiheki/">外壁塗装の施工事例の書き方と例文5つ</a>にもあります。</p>\n<h2 id="rei2">'
+assert art.count('\n<h2 id="rei2">')==1;art=art.replace('\n<h2 id="rei2">',g)
 T=open(os.path.join(R,'reibun/_template.html'),encoding='utf-8').read().replace('{{ART}}',art).replace('{{DATE}}',DATE)
 assert '【' not in art and '＊' not in art, re.findall('【[^】]*】',art)
 open(os.path.join(R,'reibun/index.html'),'w',encoding='utf-8').write(T);print('reibun ok',len(T))
