@@ -47,6 +47,9 @@ while i<len(body):
         out.append(lis(q));continue
     s=inl(l).replace('「施工事例の例文6つ」（/jirei/reibun/）','<a href="/jirei/reibun/">施工事例の例文6つ</a>')
     out.append(f'<p>{s}</p>');i+=1
+o=[k for k in P if k!=K]
+n=[j for j,x in enumerate(out) if '施工事例の例文6つ</a>' in x];assert len(n)==1
+out.insert(n[0]+1,'<p>'+'、'.join(f'<a href="/jirei/{k}/">{P[k][3]}の施工事例の書き方</a>' for k in o)+'も載せています。</p>')
 art='\n'.join(out)
 art=art.replace('<h2>'+FIRST,'<nav class="toc" aria-label="例文の一覧"><b>例文の一覧</b><ul>'+''.join(toc)+'</ul></nav>\n<h2>'+FIRST,1)
 art=art.replace('<h2>よくある質問','<aside class="douga"><img src="/jirei/media/poster.jpg" width="720" height="1280" alt="キッチンの施工事例をアニメにした動画の一場面" loading="lazy"><div><h2>書いた事例は、15秒の動画にもできます</h2><p>工事の写真と、困りごと・工事の中身をもとに、AIでアニメ動画を作ります。1本9,800円（税込）。見本はキッチンの工事です。</p><p><a class="btn" href="/jirei/douga/">見本の動画を見る</a></p></div></aside>\n<h2>よくある質問',1)
