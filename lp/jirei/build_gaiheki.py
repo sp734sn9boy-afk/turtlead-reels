@@ -56,6 +56,6 @@ assert T.count('施工事例の例文6つ。工事別に、そのまま形をま
 T=T.replace('施工事例の例文6つ。工事別に、そのまま形をまねできます',H)
 T=T.replace('</a> ／ 例文</p>','</a> ／ <a href="/jirei/reibun/">例文</a> ／ 外壁塗装</p>').replace("jc('view_reibun')","jc('view_gaiheki')").replace('/jirei/reibun/"><meta property="og:image','/jirei/gaiheki/"><meta property="og:image').replace('<link rel="canonical" href="https://www.turtle-ad.com/jirei/reibun/">','<link rel="canonical" href="https://www.turtle-ad.com/jirei/gaiheki/">').replace('"mainEntityOfPage":"https://www.turtle-ad.com/jirei/reibun/"','"mainEntityOfPage":"https://www.turtle-ad.com/jirei/gaiheki/"')
 sub(r'\{"@type":"ListItem","position":3,.*?\}','{"@type":"ListItem","position":3,"name":"施工事例の例文","item":"https://www.turtle-ad.com/jirei/reibun/"},{"@type":"ListItem","position":4,"name":"外壁塗装の施工事例","item":"https://www.turtle-ad.com/jirei/gaiheki/"}')
-T=T.replace('{{ART}}',art).replace('{{DATE}}',DATE)
+T=T.replace('{{ART}}',art).replace('{{DATE}}',DATE).replace('{{MOD}}','2026-12-30')
 assert '【' not in art and '**' not in T
 open(os.path.join(R,'gaiheki/index.html'),'w',encoding='utf-8').write(T);print('gaiheki ok',len(T))
