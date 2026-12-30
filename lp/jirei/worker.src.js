@@ -16,8 +16,25 @@ async function sitemap(req,env){
   const add=['','reibun/','douga/'].map(k=>`  <url><loc>https://www.turtle-ad.com/jirei/${k}</loc><lastmod>${D}</lastmod></url>\n`).join('');
   const h=new Headers(c.headers);['content-length','etag','content-encoding'].forEach(k=>h.delete(k));
   return new Response(x.replace('</urlset>',add+'</urlset>'),{headers:h})}catch(e){return c}}
+// 2026-12-30 オーナー指示：/hp/ と /seo/ に無料ツールへのリンクを1本ずつ。/hp/ の「同業の方はご遠慮ください」（12/15 オーナー承認）もここで入れる。
+// 本体（turtle-ad-site）を公開し直しても消えない。本体のページに同じ物が入ったら二重に出さない。
+const HP_CSS='<style>.only-biz{display:inline-block;margin:10px 0 2px;padding:6px 12px;border-radius:8px;background:#fff3c4;color:#5a3a00;font-weight:700;font-size:14px;line-height:1.5}.only-biz-c{margin:10px 0 0;font-size:14px;font-weight:700;color:#ffd75a}</style>';
+async function site(req,env,p){
+ const r=await env.SITE.fetch(req);
+ if(req.method!=='GET'||r.status!==200||!(r.headers.get('content-type')||'').includes('text/html'))return r;
+ const c=r.clone();
+ try{const x=await r.text(),note=!x.includes('同業'),link=!x.includes('/jirei/');let w=new HTMLRewriter(),once=false;const H={html:true};
+  if(p==='/hp/'||p==='/hp/index.html'){
+   if(note)w=w.on('head',{element(e){e.append(HP_CSS,H)}})
+    .on('p.hero-badge',{element(e){e.after('<p class="only-biz">お店・会社の方への無料特典です（同業の制作会社さまはご遠慮ください）</p>',H)}})
+    .on('#contact h2',{element(e){if(!once){once=true;e.after('<p class="only-biz-c">※同業（ホームページ制作会社さま）からの見本のご依頼は、お受けしておりません。</p>',H)}}});
+   if(link)w=w.on('#works > .wrap',{element(e){e.append('<p style="margin-top:18px;font-size:14px;line-height:1.8">工務店・リフォーム会社の方へ：<a href="/jirei/" style="text-decoration:underline;display:inline-block;padding:6px 0">施工事例の文章を無料で作れるページ</a>もあります。</p>',H)}});
+  }else if(link)w=w.on('#can .links',{element(e){e.append('<a class="lk" href="/jirei/">施工事例の文章を無料で作る<i aria-hidden="true">→</i></a>',H)}});
+  const h=new Headers(c.headers);['content-length','etag','content-encoding'].forEach(k=>h.delete(k));
+  return w.transform(new Response(x,{headers:h}))}catch(e){return c}}
 export default{async fetch(req,env){
  const u=new URL(req.url),p=u.pathname;
+ if(p.startsWith('/hp/')||p.startsWith('/seo/'))return ['/hp/','/hp/index.html','/seo/','/seo/index.html'].includes(p)?site(req,env,p):env.SITE.fetch(req);
  if(p==='/sitemap.xml')return sitemap(req,env);
  if(p==='/jirei/count'){ // 使われた回数だけ。入力した文字・IPは保存しない
   if(req.method!=='POST'||req.headers.get('Origin')!==u.origin)return new Response(null,{status:404});

@@ -3,7 +3,8 @@
 既存のWorker・ページは変えない。sitemap.xml は本体のものを読んで3行足して返す。
 使い方: python3 tools/deploy_jirei.py [ルート…]（ルートは最初の1回だけ）
 回数を見る: python3 tools/deploy_jirei.py --count
-やめるとき: www.turtle-ad.com の /jirei・/jirei/*・/sitemap.xml のルート（turtle-ad-jirei）を消す。"""
+やめるとき: www.turtle-ad.com の /jirei・/jirei/*・/sitemap.xml のルート（turtle-ad-jirei）を消す。
+/hp/* と /seo/* のルートは、本体のページにリンク1本（/hp/ は同業お断りの2文も）を足して返すだけ。消せば本体のままに戻る。"""
 import base64,collections,json,mimetypes,os,subprocess,sys,tempfile
 B=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','lp','jirei')
 A='f454f40c78bac034334c7e50a82f6302';Z='fe88d28485d01025fc168501ac8ca04b';W='turtle-ad-jirei'
