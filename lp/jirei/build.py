@@ -47,6 +47,8 @@ g='\n<p>外壁塗装だけの例文は、<a href="/jirei/gaiheki/">外壁塗装�
 assert art.count('\n<h2 id="rei2">')==1;art=art.replace('\n<h2 id="rei2">',g)
 g='\n<p>キッチンだけの例文は、<a href="/jirei/kitchen/">キッチンリフォームの施工事例の書き方と例文5つ</a>にもあります。</p>\n<h2 id="rei4">'
 assert art.count('\n<h2 id="rei4">')==1;art=art.replace('\n<h2 id="rei4">',g)
-T=open(os.path.join(R,'reibun/_template.html'),encoding='utf-8').read().replace('{{ART}}',art).replace('{{DATE}}',DATE).replace('{{MOD}}','2026-12-30')
+g='\n<p>LINEで送る短い文や、紙の承諾書の形は、<a href="/jirei/kyoka/">掲載許可の文例4つ</a>にあります。</p>\n<aside class="douga">'
+assert art.count('\n<aside class="douga">')==1;art=art.replace('\n<aside class="douga">',g)
+T=open(os.path.join(R,'reibun/_template.html'),encoding='utf-8').read().replace('{{ART}}',art).replace('{{DATE}}',DATE).replace('{{MOD}}','2026-12-31')
 assert '【' not in art and '＊' not in art, re.findall('【[^】]*】',art)
 open(os.path.join(R,'reibun/index.html'),'w',encoding='utf-8').write(T);print('reibun ok',len(T))
