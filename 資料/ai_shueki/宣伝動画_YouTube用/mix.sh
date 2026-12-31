@@ -1,0 +1,5 @@
+ffmpeg -nostdin -v error -y -i ../vid/raw.mp4 -loop 1 -t 15 -i s1.png -loop 1 -t 15 -i s2.png -loop 1 -t 15 -i s3.png -loop 1 -t 15 -i s4.png -loop 1 -t 15 -i ai.png -i v1.wav -i v2.wav -i v3.wav -i v4.wav -filter_complex "
+[0:v]fps=24,scale=1098:1920:flags=lanczos,crop=1080:1920,setsar=1[a];
+[a][1:v]overlay=enable='lt(t,3.08)'[b];[b][2:v]overlay=enable='gte(t,3.08)*lt(t,7.38)'[c];[c][3:v]overlay=enable='gte(t,7.38)*lt(t,10.71)'[d];[d][4:v]overlay=enable='gte(t,10.71)'[e];[e][5:v]overlay,trim=0:15,format=yuv420p[v];
+[6]adelay=350:all=1[x1];[7]adelay=3150:all=1[x2];[8]adelay=7400:all=1[x3];[9]adelay=11150:all=1[x4];[x1][x2][x3][x4]amix=4:normalize=0,aresample=48000,aformat=channel_layouts=stereo,volume=1.5,apad=whole_dur=15,asplit[n][k];
+[0:a]aresample=48000,aformat=channel_layouts=stereo,volume=0.5[m];[m][k]sidechaincompress=threshold=0.03:ratio=5:release=400[m2];[m2][n]amix=2:normalize=0,loudnorm=I=-15:TP=-1.5,atrim=0:15,afade=out:st=14.6:d=0.4[o]" -map "[v]" -map "[o]" -r 24 -c:v libx264 -crf 19 -preset fast -c:a aac -b:a 192k -ar 48000 -movflags +faststart -t 15 promo.mp4
