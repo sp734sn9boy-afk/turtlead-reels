@@ -63,7 +63,7 @@ sub(r'<meta property="og:description" content="[^"]*">',f'<meta property="og:des
 sub(r'<h1>.*?</h1>','<h1>'+''.join(f'<span>{x}</span>' for x in H1)+'</h1>')
 assert T.count('施工事例の例文6つ。工事別に、そのまま形をまねできます')==2
 T=T.replace('施工事例の例文6つ。工事別に、そのまま形をまねできます',H)
-T=T.replace('</a> ／ 例文</p>','</a> ／ <a href="/jirei/reibun/">例文</a> ／ '+CRUMB+'</p>').replace("jc('view_reibun')","jc('view_"+K+"')").replace('/jirei/reibun/"><meta property="og:image','/jirei/'+K+'/"><meta property="og:image').replace('<link rel="canonical" href="https://www.turtle-ad.com/jirei/reibun/">','<link rel="canonical" href="https://www.turtle-ad.com/jirei/'+K+'/">').replace('"mainEntityOfPage":"https://www.turtle-ad.com/jirei/reibun/"','"mainEntityOfPage":"https://www.turtle-ad.com/jirei/'+K+'/"')
+T=T.replace('</a> ／ 例文</p>','</a> ／ <a href="/jirei/reibun/">例文</a> ／ '+CRUMB+'</p>').replace("_reibun')","_"+K+"')").replace('/jirei/reibun/"><meta property="og:image','/jirei/'+K+'/"><meta property="og:image').replace('<link rel="canonical" href="https://www.turtle-ad.com/jirei/reibun/">','<link rel="canonical" href="https://www.turtle-ad.com/jirei/'+K+'/">').replace('"mainEntityOfPage":"https://www.turtle-ad.com/jirei/reibun/"','"mainEntityOfPage":"https://www.turtle-ad.com/jirei/'+K+'/"')
 sub(r'\{"@type":"ListItem","position":3,.*?\}','{"@type":"ListItem","position":3,"name":"施工事例の例文","item":"https://www.turtle-ad.com/jirei/reibun/"},{"@type":"ListItem","position":4,"name":"'+CRUMB+'の施工事例","item":"https://www.turtle-ad.com/jirei/'+K+'/"}')
 T=T.replace('{{ART}}',art).replace('{{DATE}}',DATE).replace('{{MOD}}','2026-12-30')
 assert '【' not in art and '**' not in T

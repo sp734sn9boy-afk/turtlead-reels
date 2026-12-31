@@ -143,7 +143,7 @@ blockquote{margin:0}.qt{font-weight:700;font-size:17px;line-height:1.6;color:var
 <p>2026年12月31日に公開しました。</p>
 </div></main>
 <footer><div class="wrap"><p>このページでは、見られた回数などを知るためにGoogleアナリティクス（Cookieを使います）を使っています。</p><p><a href="/jirei/">文章づくり（無料）</a><a href="/jirei/douga/">アニメ動画</a><a href="/">turtle adのホームページ</a><a href="/reel/privacy.html">プライバシーポリシー</a></p></div></footer>
-<script>function jc(k){try{fetch('/jirei/count?e='+k,{method:'POST',keepalive:true}).catch(function(){})}catch(e){}}if(!navigator.webdriver)jc('view_kyoka');</script>
+<script>function jc(k){try{fetch('/jirei/count?e='+k,{method:'POST',keepalive:true}).catch(function(){})}catch(e){}}if(!navigator.webdriver){jc('view_kyoka');['scroll','pointerdown','keydown','touchstart'].forEach(function(n){addEventListener(n,function(e){if(!e.isTrusted||window.jr)return;window.jr=1;jc('read_kyoka')},{passive:true})})}</script>
 <script>document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a||!window.gtag)return;var h=a.getAttribute('href');if(h==='/jirei/')gtag('event','click_jirei_tool');if(h==='/jirei/douga/')gtag('event','click_jirei_douga')});</script>
 <script>
 document.querySelectorAll('figure').forEach(function(f){var b=document.createElement('button'),t=f.querySelector('pre');b.type='button';b.className='btn cp';b.textContent='この文例をコピー';b.setAttribute('aria-live','polite');f.append(b);

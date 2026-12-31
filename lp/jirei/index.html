@@ -191,7 +191,7 @@ footer a{color:var(--navy);display:inline-block;padding:8px 0}
 <p>お客様に写真の掲載をお願いする時は、<a href="/jirei/kyoka/">掲載許可の文例4つ</a>が使えます。</p>
 <h2>よくある質問</h2>
 <h3>無料ですか。登録は要りますか。</h3><p>無料で使えます。登録もログインも要りません。</p>
-<h3>入力した内容は、どこかに送られますか。</h3><p>送られません。文章はお使いの画面の中で作り、ページを閉じると消えます。残したい時は、コピーして保存してください。当社に届くのは、ページが開かれた、文章が作られた、コピーされた、という回数だけです。</p>
+<h3>入力した内容は、どこかに送られますか。</h3><p>送られません。文章はお使いの画面の中で作り、ページを閉じると消えます。残したい時は、コピーして保存してください。当社に届くのは、ページが開かれた、画面が動かされた、文章が作られた、コピーされた、という回数だけです。</p>
 <h3>AIが文章を考えるのですか。</h3><p>いいえ。入れた言葉を、決まった順番に並べて文章にします。入れていない工期や感想は足しません。</p>
 <h3>金額や写真がなくても使えますか。</h3><p>使えます。空けた項目は文章に出ません。</p>
 <h3>できた文章は、自社のホームページに使えますか。</h3><p>使えます。公開する前に、内容が事実と合っているか、お客様の了承があるかを確かめてください。</p>
@@ -583,7 +583,7 @@ if('IntersectionObserver' in window)new IntersectionObserver(function(e){$('go')
 /* 使われた回数だけを数える。入力した文字は送らない */
 var sent={},touched=0;
 function count(k){if(sent[k])return;sent[k]=1;try{fetch('/jirei/count?e='+k,{method:'POST',keepalive:true}).catch(function(){})}catch(e){}}
-if(!navigator.webdriver)count('view_tool');
+if(!navigator.webdriver){count('view_tool');['scroll','pointerdown','keydown','touchstart'].forEach(function(n){addEventListener(n,function(e){if(e.isTrusted)count('read_tool')},{passive:true})})}
 function real(){return !isSample&&hasInput()&&!$('hpText').classList.contains('none')}
 $('form').addEventListener('change',function(){if(real()&&++touched>=3)count('made')});
 document.addEventListener('click',function(e){if(e.target.closest('[data-copy]')&&real())count('copy')});

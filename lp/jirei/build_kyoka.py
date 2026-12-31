@@ -15,7 +15,7 @@ T=T.replace('施工事例の例文6つ。工事別に、そのまま形をまね
 sub(r'</a> ／ 例文</p>','</a> ／ 掲載許可の文例</p>')
 sub(r'https://www\.turtle-ad\.com/jirei/reibun/',U,4)
 sub(r'"name":"施工事例の例文"','"name":"掲載許可の文例"')
-sub(r"jc\('view_reibun'\)","jc('view_kyoka')")
+sub(r"_reibun'\)","_kyoka')",2)
 sub(r'</style>','.cp{margin:0 0 12px;background:#fff;color:var(--navy);padding:9px 18px}.cp:hover{color:#fff}.cp:focus:not(:hover){color:var(--navy);background:#fff}figure pre{margin:0 0 12px;font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}</style>')
 sub(r'</body>','''<script>
 document.querySelectorAll('figure').forEach(function(f){var b=document.createElement('button'),t=f.querySelector('pre');b.type='button';b.className='btn cp';b.textContent='この文例をコピー';b.setAttribute('aria-live','polite');f.append(b);

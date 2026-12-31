@@ -12,7 +12,7 @@ async function sitemap(req,env){
  const r=await env.SITE.fetch(req);if(req.method!=='GET'||r.status!==200)return r;
  const c=r.clone();
  try{const x=await r.text();if(!x.includes('</urlset>')||x.includes('/jirei/'))return c;
-  const add=[['','2026-12-31'],['reibun/','2026-12-31'],['gaiheki/','2026-12-30'],['kitchen/','2026-12-30'],['kyoka/','2026-12-31'],['douga/','2026-12-29']].map(([k,D])=>`  <url><loc>https://www.turtle-ad.com/jirei/${k}</loc><lastmod>${D}</lastmod></url>\n`).join('');
+  const add=[['','2026-12-31'],['reibun/','2026-12-31'],['gaiheki/','2026-12-30'],['kitchen/','2026-12-30'],['kyoka/','2026-12-31'],['douga/','2026-12-31']].map(([k,D])=>`  <url><loc>https://www.turtle-ad.com/jirei/${k}</loc><lastmod>${D}</lastmod></url>\n`).join('');
   const h=new Headers(c.headers);['content-length','etag','content-encoding'].forEach(k=>h.delete(k));
   return new Response(x.replace('</urlset>',add+'</urlset>'),{headers:h})}catch(e){return c}}
 // 2026-12-30 オーナー指示：/hp/ と /seo/ に無料ツールへのリンクを1本ずつ。/hp/ の「同業の方はご遠慮ください」（12/15 オーナー承認）もここで入れる。
@@ -37,7 +37,7 @@ export default{async fetch(req,env){
  if(p==='/sitemap.xml')return sitemap(req,env);
  if(p==='/jirei/count'){ // 使われた回数だけ。入力した文字・IPは保存しない
   if(req.method!=='POST'||req.headers.get('Origin')!==u.origin)return new Response(null,{status:404});
-  const e=u.searchParams.get('e');if(!['view_tool','view_reibun','view_gaiheki','view_kitchen','view_kyoka','copy_kyoka','view_douga','play','order','made','copy','test'].includes(e))return new Response(null,{status:400});
+  const e=u.searchParams.get('e');if(!['view_tool','view_reibun','view_gaiheki','view_kitchen','view_kyoka','copy_kyoka','view_douga','read_tool','read_reibun','read_gaiheki','read_kitchen','read_kyoka','read_douga','play','order','made','copy','test'].includes(e))return new Response(null,{status:400});
   const d=new Date(Date.now()+324e5).toISOString().slice(0,10);
   try{await env.KV.put(`c/${d}/${e}/${crypto.randomUUID()}`,'1',{expirationTtl:34560000})}catch(x){}
   return new Response(null,{status:204})}
