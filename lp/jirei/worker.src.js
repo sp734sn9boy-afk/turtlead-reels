@@ -12,7 +12,7 @@ async function sitemap(req,env){
  const r=await env.SITE.fetch(req);if(req.method!=='GET'||r.status!==200)return r;
  const c=r.clone();
  try{const x=await r.text();if(!x.includes('</urlset>')||x.includes('/jirei/'))return c;
-  const add=[['','2026-12-31'],['reibun/','2026-12-31'],['gaiheki/','2026-12-30'],['kitchen/','2026-12-30'],['kyoka/','2026-12-31'],['douga/','2026-12-31']].map(([k,D])=>`  <url><loc>https://www.turtle-ad.com/jirei/${k}</loc><lastmod>${D}</lastmod></url>\n`).join('');
+  const add=[['','2027-01-02'],['reibun/','2027-01-02'],['gaiheki/','2027-01-02'],['kitchen/','2027-01-02'],['kyoka/','2027-01-02'],['douga/','2027-01-02']].map(([k,D])=>`  <url><loc>https://www.turtle-ad.com/jirei/${k}</loc><lastmod>${D}</lastmod></url>\n`).join('');
   const h=new Headers(c.headers);['content-length','etag','content-encoding'].forEach(k=>h.delete(k));
   return new Response(x.replace('</urlset>',add+'</urlset>'),{headers:h})}catch(e){return c}}
 // 2026-12-30 オーナー指示：/hp/ と /seo/ に無料ツールへのリンクを1本ずつ。/hp/ の「同業の方はご遠慮ください」（12/15 オーナー承認）もここで入れる。

@@ -49,7 +49,7 @@ while i<len(body):
     out.append(f'<p>{s}</p>');i+=1
 o=[k for k in P if k!=K]
 n=[j for j,x in enumerate(out) if '施工事例の例文6つ</a>' in x];assert len(n)==1
-out.insert(n[0]+1,'<p>'+'、'.join(f'<a href="/jirei/{k}/">{P[k][3]}の施工事例の書き方</a>' for k in o)+'も載せています。</p>')
+out.insert(n[0]+1,'<p>'+'、'.join(f'<a href="/jirei/{k}/">{P[k][3]}の施工事例の書き方</a>' for k in o)+'も載せています。</p><p>写真を載せる前のお願いには、<a href="/jirei/kyoka/">写真掲載の承諾書と依頼文の例</a>が使えます。</p>')
 art='\n'.join(out)
 art=art.replace('<h2>'+FIRST,'<nav class="toc" aria-label="例文の一覧"><b>例文の一覧</b><ul>'+''.join(toc)+'</ul></nav>\n<h2>'+FIRST,1)
 art=art.replace('<h2>よくある質問','<aside class="douga"><img src="/jirei/media/poster.jpg" width="720" height="1280" alt="キッチンの施工事例をアニメにした動画の一場面" loading="lazy"><div><h2>書いた事例は、15秒の動画にもできます</h2><p>工事の写真と、困りごと・工事の中身をもとに、AIでアニメ動画を作ります。1本9,800円（税込）。見本はキッチンの工事です。</p><p><a class="btn" href="/jirei/douga/">見本の動画を見る</a></p></div></aside>\n<h2>よくある質問',1)
@@ -65,6 +65,6 @@ assert T.count('施工事例の例文6つ。工事別に、そのまま形をま
 T=T.replace('施工事例の例文6つ。工事別に、そのまま形をまねできます',H)
 T=T.replace('</a> ／ 例文</p>','</a> ／ <a href="/jirei/reibun/">例文</a> ／ '+CRUMB+'</p>').replace("_reibun')","_"+K+"')").replace('/jirei/reibun/"><meta property="og:image','/jirei/'+K+'/"><meta property="og:image').replace('<link rel="canonical" href="https://www.turtle-ad.com/jirei/reibun/">','<link rel="canonical" href="https://www.turtle-ad.com/jirei/'+K+'/">').replace('"mainEntityOfPage":"https://www.turtle-ad.com/jirei/reibun/"','"mainEntityOfPage":"https://www.turtle-ad.com/jirei/'+K+'/"')
 sub(r'\{"@type":"ListItem","position":3,.*?\}','{"@type":"ListItem","position":3,"name":"施工事例の例文","item":"https://www.turtle-ad.com/jirei/reibun/"},{"@type":"ListItem","position":4,"name":"'+CRUMB+'の施工事例","item":"https://www.turtle-ad.com/jirei/'+K+'/"}')
-T=T.replace('{{ART}}',art).replace('{{DATE}}',DATE).replace('{{MOD}}','2026-12-30')
+T=T.replace('{{ART}}',art).replace('{{DATE}}',DATE).replace('{{MOD}}','2027-01-02')
 assert '【' not in art and '**' not in T
 open(os.path.join(R,K+'/index.html'),'w',encoding='utf-8').write(T);print(K,'ok',len(T))
