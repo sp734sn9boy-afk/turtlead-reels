@@ -78,7 +78,7 @@ footer a{color:var(--navy);display:inline-block;padding:8px 0}
  #result{position:sticky;top:0;max-height:100vh;overflow:auto;padding:4px 4px 16px}
  .go{display:none}footer{padding-bottom:28px}
 }
-.douga{display:grid;grid-template-columns:104px 1fr;gap:16px;align-items:start;background:#fff;border:1px solid var(--navy);border-radius:6px;padding:16px;margin:0 0 14px}.douga img{display:block;width:100%;height:auto;border-radius:4px}.douga p{margin:4px 0 10px}.douga a{display:inline-block;background:var(--navy);color:#fff;font-weight:700;text-decoration:none;padding:9px 16px;border-radius:4px}
+.douga{display:grid;grid-template-columns:104px 1fr;gap:16px;align-items:start;background:#fff;border:1px solid var(--navy);border-radius:6px;padding:16px;margin:0 0 14px}.douga img{display:block;width:100%;height:auto;border-radius:4px}.douga p{margin:4px 0 10px}.douga a{display:inline-block;background:var(--navy);color:#fff;font-weight:700;text-decoration:none;padding:9px 16px;border-radius:4px}.douga #handBox{margin:12px 0 0}.douga #handBox[hidden]{display:none}.douga a.sub{background:#fff;color:var(--navy);border:1px solid var(--navy)}.douga small{display:block;margin-top:6px}
 .info{max-width:46em;padding-top:28px}.info h2{margin:1.6em 0 .4em}.info h3{margin:1.2em 0 .2em}.info p{margin:0 0 .6em}.info ul,.info ol{margin:0;padding-left:1.4em}.info a{color:var(--navy)}
 </style>
 </head>
@@ -87,7 +87,7 @@ footer a{color:var(--navy);display:inline-block;padding:8px 0}
 <p class="op">合同会社turtle ad</p>
 <h1><span>施工事例の</span><span>文章づくり</span></h1>
 <p class="lead">写真が少ない。金額を出せない。お客様の声がない。そんな時でも、わかっている事実だけで文章を作れます。工務店・リフォーム会社向けの無料ツールです。</p>
-<p class="safe">入力した内容は、このページの中だけで使います。送信も保存もしません。ページを閉じると消えます。数えているのは、ページが開かれた回数と、使われた回数だけです。</p>
+<p class="safe">入力した内容は、このページの中だけで使います。送信も保存もしません。ページを閉じると消えます（動画の申し込みに「写す」ボタンを押した時だけ、次の画面へ渡します）。数えているのは、ページが開かれた回数と、使われた回数だけです。</p>
 </div></header>
 <main><div class="wrap">
 <noscript><p class="note">文章を作るには、ブラウザの設定でJavaScriptを有効にしてください。</p></noscript>
@@ -178,7 +178,7 @@ footer a{color:var(--navy);display:inline-block;padding:8px 0}
 <li>名前や番地が入っていないか</li>
 <li>写真に表札・車のナンバー・人の顔が写っていないか</li>
 </ul></div>
-<aside class="douga"><img src="/jirei/media/poster.jpg" width="720" height="1280" alt="キッチンの施工事例をアニメにした動画の一場面" loading="lazy"><div><h3>この事例を、15秒の動画に</h3><p>できた文章と写真をもとに、AIでアニメ動画を作ります。1本9,800円（税込）。</p><a href="/jirei/douga/">見本の動画を見る</a></div></aside>
+<aside class="douga"><img src="/jirei/media/poster.jpg" width="720" height="1280" alt="キッチンの施工事例をアニメにした動画の一場面" loading="lazy"><div><h3>この事例を、15秒の動画に</h3><p>できた文章と写真をもとに、AIでアニメ動画を作ります。1本9,800円（税込）。</p><a href="/jirei/douga/">見本の動画を見る</a><p id="handBox" hidden><a class="sub" id="hand" href="/jirei/douga/#form">申し込みフォームに写す</a><small>入れた内容を写します。写しただけでは送られません。次の画面で直せます。</small></p></div></aside>
 </section>
 </div>
 <div class="info">
@@ -191,7 +191,7 @@ footer a{color:var(--navy);display:inline-block;padding:8px 0}
 <p>お客様に写真の掲載をお願いする時は、<a href="/jirei/kyoka/">写真掲載の承諾書と依頼文の例</a>が使えます。</p>
 <h2>よくある質問</h2>
 <h3>無料ですか。登録は要りますか。</h3><p>無料で使えます。登録もログインも要りません。</p>
-<h3>入力した内容は、どこかに送られますか。</h3><p>送られません。文章はお使いの画面の中で作り、ページを閉じると消えます。残したい時は、コピーして保存してください。当社に届くのは、ページが開かれた、画面が動かされた、文章が作られた、コピーされた、という回数だけです。</p>
+<h3>入力した内容は、どこかに送られますか。</h3><p>送られません。文章はお使いの画面の中で作り、ページを閉じると消えます。残したい時は、コピーして保存してください。動画の申し込みに「写す」ボタンを押すと、困りごと・工事・工夫の3つを、お使いの端末の中で次の画面へ渡します。申し込みを送るまで、当社には届きません。当社に届くのは、ページが開かれた、画面が動かされた、文章が作られた、コピーされた、という回数だけです。</p>
 <h3>AIが文章を考えるのですか。</h3><p>いいえ。入れた言葉を、決まった順番に並べて文章にします。入れていない工期や感想は足しません。</p>
 <h3>金額や写真がなくても使えますか。</h3><p>使えます。空けた項目は文章に出ません。</p>
 <h3>できた文章は、自社のホームページに使えますか。</h3><p>使えます。公開する前に、内容が事実と合っているか、お客様の了承があるかを確かめてください。</p>
@@ -497,7 +497,10 @@ function render(){
   $('blank').hidden=!any||!none.length;
   $('blank').textContent='文章に出していない項目：'+none.join('、');
   $('sampleNote').hidden=!isSample;
+  $('handBox').hidden=isSample||!hand(d)[0];
 }
+/* 動画の申し込みに写す3つ。お客様の言葉・地域は渡さない */
+function hand(d){return [d.troubles.concat(d.trouble),d.works,d.idea].map(function(a){return Array.from(a.join('、')).slice(0,200).join('')})}
 function option(type,name,value,label,checked){
   var l=document.createElement('label'),i=document.createElement('input'),s=document.createElement('span');
   l.className='opt';i.type=type;i.name=name;i.value=value;i.checked=!!checked;s.textContent=label;l.append(i,s);return l;
@@ -584,6 +587,7 @@ if('IntersectionObserver' in window)new IntersectionObserver(function(e){$('go')
 var sent={},touched=0;
 function count(k){if(sent[k])return;sent[k]=1;try{fetch('/jirei/count?e='+k,{method:'POST',keepalive:true}).catch(function(){})}catch(e){}}
 if(!navigator.webdriver){count('view_tool');['scroll','pointerdown','keydown','touchstart'].forEach(function(n){addEventListener(n,function(e){if(e.isTrusted)count('read_tool')},{passive:true})})}
+$('hand').addEventListener('click',function(){try{sessionStorage.setItem('jirei_hand',JSON.stringify(hand(read())))}catch(e){}});
 function real(){return !isSample&&hasInput()&&!$('hpText').classList.contains('none')}
 $('form').addEventListener('change',function(){if(real()&&++touched>=3)count('made')});
 document.addEventListener('click',function(e){if(e.target.closest('[data-copy]')&&real())count('copy')});
