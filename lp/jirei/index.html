@@ -585,7 +585,7 @@ document.querySelectorAll('[data-copy]').forEach(function(b){
 if('IntersectionObserver' in window)new IntersectionObserver(function(e){$('go').hidden=e[0].isIntersecting}).observe($('result'));
 /* 使われた回数だけを数える。入力した文字は送らない */
 var sent={},touched=0;
-function count(k){if(sent[k])return;sent[k]=1;try{fetch('/jirei/count?e='+k,{method:'POST',keepalive:true}).catch(function(){})}catch(e){}}
+function count(k){if(navigator.webdriver||sent[k])return;sent[k]=1;try{fetch('/jirei/count?e='+k,{method:'POST',keepalive:true}).catch(function(){})}catch(e){}}
 if(!navigator.webdriver){count('view_tool');['scroll','pointerdown','keydown','touchstart'].forEach(function(n){addEventListener(n,function(e){if(e.isTrusted)count('read_tool')},{passive:true})})}
 $('hand').addEventListener('click',function(){try{sessionStorage.setItem('jirei_hand',JSON.stringify(hand(read())))}catch(e){}});
 function real(){return !isSample&&hasInput()&&!$('hpText').classList.contains('none')}
